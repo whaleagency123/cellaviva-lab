@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local dev database (npm run db:start)
+/.postgres-data
+
 # local data backups (contain customer PII, never commit)
 /backups
 

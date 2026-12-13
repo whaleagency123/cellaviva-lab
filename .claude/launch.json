@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "cellaviva-db",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "db:start"],
+      "port": 5432
+    },
+    {
+      "name": "cellaviva-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3002
+    }
+  ]
+}
