@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import Script from 'next/script'
 import type { Plugin } from '@/types'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 interface Props {
   plugins: Plugin[]
@@ -198,7 +199,7 @@ function ExitIntentPopup({ plugin }: { plugin: Plugin }) {
   return (
     <div className="fixed inset-0 z-[100] bg-black/60 flex items-center justify-center p-4" onClick={() => setDismissed(true)}>
       <div className="bg-white rounded-3xl p-10 max-w-md w-full text-center shadow-2xl" onClick={e => e.stopPropagation()}>
-        <p className="text-3xl mb-1">🎁</p>
+        <p className="text-3xl mb-1"><EmojiIcon emoji="🎁" /></p>
         <h2 className="text-2xl font-black text-gray-900 mt-3 mb-2">{plugin.settings.headline}</h2>
         <p className="text-gray-500 text-sm mb-6">{plugin.settings.body}</p>
         {plugin.settings.discountCode && (

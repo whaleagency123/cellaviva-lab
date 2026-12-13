@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect, useCallback } from 'react'
 import { Plus, Trash2, Save, Eye, EyeOff, RefreshCw, FileText } from 'lucide-react'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 interface BlogPost {
   id: string
@@ -147,7 +148,7 @@ export default function BlogAdminPage() {
                   className={`group w-full text-left px-3 py-3 rounded-xl cursor-pointer transition-all ${selected?.id === p.id ? 'bg-white/8' : 'hover:bg-white/5'}`}
                 >
                   <div className="flex items-start gap-2.5">
-                    <span className="text-xl flex-shrink-0 mt-0.5">{p.coverEmoji}</span>
+                    <span className="text-xl flex-shrink-0 mt-0.5"><EmojiIcon emoji={p.coverEmoji} /></span>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-semibold text-white/80 truncate leading-tight">{p.title}</p>
                       <p className="text-xs text-white/30 mt-0.5 truncate">{p.category}</p>
@@ -181,7 +182,7 @@ export default function BlogAdminPage() {
         <div className="flex-1 flex flex-col min-w-0">
           <div className="sticky top-0 z-10 bg-[#0f1117] border-b border-white/5 px-8 py-4 flex items-center justify-between">
             <div>
-              <h1 className="text-xl font-bold text-white">{isNew ? '✏️ New Post' : `✏️ ${draft.title || 'Untitled'}`}</h1>
+              <h1 className="text-xl font-bold text-white"><EmojiIcon emoji="✏️" /> {isNew ? 'New Post' : draft.title || 'Untitled'}</h1>
               <p className="text-xs text-white/30 mt-0.5">
                 {isNew ? 'Fill in all fields then save to publish' : `/${draft.slug}`}
               </p>

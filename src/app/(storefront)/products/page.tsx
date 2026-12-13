@@ -5,6 +5,7 @@ import { Suspense } from 'react'
 import { SearchInput } from './SearchInput'
 import { ProductCard } from './ProductCard'
 import { prisma } from '@/lib/prisma'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 export const revalidate = 60
 
@@ -41,19 +42,24 @@ export default async function ProductsPage({
     : dbProducts
 
   return (
-    <div className="min-h-screen bg-[#f8f9f4]">
-      <div className="bg-[var(--sf-dark-bg)] text-white py-16 text-center px-4">
-        <p className="text-[var(--sf-accent-light)] font-semibold text-sm uppercase tracking-widest mb-3">The Routine</p>
-        <h1 className="text-4xl sm:text-5xl font-black mb-4">All Products</h1>
+    <div className="min-h-screen lux-paper">
+      <div className="relative overflow-hidden text-white py-24 text-center px-4 bg-[var(--sf-ink)]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/brand/stemuvita-flatlay.webp" alt="" className="lux-kenburns absolute inset-0 w-full h-full object-cover opacity-40" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,23,17,0.55),rgba(8,23,17,0.92))]" />
+        <div className="relative">
+        <p className="lux-eyebrow on-dark mb-6">The routine</p>
+        <h1 className="lux-display text-[3rem] sm:text-[4.2rem] text-[#F7F4EC] mb-5">All <em className="lux-gold-text">Products</em></h1>
         <p className="text-white/70 max-w-lg mx-auto text-lg">
           Two products. One complete scalp routine. Visible results in 4 weeks.
         </p>
         <div className="flex flex-wrap justify-center gap-3 mt-8">
           {BADGES.map(b => (
-            <span key={b} className="inline-block bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-xs font-semibold">{b}</span>
+            <span key={b} className="inline-block border border-[var(--sf-gold)]/35 rounded-full px-4 py-1.5 text-[10px] uppercase tracking-[0.2em] text-[#F7F4EC]/85">{b}</span>
           ))}
         </div>
         <Suspense><SearchInput defaultValue={q} /></Suspense>
+        </div>
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -76,7 +82,7 @@ export default async function ProductsPage({
             <div className="flex items-center gap-4 mb-8">
               <div className="flex-1 h-px bg-gray-200" />
               <div className="text-center">
-                <span className="inline-block bg-amber-100 text-amber-700 text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full border border-amber-200">
+                <span className="inline-block text-[var(--sf-gold-dark)] text-[10px] font-semibold uppercase tracking-[0.3em] px-4 py-2 rounded-full border border-[var(--sf-gold)]/40">
                   Coming Soon
                 </span>
               </div>
@@ -94,17 +100,17 @@ export default async function ProductsPage({
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={product.images[0]} alt={product.title} className="w-full h-full object-cover grayscale-[60%]" />
                     ) : (
-                      <span className="text-7xl">🌿</span>
+                      <span className="text-7xl"><EmojiIcon emoji="🌿" /></span>
                     )}
                     {/* Lock overlay */}
                     <div className="absolute inset-0 bg-white/20 flex items-end justify-center pb-6">
                       <span className="bg-white/90 backdrop-blur-sm text-gray-700 font-bold text-xs px-4 py-2 rounded-full shadow-sm">
-                        🔒 Not available yet
+                        <EmojiIcon emoji="🔒" /> Not available yet
                       </span>
                     </div>
                   </div>
                   <div className="p-6">
-                    <p className="text-[10px] font-bold uppercase tracking-widest text-amber-600 mb-1">Coming Soon</p>
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--sf-gold-dark)] mb-1">Coming Soon</p>
                     <h3 className="text-xl font-black text-gray-900 mb-2">{product.title}</h3>
                     {product.description && (
                       <p className="text-gray-500 text-sm line-clamp-2 mb-4">{product.description}</p>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { prisma } from '@/lib/prisma'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 export const revalidate = 3600
 
@@ -74,8 +75,8 @@ export default async function BlogPage() {
   return (
     <div className="min-h-screen bg-[#f8f9f4]">
       {/* Hero */}
-      <div className="bg-[#1b4332] text-white py-20 text-center px-4">
-        <p className="text-[#52b788] font-semibold text-sm uppercase tracking-widest mb-3">The CELLAVIVA Journal</p>
+      <div className="bg-[var(--sf-primary-dark)] text-white py-20 text-center px-4">
+        <p className="text-[var(--sf-gold-dark)] font-semibold text-sm uppercase tracking-widest mb-3">The CELLAVIVA Journal</p>
         <h1 className="text-4xl sm:text-5xl font-black mb-4">Hair Care Science, Simplified</h1>
         <p className="text-white/70 max-w-lg mx-auto text-lg">
           Expert-backed guides on hair loss, scalp health, and the plant science behind healthy hair.
@@ -92,8 +93,8 @@ export default async function BlogPage() {
               className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow border border-gray-100"
             >
               {/* Cover */}
-              <div className="aspect-[16/9] bg-gradient-to-br from-[#d8f3dc] to-[#b7e4c7] flex items-center justify-center">
-                <span className="text-7xl">{post.coverEmoji}</span>
+              <div className="aspect-[16/9] bg-gradient-to-br from-[var(--sf-accent-light)] to-[#C9D8C9] flex items-center justify-center">
+                <span className="text-7xl"><EmojiIcon emoji={post.coverEmoji} /></span>
               </div>
 
               {/* Content */}
@@ -104,21 +105,21 @@ export default async function BlogPage() {
                   </span>
                   <span className="text-xs text-gray-400">{formatDate(post.createdAt)}</span>
                 </div>
-                <h2 className="text-lg font-black text-gray-900 mb-2 group-hover:text-[#2d6a4f] transition-colors leading-snug">
+                <h2 className="text-lg font-black text-gray-900 mb-2 group-hover:text-[var(--sf-primary)] transition-colors leading-snug">
                   {post.title}
                 </h2>
                 <p className="text-sm text-gray-500 line-clamp-2">{post.excerpt}</p>
-                <p className="mt-4 text-sm font-semibold text-[#2d6a4f] group-hover:underline">Read more →</p>
+                <p className="mt-4 text-sm font-semibold text-[var(--sf-primary)] group-hover:underline">Read more →</p>
               </div>
             </Link>
           ))}
         </div>
 
         {/* CTA strip */}
-        <div className="mt-16 bg-[#1b4332] rounded-3xl p-8 text-white text-center">
-          <p className="text-[#52b788] font-semibold text-sm uppercase tracking-widest mb-3">Ready to start?</p>
+        <div className="mt-16 bg-[var(--sf-primary-dark)] rounded-3xl p-8 text-white text-center">
+          <p className="text-[var(--sf-gold-dark)] font-semibold text-sm uppercase tracking-widest mb-3">Ready to start?</p>
           <h3 className="text-2xl font-black mb-3">See the products behind the science</h3>
-          <Link href="/products" className="inline-flex items-center gap-2 bg-[#52b788] hover:bg-[#40916c] text-white font-bold px-7 py-3.5 rounded-2xl text-sm transition-colors">
+          <Link href="/products" className="inline-flex items-center gap-2 bg-[var(--sf-gold)] hover:bg-[var(--sf-primary)] text-white font-bold px-7 py-3.5 rounded-2xl text-sm transition-colors">
             Shop All Products →
           </Link>
         </div>

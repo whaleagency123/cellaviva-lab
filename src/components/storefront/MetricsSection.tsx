@@ -6,7 +6,10 @@ import { CountUp } from '@/components/ui/count-up'
 import type { MetricItem } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
 
-const BAR_COLORS = ['bg-[var(--sf-primary)]', 'bg-[var(--sf-primary-dark)]', 'bg-[#4a8ab8]']
+/** Picture next to the study results. Leave empty to show the brand placeholder. */
+const RESULTS_IMAGE = '/images/brand/stemuvita-model.webp'
+
+const BAR_COLORS = ['bg-[var(--sf-primary)]', 'bg-[linear-gradient(90deg,#9A7A43,#D9BE86)]', 'bg-[#5E9479]']
 
 interface MetricsSectionProps {
   metrics?: MetricItem[]
@@ -24,7 +27,7 @@ function AnimatedBar({ value, color }: { value: number; color: string }) {
     return () => obs.disconnect()
   }, [])
   return (
-    <div className="mt-2.5 h-2 w-full bg-[#edebe8] rounded-full overflow-hidden">
+    <div className="mt-2.5 h-2 w-full bg-[var(--sf-accent-light)] rounded-full overflow-hidden">
       <div ref={barRef} className={`h-full ${color} rounded-full bar-animate`} style={{ '--bar-w': `${value}%` } as React.CSSProperties} />
     </div>
   )
@@ -36,30 +39,34 @@ export function MetricsSection({ metrics = DEFAULT_SETTINGS.metrics }: MetricsSe
   const ar = locale === 'ar'
 
   return (
-    <section id="results" className="py-24 bg-white overflow-hidden">
+    <section id="results" className="py-28 lux-ivory overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <ScrollReveal direction="left">
             <div className="relative">
-              <div className="aspect-[4/5] rounded-[var(--sf-radius-card)] overflow-hidden bg-[var(--sf-accent-light)] img-zoom">
-                <img src="/images/product-application.jpg" alt="Stemuvita" className="w-full h-full object-cover" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }} />
-                <div className="w-full h-full flex items-center justify-center">
-                  <div className="text-[var(--sf-primary-dark)] text-center p-8">
-                    <div className="text-8xl mb-4" style={{ animation: 'float 6s ease-in-out infinite' }}>🌿</div>
-                    <p className="font-semibold text-xl">{ar ? t('metrics.pureLabel') : 'Pure Plant Power'}</p>
+              <div className="aspect-[4/5] rounded-[var(--sf-radius-card)] overflow-hidden img-zoom ring-1 ring-[var(--sf-gold)]/25">
+                {RESULTS_IMAGE ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={RESULTS_IMAGE} alt="Woman with healthy, shiny hair holding Stemuvita™ shampoo" className="w-full h-full object-cover object-top" />
+                ) : (
+                  <div className="lux-forest lux-grain w-full h-full flex flex-col items-center justify-center text-center p-10">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/images/brand/crest-icon-gold.png" alt="" className="h-28 w-auto mb-8 opacity-90" style={{ animation: 'float 7s ease-in-out infinite' }} />
+                    <p className="lux-eyebrow on-dark mb-4">Cellaviva Lab</p>
+                    <p className="lux-display text-4xl text-[#F7F4EC]">{ar ? t('metrics.pureLabel') : <>Pure <em className="lux-gold-text">Plant Power</em></>}</p>
                   </div>
-                </div>
+                )}
               </div>
-              <div className="absolute -bottom-5 -right-5 bg-[var(--sf-dark-section)] text-white rounded-2xl px-6 py-4 shadow-xl" style={{ animation: 'float-badge 3s ease-in-out infinite' }}>
-                <p className="text-3xl font-bold" style={{ fontFamily: 'var(--sf-font-display)' }}>4.9★</p>
-                <p className="text-xs text-white/65 mt-0.5">{ar ? t('metrics.ratingLabel') : 'Average Rating'}</p>
+              <div className="absolute -bottom-5 -right-5 bg-[var(--sf-ivory)] text-[var(--sf-text)] border border-[var(--sf-gold)]/40 rounded-2xl px-6 py-4 shadow-xl" style={{ animation: 'float-badge 3s ease-in-out infinite' }}>
+                <p className="text-3xl font-light" style={{ fontFamily: 'var(--sf-font-display)' }}>4.9 <span className="text-[var(--sf-gold)]">★</span></p>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--sf-text-muted)] mt-1">{ar ? t('metrics.ratingLabel') : 'Average Rating'}</p>
               </div>
             </div>
           </ScrollReveal>
 
           <ScrollReveal direction="right">
-            <p className="text-[var(--sf-primary)] font-semibold text-sm uppercase tracking-widest mb-3">Clinical Study Results</p>
-            <h2 className="text-4xl sm:text-5xl font-light text-[var(--sf-text)] leading-tight mb-6" style={{ fontFamily: 'var(--sf-font-display)' }}>
+            <p className="lux-eyebrow lux-left mb-6">Clinical study results</p>
+            <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[var(--sf-text)] mb-6" style={{ fontFamily: 'var(--sf-font-display)' }}>
               Real Results,<br />Healthier Scalp
             </h2>
             <p className="text-[var(--sf-text-muted)] text-lg mb-10 leading-relaxed">

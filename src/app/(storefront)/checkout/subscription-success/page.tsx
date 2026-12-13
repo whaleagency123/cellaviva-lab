@@ -1,6 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { CheckCircle, Leaf, RefreshCw, Gift } from 'lucide-react'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 export default function SubscriptionSuccessPage() {
   return (
@@ -12,7 +13,7 @@ export default function SubscriptionSuccessPage() {
         </div>
 
         <h1 className="text-3xl font-bold text-[var(--sf-text)] mb-3" style={{ fontFamily: 'var(--sf-font-display)' }}>
-          You're Subscribed! 🎉
+          You&apos;re Subscribed! <EmojiIcon emoji="🎉" />
         </h1>
         <p className="text-[var(--sf-text-muted)] mb-8">
           Welcome to the CELLAVIVA family. Your first order is being prepared and you'll receive a

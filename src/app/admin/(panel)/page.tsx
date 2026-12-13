@@ -10,6 +10,7 @@ import {
   CheckCircle2,
 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 const DashboardCharts = dynamic(() => import('./DashboardCharts'), {
   ssr: false,
@@ -218,7 +219,7 @@ export default function AdminDashboard() {
       {/* Top bar */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-2xl font-black text-white">Hey, Admin 👋</h1>
+          <h1 className="text-2xl font-black text-white">Hey, Admin <EmojiIcon emoji="👋" /></h1>
           <p className="text-white/40 text-sm mt-0.5">Here's your store performance at a glance.</p>
         </div>
         <div className="flex items-center gap-3">
@@ -412,7 +413,7 @@ export default function AdminDashboard() {
             <div className="space-y-2.5">
               {ACTIVITY.map((a, i) => (
                 <div key={i} className="flex items-start gap-2.5 text-xs">
-                  <span className="flex-shrink-0 mt-0.5 text-sm">{ACTIVITY_ICON[a.type]}</span>
+                  <span className="flex-shrink-0 mt-0.5 text-sm"><EmojiIcon emoji={ACTIVITY_ICON[a.type]} /></span>
                   <span className="text-white/50 flex-1">{a.text}</span>
                   <span className="text-white/20 flex-shrink-0 text-[10px]">{a.time}</span>
                 </div>

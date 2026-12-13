@@ -73,10 +73,12 @@ export default async function StorefrontLayout({ children }: { children: React.R
           </>
         )}
         <style dangerouslySetInnerHTML={{ __html: cssVars }} />
+        <div className="sf-root">
         <AnnouncementBar text={s.announcementText} />
         <Header navLinks={navLinks} sfIconCart={theme.sfIconCart} />
         <main>{children}</main>
         <Footer settings={s} />
+        </div>
         <PluginRenderer plugins={plugins} />
         <ElementOverrides />
         <Suspense><BuilderBridge /></Suspense>

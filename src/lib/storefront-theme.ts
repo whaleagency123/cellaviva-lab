@@ -37,15 +37,15 @@ export function buildCssVars(t: StorefrontTheme): string {
 
   // Dark mode overrides — placed after :root so they win in cascade order
   const darkVars = `:root[data-theme="dark"]{` +
-    `--sf-primary:#52B788;` +
-    `--sf-primary-dark:#40916C;` +
-    `--sf-accent-light:#1A2E1E;` +
-    `--sf-text:#E7EFE4;` +
-    `--sf-text-muted:#98CBB0;` +
-    `--sf-bg:#0D1A10;` +
-    `--sf-border:#2E5B41;` +
-    `--sf-dark-bg:#0A120C;` +
-    `--sf-dark-section:#142718;` +
+    `--sf-primary:#3E7A5E;` +
+    `--sf-primary-dark:#2C5E46;` +
+    `--sf-accent-light:#14291F;` +
+    `--sf-text:#F1ECDF;` +
+    `--sf-text-muted:#AFC0B1;` +
+    `--sf-bg:#0A1812;` +
+    `--sf-border:#24402F;` +
+    `--sf-dark-bg:#06110C;` +
+    `--sf-dark-section:#0E2219;` +
     `--sf-font-display:${displayStack};` +
     `--sf-font-body:${bodyStack};` +
     `}`

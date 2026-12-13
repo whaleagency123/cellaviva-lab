@@ -4,6 +4,7 @@ import { useState } from 'react'
 import type { StoreSettings } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
 import { useT } from '@/lib/i18n'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 const CERTIFICATIONS = [
   { icon: '🌱', label: 'Vegan' },
@@ -39,9 +40,9 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
   }
 
   return (
-    <footer className="bg-[var(--sf-dark-bg)] text-gray-400">
+    <footer className="lux-forest lux-grain text-[#F1ECDF]/60 border-t border-[var(--sf-gold)]/25">
       {/* Top trust strip */}
-      <div className="border-b border-white/8">
+      <div className="border-b border-[var(--sf-gold)]/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-wrap items-center justify-center gap-6 sm:gap-12">
           {[
             { icon: '🔒', text: 'Secure Checkout', sub: 'SSL encrypted' },
@@ -50,10 +51,10 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
             { icon: '🌿', text: '100% Plant-Based', sub: 'No nasty chemicals' },
           ].map((t) => (
             <div key={t.text} className="flex items-center gap-3">
-              <span className="text-2xl">{t.icon}</span>
+              <span className="lux-medallion lux-medallion-dark !w-11 !h-11 text-lg"><EmojiIcon emoji={t.icon} /></span>
               <div>
-                <p className="text-white text-sm font-semibold">{t.text}</p>
-                <p className="text-gray-600 text-xs">{t.sub}</p>
+                <p className="text-[#F7F4EC] text-[1.05rem]" style={{ fontFamily: 'var(--sf-font-display)' }}>{t.text}</p>
+                <p className="text-[#F1ECDF]/45 text-[10px] uppercase tracking-[0.18em]">{t.sub}</p>
               </div>
             </div>
           ))}
@@ -65,21 +66,21 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
           {/* Brand */}
           <div className="md:col-span-2">
             <span
-              className="text-2xl font-bold text-white"
+              className="text-3xl tracking-[0.18em] text-[#F7F4EC] flex items-center gap-3"
               style={{ fontFamily: 'var(--sf-font-display)' }}
             >
-              CELLA<span className="text-[var(--sf-primary)]">VIVA LAB</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/brand/crest-icon-gold.png" alt="" className="h-9 w-auto" />CELLAVIVA <span className="lux-gold-text italic tracking-normal">Lab</span>
             </span>
-            <p className="mt-3 text-sm text-gray-500 leading-relaxed max-w-xs">
+            <p className="mt-4 text-sm text-[#F1ECDF]/55 leading-relaxed max-w-xs">
               {settings.storeTagline}
             </p>
 
             {/* Certifications */}
             <div className="flex gap-3 mt-5">
               {CERTIFICATIONS.map((c) => (
-                <div key={c.label} className="flex flex-col items-center gap-1 bg-white/5 rounded-xl px-3 py-2 text-center">
-                  <span className="text-lg">{c.icon}</span>
-                  <span className="text-[10px] text-gray-600">{c.label}</span>
+                <div key={c.label} className="flex flex-col items-center gap-1 border border-[var(--sf-gold)]/20 rounded-xl px-3 py-2.5 text-center">
+                  <span className="text-lg text-[var(--sf-gold-light)]"><EmojiIcon emoji={c.icon} /></span>
+                  <span className="text-[9px] uppercase tracking-[0.15em] text-[#F1ECDF]/45">{c.label}</span>
                 </div>
               ))}
             </div>
@@ -139,7 +140,7 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
-                  className={`w-9 h-9 rounded-xl bg-white/8 flex items-center justify-center text-gray-400 hover:text-white transition-all ${bg}`}
+                  className={`w-9 h-9 rounded-full border border-[var(--sf-gold)]/30 flex items-center justify-center text-[var(--sf-gold-light)]/80 hover:text-[var(--sf-ink)] hover:bg-[var(--sf-gold)] hover:border-[var(--sf-gold)] transition-all duration-300 ${bg}`}
                 >
                   {icon}
                 </a>
@@ -149,7 +150,7 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
 
           {/* Shop */}
           <div>
-            <h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">{t('footer.shopTitle')}</h4>
+            <h4 className="text-[var(--sf-gold-light)] font-semibold mb-5 text-[10px] uppercase tracking-[0.3em]">{t('footer.shopTitle')}</h4>
             <ul className="space-y-2.5">
               {[
                 ['Stemuvita™ Cleanser', '/products/stemuvita'],
@@ -160,7 +161,7 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
                 ...(settings.subscriptionsEnabled !== 'false' ? [[t('footer.subscribeAndSave'), '/products/stemuvita']] : []),
               ].map(([label, href]) => (
                 <li key={label}>
-                  <Link href={href} className="text-sm hover:text-[var(--sf-primary)] transition-colors">
+                  <Link href={href} className="text-sm text-[#F1ECDF]/65 hover:text-[var(--sf-gold-light)] transition-colors">
                     {label}
                   </Link>
                 </li>
@@ -170,7 +171,7 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
 
           {/* Company */}
           <div>
-            <h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">{t('footer.companyTitle')}</h4>
+            <h4 className="text-[var(--sf-gold-light)] font-semibold mb-5 text-[10px] uppercase tracking-[0.3em]">{t('footer.companyTitle')}</h4>
             <ul className="space-y-2.5">
               {[
                 [t('footer.aboutUs'), '/about'],
@@ -181,7 +182,7 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
                 [t('footer.termsOfService'), '/terms'],
               ].map(([label, href]) => (
                 <li key={label}>
-                  <Link href={href} className="text-sm hover:text-[var(--sf-primary)] transition-colors">
+                  <Link href={href} className="text-sm text-[#F1ECDF]/65 hover:text-[var(--sf-gold-light)] transition-colors">
                     {label}
                   </Link>
                 </li>
@@ -191,13 +192,13 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
 
           {/* Newsletter */}
           <div>
-            <h4 className="text-white font-semibold mb-4 text-sm uppercase tracking-wider">
+            <h4 className="text-[var(--sf-gold-light)] font-semibold mb-5 text-[10px] uppercase tracking-[0.3em]">
               {t('footer.subscribeTitle')}
             </h4>
-            <p className="text-sm text-gray-500 mb-4">{t('footer.subscribeDesc')}</p>
+            <p className="text-sm text-[#F1ECDF]/55 mb-5">{t('footer.subscribeDesc')}</p>
             {subState === 'success' ? (
               <div className="bg-green-500/15 border border-green-500/25 rounded-xl px-4 py-4 text-center">
-                <p className="text-green-400 font-semibold text-sm">🎉 {t('quiz.emailSent')}</p>
+                <p className="text-green-400 font-semibold text-sm"><EmojiIcon emoji="🎉" /> {t('quiz.emailSent')}</p>
               </div>
             ) : (
               <form onSubmit={handleNewsletter} className="space-y-2">
@@ -207,30 +208,30 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
                   onChange={e => setEmail(e.target.value)}
                   placeholder={t('footer.emailPlaceholder')}
                   required
-                  className="w-full bg-white/8 border border-white/12 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-[var(--sf-primary)]"
+                  className="w-full bg-transparent border border-[var(--sf-gold)]/30 rounded-full px-5 py-3 text-sm text-[#F7F4EC] placeholder-[#F1ECDF]/35 focus:outline-none focus:border-[var(--sf-gold)]"
                 />
                 <button
                   type="submit"
                   disabled={subState === 'loading'}
-                  className="w-full bg-[var(--sf-primary)] text-white rounded-xl px-5 py-2.5 text-sm font-semibold hover:bg-[var(--sf-primary-dark)] disabled:opacity-60 transition-colors"
+                  className="lux-btn lux-btn-gold w-full !py-3 disabled:opacity-60"
                 >
                   {subState === 'loading' ? t('common.loading') : t('footer.subscribeBtn')}
                 </button>
                 {subState === 'error' && <p className="text-red-400 text-xs">{t('common.error')}</p>}
               </form>
             )}
-            <p className="text-xs text-gray-700 mt-2">{t('footer.subscribeLegal')}</p>
+            <p className="text-[11px] text-[#F1ECDF]/35 mt-3">{t('footer.subscribeLegal')}</p>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 pt-8 border-t border-white/8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-gray-600">
+        <div className="mt-14 pt-8 border-t border-[var(--sf-gold)]/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-[11px] tracking-wide text-[#F1ECDF]/40">
             {settings.copyrightText || `© ${new Date().getFullYear()} CELLAVIVA LAB. All rights reserved.`}
           </p>
           <div className="flex items-center gap-2 flex-wrap justify-center">
             {['Visa', 'Mastercard', 'Amex', 'PayPal', 'Apple Pay', 'Google Pay', 'Klarna'].map((p) => (
-              <span key={p} className="bg-white/8 rounded px-2 py-1 text-xs text-gray-500 font-medium">{p}</span>
+              <span key={p} className="border border-white/10 rounded px-2 py-1 text-[10px] text-[#F1ECDF]/45 font-medium tracking-wide">{p}</span>
             ))}
           </div>
         </div>

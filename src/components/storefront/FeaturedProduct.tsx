@@ -15,7 +15,7 @@ const FEATURED: Product = {
   price: 100,
   salePrice: 49,
   stock: 47,
-  images: ['/images/stemuvita-bottle.jpg'],
+  images: ['/images/brand/stemuvita-flatlay.webp'],
   featured: true,
   active: true,
   createdAt: new Date().toISOString(),
@@ -26,49 +26,50 @@ export function FeaturedProduct() {
   const { addItem } = useCartStore()
 
   return (
-    <section className="py-24 bg-[var(--sf-bg)] overflow-hidden">
+    <section className="py-28 lux-paper overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <ScrollReveal className="text-center mb-14">
-          <p className="text-[var(--sf-primary)] font-semibold text-sm uppercase tracking-widest mb-3">
+          <p className="lux-eyebrow mb-6">
             Bestseller
           </p>
           <h2
-            className="text-4xl sm:text-5xl font-light text-[var(--sf-text)]"
+            className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[var(--sf-text)]"
             style={{ fontFamily: 'var(--sf-font-display)' }}
           >
             Start Your Routine Today
           </h2>
         </ScrollReveal>
 
-        <div className="bg-white rounded-[var(--sf-radius-card)] overflow-hidden shadow-sm border border-[var(--sf-border)]/50 max-w-5xl mx-auto">
+        <div className="lux-card !transform-none overflow-hidden max-w-5xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2">
             {/* Product image — slides from left */}
-            <ScrollReveal direction="left" className="bg-[var(--sf-accent-light)] flex items-center justify-center p-16 min-h-[400px]">
-              <div className="text-center">
-                <div
-                  className="text-9xl mb-4"
-                  style={{ animation: 'float 6s ease-in-out infinite' }}
-                >
-                  🌿
-                </div>
-                <p className="text-[var(--sf-primary-dark)] font-semibold text-lg">Stemuvita™</p>
-                <div
-                  className="mt-4 mx-auto w-16 h-16 rounded-full border-2 border-dashed border-[var(--sf-primary)]/40"
-                  style={{ animation: 'spin-slow 20s linear infinite' }}
-                />
+            <ScrollReveal direction="left" className="relative min-h-[460px] overflow-hidden group">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={FEATURED.images[0]}
+                alt={FEATURED.title}
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(8,23,17,0.75)_100%)]" />
+              <div className="absolute top-5 left-5 rounded-full bg-[var(--sf-ink)]/70 backdrop-blur-md border border-[var(--sf-gold)]/40 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.25em] text-[var(--sf-gold-light)]">
+                Bestseller
+              </div>
+              <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
+                <p className="text-[#F7F4EC] text-2xl" style={{ fontFamily: 'var(--sf-font-display)' }}>Stemuvita™</p>
+                <p className="text-[10px] uppercase tracking-[0.25em] text-[#F7F4EC]/70">Restore &amp; Growth</p>
               </div>
             </ScrollReveal>
 
             {/* Info — slides from right */}
             <ScrollReveal direction="right" className="p-8 sm:p-10">
               {/* Urgency ticker */}
-              <div className="inline-flex items-center gap-2 bg-red-50 border border-red-100 rounded-full px-3 py-1.5 text-xs font-bold text-red-600 mb-5 animate-pulse-red">
-                <Zap className="w-3 h-3 fill-red-500" />
+              <div className="inline-flex items-center gap-2 bg-[var(--sf-ink)] border border-[var(--sf-gold)]/40 rounded-full px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] font-semibold text-[var(--sf-gold-light)] mb-5">
+                <Zap className="w-3 h-3 text-[var(--sf-gold)] fill-[var(--sf-gold)]" />
                 SELLING OUT FAST — 93% SOLD
               </div>
 
-              <h3 className="text-2xl font-semibold text-[var(--sf-text)] mb-1">{FEATURED.title}</h3>
+              <h3 className="lux-display text-[2.2rem] text-[var(--sf-text)] mb-2">{FEATURED.title}</h3>
 
               {/* Rating */}
               <div className="flex items-center gap-2 mb-4">
@@ -86,13 +87,13 @@ export function FeaturedProduct() {
 
               {/* Price */}
               <div className="flex items-baseline gap-3 mb-6">
-                <span className="text-4xl font-bold text-[var(--sf-primary)]">
+                <span className="text-5xl font-light text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)' }}>
                   {formatPrice(FEATURED.salePrice!)}
                 </span>
                 <span className="text-xl text-gray-400 line-through">
                   {formatPrice(FEATURED.price)}
                 </span>
-                <span className="bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+                <span className="bg-[var(--sf-gold)] text-[var(--sf-ink)] text-[10px] tracking-[0.12em] font-bold px-2.5 py-0.5 rounded-full">
                   51% OFF
                 </span>
               </div>
@@ -122,14 +123,14 @@ export function FeaturedProduct() {
               {/* Actions */}
               <div className="space-y-3">
                 <button
-                  className="w-full bg-[var(--sf-primary)] text-white font-semibold px-6 py-3.5 rounded-[var(--sf-radius-btn)] text-sm hover:bg-[var(--sf-primary-dark)] transition-colors"
+                  className="lux-btn lux-btn-emerald w-full"
                   onClick={() => addItem(FEATURED)}
                 >
                   Add to Cart — {formatPrice(FEATURED.salePrice!)}
                 </button>
                 <Link
                   href="/products/stemuvita"
-                  className="block w-full text-center border border-[var(--sf-border)] text-[var(--sf-text)] font-semibold px-6 py-3.5 rounded-[var(--sf-radius-btn)] text-sm hover:bg-[var(--sf-bg)] transition-colors"
+                  className="lux-btn lux-btn-ghost w-full text-[var(--sf-text)] border-[var(--sf-gold)]/50 hover:border-[var(--sf-gold)]"
                 >
                   View Full Details
                 </Link>

@@ -29,7 +29,14 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
   const router = useRouter()
   const count = itemCount()
   const [mounted, setMounted] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   useEffect(() => setMounted(true), [])
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   function handleSearch(e: React.FormEvent) {
     e.preventDefault()
@@ -43,25 +50,29 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
   return (
     <>
       <header
-        className="sticky top-0 z-50 bg-white/96 backdrop-blur-md border-b border-[var(--sf-border)]/60 shadow-sm"
+        className={`lux-header sticky top-0 z-50 transition-shadow duration-500 ${scrolled ? 'is-scrolled' : ''}`}
         style={{ animation: 'hero-fade-up 0.5s cubic-bezier(0.16,1,0.3,1) both' }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            {/* Logo */}
-            <Link href="/" className="flex-shrink-0 group">
+          <div className={`flex items-center justify-between transition-[height] duration-500 ${scrolled ? 'h-16' : 'h-[76px]'}`}>
+            {/* Logo — crest + wordmark */}
+            <Link href="/" className="flex-shrink-0 group flex items-center gap-2 sm:gap-3" aria-label="CELLAVIVA LAB — Home">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/Gemini_Generated_Image_-removebg-preview.png"
-                alt="CELLAVIVA"
-                width={62}
-                height={54}
-                className="logo-img transition-transform duration-200 group-hover:scale-105"
+                src="/images/brand/crest-icon.png"
+                alt=""
+                width={24}
+                height={40}
+                className="logo-img h-8 sm:h-10 w-auto transition-transform duration-500 group-hover:-rotate-6"
               />
+              <span className="flex flex-col leading-none">
+                <span className="text-[1.05rem] sm:text-[1.35rem] tracking-[0.2em] text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)', fontWeight: 500 }}>CELLAVIVA</span>
+                <span className="hidden sm:block mt-1 text-[0.55rem] font-semibold tracking-[0.62em] text-[var(--sf-gold-dark)]">BOTANICAL LAB</span>
+              </span>
             </Link>
 
             {/* Desktop Nav */}
-            <nav className="hidden md:flex items-center gap-7">
+            <nav className="hidden lg:flex items-center gap-5 xl:gap-7 mx-6">
               {navLinks.map((l, i) => {
                 // Translate nav labels when in Arabic
                 const arLabel: Record<string, string> = {
@@ -75,7 +86,7 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
                 }
                 const label = isRTL ? (arLabel[l.label] || l.label) : l.label
                 return (
-                  <Link key={l.href} href={l.href} className="link-underline text-sm font-medium text-[var(--sf-text-muted)] hover:text-[var(--sf-text)] transition-colors" style={{ animationDelay: `${i * 60 + 100}ms` }}>
+                  <Link key={l.href} href={l.href} className="lux-nav-link" style={{ animationDelay: `${i * 60 + 100}ms` }}>
                     {label}
                   </Link>
                 )
@@ -83,9 +94,11 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
             </nav>
 
             {/* Actions */}
-            <div className="flex items-center gap-2">
-              <ThemeSwitcher />
-              <LanguageSwitcher />
+            <div className="flex items-center gap-0.5 sm:gap-2">
+              <div className="hidden sm:flex items-center gap-2">
+                <ThemeSwitcher />
+                <LanguageSwitcher />
+              </div>
               <button onClick={() => setSearchOpen(!searchOpen)} className="p-2 text-[var(--sf-text-muted)] hover:text-[var(--sf-text)] transition-colors hover:scale-110 transform duration-150" aria-label={t('nav.search')}>
                 <Search style={{ width: 'var(--sf-icon-size)', height: 'var(--sf-icon-size)' }} />
               </button>
@@ -93,12 +106,12 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
               <button onClick={openCart} className="relative p-2 text-[var(--sf-text-muted)] hover:text-[var(--sf-text)] transition-colors hover:scale-110 transform duration-150" aria-label="Cart">
                 <StorefrontIcon name={sfIconCart} style={{ width: 'var(--sf-icon-size)', height: 'var(--sf-icon-size)' }} />
                 {mounted && count > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 bg-[var(--sf-primary)] text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center animate-pulse-glow">
+                  <span className="absolute -top-0.5 -right-0.5 bg-[var(--sf-gold)] text-[var(--sf-ink)] text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center ring-2 ring-[var(--sf-bg)]">
                     {count}
                   </span>
                 )}
               </button>
-              <button onClick={() => setMobileOpen(!mobileOpen)} className="md:hidden p-2 text-[var(--sf-text-muted)] hover:text-[var(--sf-text)] transition-colors" aria-label="Menu">
+              <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden p-2 text-[var(--sf-text-muted)] hover:text-[var(--sf-text)] transition-colors" aria-label="Menu">
                 <span className={`transition-transform duration-200 inline-block ${mobileOpen ? 'rotate-90' : 'rotate-0'}`}>
                   {mobileOpen
                     ? <X style={{ width: 'var(--sf-icon-size)', height: 'var(--sf-icon-size)' }} />
@@ -117,14 +130,14 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder={t('products.searchPlaceholder')}
                 autoFocus={searchOpen}
-                className="w-full border border-[var(--sf-border)] rounded-full px-5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-primary)]"
+                className="w-full border border-[var(--sf-border)] bg-[var(--sf-ivory)] rounded-full px-5 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--sf-gold)] focus:border-[var(--sf-gold)]"
               />
             </form>
           </div>
         </div>
 
         {/* Mobile Nav */}
-        <div className={`md:hidden border-t border-[var(--sf-border)]/60 bg-white px-4 space-y-1 overflow-hidden transition-all duration-300 ease-in-out ${mobileOpen ? 'max-h-72 py-4 opacity-100' : 'max-h-0 opacity-0'}`}>
+        <div className={`lg:hidden border-t border-[var(--sf-gold)]/20 bg-[var(--sf-bg)] px-4 space-y-1 overflow-hidden transition-all duration-500 ease-in-out ${mobileOpen ? 'max-h-[34rem] py-5 opacity-100' : 'max-h-0 opacity-0'}`}>
           {navLinks.map((l) => {
             const arLabel: Record<string, string> = {
               'Shop All': t('nav.shopAll'), 'The Science': t('nav.theScience'),
@@ -133,11 +146,15 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
               'About': t('nav.about'), 'Contact': t('nav.contact'),
             }
             return (
-              <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="block text-sm font-medium text-[var(--sf-text-muted)] hover:text-[var(--sf-text)] hover:bg-[var(--sf-bg)] rounded-xl px-4 py-2.5 transition-colors">
+              <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="block text-[0.95rem] text-[var(--sf-text)] hover:text-[var(--sf-gold-dark)] border-b border-[var(--sf-border)]/50 last:border-0 px-2 py-3 transition-colors" style={{ fontFamily: 'var(--sf-font-display)', fontSize: '1.35rem' }}>
                 {isRTL ? (arLabel[l.label] || l.label) : l.label}
               </Link>
             )
           })}
+          <div className="sm:hidden flex items-center justify-between gap-3 px-2 pt-4">
+            <ThemeSwitcher />
+            <LanguageSwitcher />
+          </div>
         </div>
       </header>
 

@@ -5,6 +5,7 @@ import {
   Search, X, Mail, Phone, MapPin, ShoppingBag, Star,
   TrendingUp, Calendar, ChevronRight, UserCheck, Loader2, RefreshCw,
 } from 'lucide-react'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 interface CustomerOrder {
   id: string; date: string; total: number; status: string; items: string[]
@@ -176,7 +177,7 @@ export default function CustomersPage() {
         <div className={`${CARD} overflow-hidden`}>
           {filtered.length === 0 ? (
             <div className="p-16 text-center">
-              <p className="text-white/20 text-4xl mb-3">👤</p>
+              <p className="text-white/20 text-4xl mb-3"><EmojiIcon emoji="👤" /></p>
               <p className="text-white/40 font-semibold">
                 {customers.length === 0 ? 'No customers have registered yet.' : 'No customers match your search.'}
               </p>

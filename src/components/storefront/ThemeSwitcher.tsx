@@ -31,14 +31,14 @@ export function ThemeSwitcher() {
       <button
         onClick={() => setOpen(o => !o)}
         title="Toggle theme"
-        className="p-2 rounded-xl text-[var(--sf-text-muted)] hover:text-[var(--sf-text)] hover:bg-[var(--sf-accent-light)]/50 transition-all"
+        className="p-2 text-[var(--sf-text-muted)] hover:text-[var(--sf-gold-dark)] transition-colors duration-300"
         aria-label="Theme"
       >
-        <ActiveIcon className="w-4 h-4" />
+        <ActiveIcon className="w-4 h-4" strokeWidth={1.5} />
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-36 bg-white dark:bg-[#1A2E1E] border border-[var(--sf-border)] rounded-2xl shadow-xl overflow-hidden z-50 py-1">
+        <div className="absolute right-0 top-full mt-2 w-36 bg-[var(--sf-ivory)] border border-[var(--sf-gold)]/25 rounded-2xl shadow-xl overflow-hidden z-50 py-1">
           {OPTIONS.map(({ value, icon: Icon, label }) => (
             <button
               key={value}
@@ -51,7 +51,7 @@ export function ThemeSwitcher() {
             >
               <Icon className="w-3.5 h-3.5 flex-shrink-0" />
               {label}
-              {mode === value && <span className="ml-auto text-[var(--sf-primary)]">✓</span>}
+              {mode === value && <span className="ml-auto text-[var(--sf-gold-dark)]">✓</span>}
             </button>
           ))}
         </div>

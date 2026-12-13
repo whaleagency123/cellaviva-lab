@@ -54,7 +54,7 @@ export default function ContactPage() {
           {/* ── Left info panel ── */}
           <div className="lg:col-span-2 space-y-8">
             <div>
-              <p className="text-[#52b788] font-semibold text-sm uppercase tracking-widest mb-3">
+              <p className="text-[var(--sf-gold-dark)] font-semibold text-sm uppercase tracking-widest mb-3">
                 Get in Touch
               </p>
               <h1 className="text-4xl font-black text-[#1b1b1b]">
@@ -71,12 +71,12 @@ export default function ContactPage() {
               {/* Email */}
               <a href={`mailto:${contactEmail}`}
                 className="flex items-start gap-4 group hover:opacity-80 transition-opacity">
-                <div className="w-10 h-10 bg-[#d8f3dc] rounded-xl flex items-center justify-center flex-shrink-0">
-                  <Mail className="w-5 h-5 text-[#2d6a4f]" />
+                <div className="w-10 h-10 bg-[var(--sf-accent-light)] rounded-xl flex items-center justify-center flex-shrink-0">
+                  <Mail className="w-5 h-5 text-[var(--sf-primary)]" />
                 </div>
                 <div>
                   <p className="text-xs text-gray-400 uppercase tracking-wide mb-0.5">Email</p>
-                  <p className="text-sm font-semibold text-gray-800 group-hover:text-[#2d6a4f] transition-colors">
+                  <p className="text-sm font-semibold text-gray-800 group-hover:text-[var(--sf-primary)] transition-colors">
                     {contactEmail}
                   </p>
                 </div>
@@ -86,12 +86,12 @@ export default function ContactPage() {
               {contactPhone && (
                 <a href={`tel:${contactPhone.replace(/\s/g, '')}`}
                   className="flex items-start gap-4 group hover:opacity-80 transition-opacity">
-                  <div className="w-10 h-10 bg-[#d8f3dc] rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Phone className="w-5 h-5 text-[#2d6a4f]" />
+                  <div className="w-10 h-10 bg-[var(--sf-accent-light)] rounded-xl flex items-center justify-center flex-shrink-0">
+                    <Phone className="w-5 h-5 text-[var(--sf-primary)]" />
                   </div>
                   <div>
                     <p className="text-xs text-gray-400 uppercase tracking-wide mb-0.5">Phone</p>
-                    <p className="text-sm font-semibold text-gray-800 group-hover:text-[#2d6a4f] transition-colors">
+                    <p className="text-sm font-semibold text-gray-800 group-hover:text-[var(--sf-primary)] transition-colors">
                       {contactPhone}
                     </p>
                   </div>
@@ -101,8 +101,8 @@ export default function ContactPage() {
               {/* Address */}
               {contactAddress && (
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 bg-[#d8f3dc] rounded-xl flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-5 h-5 text-[#2d6a4f]" />
+                  <div className="w-10 h-10 bg-[var(--sf-accent-light)] rounded-xl flex items-center justify-center flex-shrink-0">
+                    <MapPin className="w-5 h-5 text-[var(--sf-primary)]" />
                   </div>
                   <div>
                     <p className="text-xs text-gray-400 uppercase tracking-wide mb-0.5">Address</p>
@@ -128,12 +128,12 @@ export default function ContactPage() {
             <div className="bg-white rounded-3xl shadow-sm p-8 sm:p-10">
               {status === 'success' ? (
                 <div className="flex flex-col items-center justify-center py-16 text-center">
-                  <CheckCircle className="w-16 h-16 text-[#52b788] mb-4" />
+                  <CheckCircle className="w-16 h-16 text-[var(--sf-gold-dark)] mb-4" />
                   <h3 className="text-2xl font-black text-[#1b1b1b] mb-2">Message Sent!</h3>
                   <p className="text-gray-600">
                     Thanks for reaching out. We'll get back to you within 24 hours.
                   </p>
-                  <button onClick={() => setStatus('idle')} className="mt-6 text-sm text-[#2d6a4f] underline">
+                  <button onClick={() => setStatus('idle')} className="mt-6 text-sm text-[var(--sf-primary)] underline">
                     Send another message
                   </button>
                 </div>
@@ -147,7 +147,7 @@ export default function ContactPage() {
                       <input type="text" required value={form.name}
                         onChange={e => setForm({ ...form, name: e.target.value })}
                         placeholder="Jane Smith"
-                        className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#52b788] focus:border-transparent transition" />
+                        className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-gold)] focus:border-transparent transition" />
                     </div>
                     <div>
                       <label className="block text-sm font-semibold text-gray-700 mb-1.5">
@@ -156,7 +156,7 @@ export default function ContactPage() {
                       <input type="email" required value={form.email}
                         onChange={e => setForm({ ...form, email: e.target.value })}
                         placeholder="jane@example.com"
-                        className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#52b788] focus:border-transparent transition" />
+                        className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-gold)] focus:border-transparent transition" />
                     </div>
                   </div>
 
@@ -167,7 +167,7 @@ export default function ContactPage() {
                     <input type="tel" value={form.phone}
                       onChange={e => setForm({ ...form, phone: e.target.value })}
                       placeholder="+1 (555) 000-0000"
-                      className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#52b788] focus:border-transparent transition" />
+                      className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-gold)] focus:border-transparent transition" />
                   </div>
 
                   <div>
@@ -177,7 +177,7 @@ export default function ContactPage() {
                     <textarea required rows={6} value={form.message}
                       onChange={e => setForm({ ...form, message: e.target.value })}
                       placeholder="Tell us how we can help..."
-                      className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#52b788] focus:border-transparent transition resize-none" />
+                      className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-gold)] focus:border-transparent transition resize-none" />
                   </div>
 
                   {status === 'error' && (

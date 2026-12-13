@@ -1,6 +1,7 @@
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import type { IngredientItem } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 const CERTIFICATIONS = [
   { label: '100% Vegan', icon: '🌱' },
@@ -19,11 +20,11 @@ interface IngredientsSectionProps {
 
 export function IngredientsSection({ ingredients = DEFAULT_SETTINGS.ingredients }: IngredientsSectionProps) {
   return (
-    <section className="py-24 bg-[var(--sf-dark-section)] text-white overflow-hidden">
+    <section className="py-28 lux-forest lux-grain text-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal direction="up" className="text-center mb-16">
-          <p className="text-xs font-bold text-[var(--sf-primary)] uppercase tracking-[0.2em] mb-3">The Science</p>
-          <h2 className="text-4xl sm:text-5xl font-light leading-tight" style={{ fontFamily: 'var(--sf-font-display)' }}>
+          <p className="lux-eyebrow on-dark mb-6">The science</p>
+          <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[#F7F4EC]" style={{ fontFamily: 'var(--sf-font-display)' }}>
             Every Ingredient Has<br className="hidden sm:block" /> A Reason to Be There
           </h2>
           <p className="mt-4 text-white/55 max-w-xl mx-auto text-lg">
@@ -36,7 +37,7 @@ export function IngredientsSection({ ingredients = DEFAULT_SETTINGS.ingredients 
             <ScrollReveal key={ing.id} direction="up" delay={i * 80}>
               <div className={`rounded-[var(--sf-radius-card)] p-6 h-full transition-all card-tilt ${ing.highlight ? 'bg-[var(--sf-primary)] text-white' : 'bg-white/8 text-white hover:bg-white/12'}`}>
                 <div className="flex items-start justify-between mb-4">
-                  <span className="text-4xl">{ing.icon}</span>
+                  <span className="text-4xl"><EmojiIcon emoji={ing.icon} /></span>
                   <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-white/20 text-white">{ing.role}</span>
                 </div>
                 <h3 className="text-lg font-semibold mb-1">{ing.name}</h3>
@@ -53,7 +54,7 @@ export function IngredientsSection({ ingredients = DEFAULT_SETTINGS.ingredients 
             <div className="flex flex-wrap justify-center gap-3">
               {['Sulfates (SLS/SLES)', 'Parabens', 'Silicones', 'Artificial Fragrances', 'Mineral Oil', 'Phthalates', 'Formaldehyde', 'Synthetic Dyes', 'Polyethylene Glycol', 'Triclosan'].map((item) => (
                 <span key={item} className="flex items-center gap-1.5 bg-white/8 rounded-full px-3.5 py-1.5 text-sm text-white/65">
-                  <span className="text-red-400">✗</span> {item}
+                  <span className="text-[var(--sf-gold)]/70">✗</span> {item}
                 </span>
               ))}
             </div>
@@ -64,7 +65,7 @@ export function IngredientsSection({ ingredients = DEFAULT_SETTINGS.ingredients 
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
             {CERTIFICATIONS.map((c) => (
               <div key={c.label} className="flex flex-col items-center gap-2 bg-white/8 rounded-2xl px-3 py-4 text-center">
-                <span className="text-2xl">{c.icon}</span>
+                <span className="text-2xl"><EmojiIcon emoji={c.icon} /></span>
                 <p className="text-xs font-semibold text-white/75 leading-tight">{c.label}</p>
               </div>
             ))}

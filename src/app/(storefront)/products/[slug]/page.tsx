@@ -10,6 +10,7 @@ import { useCartStore } from '@/store/cart'
 import { formatPrice } from '@/lib/utils'
 import type { Product } from '@/types'
 import { WishlistButton } from '@/components/storefront/WishlistButton'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 // ─── Static product data (matches products/page.tsx) ─────────────────────────
 const ALL_PRODUCTS: Product[] = [
@@ -22,7 +23,7 @@ const ALL_PRODUCTS: Product[] = [
     price: 100,
     salePrice: 49,
     stock: 47,
-    images: ['/images/stemuvita-1.svg'],
+    images: ['/images/brand/stemuvita-lab.webp', '/images/brand/stemuvita-marble.webp', '/images/brand/stemuvita-flatlay.webp', '/images/brand/stemuvita-model.webp'],
     featured: true,
     active: true,
     createdAt: '2024-01-01T00:00:00Z',
@@ -54,18 +55,15 @@ const PRODUCT_DETAILS: Record<string, {
   stemuvita: {
     benefits: [
       '91% reduction in hair shedding in 8 weeks',
-      'Activates dormant follicles with plant stem cell technology',
-      'Sulfate-free, pH-balanced formula safe for daily use',
-      'Reduces scalp inflammation and DHT buildup',
-      'Suitable for all hair types including colour-treated hair',
+      'Hair loss protection with grape stem cells, exosomes and peptides',
+      'Hair growth stimulation at the follicle',
+      'Frizz control support',
+      'Weightless hydration for every hair type',
     ],
     ingredients: [
-      { name: 'Plant Stem Cell Extract', benefit: 'Reactivates dormant follicles' },
-      { name: 'Caffeine Complex', benefit: 'Blocks DHT at the scalp' },
-      { name: 'Saw Palmetto', benefit: 'Natural 5α-Reductase inhibitor' },
-      { name: 'Niacinamide (B3)', benefit: 'Boosts scalp microcirculation' },
-      { name: 'Aloe Vera', benefit: 'Soothes and hydrates the scalp' },
-      { name: 'Biotin', benefit: 'Strengthens the hair shaft' },
+      { name: 'Grape Stem Cells', benefit: 'Protect the follicle and support a longer growth phase' },
+      { name: 'Exosomes', benefit: 'Deliver growth signals to revitalise the scalp' },
+      { name: 'Peptides', benefit: 'Strengthen follicles and prolong the hair growth phase' },
     ],
     howToUse: [
       'Wet hair thoroughly with warm water',
@@ -142,7 +140,7 @@ function RatingBar({ label, pct }: { label: string; pct: number }) {
     <div className="flex items-center gap-2 text-xs">
       <span className="w-12 text-gray-500 text-right">{label}</span>
       <div className="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
-        <div className="h-full bg-amber-400 rounded-full" style={{ width: `${pct}%` }} />
+        <div className="h-full bg-[var(--sf-gold)] rounded-full" style={{ width: `${pct}%` }} />
       </div>
       <span className="w-6 text-gray-400">{pct}%</span>
     </div>
@@ -207,9 +205,9 @@ export default function ProductPage() {
     return (
       <div className="min-h-screen bg-[#f8f9f4] flex items-center justify-center">
         <div className="text-center">
-          <p className="text-6xl mb-4">🌿</p>
+          <p className="text-6xl mb-4"><EmojiIcon emoji="🌿" /></p>
           <h1 className="text-2xl font-black text-gray-900 mb-2">Product not found</h1>
-          <Link href="/products" className="text-[#2d6a4f] underline">Browse all products</Link>
+          <Link href="/products" className="text-[var(--sf-primary)] underline">Browse all products</Link>
         </div>
       </div>
     )
@@ -312,9 +310,9 @@ export default function ProductPage() {
       {/* Breadcrumb */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <nav className="flex items-center gap-2 text-xs text-gray-400">
-          <Link href="/" className="hover:text-[#2d6a4f]">Home</Link>
+          <Link href="/" className="hover:text-[var(--sf-primary)]">Home</Link>
           <ChevronRight className="w-3 h-3" />
-          <Link href="/products" className="hover:text-[#2d6a4f]">Products</Link>
+          <Link href="/products" className="hover:text-[var(--sf-primary)]">Products</Link>
           <ChevronRight className="w-3 h-3" />
           <span className="text-gray-600 font-medium">{product.title}</span>
         </nav>
@@ -326,14 +324,14 @@ export default function ProductPage() {
 
           {/* LEFT: Product visual */}
           <div className="space-y-4">
-            <div className="relative aspect-square bg-gradient-to-br from-[#d8f3dc] to-[#b7e4c7] rounded-3xl overflow-hidden flex items-center justify-center">
+            <div className="relative aspect-square bg-gradient-to-br from-[var(--sf-accent-light)] to-[#C9D8C9] rounded-[var(--sf-radius-card)] overflow-hidden flex items-center justify-center ring-1 ring-[var(--sf-gold)]/25 shadow-[0_40px_80px_-50px_rgba(8,23,17,0.5)]">
               {product.featured && (
-                <div className="absolute top-5 left-5 z-10 bg-[#2d6a4f] text-white text-xs font-bold rounded-full px-3 py-1.5">
+                <div className="absolute top-5 left-5 z-10 bg-[var(--sf-ink)]/75 backdrop-blur-md border border-[var(--sf-gold)]/40 text-[var(--sf-gold-light)] text-[10px] uppercase tracking-[0.25em] rounded-full px-3.5 py-1.5">
                   Bestseller
                 </div>
               )}
               {discount > 0 && (
-                <div className="absolute top-5 right-5 z-10 bg-red-500 text-white text-xs font-bold rounded-full px-3 py-1.5">
+                <div className="absolute top-5 right-5 z-10 bg-[var(--sf-gold)] text-[var(--sf-ink)] text-[10px] tracking-[0.15em] font-bold rounded-full px-3 py-1.5">
                   {discount}% OFF
                 </div>
               )}
@@ -347,8 +345,8 @@ export default function ProductPage() {
                 />
               ) : (
                 <div className="text-center">
-                  <div className="text-[140px] leading-none select-none">{product.slug === 'stemuvita-serum' ? '💧' : '🌿'}</div>
-                  <p className="text-[#1b4332] font-bold mt-2 text-sm">{product.title}</p>
+                  <div className="text-[140px] leading-none select-none"><EmojiIcon emoji={product.slug === 'stemuvita-serum' ? '💧' : '🌿'} /></div>
+                  <p className="text-[var(--sf-primary-dark)] font-bold mt-2 text-sm">{product.title}</p>
                 </div>
               )}
 
@@ -360,7 +358,7 @@ export default function ProductPage() {
                 </div>
                 <p className="text-[10px] text-gray-500 mt-0.5">{reviewCount.toLocaleString()} reviews</p>
               </div>
-              <div className="absolute bottom-5 right-5 z-10 bg-[#1b4332]/90 backdrop-blur-sm rounded-2xl px-3 py-2 text-white shadow-sm text-center">
+              <div className="absolute bottom-5 right-5 z-10 bg-[var(--sf-primary-dark)]/90 backdrop-blur-sm rounded-2xl px-3 py-2 text-white shadow-sm text-center">
                 <p className="text-xs font-black">94%</p>
                 <p className="text-[10px] text-white/70">saw results</p>
               </div>
@@ -374,7 +372,7 @@ export default function ProductPage() {
                     key={idx}
                     onClick={() => setActiveImage(idx)}
                     className={`flex-shrink-0 w-16 h-16 rounded-xl overflow-hidden border-2 transition-all ${
-                      activeImage === idx ? 'border-[#2d6a4f] scale-105' : 'border-gray-200 hover:border-[#52b788]'
+                      activeImage === idx ? 'border-[var(--sf-primary)] scale-105' : 'border-gray-200 hover:border-[var(--sf-gold)]'
                     }`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -392,7 +390,7 @@ export default function ProductPage() {
                 { icon: '🌿', label: '100% plant-based', sub: 'vegan & cruelty-free' },
               ].map((t) => (
                 <div key={t.label} className="bg-white rounded-2xl p-3 text-center border border-gray-100">
-                  <p className="text-xl mb-1">{t.icon}</p>
+                  <p className="text-xl mb-1"><EmojiIcon emoji={t.icon} /></p>
                   <p className="text-xs font-bold text-gray-800">{t.label}</p>
                   <p className="text-[10px] text-gray-400">{t.sub}</p>
                 </div>
@@ -404,14 +402,14 @@ export default function ProductPage() {
           <div className="flex flex-col gap-6">
             {/* Title + rating */}
             <div>
-              <p className="text-[#52b788] font-semibold text-xs uppercase tracking-widest mb-2">
+              <p className="text-[var(--sf-gold-dark)] font-semibold text-xs uppercase tracking-widest mb-2">
                 {product.featured ? 'Bestseller · ' : ''}Clinically Proven
               </p>
-              <h1 className="text-4xl font-black text-gray-900 leading-tight mb-3">{product.title}</h1>
+              <h1 className="lux-display text-[2.6rem] sm:text-[3.2rem] text-[var(--sf-text)] mb-4">{product.title}</h1>
               <div className="flex items-center gap-3">
                 <StarRow rating={Math.round(displayRating)} size="lg" />
                 <span className="text-sm font-bold text-gray-700">{displayRating.toFixed(1)}</span>
-                <a href="#reviews" className="text-sm text-[#2d6a4f] hover:underline">
+                <a href="#reviews" className="text-sm text-[var(--sf-primary)] hover:underline">
                   {reviewCount.toLocaleString()} reviews
                 </a>
               </div>
@@ -419,11 +417,11 @@ export default function ProductPage() {
 
             {/* Price */}
             <div className="flex items-baseline gap-4">
-              <span className="text-4xl font-black text-[#2d6a4f]">{formatPrice(activePrice)}</span>
+              <span className="text-5xl font-light text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)' }}>{formatPrice(activePrice)}</span>
               {product.salePrice && (
                 <>
                   <span className="text-xl text-gray-400 line-through">{formatPrice(product.price)}</span>
-                  <span className="bg-red-100 text-red-600 text-sm font-bold px-2.5 py-1 rounded-full">
+                  <span className="border border-[var(--sf-gold)]/60 text-[var(--sf-gold-dark)] text-[11px] tracking-[0.12em] uppercase font-semibold px-3 py-1 rounded-full">
                     Save {formatPrice(product.price - product.salePrice)}
                   </span>
                 </>
@@ -434,7 +432,7 @@ export default function ProductPage() {
             <ul className="space-y-2">
               {details.benefits.map((b) => (
                 <li key={b} className="flex items-start gap-2.5 text-sm text-gray-600">
-                  <CheckCircle2 className="w-4 h-4 text-[#52b788] flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[var(--sf-gold-dark)] flex-shrink-0 mt-0.5" />
                   {b}
                 </li>
               ))}
@@ -446,14 +444,14 @@ export default function ProductPage() {
                 {product.isBundle ? 'Out of Stock — one or more included products is unavailable' : 'Out of Stock'}
               </p>
             ) : (
-              <p className="text-sm font-semibold text-orange-500">
-                ⚡ Only {product.stock} left in stock — order soon
+              <p className="text-sm font-semibold text-[var(--sf-gold-dark)]">
+                <EmojiIcon emoji="⚡" /> Only {product.stock} left in stock — order soon
               </p>
             )}
 
             {/* Qty + ATC */}
             <div className="flex gap-3">
-              <div className="flex items-center border border-gray-200 rounded-2xl overflow-hidden">
+              <div className="flex items-center border border-[var(--sf-gold)]/35 rounded-full overflow-hidden">
                 <button
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
                   className="px-4 py-3.5 text-gray-500 hover:bg-gray-50 transition-colors"
@@ -472,12 +470,12 @@ export default function ProductPage() {
               <button
                 onClick={handleAddToCart}
                 disabled={outOfStock}
-                className={`flex-1 flex items-center justify-center gap-2 py-3.5 rounded-2xl text-sm font-bold transition-all ${
+                className={`lux-btn flex-1 ${
                   outOfStock
                     ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
                     : added
-                    ? 'bg-[#52b788] text-white'
-                    : 'bg-[#1b4332] text-white hover:bg-[#2d6a4f]'
+                    ? 'lux-btn-gold'
+                    : 'lux-btn-emerald'
                 }`}
               >
                 {outOfStock ? (
@@ -494,11 +492,11 @@ export default function ProductPage() {
 
             {/* Subscribe & save */}
             {subscriptionsEnabled && !outOfStock && (
-              <div className="bg-[#d8f3dc] rounded-2xl p-4 flex items-start gap-3">
-                <RefreshCw className="w-5 h-5 text-[#2d6a4f] flex-shrink-0 mt-0.5" />
+              <div className="bg-[var(--sf-accent-light)] rounded-2xl p-4 flex items-start gap-3">
+                <RefreshCw className="w-5 h-5 text-[var(--sf-primary)] flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-sm font-bold text-[#1b4332]">Subscribe & Save 15%</p>
-                  <p className="text-xs text-[#2d6a4f] mt-0.5">
+                  <p className="text-sm font-bold text-[var(--sf-primary-dark)]">Subscribe & Save 15%</p>
+                  <p className="text-xs text-[var(--sf-primary)] mt-0.5">
                     {formatPrice(activePrice * 0.85)}/month · Cancel anytime · Free delivery
                   </p>
                 </div>
@@ -507,7 +505,7 @@ export default function ProductPage() {
 
             {/* Delivery estimate */}
             <div className="flex items-center gap-2 text-sm text-gray-500 bg-white rounded-2xl border border-gray-100 px-4 py-3">
-              <Truck className="w-4 h-4 text-[#52b788] flex-shrink-0" />
+              <Truck className="w-4 h-4 text-[var(--sf-gold-dark)] flex-shrink-0" />
               <span>
                 Order now — estimated delivery{' '}
                 <strong className="text-gray-800">
@@ -525,13 +523,13 @@ export default function ProductPage() {
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-100 px-4 py-3 flex gap-3 shadow-lg">
         <div className="flex-1">
           <p className="text-xs font-semibold text-gray-700 truncate">{product.title}</p>
-          <p className="text-lg font-black text-[#2d6a4f]">{formatPrice(activePrice)}</p>
+          <p className="text-lg font-black text-[var(--sf-primary)]">{formatPrice(activePrice)}</p>
         </div>
         <button
           onClick={handleAddToCart}
           disabled={outOfStock}
           className={`flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold transition-all flex-shrink-0 ${
-            outOfStock ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : added ? 'bg-[#52b788] text-white' : 'bg-[#1b4332] text-white'
+            outOfStock ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : added ? 'bg-[var(--sf-gold)] text-white' : 'bg-[var(--sf-primary-dark)] text-white'
           }`}
         >
           {outOfStock ? 'Out of Stock' : added ? 'Added ✓' : 'Add to Cart'}
@@ -553,7 +551,7 @@ export default function ProductPage() {
                 onClick={() => setActiveTab(tab.id)}
                 className={`py-4 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors ${
                   activeTab === tab.id
-                    ? 'border-[#2d6a4f] text-[#2d6a4f]'
+                    ? 'border-[var(--sf-primary)] text-[var(--sf-primary)]'
                     : 'border-transparent text-gray-500 hover:text-gray-700'
                 }`}
               >
@@ -578,7 +576,7 @@ export default function ProductPage() {
               {details.ingredients.map((ing) => (
                 <div key={ing.name} className="bg-white rounded-2xl border border-gray-100 p-4">
                   <p className="font-bold text-gray-900 text-sm">{ing.name}</p>
-                  <p className="text-xs text-[#52b788] mt-0.5">{ing.benefit}</p>
+                  <p className="text-xs text-[var(--sf-gold-dark)] mt-0.5">{ing.benefit}</p>
                 </div>
               ))}
             </div>
@@ -588,7 +586,7 @@ export default function ProductPage() {
             <ol className="space-y-4">
               {details.howToUse.map((step, i) => (
                 <li key={i} className="flex gap-4">
-                  <div className="w-8 h-8 rounded-full bg-[#d8f3dc] text-[#1b4332] flex items-center justify-center text-sm font-black flex-shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-[var(--sf-accent-light)] text-[var(--sf-primary-dark)] flex items-center justify-center text-sm font-black flex-shrink-0">
                     {i + 1}
                   </div>
                   <p className="text-sm text-gray-600 pt-1.5">{step}</p>
@@ -625,7 +623,7 @@ export default function ProductPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="flex items-center justify-between mb-10 flex-wrap gap-4">
             <div>
-              <h2 className="text-3xl font-black text-gray-900">Customer Reviews</h2>
+              <h2 className="lux-display text-[2.6rem] text-[var(--sf-text)]">Customer Reviews</h2>
               <div className="flex items-center gap-2 mt-2">
                 <StarRow rating={5} size="lg" />
                 <span className="font-black text-gray-900">{displayRating.toFixed(1)}</span>
@@ -634,7 +632,7 @@ export default function ProductPage() {
             </div>
             <button
               onClick={() => setShowReviewForm(true)}
-              className="px-5 py-2.5 bg-[#1b4332] text-white rounded-2xl text-sm font-semibold hover:bg-[#2d6a4f] transition-colors"
+              className="px-5 py-2.5 bg-[var(--sf-primary-dark)] text-white rounded-2xl text-sm font-semibold hover:bg-[var(--sf-primary)] transition-colors"
             >
               Write a Review
             </button>
@@ -658,8 +656,8 @@ export default function ProductPage() {
                       <p className="font-bold text-gray-900 text-sm">{r.authorName}</p>
                       {r.verified && (
                         <div className="flex items-center gap-1 mt-0.5">
-                          <ShieldCheck className="w-3 h-3 text-[#52b788]" />
-                          <span className="text-[10px] text-[#52b788] font-semibold">Verified Purchase</span>
+                          <ShieldCheck className="w-3 h-3 text-[var(--sf-gold-dark)]" />
+                          <span className="text-[10px] text-[var(--sf-gold-dark)] font-semibold">Verified Purchase</span>
                         </div>
                       )}
                     </div>
@@ -676,9 +674,9 @@ export default function ProductPage() {
           )}
 
           {reviewSubmitted && (
-            <div className="mt-6 bg-[#d8f3dc] border border-[#52b788]/30 rounded-2xl px-5 py-4 flex items-center gap-3">
-              <CheckCircle2 className="w-5 h-5 text-[#2d6a4f]" />
-              <p className="text-sm text-[#1b4332] font-semibold">Thank you! Your review is pending approval.</p>
+            <div className="mt-6 bg-[var(--sf-accent-light)] border border-[var(--sf-gold)]/30 rounded-2xl px-5 py-4 flex items-center gap-3">
+              <CheckCircle2 className="w-5 h-5 text-[var(--sf-primary)]" />
+              <p className="text-sm text-[var(--sf-primary-dark)] font-semibold">Thank you! Your review is pending approval.</p>
             </div>
           )}
 
@@ -693,12 +691,12 @@ export default function ProductPage() {
                     <div>
                       <label className="block text-xs font-semibold text-gray-500 uppercase mb-1">Name *</label>
                       <input required value={reviewForm.name} onChange={(e) => setReviewForm({ ...reviewForm, name: e.target.value })}
-                        className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#52b788]" />
+                        className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-gold)]" />
                     </div>
                     <div>
                       <label className="block text-xs font-semibold text-gray-500 uppercase mb-1">Email *</label>
                       <input required type="email" value={reviewForm.email} onChange={(e) => setReviewForm({ ...reviewForm, email: e.target.value })}
-                        className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#52b788]" />
+                        className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-gold)]" />
                     </div>
                   </div>
                   <div>
@@ -715,13 +713,13 @@ export default function ProductPage() {
                     <label className="block text-xs font-semibold text-gray-500 uppercase mb-1">Review Title *</label>
                     <input required value={reviewForm.title} onChange={(e) => setReviewForm({ ...reviewForm, title: e.target.value })}
                       placeholder="Summarise your experience"
-                      className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#52b788]" />
+                      className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-gold)]" />
                   </div>
                   <div>
                     <label className="block text-xs font-semibold text-gray-500 uppercase mb-1">Your Review *</label>
                     <textarea required rows={4} value={reviewForm.body} onChange={(e) => setReviewForm({ ...reviewForm, body: e.target.value })}
                       placeholder="Tell us about your experience with this product"
-                      className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#52b788] resize-none" />
+                      className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-gold)] resize-none" />
                   </div>
                   <div className="flex gap-3 pt-2">
                     <button type="button" onClick={() => setShowReviewForm(false)}
@@ -729,7 +727,7 @@ export default function ProductPage() {
                       Cancel
                     </button>
                     <button type="submit" disabled={reviewSubmitting}
-                      className="flex-1 bg-[#1b4332] text-white rounded-2xl py-3 text-sm font-semibold hover:bg-[#2d6a4f] disabled:opacity-50">
+                      className="flex-1 bg-[var(--sf-primary-dark)] text-white rounded-2xl py-3 text-sm font-semibold hover:bg-[var(--sf-primary)] disabled:opacity-50">
                       {reviewSubmitting ? 'Submitting…' : 'Submit Review'}
                     </button>
                   </div>
@@ -743,12 +741,12 @@ export default function ProductPage() {
       {/* What's included (bundle's own page) */}
       {product?.isBundle && includedProducts.length > 0 && (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
-          <div className="bg-[#f0faf4] border border-[#d8f3dc] rounded-3xl p-6">
+          <div className="bg-[#f0faf4] border border-[var(--sf-accent-light)] rounded-3xl p-6">
             <h3 className="font-black text-gray-900 mb-4">This bundle includes</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {includedProducts.map((inc) => (
                 <Link key={inc.id} href={`/products/${inc.slug}`} className="flex items-center gap-3 bg-white rounded-2xl p-4 hover:shadow-sm transition-shadow">
-                  <div className="w-12 h-12 bg-[#d8f3dc] rounded-xl flex items-center justify-center text-2xl flex-shrink-0">🌿</div>
+                  <div className="w-12 h-12 bg-[var(--sf-accent-light)] rounded-xl flex items-center justify-center text-2xl flex-shrink-0"><EmojiIcon emoji="🌿" /></div>
                   <div>
                     <p className="font-semibold text-gray-900 text-sm">{inc.title}</p>
                     <p className="text-xs text-gray-400">{formatPrice(inc.salePrice ?? inc.price)} individually</p>
@@ -763,7 +761,7 @@ export default function ProductPage() {
       {/* Related products */}
       {(relatedProducts.length > 0 || bundleOffers.length > 0) && (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <h2 className="text-2xl font-black text-gray-900 mb-2">Complete Your Routine</h2>
+          <h2 className="lux-display text-[2.4rem] text-[var(--sf-text)] mb-2">Complete Your Routine</h2>
           <p className="text-gray-500 text-sm mb-8">Customers who use both products see 2× faster results.</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {relatedProducts.map((rel) => {
@@ -772,18 +770,18 @@ export default function ProductPage() {
                 : 0
               return (
                 <div key={rel.id} className="bg-white rounded-3xl border border-gray-100 p-6 hover:shadow-md transition-shadow">
-                  <div className="aspect-square bg-[#d8f3dc] rounded-2xl flex items-center justify-center text-7xl mb-5">
-                    {rel.slug === 'stemuvita-serum' ? '💧' : '🌿'}
+                  <div className="aspect-square bg-[var(--sf-accent-light)] rounded-2xl flex items-center justify-center text-7xl mb-5">
+                    <EmojiIcon emoji={rel.slug === 'stemuvita-serum' ? '💧' : '🌿'} />
                   </div>
                   <p className="font-black text-gray-900 mb-1">{rel.title}</p>
                   <div className="flex items-baseline gap-2 mb-4">
-                    <span className="text-xl font-black text-[#2d6a4f]">{formatPrice(rel.salePrice ?? rel.price)}</span>
+                    <span className="text-xl font-black text-[var(--sf-primary)]">{formatPrice(rel.salePrice ?? rel.price)}</span>
                     {rel.salePrice && <span className="text-sm text-gray-400 line-through">{formatPrice(rel.price)}</span>}
-                    {relDiscount > 0 && <span className="text-xs bg-red-100 text-red-600 font-bold px-2 py-0.5 rounded-full">{relDiscount}% OFF</span>}
+                    {relDiscount > 0 && <span className="text-[10px] bg-[var(--sf-gold)] text-[var(--sf-ink)] font-bold tracking-[0.1em] px-2 py-0.5 rounded-full">{relDiscount}% OFF</span>}
                   </div>
                   <Link
                     href={`/products/${rel.slug}`}
-                    className="block w-full text-center bg-[#1b4332] text-white rounded-2xl py-3 text-sm font-semibold hover:bg-[#2d6a4f] transition-colors"
+                    className="block w-full text-center bg-[var(--sf-primary-dark)] text-white rounded-2xl py-3 text-sm font-semibold hover:bg-[var(--sf-primary)] transition-colors"
                   >
                     View Product
                   </Link>
@@ -798,9 +796,9 @@ export default function ProductPage() {
                 : 0
               const bundleOutOfStock = bundle.stock <= 0
               return (
-                <div key={bundle.id} className={`bg-[#1b4332] rounded-3xl p-6 text-white ${bundleOutOfStock ? 'opacity-70' : ''}`}>
-                  <div className="text-4xl mb-4">🌿💧</div>
-                  <p className="text-[#52b788] text-xs font-bold uppercase tracking-widest mb-1">Best Value</p>
+                <div key={bundle.id} className={`bg-[var(--sf-primary-dark)] rounded-3xl p-6 text-white ${bundleOutOfStock ? 'opacity-70' : ''}`}>
+                  <div className="text-4xl mb-4"><EmojiIcon emoji="🌿" /><EmojiIcon emoji="💧" /></div>
+                  <p className="text-[var(--sf-gold-dark)] text-xs font-bold uppercase tracking-widest mb-1">Best Value</p>
                   <p className="font-black text-lg mb-2">{bundle.title}</p>
                   <p className="text-white/60 text-xs mb-4 line-clamp-2">{bundle.description}</p>
                   <div className="flex items-baseline gap-2 mb-2">
@@ -822,7 +820,7 @@ export default function ProductPage() {
                     className={`w-full py-3 rounded-2xl text-sm font-bold transition-colors ${
                       bundleOutOfStock
                         ? 'bg-white/10 text-white/40 cursor-not-allowed'
-                        : 'bg-[#52b788] text-[#0b2819] hover:bg-[#40a070]'
+                        : 'bg-[var(--sf-gold)] text-[#0b2819] hover:bg-[#40a070]'
                     }`}
                   >
                     {bundleOutOfStock ? 'Out of Stock' : 'Add Bundle to Cart'}

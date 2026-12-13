@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { Star } from 'lucide-react'
+import { Star, ArrowRight } from 'lucide-react'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
 import { useT, useLanguage } from '@/lib/i18n'
 
@@ -16,6 +16,37 @@ interface HeroSectionProps {
   secondaryBtnHref?: string
   marqueeItems?: string[]
   elemZ?: Record<string, number>
+}
+
+const HERO_FALLBACK_IMAGE = '/images/brand/atelier-greenhouse.webp'
+const HERO_PRODUCT_IMAGE = '/images/brand/stemuvita-marble.webp'
+
+/** "Your Scalp's New Favorite Routine" → ["Your Scalp's New", "Favorite Routine"] */
+function splitHeading(text: string): [string, string] {
+  const words = text.trim().split(/\s+/)
+  if (words.length < 4) return [text, '']
+  return [words.slice(0, -2).join(' '), words.slice(-2).join(' ')]
+}
+
+/** Slowly rotating circular seal: "CLINICALLY PROVEN · PLANT-BASED · …" */
+function RotatingSeal({ label }: { label: string }) {
+  const text = `${label} · ${label} · `
+  return (
+    <div className="relative w-32 h-32 sm:w-36 sm:h-36">
+      <svg viewBox="0 0 200 200" className="absolute inset-0 w-full h-full animate-spin-slow" aria-hidden>
+        <defs>
+          <path id="seal-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+        </defs>
+        <text fill="#E7D6A8" fontSize="13.5" letterSpacing="4.2" fontFamily="var(--sf-font-body)" fontWeight="600">
+          <textPath href="#seal-circle">{text.toUpperCase()}</textPath>
+        </text>
+      </svg>
+      <div className="absolute inset-[22%] rounded-full bg-[var(--sf-ink)]/80 backdrop-blur-md border border-[var(--sf-gold)]/40 flex flex-col items-center justify-center text-center">
+        <span className="lux-gold-text text-3xl leading-none" style={{ fontFamily: 'var(--sf-font-display)' }}>94%</span>
+        <span className="mt-1 text-[8px] tracking-[0.25em] uppercase text-[#F7F4EC]/70">See results</span>
+      </div>
+    </div>
+  )
 }
 
 export function HeroSection({
@@ -34,156 +65,156 @@ export function HeroSection({
   const t = useT()
   const { locale } = useLanguage()
   const ar = locale === 'ar'
-  const hasMedia = !!(video || image)
+
+  const headingText = ar ? t('hero.heading') : (heading || t('hero.heading'))
+  const [headLead, headAccent] = ar ? [headingText, ''] : splitHeading(headingText)
+  const bgImage = image || HERO_FALLBACK_IMAGE
 
   return (
     <>
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
-      <section className="relative bg-[var(--sf-bg)] overflow-hidden min-h-[92vh] flex items-center">
-        <div className="pointer-events-none absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-[var(--sf-accent-light)]/50 blur-[120px]" style={{ zIndex: elemZ?.bg ?? 0 }} />
-        <div className="pointer-events-none absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-[var(--sf-primary)]/8 blur-[100px]" style={{ zIndex: elemZ?.bg ?? 0 }} />
+      <section className="relative overflow-hidden bg-[var(--sf-ink)] text-[#F7F4EC] min-h-[calc(100svh-110px)] lg:min-h-[88vh] flex items-center">
+        {/* Media layer */}
+        <div className="absolute inset-0" style={{ zIndex: elemZ?.bg ?? 0 }}>
+          {video ? (
+            <video
+              key={video}
+              src={video}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster={HERO_FALLBACK_IMAGE}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={bgImage}
+              src={bgImage}
+              alt=""
+              fetchPriority="high"
+              className="lux-kenburns absolute inset-0 w-full h-full object-cover object-center"
+              onError={(e) => { (e.target as HTMLImageElement).src = HERO_FALLBACK_IMAGE }}
+            />
+          )}
+          {/* Cinematic grade: deep emerald from the left, soft vignette */}
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,23,17,0.94)_0%,rgba(8,23,17,0.82)_34%,rgba(8,23,17,0.35)_68%,rgba(8,23,17,0.55)_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,23,17,0.55)_0%,transparent_30%,transparent_65%,rgba(8,23,17,0.9)_100%)]" />
+          <div className="absolute -top-40 left-[30%] w-[700px] h-[500px] rounded-full bg-[var(--sf-gold)]/10 blur-[140px]" />
+        </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-20 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-center">
 
-          {/* ── Left: Text ────────────────────────────────────────────── */}
-          <div style={{ position: 'relative', zIndex: elemZ?.text ?? 'auto' }}>
-            <div className="animate-hero-badge inline-flex items-center gap-2 border border-[var(--sf-border)] rounded-full px-4 py-1.5 text-[11px] font-semibold text-[var(--sf-text-muted)] uppercase tracking-[0.18em] mb-7">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--sf-primary)] inline-block" />
+          {/* ── Left: Copy ─────────────────────────────────────────────── */}
+          <div className="lg:col-span-7" style={{ position: 'relative', zIndex: elemZ?.text ?? 'auto' }}>
+            <p className="animate-hero-badge lux-eyebrow lux-left on-dark mb-8">
               {ar ? t('hero.badge') : (badgeText || t('hero.badge'))}
-            </div>
+            </p>
 
             <h1
-              className="animate-hero-heading text-5xl sm:text-6xl lg:text-7xl font-light text-[var(--sf-text)] leading-[1.08] tracking-tight mb-6"
-              style={{ fontFamily: 'var(--sf-font-display)' }}
+              className="animate-hero-heading lux-display text-[clamp(2.9rem,7.2vw,6.4rem)] text-[#F7F4EC] mb-8"
             >
-              {ar ? t('hero.heading') : (heading || t('hero.heading'))}
+              {headLead}
+              {headAccent && (
+                <>
+                  {' '}
+                  <em className="lux-gold-text block pb-2">{headAccent}</em>
+                </>
+              )}
             </h1>
 
-            <p className="animate-hero-sub text-base sm:text-lg text-[var(--sf-text-muted)] leading-relaxed mb-10 max-w-md">
+            <p className="animate-hero-sub text-base sm:text-lg text-[#F7F4EC]/72 leading-relaxed mb-11 max-w-lg font-light">
               {ar ? t('hero.subtext') : (subtext || t('hero.subtext'))}
             </p>
 
-            <div className="animate-hero-btns flex flex-wrap gap-3 mb-12">
-              <Link
-                href={primaryBtnHref}
-                className="inline-flex items-center gap-2 bg-[var(--sf-primary)] text-white font-semibold px-8 py-3.5 rounded-[var(--sf-radius-btn)] text-sm hover:bg-[var(--sf-primary-dark)] transition-colors duration-300"
-              >
+            <div className="animate-hero-btns flex flex-wrap gap-4 mb-14">
+              <Link href={primaryBtnHref} className="lux-btn lux-btn-gold">
                 {ar ? t('hero.primaryBtn') : (primaryBtnText || t('hero.primaryBtn'))}
+                <ArrowRight className={`w-4 h-4 ${ar ? 'rotate-180' : ''}`} strokeWidth={1.5} />
               </Link>
-              <Link
-                href={secondaryBtnHref}
-                className="inline-flex items-center gap-2 border border-[var(--sf-border)] text-[var(--sf-text)] font-semibold px-8 py-3.5 rounded-[var(--sf-radius-btn)] text-sm hover:border-[var(--sf-primary)] hover:text-[var(--sf-primary)] transition-colors duration-300 bg-white"
-              >
-                {ar ? t('hero.secondaryBtn') : (secondaryBtnText || t('hero.secondaryBtn'))} {ar ? '←' : '→'}
+              <Link href={secondaryBtnHref} className="lux-btn lux-btn-ghost-light">
+                {ar ? t('hero.secondaryBtn') : (secondaryBtnText || t('hero.secondaryBtn'))}
               </Link>
             </div>
 
-            <div className="animate-hero-stats flex items-center gap-5">
-              <div className="flex gap-0.5">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                ))}
+            <div className="animate-hero-stats flex flex-wrap items-center gap-x-8 gap-y-4 pt-8 border-t border-[var(--sf-gold)]/20 max-w-xl">
+              <div>
+                <div className="flex gap-0.5 mb-1.5">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                  ))}
+                </div>
+                <p className="text-xs text-[#F7F4EC]/60 tracking-wide"><span className="text-[#F7F4EC] font-semibold">4.9/5</span> · 1,247 reviews</p>
               </div>
-              <span className="text-sm text-[var(--sf-text-muted)]">
-                <strong className="text-[var(--sf-text)]">4.9/5</strong> from 1,247 reviews
-              </span>
-              <span className="h-4 w-px bg-[var(--sf-border)]" />
-              <span className="text-sm text-[var(--sf-text-muted)]">
-                <strong className="text-[var(--sf-text)]">12,000+</strong> customers
-              </span>
+              <span className="hidden sm:block h-9 w-px bg-[var(--sf-gold)]/25" />
+              <div>
+                <p className="text-2xl leading-none text-[#F7F4EC]" style={{ fontFamily: 'var(--sf-font-display)' }}>12,000+</p>
+                <p className="text-[10px] mt-1.5 text-[#F7F4EC]/55 tracking-[0.2em] uppercase">Customers</p>
+              </div>
+              <span className="hidden sm:block h-9 w-px bg-[var(--sf-gold)]/25" />
+              <div>
+                <p className="text-2xl leading-none text-[#F7F4EC]" style={{ fontFamily: 'var(--sf-font-display)' }}>100%</p>
+                <p className="text-[10px] mt-1.5 text-[#F7F4EC]/55 tracking-[0.2em] uppercase">Plant-based</p>
+              </div>
             </div>
           </div>
 
-          {/* ── Right: Product Visual ──────────────────────────────────── */}
-          <div className="animate-hero-image flex justify-center lg:justify-end" style={{ position: 'relative', zIndex: elemZ?.card ?? 'auto' }}>
-            <div className="relative w-full max-w-[420px]">
-              <div className="relative rounded-[2.5rem] overflow-hidden bg-white shadow-[0_32px_80px_-16px_rgba(198,123,92,0.18)] border border-[var(--sf-border)]/50">
-                <div className="relative aspect-[4/5] bg-gradient-to-br from-[var(--sf-bg)] to-[var(--sf-accent-light)]">
-
-                  {/* Fallback visual — always present but underneath media */}
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 p-10" style={{ zIndex: 0 }}>
-                    <div className="text-8xl" style={{ animation: 'float 6s ease-in-out infinite' }}>🌿</div>
-                    <div className="text-center">
-                      <p className="text-3xl font-light text-[var(--sf-primary-dark)] tracking-tight" style={{ fontFamily: 'var(--sf-font-display)' }}>Stemuvita™</p>
-                      <p className="text-[11px] text-[var(--sf-primary)] mt-1 tracking-widest uppercase">Hair Cleanse</p>
-                    </div>
-                    <div className="absolute inset-8 rounded-full border border-dashed border-[var(--sf-primary)]/20" style={{ animation: 'spin-slow 30s linear infinite' }} />
+          {/* ── Right: Arched botanical cabinet ────────────────────────── */}
+          <div className="lg:col-span-5 animate-hero-image hidden md:flex justify-center lg:justify-end" style={{ position: 'relative', zIndex: elemZ?.card ?? 'auto' }}>
+            <div className="relative w-full max-w-[400px]">
+              {/* gold outline offset frame */}
+              <div className="absolute -inset-3 lux-arch border border-[var(--sf-gold)]/35 pointer-events-none" />
+              <div className="lux-arch relative aspect-[3/4] bg-[var(--sf-dark-section)] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.8)]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={HERO_PRODUCT_IMAGE} alt="Stemuvita™ Restore & Growth Hair Shampoo" className="absolute inset-0 w-full h-full object-cover object-[50%_30%]" />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(8,23,17,0.92)_100%)]" />
+                <div className="absolute bottom-0 inset-x-0 p-6 flex items-end justify-between gap-4">
+                  <div>
+                    <p className="text-[10px] tracking-[0.3em] uppercase text-[var(--sf-gold-light)]/80 mb-1.5">Stemuvita™ Hair Shampoo</p>
+                    <p className="text-2xl text-[#F7F4EC]" style={{ fontFamily: 'var(--sf-font-display)' }}>Restore &amp; Growth</p>
                   </div>
-
-                  {/* Video — lazy loaded, preload=none to not block page */}
-                  {video && (
-                    <video
-                      key={video}
-                      src={video}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="none"
-                      className="absolute inset-0 w-full h-full object-cover"
-                      style={{ zIndex: 2 }}
-                    />
-                  )}
-
-                  {/* Image — shown when no video, hidden if video present */}
-                  {image && !video && (
-                    <img
-                      key={image}
-                      src={image}
-                      alt="Product"
-                      className="absolute inset-0 w-full h-full object-cover"
-                      style={{ zIndex: 1 }}
-                      onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
-                    />
-                  )}
-                </div>
-
-                <div className="px-6 py-5 bg-white">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="font-semibold text-[var(--sf-text)] text-sm">Stemuvita™ System</p>
-                      <p className="text-xs text-[var(--sf-text-muted)] mt-0.5">Plant-Based · Sulfate-Free</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="text-lg font-bold text-[var(--sf-primary)]">$49</p>
-                      <p className="text-xs text-gray-400 line-through">$100</p>
-                    </div>
+                  <div className="text-right">
+                    <p className="text-2xl text-[var(--sf-gold-light)]" style={{ fontFamily: 'var(--sf-font-display)' }}>$49</p>
+                    <p className="text-[11px] text-[#F7F4EC]/45 line-through">$100</p>
                   </div>
                 </div>
               </div>
 
-              <div className="absolute -top-4 -left-4 bg-white rounded-2xl shadow-lg px-4 py-3 border border-[var(--sf-border)]/50" style={{ animation: 'float-badge 4s ease-in-out infinite', zIndex: elemZ?.badge1 ?? 20 }}>
-                <p className="text-xs font-bold text-[var(--sf-text)] uppercase tracking-wide">Clinically Proven</p>
-                <div className="flex gap-0.5 mt-1">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="w-3 h-3 fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
+              <div className="absolute -left-14 bottom-24" style={{ zIndex: elemZ?.badge2 ?? 20 }}>
+                <RotatingSeal label="Clinically proven · Plant-based" />
               </div>
 
-              <div className="absolute -bottom-4 -right-4 bg-[var(--sf-primary)] text-white rounded-2xl shadow-lg px-4 py-3" style={{ animation: 'float-badge 4s ease-in-out 2s infinite', zIndex: elemZ?.badge2 ?? 20 }}>
-                <p className="text-2xl font-light" style={{ fontFamily: 'var(--sf-font-display)' }}>94%</p>
-                <p className="text-[10px] text-white/80 leading-tight mt-0.5">See results<br />in 4 weeks</p>
+              <div
+                className="absolute -top-5 right-6 rounded-full bg-[var(--sf-ink)]/70 backdrop-blur-md border border-[var(--sf-gold)]/35 px-4 py-2 flex items-center gap-2"
+                style={{ animation: 'float-badge 5s ease-in-out infinite', zIndex: elemZ?.badge1 ?? 20 }}
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--sf-gold)]" />
+                <span className="text-[10px] tracking-[0.25em] uppercase text-[#F7F4EC]/85">Dermatologist tested</span>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="animate-hero-stats absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[var(--sf-text-muted)]/60" style={{ zIndex: elemZ?.scroll ?? 10 }}>
-          <span className="text-[10px] tracking-[0.2em] uppercase">Scroll</span>
-          <div className="w-px h-8 bg-gradient-to-b from-[var(--sf-text-muted)]/40 to-transparent" />
+        {/* Scroll cue */}
+        <div className="hidden lg:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-3 text-[#F7F4EC]/50" style={{ zIndex: elemZ?.scroll ?? 10 }}>
+          <span className="text-[9px] tracking-[0.4em] uppercase">Discover</span>
+          <span className="relative block w-px h-10 bg-[var(--sf-gold)]/25 overflow-hidden">
+            <span className="lux-scroll-dot absolute left-0 top-0 w-px h-3 bg-[var(--sf-gold-light)]" />
+          </span>
         </div>
       </section>
 
       {/* ── MARQUEE STRIP ────────────────────────────────────────────────── */}
-      <div className="bg-[var(--sf-dark-section)] text-white py-3.5 overflow-hidden">
+      <div className="bg-[var(--sf-ink)] border-t border-[var(--sf-gold)]/15 border-b border-b-[var(--sf-gold)]/15 py-4 overflow-hidden">
         <div className="flex animate-marquee whitespace-nowrap">
           {[...Array(2)].map((_, rep) => (
             <span key={rep} className="flex items-center gap-0">
               {marqueeItems.map((item) => (
-                <span key={item} className="flex items-center gap-6 px-6">
-                  <span className="text-xs font-medium tracking-[0.14em] uppercase text-white/80">{item}</span>
-                  <span className="text-[var(--sf-primary)] text-sm">✦</span>
+                <span key={item} className="flex items-center gap-8 px-8">
+                  <span className="text-[13px] italic tracking-wide text-[#F7F4EC]/75" style={{ fontFamily: 'var(--sf-font-display)', fontSize: '1.05rem' }}>{item}</span>
+                  <span className="text-[var(--sf-gold)] text-[9px]">◆</span>
                 </span>
               ))}
             </span>

@@ -7,6 +7,7 @@ import {
 import { useCartStore } from '@/store/cart'
 import { formatPrice } from '@/lib/utils'
 import type { Product } from '@/types'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 const UPSELL_PRODUCTS: Product[] = [
   {
@@ -127,7 +128,7 @@ export default function CartPage() {
           </div>
         ) : (
           <div className="mb-6 bg-[#f0fdf4] border border-[#dcfce7] rounded-2xl px-5 py-3">
-            <p className="text-sm font-black text-[#15803d]">🎉 You qualify for free shipping!</p>
+            <p className="text-sm font-black text-[#15803d]"><EmojiIcon emoji="🎉" /> You qualify for free shipping!</p>
           </div>
         )}
 
@@ -141,8 +142,8 @@ export default function CartPage() {
                   key={product.id}
                   className={`flex gap-4 p-5 ${idx > 0 ? 'border-t border-gray-100' : ''}`}
                 >
-                  <div className="w-20 h-20 sm:w-24 sm:h-24 bg-[#d8f3dc] rounded-2xl flex-shrink-0 flex items-center justify-center text-4xl">
-                    🌿
+                  <div className="w-20 h-20 sm:w-24 sm:h-24 bg-[var(--sf-accent-light)] rounded-2xl flex-shrink-0 flex items-center justify-center text-4xl">
+                    <EmojiIcon emoji="🌿" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
@@ -197,7 +198,7 @@ export default function CartPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {upsell.map((product) => (
                     <div key={product.id} className="flex gap-3 p-4 bg-[#f8f9f4] rounded-2xl border border-gray-100 hover:border-gray-200 hover:shadow-sm transition-all cursor-default">
-                      <div className="w-14 h-14 bg-[#d8f3dc] rounded-xl flex-shrink-0 flex items-center justify-center text-2xl">🌿</div>
+                      <div className="w-14 h-14 bg-[var(--sf-accent-light)] rounded-xl flex-shrink-0 flex items-center justify-center text-2xl"><EmojiIcon emoji="🌿" /></div>
                       <div className="flex-1 min-w-0">
                         <p className="text-xs font-bold text-gray-900 leading-snug mb-1">{product.title}</p>
                         <p className="text-xs text-gray-500 line-clamp-1 mb-2">{product.description}</p>

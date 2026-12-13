@@ -24,7 +24,7 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
               onClick={() => setSelected(i)}
               className={`w-20 h-20 rounded-xl overflow-hidden border-2 transition-all ${
                 selected === i
-                  ? 'border-[#2d6a4f] shadow-md scale-105'
+                  ? 'border-[var(--sf-primary)] shadow-md scale-105'
                   : 'border-transparent hover:border-gray-200'
               }`}
             >
@@ -39,7 +39,7 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
       )}
 
       {/* Main image */}
-      <div className="flex-1 relative aspect-square rounded-3xl overflow-hidden bg-[#d8f3dc]">
+      <div className="flex-1 relative aspect-square rounded-3xl overflow-hidden bg-[var(--sf-accent-light)]">
         <img
           src={allImages[selected]}
           alt={title}
@@ -48,8 +48,8 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
             const t = e.target as HTMLImageElement
             t.parentElement!.innerHTML = `
               <div class="w-full h-full flex flex-col items-center justify-center">
-                <div class="text-9xl mb-4">🌿</div>
-                <p class="text-[#1b4332] font-bold text-xl">${title}</p>
+                <div class="text-9xl mb-4"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+                <p class="text-[var(--sf-primary-dark)] font-bold text-xl">${title}</p>
               </div>
             `
           }}
@@ -81,7 +81,7 @@ export function ProductGallery({ images, title }: ProductGalleryProps) {
                 key={i}
                 onClick={() => setSelected(i)}
                 className={`w-2 h-2 rounded-full transition-all ${
-                  selected === i ? 'bg-[#2d6a4f] w-4' : 'bg-white/60'
+                  selected === i ? 'bg-[var(--sf-primary)] w-4' : 'bg-white/60'
                 }`}
               />
             ))}

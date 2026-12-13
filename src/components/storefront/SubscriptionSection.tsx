@@ -15,20 +15,20 @@ export function SubscriptionSection({ perks = DEFAULT_SETTINGS.subscriptionPerks
   const ar = locale === 'ar'
 
   return (
-    <section className="py-24 bg-white">
+    <section className="py-28 lux-ivory">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-gradient-to-br from-[var(--sf-dark-section)] to-[#333333] rounded-[2.5rem] overflow-hidden">
+        <div className="lux-forest lux-grain rounded-[2rem] overflow-hidden border border-[var(--sf-gold)]/20 shadow-[0_40px_80px_-40px_rgba(8,23,17,0.6)]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
             <div className="p-10 sm:p-14">
               <ScrollReveal direction="left">
-                <span className="inline-block bg-[var(--sf-primary)] text-white text-xs font-bold px-3.5 py-1.5 rounded-full mb-6 uppercase tracking-widest">
+                <span className="inline-block border border-[var(--sf-gold)]/50 text-[var(--sf-gold-light)] text-[10px] font-semibold px-4 py-1.5 rounded-full mb-7 uppercase tracking-[0.28em]">
                   {ar ? t('subscription.badge') : 'Subscribe & Save'}
                 </span>
-                <h2 className="text-4xl font-light text-white leading-tight mb-4" style={{ fontFamily: 'var(--sf-font-display)' }}>
+                <h2 className="lux-display text-[2.6rem] sm:text-5xl text-[#F7F4EC] mb-5" style={{ fontFamily: 'var(--sf-font-display)' }}>
                   {ar ? t('subscription.heading') : 'Never Run Out.'}<br />Always Save 15%.
                 </h2>
                 <p className="text-white/65 text-lg mb-8 leading-relaxed">
-                  {ar ? t('subscription.subtext') : 'Join over 4,200 subscribers who get Stemuvita™ delivered automatically — and keep the results they\'ve worked for.'} — and keep the results they've worked for.
+                  {ar ? t('subscription.subtext') : 'Join over 4,200 subscribers who get Stemuvita™ delivered automatically — and keep the results they\'ve worked for.'}
                 </p>
                 <ul className="space-y-3 mb-10">
                   {perks.map((p) => (

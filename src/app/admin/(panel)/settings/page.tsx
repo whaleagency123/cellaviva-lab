@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { Save, Plus, Trash2, GripVertical, RefreshCw, Upload, Loader2 } from 'lucide-react'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
 import type { StoreSettings, FAQItem, Testimonial, MetricItem, TimelineStep, IngredientItem, NavLink, PressItem, BeforeAfterCase, ComparisonRow, GuaranteeCard } from '@/types'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 const CARD = 'bg-[#13161f] border border-white/5 rounded-2xl p-6'
 const INPUT = 'w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#4ade80] transition-colors'
@@ -151,7 +152,7 @@ export default function AdminCMSPage() {
                 activeTab === tab.id ? 'bg-white/8 text-white' : 'text-white/35 hover:bg-white/5 hover:text-white/70'
               }`}
             >
-              <span className="text-base">{tab.emoji}</span>
+              <span className="text-base"><EmojiIcon emoji={tab.emoji} /></span>
               <span className="font-medium">{tab.label}</span>
               {activeTab === tab.id && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#4ade80]" />}
             </button>
@@ -169,7 +170,7 @@ export default function AdminCMSPage() {
         {/* Header */}
         <div className="sticky top-0 z-10 bg-[#0f1117] border-b border-white/5 px-8 py-4 flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-bold text-white">{TABS.find(t => t.id === activeTab)?.emoji} {TABS.find(t => t.id === activeTab)?.label}</h1>
+            <h1 className="text-xl font-bold text-white"><EmojiIcon emoji={TABS.find(t => t.id === activeTab)?.emoji} /> {TABS.find(t => t.id === activeTab)?.label}</h1>
             <p className="text-xs text-white/30 mt-0.5">Changes are saved to the database and reflected on the storefront immediately</p>
           </div>
           <button
@@ -751,8 +752,8 @@ export default function AdminCMSPage() {
                   {([
                     ['storeName',    'Store Name',            'CELLAVIVA'],
                     ['storeEmail',   'Contact Email',          'hello@cellaviva.com'],
-                    ['storePhone',   '📞 Phone Number',        '+353 1 234 5678'],
-                    ['storeWhatsapp','💬 WhatsApp Number',     '96170000000'],
+                    ['storePhone',   'Phone Number',        '+353 1 234 5678'],
+                    ['storeWhatsapp','WhatsApp Number',     '96170000000'],
                     ['storeVat',     'VAT / Company Number',   'IE3456789A'],
                     ['storeAddress', 'Business Address',       'Dublin, Ireland'],
                   ] as const).map(([key, label, placeholder]) => (
@@ -793,10 +794,10 @@ export default function AdminCMSPage() {
                 <h2 className="text-white font-bold mb-5">Social Media Links</h2>
                 <div className="space-y-4">
                   {([
-                    ['socialInstagram', '📸 Instagram URL'],
-                    ['socialFacebook',  '👍 Facebook URL'],
-                    ['socialTikTok',    '🎵 TikTok URL'],
-                    ['socialTwitter',   '🐦 Twitter / X URL'],
+                    ['socialInstagram', 'Instagram URL'],
+                    ['socialFacebook',  'Facebook URL'],
+                    ['socialTikTok',    'TikTok URL'],
+                    ['socialTwitter',   'Twitter / X URL'],
                   ] as const).map(([key, label]) => (
                     <div key={key}>
                       <label className={LABEL}>{label}</label>

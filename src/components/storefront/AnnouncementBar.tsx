@@ -27,16 +27,18 @@ export function AnnouncementBar({ text }: { text?: string }) {
   }, [items.length])
 
   return (
-    <div className="relative bg-[var(--sf-dark-section)] text-white/90 text-xs sm:text-sm py-2.5 text-center font-medium tracking-widest uppercase overflow-hidden">
+    <div className="relative bg-[var(--sf-ink)] text-[var(--sf-gold-light)] text-[10px] sm:text-[11px] py-2.5 text-center font-medium tracking-[0.3em] uppercase overflow-hidden border-b border-[var(--sf-gold)]/20">
       <span
-        className="relative z-10"
+        className="relative z-10 inline-flex items-center gap-3"
         style={{
           opacity:   visible ? 1 : 0,
           transform: visible ? 'translateY(0)' : 'translateY(-6px)',
           transition: 'opacity 0.35s ease, transform 0.35s ease',
         }}
       >
+        <span className="text-[var(--sf-gold)] text-[8px]">◆</span>
         {items[index]}
+        <span className="text-[var(--sf-gold)] text-[8px]">◆</span>
       </span>
     </div>
   )

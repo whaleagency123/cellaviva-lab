@@ -4,14 +4,15 @@ import { Star } from 'lucide-react'
 import { formatPrice } from '@/lib/utils'
 import { WishlistButton } from '@/components/storefront/WishlistButton'
 import type { Product } from '@/types'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 export function ProductCard({ product }: { product: Product }) {
   return (
     <div className="bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow border border-gray-100">
       {/* Image area */}
-      <div className="relative aspect-[4/3] bg-[#d8f3dc] flex items-center justify-center overflow-hidden">
+      <div className="relative aspect-[4/3] bg-[var(--sf-accent-light)] flex items-center justify-center overflow-hidden">
         {product.featured && (
-          <div className="absolute top-4 left-4 bg-[#52b788] text-white text-xs font-bold rounded-full px-3 py-1.5 z-10">
+          <div className="absolute top-4 left-4 bg-[var(--sf-gold)] text-white text-xs font-bold rounded-full px-3 py-1.5 z-10">
             Bestseller
           </div>
         )}
@@ -30,8 +31,8 @@ export function ProductCard({ product }: { product: Product }) {
           />
         ) : (
           <div className="text-center">
-            <div className="text-9xl mb-3">🌿</div>
-            <p className="text-[#1b4332] font-bold">{product.title}</p>
+            <div className="text-9xl mb-3"><EmojiIcon emoji="🌿" /></div>
+            <p className="text-[var(--sf-primary-dark)] font-bold">{product.title}</p>
           </div>
         )}
       </div>
@@ -52,7 +53,7 @@ export function ProductCard({ product }: { product: Product }) {
 
         {/* Price */}
         <div className="flex items-baseline gap-3 mb-6">
-          <span className="text-3xl font-black text-[#2d6a4f]">
+          <span className="text-3xl font-black text-[var(--sf-primary)]">
             {formatPrice(product.salePrice ?? product.price)}
           </span>
           {product.salePrice && (
@@ -64,7 +65,7 @@ export function ProductCard({ product }: { product: Product }) {
 
         <Link
           href={`/products/${product.slug}`}
-          className="block w-full text-center bg-[#2d6a4f] hover:bg-[#1b4332] text-white font-bold py-3.5 rounded-2xl text-sm transition-colors"
+          className="block w-full text-center bg-[var(--sf-primary)] hover:bg-[var(--sf-primary-dark)] text-white font-bold py-3.5 rounded-2xl text-sm transition-colors"
         >
           View Product
         </Link>

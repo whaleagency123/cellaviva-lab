@@ -1,4 +1,5 @@
 'use client'
+import { Fragment } from 'react'
 import { useT, useLanguage } from '@/lib/i18n'
 import { Star, CheckCircle2, Quote } from 'lucide-react'
 import type { Testimonial } from '@/types'
@@ -25,24 +26,24 @@ export function TestimonialGrid({ testimonials = DEFAULT_SETTINGS.testimonials }
   const ar = locale === 'ar'
 
   return (
-    <section className="py-24 bg-[var(--sf-bg)] overflow-hidden">
+    <section className="py-28 lux-paper overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="text-center mb-14">
-          <p className="text-[var(--sf-primary)] font-semibold text-sm uppercase tracking-widest mb-3">Real Customers, Real Results</p>
-          <h2 className="text-4xl sm:text-5xl font-light text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)' }}>
+          <p className="lux-eyebrow mb-6">Real customers · Real results</p>
+          <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)' }}>
             {ar ? t('testimonials.heading') : 'Rave Reviews From Happy Hair Days'}
           </h2>
         </ScrollReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {testimonials.map((t, i) => (
-            <ScrollReveal key={t.id} delay={i * 80} direction="up" className="card-tilt bg-white rounded-2xl p-6 border border-[var(--sf-border)]/50 shadow-sm cursor-default">
-              <Quote className="w-6 h-6 text-[var(--sf-accent-light)] mb-3" />
+            <ScrollReveal key={t.id} delay={i * 80} direction="up" className="lux-card p-8 cursor-default h-full flex flex-col">
+              <Quote className="w-7 h-7 text-[var(--sf-gold)]/50 mb-4" strokeWidth={1.25} />
               <StarRating rating={t.rating} />
-              <p className="mt-4 text-[var(--sf-text-muted)] text-sm leading-relaxed">"{t.text}"</p>
-              <div className="mt-5 flex items-center justify-between">
+              <p className="mt-5 text-[var(--sf-text)] text-[1.15rem] leading-relaxed italic flex-1" style={{ fontFamily: 'var(--sf-font-display)' }}>&ldquo;{t.text}&rdquo;</p>
+              <div className="mt-7 pt-5 border-t border-[var(--sf-gold)]/15 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[var(--sf-primary)] to-[var(--sf-primary-dark)] flex items-center justify-center text-white text-sm font-bold flex-shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[var(--sf-primary)] ring-1 ring-[var(--sf-gold)]/50 ring-offset-2 ring-offset-[var(--sf-ivory)] flex items-center justify-center text-[var(--sf-gold-light)] text-base flex-shrink-0" style={{ fontFamily: 'var(--sf-font-display)' }}>
                     {t.name[0]}
                   </div>
                   <div>
@@ -51,7 +52,7 @@ export function TestimonialGrid({ testimonials = DEFAULT_SETTINGS.testimonials }
                   </div>
                 </div>
                 {t.verified && (
-                  <div className="flex items-center gap-1 text-xs text-[var(--sf-primary)] font-medium">
+                  <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-[var(--sf-gold-dark)] font-semibold">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     Verified
                   </div>
@@ -67,16 +68,18 @@ export function TestimonialGrid({ testimonials = DEFAULT_SETTINGS.testimonials }
             { value: '12K+', label: 'Verified Customers', stars: false },
             { value: '94%', label: 'Report Visible Results', stars: false },
           ].map((s, i) => (
-            <div key={s.value} className="flex flex-col items-center">
-              {i > 0 && <div className="h-12 w-px bg-[var(--sf-border)] hidden sm:block absolute" />}
-              <p className="text-5xl font-bold text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)' }}>{s.value}</p>
+            <Fragment key={s.value}>
+            {i > 0 && <span aria-hidden className="hidden sm:block self-stretch w-px bg-gradient-to-b from-transparent via-[var(--sf-gold)]/40 to-transparent" />}
+            <div className="flex flex-col items-center">
+              <p className="text-6xl font-light text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)' }}>{s.value}</p>
               {s.stars && (
                 <div className="flex gap-0.5 justify-center mt-1.5 mb-1">
                   {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-4 h-4 text-amber-400 fill-amber-400" />)}
                 </div>
               )}
-              <p className="text-xs text-gray-500 mt-2">{s.label}</p>
+              <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--sf-text-muted)] mt-2">{s.label}</p>
             </div>
+            </Fragment>
           ))}
         </ScrollReveal>
       </div>

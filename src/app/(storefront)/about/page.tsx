@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 export const metadata: Metadata = {
   title: 'About CELLAVIVA | Our Story & Mission',
@@ -39,7 +40,7 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="bg-[var(--sf-accent-light)] rounded-[var(--sf-radius-card)] p-12 text-center">
-            <div className="text-8xl mb-4">🌿</div>
+            <div className="text-8xl mb-4"><EmojiIcon emoji="🌿" /></div>
             <p className="text-[var(--sf-primary-dark)] font-bold text-xl">Founded in Dublin, 2022</p>
             <p className="text-[var(--sf-text-muted)] text-sm mt-2">Registered in Ireland · VAT: IE3456789A</p>
           </div>

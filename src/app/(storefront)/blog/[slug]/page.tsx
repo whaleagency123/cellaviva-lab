@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 import { prisma } from '@/lib/prisma'
 import { notFound } from 'next/navigation'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 interface Post {
   id: string
@@ -34,13 +35,13 @@ Every hair on your head goes through three phases: anagen (growth), catagen (tra
 
 The most common form of hair loss, affecting roughly 50% of men by age 50 and up to 40% of women by age 70. It's caused by a genetic sensitivity to dihydrotestosterone (DHT), a byproduct of testosterone that shrinks hair follicles over time.
 
-**What works:** DHT-blocking ingredients at the scalp level (caffeine, saw palmetto, plant stem cell extracts) have shown meaningful clinical results without the side effects associated with pharmaceutical treatments.
+**What works:** Topical actives that protect and revitalise the follicle at the scalp level — such as plant stem cells, exosomes and peptides — offer a gentle, non-hormonal alternative to pharmaceutical treatments.
 
 ### 2. Nutritional Deficiencies
 
 Iron deficiency is the leading nutritional cause of hair loss, especially in women. Deficiencies in biotin, zinc, vitamin D, and protein also disrupt the growth cycle. Crash diets are a common culprit.
 
-**What works:** Blood tests can identify deficiencies. Topical biotin and zinc (as in our Stemuvita™ formulas) bypass absorption issues by acting directly on the scalp.
+**What works:** Blood tests can identify deficiencies, and a balanced diet addresses the root cause. On the scalp, peptides (as in Stemuvita™) help strengthen the hair fibre while the body catches up.
 
 ### 3. Chronic Stress (Telogen Effluvium)
 
@@ -109,7 +110,7 @@ Subsequent trials with malus domestica (apple) and uttwiler spätlauber (a herit
 
 Most hair loss treatments on the market target DHT through chemical inhibitors or use mechanical scalp stimulation (like minoxidil's vasodilation effect). Plant stem cell technology works differently — it targets the follicle's own regenerative capacity.
 
-The Stemuvita™ formula combines a concentrated plant stem cell complex with complementary actives (Redensyl®, Capixyl™, caffeine, and niacinamide) that work on different mechanisms simultaneously. This multi-pathway approach is why we see the results we do in clinical evaluation.
+The Stemuvita™ formula combines grape stem cells with two complementary actives — exosomes and peptides — that work on different mechanisms simultaneously: grape stem cells protect the follicle, exosomes deliver the signals that revitalise it, and peptides strengthen the hair and support growth. This multi-pathway approach is why we see the results we do in clinical evaluation.
 
 ## What to Expect
 
@@ -143,7 +144,7 @@ The most effective approach is a two-step system that addresses both problems.
 
 3. Massage in slow, firm circular motions for a full 2–3 minutes. This isn't about lathering — it's about mechanical stimulation, which increases blood flow to follicles and helps actives penetrate. Set a timer if you have to.
 
-4. Leave in for 60 seconds before rinsing. This contact time is when the plant stem cell complex and DHT blockers are absorbing into the scalp.
+4. Leave in for 60 seconds before rinsing. This contact time is when the grape stem cells, exosomes and peptides are absorbing into the scalp.
 
 5. Rinse thoroughly. Any residue can cause irritation.
 
@@ -255,9 +256,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       {/* Breadcrumb */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <nav className="flex items-center gap-2 text-xs text-gray-400">
-          <Link href="/" className="hover:text-[#2d6a4f]">Home</Link>
+          <Link href="/" className="hover:text-[var(--sf-primary)]">Home</Link>
           <ChevronRight className="w-3 h-3" />
-          <Link href="/blog" className="hover:text-[#2d6a4f]">Blog</Link>
+          <Link href="/blog" className="hover:text-[var(--sf-primary)]">Blog</Link>
           <ChevronRight className="w-3 h-3" />
           <span className="text-gray-600 font-medium truncate max-w-[200px]">{post.title}</span>
         </nav>
@@ -278,8 +279,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </header>
 
         {/* Cover */}
-        <div className="aspect-[21/9] bg-gradient-to-br from-[#d8f3dc] to-[#b7e4c7] rounded-3xl flex items-center justify-center mb-10">
-          <span className="text-9xl">{post.coverEmoji}</span>
+        <div className="aspect-[21/9] bg-gradient-to-br from-[var(--sf-accent-light)] to-[#C9D8C9] rounded-3xl flex items-center justify-center mb-10">
+          <span className="text-9xl"><EmojiIcon emoji={post.coverEmoji} /></span>
         </div>
 
         {/* Body */}
@@ -288,11 +289,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </div>
 
         {/* CTA */}
-        <div className="mt-16 bg-[#1b4332] rounded-3xl p-8 text-white text-center">
-          <p className="text-[#52b788] font-semibold text-sm uppercase tracking-widest mb-3">Ready to try it?</p>
+        <div className="mt-16 bg-[var(--sf-primary-dark)] rounded-3xl p-8 text-white text-center">
+          <p className="text-[var(--sf-gold-dark)] font-semibold text-sm uppercase tracking-widest mb-3">Ready to try it?</p>
           <h3 className="text-2xl font-black mb-3">Put the science to work for your hair</h3>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="/products" className="inline-flex items-center justify-center gap-2 bg-[#52b788] hover:bg-[#40916c] text-white font-bold px-6 py-3 rounded-2xl text-sm transition-colors">
+            <Link href="/products" className="inline-flex items-center justify-center gap-2 bg-[var(--sf-gold)] hover:bg-[var(--sf-primary)] text-white font-bold px-6 py-3 rounded-2xl text-sm transition-colors">
               Shop All Products →
             </Link>
             <Link href="/quiz" className="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/20 hover:bg-white/20 text-white font-semibold px-6 py-3 rounded-2xl text-sm transition-colors">
@@ -308,11 +309,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {relatedSeed.map((related) => (
             <Link key={related.id} href={`/blog/${related.slug}`} className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex gap-4 p-5">
-              <div className="w-14 h-14 bg-[#d8f3dc] rounded-2xl flex-shrink-0 flex items-center justify-center text-3xl">
-                {related.coverEmoji}
+              <div className="w-14 h-14 bg-[var(--sf-accent-light)] rounded-2xl flex-shrink-0 flex items-center justify-center text-3xl">
+                <EmojiIcon emoji={related.coverEmoji} />
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-black text-gray-900 group-hover:text-[#2d6a4f] transition-colors leading-snug line-clamp-2">{related.title}</p>
+                <p className="text-sm font-black text-gray-900 group-hover:text-[var(--sf-primary)] transition-colors leading-snug line-clamp-2">{related.title}</p>
                 <p className="text-xs text-gray-400 mt-1">{related.category}</p>
               </div>
             </Link>

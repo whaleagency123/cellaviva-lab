@@ -5,6 +5,7 @@ import {
   Globe, AlertTriangle, Star, Archive, Eye,
   Upload, ImageIcon, Loader2,
 } from 'lucide-react'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 interface Variant {
   id: string; title: string; sku: string; barcode: string
@@ -316,7 +317,7 @@ export default function ProductsAdminPage() {
                     <div className="flex items-center gap-3">
                       {p.images?.[0]
                         ? <img src={p.images[0]} alt={p.title} className="w-10 h-10 rounded-xl object-cover flex-shrink-0 border border-white/10" />
-                        : <div className="w-10 h-10 bg-[#4ade80]/10 rounded-xl flex items-center justify-center text-lg flex-shrink-0">🌿</div>
+                        : <div className="w-10 h-10 bg-[#4ade80]/10 rounded-xl flex items-center justify-center text-lg flex-shrink-0"><EmojiIcon emoji="🌿" /></div>
                       }
                       <div>
                         <p className="font-semibold text-white line-clamp-1">{p.title}</p>

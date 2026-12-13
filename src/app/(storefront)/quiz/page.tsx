@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import Link from 'next/link'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 interface Question {
   id: number
@@ -79,7 +80,7 @@ const RESULTS: Record<string, Result> = {
     productLabel: 'Shop Hair Cleanse →',
     emoji: '🧴',
     description:
-      'The Stemuvita™ Hair Cleanse is your ideal first step. Its plant stem cell actives penetrate the scalp to neutralise DHT buildup, calm inflammation, and stop excessive shedding at the root — with 91% reduction in shedding reported by users in 8 weeks.',
+      'The Stemuvita™ Hair Cleanse is your ideal first step. Grape stem cells protect the follicle, exosomes revitalise the scalp and peptides strengthen the hair to stop excessive shedding at the root — with 91% reduction in shedding reported by users in 8 weeks.',
     benefits: [
       { icon: '🛑', label: 'Stops shedding' },
       { icon: '🌿', label: 'Sulfate-free' },
@@ -184,7 +185,7 @@ export default function QuizPage() {
       <div className="min-h-screen bg-[#f6f5f3] flex items-center justify-center px-4 py-20">
         <div className="max-w-lg w-full text-center">
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[#d1dee6] text-4xl mb-6">
-            {result.emoji}
+            <EmojiIcon emoji={result.emoji} />
           </div>
           <p className="text-[#3a79a9] text-sm font-semibold uppercase tracking-widest mb-3">Your personalised recommendation</p>
           <h1
@@ -197,7 +198,7 @@ export default function QuizPage() {
 
           <div className="bg-white rounded-3xl p-8 border border-[#dad7d4]/50 shadow-sm mb-8 text-left">
             <div className="flex items-center gap-4 mb-4">
-              <div className="text-5xl">🌿</div>
+              <div className="text-5xl"><EmojiIcon emoji="🌿" /></div>
               <div>
                 <p className="font-semibold text-[#222222] text-lg">{result.title}</p>
                 <p className="text-[#3a79a9] text-sm">Clinically proven · Plant-based</p>
@@ -207,7 +208,7 @@ export default function QuizPage() {
             <div className="grid grid-cols-3 gap-3 mb-6">
               {result.benefits.map((f) => (
                 <div key={f.label} className="text-center bg-[#f6f5f3] rounded-2xl py-3 px-2">
-                  <p className="text-xl mb-1">{f.icon}</p>
+                  <p className="text-xl mb-1"><EmojiIcon emoji={f.icon} /></p>
                   <p className="text-xs text-[#544d43] font-medium">{f.label}</p>
                 </div>
               ))}
@@ -315,7 +316,7 @@ export default function QuizPage() {
                     : 'border-[#dad7d4]'
                 }`}
               >
-                <span className="text-2xl flex-shrink-0">{opt.icon}</span>
+                <span className="text-2xl flex-shrink-0"><EmojiIcon emoji={opt.icon} /></span>
                 <span className="text-sm font-medium text-[#222222] group-hover:text-[#3a79a9] transition-colors">
                   {opt.label}
                 </span>

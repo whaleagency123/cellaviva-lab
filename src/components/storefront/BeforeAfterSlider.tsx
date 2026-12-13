@@ -1,5 +1,6 @@
 'use client'
 import { useState, useRef, useCallback } from 'react'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 interface Props {
   title?: string
@@ -61,7 +62,7 @@ export function BeforeAfterSlider({
           : 'linear-gradient(135deg, #4ade80 0%, #3a79a9 100%)',
       }}
     >
-      <span style={{ fontSize: 80, opacity: 0.45 }}>{side === 'before' ? '😔' : '✨'}</span>
+      <span style={{ fontSize: 80, opacity: 0.45 }}><EmojiIcon emoji={side === 'before' ? '😔' : '✨'} /></span>
     </div>
   )
 

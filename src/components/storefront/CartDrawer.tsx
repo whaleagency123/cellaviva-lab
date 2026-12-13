@@ -6,6 +6,7 @@ import { useCartStore } from '@/store/cart'
 import { formatPrice } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import type { Product } from '@/types'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 export function CartDrawer() {
   const { items, isOpen, closeCart, removeItem, updateQty, addItem, total } = useCartStore()
@@ -34,7 +35,7 @@ export function CartDrawer() {
 
       {/* Drawer */}
       <div
-        className={`fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl flex flex-col transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 right-0 h-full w-full max-w-md bg-[var(--sf-bg)] z-50 shadow-2xl flex flex-col transition-transform duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
@@ -42,7 +43,7 @@ export function CartDrawer() {
         <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100">
           <div className="flex items-center gap-2">
             <ShoppingBag className="w-5 h-5 text-[var(--sf-primary)]" />
-            <h2 className="text-lg font-bold text-gray-900">Your Cart ({items.length})</h2>
+            <h2 className="text-2xl text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)' }}>Your Cart <span className="text-[var(--sf-gold-dark)]">({items.length})</span></h2>
           </div>
           <button onClick={closeCart} className="p-2 text-gray-400 hover:text-gray-600 transition-colors">
             <X className="w-5 h-5" />
@@ -65,7 +66,7 @@ export function CartDrawer() {
                 </div>
               </>
             ) : (
-              <p className="text-xs font-black text-[#15803d]">🎉 You qualify for free shipping!</p>
+              <p className="text-xs font-semibold text-[var(--sf-primary)]"><EmojiIcon emoji="🎉" /> You qualify for free shipping!</p>
             )}
           </div>
         )}
@@ -86,7 +87,7 @@ export function CartDrawer() {
                 {items.map(({ product, quantity }) => (
                   <div key={product.id} className="flex gap-4 py-4 border-b border-gray-50">
                     <div className="w-20 h-20 bg-gray-100 rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center text-3xl">
-                      🌿
+                      <EmojiIcon emoji="🌿" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-semibold text-gray-900 truncate">{product.title}</p>
@@ -121,12 +122,12 @@ export function CartDrawer() {
                 <div className="mt-5 pt-5 border-t border-gray-100">
                   <div className="flex items-center gap-2 mb-3">
                     <Sparkles className="w-4 h-4 text-amber-400" />
-                    <p className="text-xs font-bold text-gray-700 uppercase tracking-wider">Complete Your Routine</p>
+                    <p className="text-[10px] font-semibold text-[var(--sf-gold-dark)] uppercase tracking-[0.28em]">Complete Your Routine</p>
                   </div>
                   <div className="space-y-3">
                     {upsell.map((product) => (
-                      <div key={product.id} className="flex items-center gap-3 p-3 bg-[#f8f9f4] rounded-2xl border border-gray-100">
-                        <div className="w-12 h-12 bg-[#d8f3dc] rounded-xl flex-shrink-0 flex items-center justify-center text-xl">🌿</div>
+                      <div key={product.id} className="flex items-center gap-3 p-3 bg-[var(--sf-ivory)] rounded-2xl border border-[var(--sf-gold)]/20">
+                        <div className="w-12 h-12 bg-[var(--sf-accent-light)] rounded-xl flex-shrink-0 flex items-center justify-center text-xl"><EmojiIcon emoji="🌿" /></div>
                         <div className="flex-1 min-w-0">
                           <p className="text-xs font-bold text-gray-900 leading-snug truncate">{product.title}</p>
                           <p className="text-xs text-[var(--sf-primary)] font-semibold mt-0.5">
@@ -153,15 +154,11 @@ export function CartDrawer() {
           <div className="px-6 py-5 border-t border-gray-100 space-y-3">
             <div className="flex justify-between text-sm">
               <span className="text-gray-600">Subtotal</span>
-              <span className="font-bold text-gray-900">{formatPrice(cartTotal)}</span>
+              <span className="text-2xl text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)' }}>{formatPrice(cartTotal)}</span>
             </div>
             <p className="text-xs text-gray-400 text-center">Shipping & taxes calculated at checkout</p>
-            <Button className="w-full" size="lg" asChild>
-              <Link href="/checkout" onClick={closeCart}>Proceed to Checkout</Link>
-            </Button>
-            <Button variant="outline" className="w-full" asChild>
-              <Link href="/cart" onClick={closeCart}>View Cart</Link>
-            </Button>
+            <Link href="/checkout" onClick={closeCart} className="lux-btn lux-btn-emerald w-full">Proceed to Checkout</Link>
+            <Link href="/cart" onClick={closeCart} className="lux-btn lux-btn-ghost w-full text-[var(--sf-text)] border-[var(--sf-gold)]/50">View Cart</Link>
           </div>
         )}
       </div>

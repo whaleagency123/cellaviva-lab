@@ -19,7 +19,7 @@ function LoginContent() {
   if (status === 'loading') {
     return (
       <div className="min-h-[calc(100vh-6rem)] bg-[#f8f9f4] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#52b788]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[var(--sf-gold-dark)]" />
       </div>
     )
   }
@@ -95,7 +95,7 @@ export default function LoginPage() {
   return (
     <Suspense fallback={
       <div className="min-h-[calc(100vh-6rem)] bg-[#f8f9f4] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-[#52b788]" />
+        <Loader2 className="w-8 h-8 animate-spin text-[var(--sf-gold-dark)]" />
       </div>
     }>
       <LoginContent />

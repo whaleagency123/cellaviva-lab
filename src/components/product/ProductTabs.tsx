@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { ApplicationGuide } from './ApplicationGuide'
 import { Star, ThumbsUp, CheckCircle } from 'lucide-react'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 const tabs = [
   { id: 'different', label: 'What Makes It Different?' },
@@ -46,7 +47,7 @@ const REVIEWS = [
     helpful: 142,
     verified: true,
     photoLabel: '8 weeks in',
-    avatarColor: 'from-[#52b788] to-[#1b4332]',
+    avatarColor: 'from-[var(--sf-gold)] to-[var(--sf-primary-dark)]',
   },
   {
     name: 'James T.',
@@ -126,7 +127,7 @@ const content: Record<string, React.ReactNode> = {
           '30-day money-back guarantee — no questions asked',
         ].map((item) => (
           <li key={item} className="flex gap-2">
-            <span className="text-[#52b788] mt-0.5 flex-shrink-0">✓</span>
+            <span className="text-[var(--sf-gold-dark)] mt-0.5 flex-shrink-0">✓</span>
             {item}
           </li>
         ))}
@@ -144,13 +145,13 @@ const content: Record<string, React.ReactNode> = {
         {FULL_INGREDIENTS.map((ing) => (
           <div
             key={ing.name}
-            className={`flex items-start gap-3 px-4 py-3 rounded-xl text-sm ${ing.highlight ? 'bg-[#f0faf4] border border-[#b7e4c7]' : 'bg-gray-50'}`}
+            className={`flex items-start gap-3 px-4 py-3 rounded-xl text-sm ${ing.highlight ? 'bg-[#f0faf4] border border-[#C9D8C9]' : 'bg-gray-50'}`}
           >
-            <span className={`flex-shrink-0 font-mono text-xs mt-0.5 ${ing.highlight ? 'text-[#2d6a4f]' : 'text-gray-400'}`}>
+            <span className={`flex-shrink-0 font-mono text-xs mt-0.5 ${ing.highlight ? 'text-[var(--sf-primary)]' : 'text-gray-400'}`}>
               {ing.highlight ? '★' : '·'}
             </span>
             <div>
-              <p className={`font-semibold leading-tight ${ing.highlight ? 'text-[#1b4332]' : 'text-gray-700'}`}>{ing.name}</p>
+              <p className={`font-semibold leading-tight ${ing.highlight ? 'text-[var(--sf-primary-dark)]' : 'text-gray-700'}`}>{ing.name}</p>
               <p className="text-xs text-gray-500 mt-0.5">{ing.role}</p>
             </div>
           </div>
@@ -202,7 +203,7 @@ const content: Record<string, React.ReactNode> = {
             <div key={c.label} className="flex items-center gap-3 text-sm">
               <span className="text-gray-600 w-36 flex-shrink-0">{c.label}</span>
               <div className="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
-                <div className="h-full bg-[#52b788] rounded-full" style={{ width: `${(c.score / 5) * 100}%` }} />
+                <div className="h-full bg-[var(--sf-gold)] rounded-full" style={{ width: `${(c.score / 5) * 100}%` }} />
               </div>
               <span className="text-gray-700 font-semibold w-8">{c.score}</span>
             </div>
@@ -223,7 +224,7 @@ const content: Record<string, React.ReactNode> = {
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-bold text-gray-900">{r.name}</p>
                     {r.verified && (
-                      <span className="flex items-center gap-1 text-xs text-[#2d6a4f] font-medium">
+                      <span className="flex items-center gap-1 text-xs text-[var(--sf-primary)] font-medium">
                         <CheckCircle className="w-3 h-3" /> Verified
                       </span>
                     )}
@@ -232,8 +233,8 @@ const content: Record<string, React.ReactNode> = {
                 </div>
               </div>
               {r.photoLabel && (
-                <div className="flex-shrink-0 bg-[#d8f3dc] text-[#1b4332] text-xs font-bold px-2.5 py-1 rounded-full">
-                  📸 {r.photoLabel}
+                <div className="flex-shrink-0 bg-[var(--sf-accent-light)] text-[var(--sf-primary-dark)] text-xs font-bold px-2.5 py-1 rounded-full">
+                  <EmojiIcon emoji="📸" /> {r.photoLabel}
                 </div>
               )}
             </div>
@@ -254,7 +255,7 @@ const content: Record<string, React.ReactNode> = {
       </div>
 
       {/* Load more */}
-      <button className="w-full mt-6 py-3 border border-gray-200 rounded-xl text-sm font-semibold text-gray-500 hover:border-[#52b788] hover:text-[#2d6a4f] transition-colors">
+      <button className="w-full mt-6 py-3 border border-gray-200 rounded-xl text-sm font-semibold text-gray-500 hover:border-[var(--sf-gold)] hover:text-[var(--sf-primary)] transition-colors">
         Load more reviews (1,242 remaining)
       </button>
     </div>
@@ -293,15 +294,15 @@ const content: Record<string, React.ReactNode> = {
         <p>
           Once your order ships you'll receive a confirmation email with a tracking link. You can
           also track your order anytime at{' '}
-          <a href="/track-order" className="text-[#2d6a4f] underline">
+          <a href="/track-order" className="text-[var(--sf-primary)] underline">
             cellaviva.com/track-order
           </a>
           .
         </p>
       </div>
-      <div className="bg-[#f0faf4] rounded-2xl p-4 border border-[#b7e4c7]">
-        <p className="font-bold text-[#1b4332] mb-1">📦 Where We Ship</p>
-        <p className="text-xs text-[#2d6a4f]">We ship to 40+ countries worldwide including the EU, UK, US, Canada, Australia, UAE, Nigeria, Singapore, and more. Duties may apply for non-EU deliveries.</p>
+      <div className="bg-[#f0faf4] rounded-2xl p-4 border border-[#C9D8C9]">
+        <p className="font-bold text-[var(--sf-primary-dark)] mb-1"><EmojiIcon emoji="📦" /> Where We Ship</p>
+        <p className="text-xs text-[var(--sf-primary)]">We ship to 40+ countries worldwide including the EU, UK, US, Canada, Australia, UAE, Nigeria, Singapore, and more. Duties may apply for non-EU deliveries.</p>
       </div>
     </div>
   ),
@@ -320,7 +321,7 @@ export function ProductTabs() {
             onClick={() => setActive(tab.id)}
             className={`px-5 py-3 text-sm font-semibold whitespace-nowrap transition-all border-b-2 -mb-px ${
               active === tab.id
-                ? 'border-[#2d6a4f] text-[#2d6a4f]'
+                ? 'border-[var(--sf-primary)] text-[var(--sf-primary)]'
                 : 'border-transparent text-gray-500 hover:text-gray-700'
             }`}
           >

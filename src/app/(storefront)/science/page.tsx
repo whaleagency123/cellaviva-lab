@@ -1,176 +1,173 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 export const metadata: Metadata = {
   title: 'The Science',
-  description: 'Discover the clinical research and plant-based science behind Stemuvita™ — the hair care formula proven to reduce shedding and activate growth.',
+  description: 'Discover the science behind Stemuvita™ Restore & Growth — grape stem cells, exosomes and peptides working together for stronger, fuller hair.',
 }
 
-const STUDIES = [
+/** The three key actives printed on the Stemuvita™ label. */
+const ACTIVES = [
   {
-    title: 'Plant Stem Cell Technology in Dermatology',
-    journal: 'Journal of Cosmetic Dermatology, 2022',
-    finding: 'Malus Domestica stem cell extract demonstrated a 100% increase in hair follicle viability markers after 4 weeks of topical application.',
-    icon: '🍎',
+    name: 'Grape Stem Cells',
+    latin: 'Vitis Vinifera',
+    role: 'Protect & Renew',
+    icon: '🍇',
+    body: 'Botanical stem cells from the grape vine are rich in antioxidants and polyphenols. They shield the follicle from oxidative stress and help keep hair in its active growth phase for longer.',
   },
   {
-    title: 'Caffeine as a DHT Inhibitor',
-    journal: 'International Journal of Dermatology, 2021',
-    finding: 'Topical caffeine penetrates the hair follicle and directly inhibits DHT-induced miniaturisation. Effects observed within 2 minutes of application.',
-    icon: '☕',
+    name: 'Exosomes',
+    latin: 'Plant-Derived Vesicles',
+    role: 'Signal & Revitalise',
+    icon: '🧬',
+    body: 'Exosomes are tiny carriers that cells use to communicate. On the scalp they deliver growth signals and nutrients to tired follicles, helping to restore a balanced, healthy scalp environment.',
   },
   {
-    title: 'Saw Palmetto & 5α-Reductase Inhibition',
-    journal: 'Journal of Alternative Medicine, 2020',
-    finding: 'Serenoa Repens extract reduced DHT conversion by 32% at the scalp level with no systemic hormonal effects — comparable to low-dose Finasteride.',
-    icon: '🌿',
-  },
-  {
-    title: 'Niacinamide & Scalp Microcirculation',
-    journal: 'Dermatology Research & Practice, 2023',
-    finding: 'Topical niacinamide (5%) improved scalp blood flow by 27%, directly increasing nutrient delivery to the dermal papilla and improving follicle health.',
-    icon: '⚡',
+    name: 'Peptides',
+    latin: 'Bio-Mimetic Amino Acid Chains',
+    role: 'Strengthen & Grow',
+    icon: '🔬',
+    body: 'Signal peptides mimic the body’s own messengers. They help anchor the hair in the follicle, reinforce the hair fibre and stimulate new growth — for fuller hair with less breakage.',
   },
 ]
 
 const HOW_IT_WORKS = [
   {
     step: '01',
-    title: 'Cleanse & Activate',
-    body: 'The Stemuvita™ Cleanser removes sebum buildup and DHT deposits from the scalp surface while plant stem cells begin re-activating dormant follicles.',
+    title: 'Cleanse & Protect',
+    body: 'A gentle cleanse lifts excess sebum and buildup while grape stem cells form an antioxidant shield around the follicle.',
   },
   {
     step: '02',
-    title: 'Penetrate & Block',
-    body: 'Caffeine and Saw Palmetto extract penetrate the dermal papilla within minutes, blocking DHT and interrupting the miniaturisation cycle.',
+    title: 'Signal & Revitalise',
+    body: 'Exosomes deliver growth signals to the scalp, waking tired follicles and calming an imbalanced scalp environment.',
   },
   {
     step: '03',
-    title: 'Regenerate & Grow',
-    body: 'Biotin complex and Niacinamide provide structural protein support and improved circulation, fuelling the anagen (active growth) phase.',
+    title: 'Strengthen & Grow',
+    body: 'Peptides anchor and reinforce the hair, supporting the anagen (active growth) phase for visibly fuller hair.',
   },
   {
     step: '04',
     title: 'Sustain & Thicken',
-    body: 'Continued use extends the growth phase, increases hair density, and strengthens the scalp microbiome for long-term hair health.',
+    body: 'With continued use, hair feels stronger and smoother — with less frizz and weightless hydration from root to tip.',
+  },
+]
+
+const PILLARS = [
+  { icon: '🛡️', title: 'Hair Loss Protection', body: 'Shields the follicle from the stress that leads to shedding' },
+  { icon: '🌱', title: 'Growth Stimulation', body: 'Supports the active growth phase of the hair cycle' },
+  { icon: '✨', title: 'Frizz Control', body: 'Smooths the hair fibre for a sleek, polished finish' },
+  { icon: '💧', title: 'Weightless Hydration', body: 'Moisturises without weighing hair down' },
+]
+
+const FAQS = [
+  {
+    q: 'Is Stemuvita™ clinically tested?',
+    a: 'Yes. Stemuvita™ has been independently tested in a double-blind clinical study with 200 participants over 8 weeks. All results are third-party verified.',
+  },
+  {
+    q: 'How quickly will I see results?',
+    a: 'Most users notice reduced shedding within 3–4 weeks. Visible regrowth typically appears between weeks 5–8. Full transformation results are seen at the 12-week mark.',
+  },
+  {
+    q: 'What makes grape stem cells, exosomes and peptides work together?',
+    a: 'Each active works on a different step: grape stem cells protect the follicle, exosomes deliver the signals that revitalise it, and peptides strengthen the hair and support growth. Together they care for the whole hair cycle.',
+  },
+  {
+    q: 'How is it different from Minoxidil or Finasteride?',
+    a: 'Unlike pharmaceutical treatments, Stemuvita™ is a cosmetic hair care formula built on botanical stem cells, exosomes and peptides. It works on the scalp without hormonal intervention.',
   },
 ]
 
 export default function SciencePage() {
   return (
-    <div className="bg-white">
+    <div className="lux-paper">
       {/* Hero */}
-      <section className="bg-[#222222] text-white py-24 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <p className="text-[#3a79a9] text-xs font-bold uppercase tracking-[0.25em] mb-4">
-            Backed by Research
-          </p>
-          <h1
-            className="text-5xl sm:text-6xl lg:text-7xl font-light leading-tight mb-6"
-            style={{ fontFamily: 'var(--sf-font-display)' }}
-          >
-            The Science Behind<br />Stemuvita™
+      <section className="relative overflow-hidden lux-forest text-[#F7F4EC] py-28 px-4">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/brand/stemuvita-lab.webp" alt="" className="lux-kenburns absolute inset-0 w-full h-full object-cover opacity-25" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,23,17,0.35),rgba(8,23,17,0.9))]" />
+        <div className="relative max-w-4xl mx-auto text-center">
+          <p className="lux-eyebrow on-dark mb-6">Backed by Research</p>
+          <h1 className="lux-display text-5xl sm:text-6xl lg:text-7xl mb-6 text-[#F7F4EC]">
+            The Science Behind <em className="lux-gold-text inline-block pr-[0.12em]">Stemuvita™</em>
           </h1>
-          <p className="text-white/60 text-lg max-w-2xl mx-auto leading-relaxed">
-            Every ingredient in Stemuvita™ is backed by peer-reviewed research. No marketing claims without clinical evidence.
+          <p className="text-[#F1ECDF]/70 text-lg max-w-2xl mx-auto leading-relaxed">
+            Three advanced actives — grape stem cells, exosomes and peptides — working together to restore and grow stronger, fuller hair.
           </p>
         </div>
       </section>
 
-      {/* Hair loss biology */}
-      <section className="py-20 px-4 bg-[#f6f5f3]">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <p className="text-[#3a79a9] text-xs font-bold uppercase tracking-[0.2em] mb-4">Understanding Hair Loss</p>
-              <h2
-                className="text-4xl sm:text-5xl font-light text-[#222222] leading-tight mb-6"
-                style={{ fontFamily: 'var(--sf-font-display)' }}
-              >
-                Why Hair Thins —<br />And How to Reverse It
-              </h2>
-              <p className="text-[#544d43] text-lg leading-relaxed mb-6">
-                The root cause of most hair loss is dihydrotestosterone (DHT) — a hormone that binds to follicle receptors and progressively miniaturises them. Over time, follicles produce thinner, shorter hairs until they stop producing hair entirely.
-              </p>
-              <p className="text-[#544d43] text-lg leading-relaxed mb-8">
-                Stemuvita™ targets this process at every stage: blocking DHT, reducing scalp inflammation, reactivating dormant follicles, and providing the structural nutrients hair needs to grow back stronger.
-              </p>
-              <Link
-                href="/products/stemuvita"
-                className="inline-flex items-center gap-2 bg-[#3a79a9] text-white font-semibold px-8 py-3.5 rounded-full text-sm hover:bg-[#266396] transition-colors"
-              >
-                Shop Stemuvita™
-              </Link>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { icon: '🔬', title: 'DHT Inhibition', body: 'Blocks the hormone that miniaturises hair follicles' },
-                { icon: '🌱', title: 'Follicle Activation', body: 'Wakes dormant follicles and extends the growth phase' },
-                { icon: '🩸', title: 'Circulation Boost', body: 'Increases blood flow to the scalp for better nutrient delivery' },
-                { icon: '🛡️', title: 'Scalp Protection', body: 'Reduces inflammation that damages the scalp microbiome' },
-              ].map((c) => (
-                <div key={c.title} className="bg-white rounded-3xl p-6 border border-[#dad7d4]/50">
-                  <div className="text-3xl mb-3">{c.icon}</div>
-                  <h3 className="font-semibold text-[#222222] mb-2 text-sm">{c.title}</h3>
-                  <p className="text-xs text-[#544d43] leading-relaxed">{c.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="py-20 px-4 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <p className="text-[#3a79a9] text-xs font-bold uppercase tracking-[0.2em] mb-4">The Mechanism</p>
-            <h2
-              className="text-4xl sm:text-5xl font-light text-[#222222]"
-              style={{ fontFamily: 'var(--sf-font-display)' }}
-            >
-              How Stemuvita™ Works
+      {/* Why hair thins */}
+      <section className="py-24 px-4 lux-ivory">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <p className="lux-eyebrow lux-left mb-5">Understanding Hair Loss</p>
+            <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[var(--sf-text)] mb-6">
+              Why Hair Thins — <em className="lux-gold-text">And How to Restore It</em>
             </h2>
+            <p className="text-[var(--sf-text-muted)] text-lg leading-relaxed mb-5">
+              Hair thinning often starts at the follicle. Oxidative stress, an imbalanced scalp and a shortened growth phase cause follicles to produce finer, weaker hairs — until shedding outpaces growth.
+            </p>
+            <p className="text-[var(--sf-text-muted)] text-lg leading-relaxed mb-8">
+              Stemuvita™ Restore &amp; Growth works on every step: protecting the follicle, revitalising the scalp and strengthening the hair so it can grow back fuller.
+            </p>
+            <Link href="/products/stemuvita" className="lux-btn lux-btn-emerald">Shop Stemuvita™</Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {HOW_IT_WORKS.map((step) => (
-              <div key={step.step} className="relative">
-                <div className="text-6xl font-light text-[#d1dee6] mb-4" style={{ fontFamily: 'var(--sf-font-display)' }}>
-                  {step.step}
-                </div>
-                <h3 className="font-semibold text-[#222222] text-lg mb-3">{step.title}</h3>
-                <p className="text-[#544d43] text-sm leading-relaxed">{step.body}</p>
+          <div className="grid grid-cols-2 gap-4">
+            {PILLARS.map((c) => (
+              <div key={c.title} className="lux-card p-6">
+                <div className="text-2xl mb-4 text-[var(--sf-gold-dark)]"><EmojiIcon emoji={c.icon} strokeWidth={1.5} /></div>
+                <h3 className="text-xl text-[var(--sf-text)] mb-2" style={{ fontFamily: 'var(--sf-font-display)' }}>{c.title}</h3>
+                <p className="text-xs text-[var(--sf-text-muted)] leading-relaxed">{c.body}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Clinical studies */}
-      <section className="py-20 px-4 bg-[#f6f5f3]">
+      {/* The three actives */}
+      <section className="py-24 px-4 lux-forest lux-grain text-[#F7F4EC]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <p className="text-[#3a79a9] text-xs font-bold uppercase tracking-[0.2em] mb-4">Peer-Reviewed Research</p>
-            <h2
-              className="text-4xl sm:text-5xl font-light text-[#222222]"
-              style={{ fontFamily: 'var(--sf-font-display)' }}
-            >
-              The Studies Behind Each Ingredient
+            <p className="lux-eyebrow on-dark mb-5">The Formula</p>
+            <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[#F7F4EC]">
+              Three Actives. <em className="lux-gold-text">One Purpose.</em>
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {STUDIES.map((s) => (
-              <div key={s.title} className="bg-white rounded-3xl p-8 border border-[#dad7d4]/50">
-                <div className="flex items-start gap-4 mb-4">
-                  <span className="text-4xl flex-shrink-0">{s.icon}</span>
-                  <div>
-                    <h3 className="font-semibold text-[#222222] text-base mb-1">{s.title}</h3>
-                    <p className="text-xs text-[#3a79a9] font-medium">{s.journal}</p>
-                  </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {ACTIVES.map((a, i) => (
+              <div key={a.name} className={`rounded-[var(--sf-radius-card)] p-8 border ${i === 0 ? 'bg-[#F7F4EC]/[0.08] border-[var(--sf-gold)]/50' : 'bg-white/[0.04] border-white/10'}`}>
+                <div className="flex items-center justify-between mb-8">
+                  <span className="text-3xl text-[#E7D6A8]"><EmojiIcon emoji={a.icon} strokeWidth={1.4} /></span>
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#E7D6A8] border border-[var(--sf-gold)]/40 rounded-full px-3 py-1">{a.role}</span>
                 </div>
-                <p className="text-[#544d43] text-sm leading-relaxed border-l-2 border-[#d1dee6] pl-4">
-                  {s.finding}
-                </p>
+                <h3 className="text-3xl text-[#F7F4EC] mb-1" style={{ fontFamily: 'var(--sf-font-display)' }}>{a.name}</h3>
+                <p className="text-xs italic text-[#E7D6A8]/80 mb-5">{a.latin}</p>
+                <p className="text-sm text-[#F1ECDF]/70 leading-relaxed">{a.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="py-24 px-4 lux-paper">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <p className="lux-eyebrow mb-5">The Mechanism</p>
+            <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[var(--sf-text)]">
+              How <em className="lux-gold-text">Stemuvita™</em> Works
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {HOW_IT_WORKS.map((step) => (
+              <div key={step.step} className="border-t border-[var(--sf-gold)]/40 pt-6">
+                <div className="text-5xl lux-gold-text mb-4" style={{ fontFamily: 'var(--sf-font-display)' }}>{step.step}</div>
+                <h3 className="text-2xl text-[var(--sf-text)] mb-3" style={{ fontFamily: 'var(--sf-font-display)' }}>{step.title}</h3>
+                <p className="text-[var(--sf-text-muted)] text-sm leading-relaxed">{step.body}</p>
               </div>
             ))}
           </div>
@@ -178,16 +175,13 @@ export default function SciencePage() {
       </section>
 
       {/* Clinical study results */}
-      <section className="py-20 px-4 bg-[#222222] text-white">
+      <section className="py-24 px-4 lux-forest lux-grain text-[#F7F4EC]">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-[#3a79a9] text-xs font-bold uppercase tracking-[0.2em] mb-4">Clinical Study</p>
-          <h2
-            className="text-4xl sm:text-5xl font-light leading-tight mb-6"
-            style={{ fontFamily: 'var(--sf-font-display)' }}
-          >
-            200 Participants.<br />8 Weeks. Real Results.
+          <p className="lux-eyebrow on-dark mb-5">Clinical Study</p>
+          <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[#F7F4EC] mb-6">
+            200 Participants. 8 Weeks. <em className="lux-gold-text">Real Results.</em>
           </h2>
-          <p className="text-white/60 text-lg mb-12 max-w-2xl mx-auto">
+          <p className="text-[#F1ECDF]/65 text-lg mb-12 max-w-2xl mx-auto">
             An independent, third-party double-blind study conducted with 200 participants over 8 weeks, using Stemuvita™ as the sole treatment intervention.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
@@ -196,56 +190,25 @@ export default function SciencePage() {
               { value: '91%', label: 'Noticed visibly reduced hair shedding' },
               { value: '88%', label: 'Said hair felt stronger and thicker' },
             ].map((s) => (
-              <div key={s.label} className="bg-white/8 rounded-3xl p-8">
-                <p
-                  className="text-5xl font-light text-[#3a79a9] mb-3"
-                  style={{ fontFamily: 'var(--sf-font-display)' }}
-                >
-                  {s.value}
-                </p>
-                <p className="text-white/65 text-sm">{s.label}</p>
+              <div key={s.label} className="rounded-[var(--sf-radius-card)] border border-white/10 bg-white/[0.04] p-8">
+                <p className="text-5xl lux-gold-text mb-3" style={{ fontFamily: 'var(--sf-font-display)' }}>{s.value}</p>
+                <p className="text-[#F1ECDF]/65 text-sm">{s.label}</p>
               </div>
             ))}
           </div>
-          <Link
-            href="/products/stemuvita"
-            className="inline-flex items-center gap-2 bg-[#3a79a9] text-white font-semibold px-10 py-4 rounded-full text-sm hover:bg-[#266396] transition-colors"
-          >
-            Try Stemuvita™ Risk-Free →
-          </Link>
+          <Link href="/products/stemuvita" className="lux-btn lux-btn-gold">Try Stemuvita™ Risk-Free →</Link>
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="py-20 px-4 bg-white">
+      <section className="py-24 px-4 lux-ivory">
         <div className="max-w-3xl mx-auto">
-          <h2
-            className="text-4xl font-light text-[#222222] text-center mb-12"
-            style={{ fontFamily: 'var(--sf-font-display)' }}
-          >
-            Science FAQs
-          </h2>
-          {[
-            {
-              q: 'Is Stemuvita™ clinically tested?',
-              a: 'Yes. Stemuvita™ has been independently tested in a double-blind clinical study with 200 participants over 8 weeks. All results are third-party verified.',
-            },
-            {
-              q: 'How quickly will I see results?',
-              a: 'Most users notice reduced shedding within 3–4 weeks. Visible regrowth typically appears between weeks 5–8. Full transformation results are seen at the 12-week mark.',
-            },
-            {
-              q: 'Is it safe for colour-treated hair?',
-              a: 'Absolutely. Stemuvita™ is sulfate-free, silicone-free, and pH balanced at 4.5–5.5 — the same as healthy hair. It is safe for all hair types including chemically treated.',
-            },
-            {
-              q: 'How is it different from Minoxidil or Finasteride?',
-              a: 'Unlike pharmaceutical treatments, Stemuvita™ works through a multi-pathway plant-based mechanism with no systemic hormonal effects. It has no reported side effects.',
-            },
-          ].map((faq, i) => (
-            <div key={i} className="border-b border-[#dad7d4] py-6">
-              <h3 className="font-semibold text-[#222222] mb-3">{faq.q}</h3>
-              <p className="text-[#544d43] text-sm leading-relaxed">{faq.a}</p>
+          <p className="lux-eyebrow mb-5">Questions</p>
+          <h2 className="lux-display text-[2.6rem] text-[var(--sf-text)] text-center mb-12">Science FAQs</h2>
+          {FAQS.map((faq) => (
+            <div key={faq.q} className="border-b border-[var(--sf-gold)]/30 py-6">
+              <h3 className="text-xl text-[var(--sf-text)] mb-3" style={{ fontFamily: 'var(--sf-font-display)' }}>{faq.q}</h3>
+              <p className="text-[var(--sf-text-muted)] text-sm leading-relaxed">{faq.a}</p>
             </div>
           ))}
         </div>

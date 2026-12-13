@@ -2,6 +2,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { Save, RefreshCw, Puzzle, Plus, Trash2, Store, Code2, ChevronDown, ChevronUp } from 'lucide-react'
 import type { Plugin } from '@/types'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 const INPUT = 'w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#4ade80] transition-colors'
 const LABEL = 'block text-xs font-semibold text-white/50 uppercase tracking-wider mb-1.5'
@@ -217,7 +218,7 @@ export default function PluginsPage() {
               <div key={plugin.id} className="bg-[#13161f] border border-white/5 rounded-2xl overflow-hidden">
                 {/* Row */}
                 <div className="flex items-center gap-4 p-5">
-                  <span className="text-3xl flex-shrink-0">{plugin.icon}</span>
+                  <span className="text-3xl flex-shrink-0"><EmojiIcon emoji={plugin.icon} /></span>
                   <div className="flex-1 min-w-0">
                     <p className="font-bold text-white">{isCustom ? (plugin.settings.name || plugin.name) : plugin.name}</p>
                     <p className="text-sm text-white/40 mt-0.5 truncate">{plugin.description}</p>
@@ -305,14 +306,14 @@ export default function PluginsPage() {
           {MARKETPLACE.map(cat => (
             <div key={cat.category}>
               <p className="text-xs font-bold text-white/40 uppercase tracking-widest mb-3">
-                {cat.icon} {cat.category}
+                <EmojiIcon emoji={cat.icon} /> {cat.category}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {cat.items.map(item => {
                   const installed = isInstalled(item.id)
                   return (
                     <div key={item.id} className="bg-[#13161f] border border-white/5 rounded-2xl p-4 flex items-start gap-3">
-                      <span className="text-2xl flex-shrink-0 mt-0.5">{item.icon}</span>
+                      <span className="text-2xl flex-shrink-0 mt-0.5"><EmojiIcon emoji={item.icon} /></span>
                       <div className="flex-1 min-w-0">
                         <p className="font-bold text-white text-sm">{item.name}</p>
                         <p className="text-xs text-white/40 mt-0.5 leading-relaxed">{item.desc}</p>
@@ -336,10 +337,10 @@ export default function PluginsPage() {
 
           {/* Custom code from marketplace too */}
           <div>
-            <p className="text-xs font-bold text-white/40 uppercase tracking-widest mb-3">🛠 Custom</p>
+            <p className="text-xs font-bold text-white/40 uppercase tracking-widest mb-3"><EmojiIcon emoji="🛠" /> Custom</p>
             <div className="bg-[#13161f] border border-white/5 rounded-2xl p-5">
               <div className="flex items-center gap-3 mb-3">
-                <span className="text-2xl">🛠</span>
+                <span className="text-2xl"><EmojiIcon emoji="🛠" /></span>
                 <div>
                   <p className="font-bold text-white">Custom Code / Script</p>
                   <p className="text-xs text-white/40 mt-0.5">Inject any HTML, CSS, or JavaScript snippet into your storefront.</p>

@@ -7,6 +7,7 @@ import {
   Plus, Minus, ShoppingCart, MessageCircle, Share2, Heart,
 } from 'lucide-react'
 import type { FulfillmentStatus } from '@/types'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 interface OrderNote { text: string; date: string }
@@ -343,7 +344,7 @@ function NewOrderDrawer({
                     const unitPrice = p.salePrice ?? p.price
                     return (
                       <div key={p.id} className="flex items-center gap-3 px-3 py-2.5 border-b border-white/5 last:border-0 hover:bg-white/4 transition">
-                        <div className="w-9 h-9 bg-[#4ade80]/10 rounded-lg flex items-center justify-center text-sm flex-shrink-0">🌿</div>
+                        <div className="w-9 h-9 bg-[#4ade80]/10 rounded-lg flex items-center justify-center text-sm flex-shrink-0"><EmojiIcon emoji="🌿" /></div>
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-semibold text-white truncate">{p.title}</p>
                           <p className="text-xs text-white/40">${unitPrice.toFixed(2)} · Stock: {p.stock}</p>
@@ -765,7 +766,7 @@ export default function OrdersPage() {
                 <div className="space-y-3">
                   {detail.items.map((item, idx) => (
                     <div key={idx} className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-[#4ade80]/10 rounded-xl flex items-center justify-center text-lg flex-shrink-0">🌿</div>
+                      <div className="w-10 h-10 bg-[#4ade80]/10 rounded-xl flex items-center justify-center text-lg flex-shrink-0"><EmojiIcon emoji="🌿" /></div>
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-semibold text-white">{item.name}</p>
                         <p className="text-xs text-white/30">{item.sku ? `SKU: ${item.sku} · ` : ''}Qty: {item.qty}</p>

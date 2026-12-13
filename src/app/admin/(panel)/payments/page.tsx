@@ -4,6 +4,7 @@ import {
   CreditCard, Save, CheckCircle2, XCircle, Loader2,
   Wifi, WifiOff, Info, ToggleLeft, ToggleRight,
 } from 'lucide-react'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 const CARD = 'bg-[#13161f] border border-white/5 rounded-2xl p-6'
 const LABEL = 'block text-xs font-semibold text-white/50 uppercase tracking-wider mb-1.5'
@@ -196,7 +197,10 @@ export default function PaymentsPage() {
               <div className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold ${
                 stripeMode === 'live' ? 'bg-amber-500/10 text-amber-400' : 'bg-blue-500/10 text-blue-400'
               }`}>
-                {stripeMode === 'live' ? '🟠 Live Mode' : stripeMode === 'test' ? '🔵 Test Mode' : '❓ Unknown'}
+                {stripeMode === 'live' || stripeMode === 'test'
+                  ? <span className="w-2 h-2 rounded-full bg-current" />
+                  : <EmojiIcon emoji="❓" />}
+                {stripeMode === 'live' ? 'Live Mode' : stripeMode === 'test' ? 'Test Mode' : 'Unknown'}
               </div>
             </div>
 
@@ -350,7 +354,7 @@ export default function PaymentsPage() {
         </div>
         <div className="mt-4 flex items-center gap-3">
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-white/50">
-            🍎 Apple Pay
+            <EmojiIcon emoji="🍎" /> Apple Pay
           </div>
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-white/50">
             🅖 Google Pay

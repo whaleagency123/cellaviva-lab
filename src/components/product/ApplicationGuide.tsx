@@ -35,14 +35,14 @@ export function ApplicationGuide() {
       <div className="space-y-6">
         {steps.map((step, i) => (
           <div key={step.n} className="flex gap-5">
-            <div className="flex-shrink-0 w-12 h-12 rounded-full bg-[#1b4332] flex items-center justify-center">
+            <div className="flex-shrink-0 w-12 h-12 rounded-full bg-[var(--sf-primary-dark)] flex items-center justify-center">
               <span className="text-white text-sm font-black">{step.n}</span>
             </div>
             <div className="flex-1 pt-2">
               <h4 className="font-bold text-gray-900 mb-1">{step.title}</h4>
               <p className="text-gray-600 text-sm leading-relaxed">{step.desc}</p>
               {i < steps.length - 1 && (
-                <div className="mt-4 ml-[-28px] pl-[28px] border-l-2 border-dashed border-[#d8f3dc] h-4" />
+                <div className="mt-4 ml-[-28px] pl-[28px] border-l-2 border-dashed border-[var(--sf-accent-light)] h-4" />
               )}
             </div>
           </div>

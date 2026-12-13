@@ -15,14 +15,14 @@ export function ComparisonTable({ rows = DEFAULT_SETTINGS.comparisonRows }: Comp
   const ar = locale === 'ar'
 
   return (
-    <section className="py-24 bg-[#1b4332] text-white overflow-hidden">
+    <section className="py-28 lux-forest lux-grain text-white overflow-hidden">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <ScrollReveal direction="up" className="text-center mb-14">
-          <p className="text-[#52b788] font-semibold text-sm uppercase tracking-widest mb-3">
+          <p className="lux-eyebrow on-dark mb-6">
             Why Choose Cellaviva
           </p>
-          <h2 className="text-4xl sm:text-5xl font-black">
+          <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[#F7F4EC]">
             {ar ? t('comparison.heading') : 'Plant-Based vs. Harsh Chemicals'}
           </h2>
           <p className="text-white/70 mt-4 max-w-lg mx-auto">
@@ -30,19 +30,19 @@ export function ComparisonTable({ rows = DEFAULT_SETTINGS.comparisonRows }: Comp
           </p>
         </ScrollReveal>
 
-        <div className="bg-white/5 backdrop-blur rounded-3xl overflow-hidden border border-white/10">
+        <div className="bg-white/[0.03] backdrop-blur rounded-[var(--sf-radius-card)] overflow-hidden border border-[var(--sf-gold)]/20">
           {/* Header */}
-          <ScrollReveal direction="fade" className="grid grid-cols-3 bg-white/10">
-            <div className="p-5 text-sm font-semibold text-white/60 uppercase tracking-wide">
+          <ScrollReveal direction="fade" className="grid grid-cols-3 bg-white/[0.04] border-b border-[var(--sf-gold)]/20">
+            <div className="p-5 text-[10px] font-semibold text-white/50 uppercase tracking-[0.25em] flex items-center">
               Feature
             </div>
             <div className="p-5 text-center">
-              <span className="inline-block bg-[#52b788] text-white text-sm font-black rounded-full px-4 py-1.5">
+              <span className="inline-block lux-btn-gold text-[var(--sf-ink)] text-[10px] font-bold tracking-[0.22em] rounded-full px-4 py-1.5">
                 CELLAVIVA ✓
               </span>
             </div>
             <div className="p-5 text-center">
-              <span className="inline-block bg-white/10 text-white/50 text-sm font-semibold rounded-full px-4 py-1.5">
+              <span className="inline-block border border-white/15 text-white/45 text-[10px] font-semibold tracking-[0.22em] rounded-full px-4 py-1.5">
                 COMPETITORS
               </span>
             </div>
@@ -54,19 +54,19 @@ export function ComparisonTable({ rows = DEFAULT_SETTINGS.comparisonRows }: Comp
               key={row.id ?? row.feature}
               direction="left"
               delay={i * 60}
-              className={`grid grid-cols-3 border-t border-white/10 ${i % 2 === 0 ? 'bg-white/5' : ''}`}
+              className={`grid grid-cols-3 border-t border-white/[0.06] ${i % 2 === 0 ? 'bg-white/[0.02]' : ''}`}
             >
               <div className="p-4 sm:p-5 text-sm text-white/80 flex items-center">
                 {row.feature}
               </div>
               <div className="p-4 sm:p-5 flex items-center justify-center">
-                <div className="w-8 h-8 rounded-full bg-[#52b788]/20 flex items-center justify-center">
-                  <Check className="w-4 h-4 text-[#52b788]" strokeWidth={3} />
+                <div className="w-8 h-8 rounded-full border border-[var(--sf-gold)]/50 bg-[var(--sf-gold)]/10 flex items-center justify-center">
+                  <Check className="w-4 h-4 text-[var(--sf-gold-light)]" strokeWidth={2} />
                 </div>
               </div>
               <div className="p-4 sm:p-5 flex items-center justify-center">
-                <div className="w-8 h-8 rounded-full bg-red-500/10 flex items-center justify-center">
-                  <X className="w-4 h-4 text-red-400" strokeWidth={3} />
+                <div className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center">
+                  <X className="w-4 h-4 text-white/30" strokeWidth={2} />
                 </div>
               </div>
             </ScrollReveal>

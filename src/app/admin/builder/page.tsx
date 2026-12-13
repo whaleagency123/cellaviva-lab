@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
 import type { PageSection } from '@/types'
+import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 // ── field schema ──────────────────────────────────────────────────────────────
 type FieldType = 'text' | 'textarea' | 'color' | 'select' | 'url' | 'image' | 'video' | 'list'
@@ -862,7 +863,7 @@ export default function BuilderPage() {
                   <Layers className="w-4 h-4 text-[#4ade80] flex-shrink-0" />
                 )}
                 <span className="text-sm font-semibold text-white">
-                  {layersFocusId ? `${SCHEMA[layersFocusId]?.icon} ${SCHEMA[layersFocusId]?.label} — Elements` : 'Layers'}
+                  {layersFocusId ? <><EmojiIcon emoji={SCHEMA[layersFocusId]?.icon} /> {SCHEMA[layersFocusId]?.label} — Elements</> : 'Layers'}
                 </span>
                 <span className="ml-auto text-[10px] text-white/30 bg-white/5 px-2 py-0.5 rounded-full uppercase tracking-wide">Z-axis</span>
               </div>
@@ -906,7 +907,7 @@ export default function BuilderPage() {
                     </div>
                     <div className="flex gap-1 mt-1">
                       {items.map((item, i) => (
-                        <div key={i} className="flex-1 text-center" style={{ fontSize: '11px' }}>{item.icon}</div>
+                        <div key={i} className="flex-1 text-center" style={{ fontSize: '11px' }}><EmojiIcon emoji={item.icon} /></div>
                       ))}
                     </div>
                     <p className="text-[10px] text-white/20 mt-2">Taller bar = higher z-index = in front</p>
@@ -923,7 +924,7 @@ export default function BuilderPage() {
                       const z = parseInt(raw[el.key] ?? '') || el.defaultZ
                       return (
                         <div key={el.key} className="flex items-center gap-2 px-2.5 py-2.5 rounded-xl hover:bg-white/5 transition-all group">
-                          <span className="text-base flex-shrink-0 w-6 text-center">{el.icon}</span>
+                          <span className="text-base flex-shrink-0 w-6 text-center"><EmojiIcon emoji={el.icon} /></span>
                           <span className="text-[12px] text-white/65 flex-1 truncate">{el.label}</span>
                           <div className="flex items-center gap-1.5 flex-shrink-0">
                             <button
@@ -977,7 +978,7 @@ export default function BuilderPage() {
                           <button onClick={() => toggleVisible(sec.id)} className="text-white/20 hover:text-white/70 transition-colors flex-shrink-0">
                             {sec.visible ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
                           </button>
-                          <span className="text-sm flex-shrink-0">{meta?.icon ?? '□'}</span>
+                          <span className="text-sm flex-shrink-0"><EmojiIcon emoji={meta?.icon ?? '□'} /></span>
                           <span className="text-[12px] text-white/60 flex-1 truncate min-w-0">{sec.label}</span>
                           {hasElems && (
                             <button
@@ -1028,7 +1029,7 @@ export default function BuilderPage() {
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
-                <span className="text-sm mr-0.5">{schema?.icon}</span>
+                <span className="text-sm mr-0.5"><EmojiIcon emoji={schema?.icon} /></span>
                 <span className="text-sm font-semibold text-white">{schema?.label}</span>
               </div>
 
@@ -1196,7 +1197,7 @@ export default function BuilderPage() {
                   <Layers className="w-3.5 h-3.5 text-white/40" />
                   <p className="text-[11px] font-bold text-white/40 uppercase tracking-widest">Sections</p>
                 </div>
-                <p className="text-[11px] text-white/20 mb-3">Drag to reorder · 👁 show/hide · 🗑 delete · click to edit</p>
+                <p className="text-[11px] text-white/20 mb-3">Drag to reorder · <EmojiIcon emoji="👁" /> show/hide · <EmojiIcon emoji="🗑" /> delete · click to edit</p>
                 <div className="space-y-0.5">
                   {sections.map((sec, i) => {
                     const meta = SCHEMA[sec.id]
@@ -1220,7 +1221,7 @@ export default function BuilderPage() {
                         ].filter(Boolean).join(' ')}
                       >
                         <GripVertical className="w-3.5 h-3.5 text-white/15 flex-shrink-0 cursor-grab active:cursor-grabbing" />
-                        <span className="text-sm flex-shrink-0">{meta?.icon ?? '□'}</span>
+                        <span className="text-sm flex-shrink-0"><EmojiIcon emoji={meta?.icon ?? '□'} /></span>
                         <span className="text-[13px] flex-1 truncate">{sec.label}</span>
 
                         {meta?.cmsTab && (
