@@ -1,4 +1,5 @@
 'use client'
+import { useTr, useLanguage } from '@/lib/i18n'
 import { useState } from 'react'
 import { Search, Package, Truck, CheckCircle, Clock, Loader2, AlertCircle, MapPin } from 'lucide-react'
 import { formatPrice } from '@/lib/utils'
@@ -28,11 +29,13 @@ const STEP_META: Record<string, { label: string; icon: React.ElementType; date?:
   DELIVERED: { label: 'Delivered', icon: CheckCircle },
 }
 
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString('en-IE', { day: 'numeric', month: 'long', year: 'numeric' })
+function formatDate(iso: string, locale: 'en' | 'ar' = 'en') {
+  return new Date(iso).toLocaleDateString(locale === 'ar' ? 'ar' : 'en-IE', { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
 export default function TrackOrderPage() {
+  const tr = useTr()
+  const { locale } = useLanguage()
   const [orderId, setOrderId] = useState('')
   const [email, setEmail] = useState('')
   const [loading, setLoading] = useState(false)
@@ -52,12 +55,12 @@ export default function TrackOrderPage() {
       })
       const data = await res.json()
       if (!res.ok) {
-        setError(data.error ?? 'Could not find your order.')
+        setError(data.error ?? tr('Could not find your order.'))
       } else {
         setOrder(data)
       }
     } catch {
-      setError('Something went wrong. Please try again.')
+      setError(tr('Something went wrong. Please try again.'))
     } finally {
       setLoading(false)
     }
@@ -70,31 +73,31 @@ export default function TrackOrderPage() {
     <div className="min-h-screen bg-[#f8f9f4] py-20">
       <div className="max-w-2xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-12">
-          <p className="text-[var(--sf-gold-dark)] font-semibold text-sm uppercase tracking-widest mb-3">Order Tracking</p>
-          <h1 className="text-4xl font-black text-[#1b1b1b]">Track Your Order</h1>
-          <p className="mt-3 text-gray-600">Enter your order ID and email address to check the status.</p>
+          <p className="text-[var(--sf-gold-dark)] font-semibold text-sm uppercase tracking-widest mb-3">{tr("Order Tracking")}</p>
+          <h1 className="text-4xl font-black text-[#1b1b1b]">{tr("Track Your Order")}</h1>
+          <p className="mt-3 text-gray-600">{tr("Enter your order ID and email address to check the status.")}</p>
         </div>
 
         <div className="bg-white rounded-3xl shadow-sm p-8">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1.5">Order ID</label>
+              <label className="block text-sm font-semibold text-gray-700 mb-1.5">{tr("Order ID")}</label>
               <input
                 type="text"
                 value={orderId}
                 onChange={(e) => setOrderId(e.target.value)}
-                placeholder="Your order ID from confirmation email"
+                placeholder={tr("Your order ID from confirmation email")}
                 required
                 className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-gold)]/40 transition-shadow"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1.5">Email Address</label>
+              <label className="block text-sm font-semibold text-gray-700 mb-1.5">{tr("Email Address")}</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="The email used at checkout"
+                placeholder={tr("The email used at checkout")}
                 required
                 className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-gold)]/40 transition-shadow"
               />
@@ -105,7 +108,7 @@ export default function TrackOrderPage() {
               className="w-full flex items-center justify-center gap-2 bg-[var(--sf-primary)] hover:bg-[var(--sf-primary-dark)] text-white rounded-xl py-3.5 text-sm font-bold transition-colors disabled:opacity-50"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
-              {loading ? 'Looking up…' : 'Track Order'}
+              {loading ? tr('Looking up…') : tr('Track Order')}
             </button>
           </form>
 
@@ -123,18 +126,18 @@ export default function TrackOrderPage() {
               {/* Header */}
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-xs text-gray-400 mb-1">Order ID</p>
+                  <p className="text-xs text-gray-400 mb-1">{tr("Order ID")}</p>
                   <p className="font-mono text-sm font-bold text-gray-800">{order.id}</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-xs text-gray-400 mb-1">Placed</p>
-                  <p className="text-sm font-semibold text-gray-700">{formatDate(order.createdAt)}</p>
+                  <p className="text-xs text-gray-400 mb-1">{tr("Placed")}</p>
+                  <p className="text-sm font-semibold text-gray-700">{formatDate(order.createdAt, locale)}</p>
                 </div>
               </div>
 
               {/* Status timeline */}
               <div>
-                <p className="text-sm font-bold text-gray-900 mb-5">Shipment Status</p>
+                <p className="text-sm font-bold text-gray-900 mb-5">{tr("Shipment Status")}</p>
                 <div className="space-y-1">
                   {STATUS_STEPS.map((step, i) => {
                     const meta = STEP_META[step]
@@ -157,9 +160,9 @@ export default function TrackOrderPage() {
                         </div>
                         <div className="pt-2.5">
                           <p className={`text-sm font-bold ${isDone ? 'text-gray-900' : 'text-gray-300'}`}>
-                            {meta.label}
+                            {tr(meta.label)}
                             {isCurrent && (
-                              <span className="ml-2 text-xs font-semibold bg-[var(--sf-gold)]/15 text-[var(--sf-primary)] rounded-full px-2 py-0.5">Current</span>
+                              <span className="ml-2 text-xs font-semibold bg-[var(--sf-gold)]/15 text-[var(--sf-primary)] rounded-full px-2 py-0.5">{tr("Current")}</span>
                             )}
                           </p>
                         </div>
@@ -171,7 +174,7 @@ export default function TrackOrderPage() {
 
               {/* Items */}
               <div>
-                <p className="text-sm font-bold text-gray-900 mb-4">Items Ordered</p>
+                <p className="text-sm font-bold text-gray-900 mb-4">{tr("Items Ordered")}</p>
                 <div className="space-y-3">
                   {order.lineItems.map((item) => (
                     <div key={item.id} className="flex gap-3">
@@ -185,7 +188,7 @@ export default function TrackOrderPage() {
                   ))}
                 </div>
                 <div className="mt-4 pt-4 border-t border-gray-100 flex justify-between">
-                  <span className="text-sm font-bold text-gray-900">Total Paid</span>
+                  <span className="text-sm font-bold text-gray-900">{tr("Total Paid")}</span>
                   <span className="text-sm font-black text-[var(--sf-primary)]">{formatPrice(order.total)}</span>
                 </div>
               </div>

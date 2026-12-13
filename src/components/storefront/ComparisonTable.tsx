@@ -1,5 +1,5 @@
 'use client'
-import { useT, useLanguage } from '@/lib/i18n'
+import { useT, useLanguage, useTr } from '@/lib/i18n'
 import { Check, X } from 'lucide-react'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import type { ComparisonRow } from '@/types'
@@ -13,6 +13,7 @@ export function ComparisonTable({ rows = DEFAULT_SETTINGS.comparisonRows }: Comp
   const t = useT()
   const { locale } = useLanguage()
   const ar = locale === 'ar'
+  const tr = useTr()
 
   return (
     <section className="py-28 lux-forest lux-grain text-white overflow-hidden">
@@ -20,13 +21,13 @@ export function ComparisonTable({ rows = DEFAULT_SETTINGS.comparisonRows }: Comp
         {/* Heading */}
         <ScrollReveal direction="up" className="text-center mb-14">
           <p className="lux-eyebrow on-dark mb-6">
-            Why Choose Cellaviva
+            {ar ? t('comparison.badge') : 'Why Choose Cellaviva'}
           </p>
           <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[#F7F4EC]">
             {ar ? t('comparison.heading') : 'Plant-Based vs. Harsh Chemicals'}
           </h2>
           <p className="text-white/70 mt-4 max-w-lg mx-auto">
-            Don't settle for products loaded with chemicals your scalp doesn't need.
+            {tr("Don't settle for products loaded with chemicals your scalp doesn't need.")}
           </p>
         </ScrollReveal>
 
@@ -34,16 +35,16 @@ export function ComparisonTable({ rows = DEFAULT_SETTINGS.comparisonRows }: Comp
           {/* Header */}
           <ScrollReveal direction="fade" className="grid grid-cols-3 bg-white/[0.04] border-b border-[var(--sf-gold)]/20">
             <div className="p-5 text-[10px] font-semibold text-white/50 uppercase tracking-[0.25em] flex items-center">
-              Feature
+              {tr('Feature')}
             </div>
             <div className="p-5 text-center">
               <span className="inline-block lux-btn-gold text-[var(--sf-ink)] text-[10px] font-bold tracking-[0.22em] rounded-full px-4 py-1.5">
-                CELLAVIVA ✓
+                {tr('CELLAVIVA ✓')}
               </span>
             </div>
             <div className="p-5 text-center">
               <span className="inline-block border border-white/15 text-white/45 text-[10px] font-semibold tracking-[0.22em] rounded-full px-4 py-1.5">
-                COMPETITORS
+                {ar ? t('comparison.them') : 'COMPETITORS'}
               </span>
             </div>
           </ScrollReveal>
@@ -57,7 +58,7 @@ export function ComparisonTable({ rows = DEFAULT_SETTINGS.comparisonRows }: Comp
               className={`grid grid-cols-3 border-t border-white/[0.06] ${i % 2 === 0 ? 'bg-white/[0.02]' : ''}`}
             >
               <div className="p-4 sm:p-5 text-sm text-white/80 flex items-center">
-                {row.feature}
+                {tr(row.feature)}
               </div>
               <div className="p-4 sm:p-5 flex items-center justify-center">
                 <div className="w-8 h-8 rounded-full border border-[var(--sf-gold)]/50 bg-[var(--sf-gold)]/10 flex items-center justify-center">

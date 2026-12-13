@@ -29,7 +29,7 @@ function splitHeading(text: string): [string, string] {
 }
 
 /** Slowly rotating circular seal: "CLINICALLY PROVEN · PLANT-BASED · …" */
-function RotatingSeal({ label }: { label: string }) {
+function RotatingSeal({ label, caption }: { label: string; caption: string }) {
   const text = `${label} · ${label} · `
   return (
     <div className="relative w-32 h-32 sm:w-36 sm:h-36">
@@ -43,7 +43,7 @@ function RotatingSeal({ label }: { label: string }) {
       </svg>
       <div className="absolute inset-[22%] rounded-full bg-[var(--sf-ink)]/80 backdrop-blur-md border border-[var(--sf-gold)]/40 flex flex-col items-center justify-center text-center">
         <span className="lux-gold-text text-3xl leading-none" style={{ fontFamily: 'var(--sf-font-display)' }}>94%</span>
-        <span className="mt-1 text-[8px] tracking-[0.25em] uppercase text-[#F7F4EC]/70">See results</span>
+        <span className="mt-1 text-[8px] tracking-[0.25em] uppercase text-[#F7F4EC]/70">{caption}</span>
       </div>
     </div>
   )
@@ -65,6 +65,9 @@ export function HeroSection({
   const t = useT()
   const { locale } = useLanguage()
   const ar = locale === 'ar'
+  const tx = (en: string, arText: string) => (ar ? arText : en)
+  const AR_MARQUEE = ['تركيبة نباتية 100٪', 'نتائج مثبتة سريريًا', 'خالٍ من الكبريتات والبارابين', 'شحن مجاني للطلبات فوق 50$', 'ضمان استرداد المبلغ خلال 30 يومًا', 'نباتي وخالٍ من القسوة', 'أكثر من 12,000 عميل سعيد', 'متوسط التقييم 4.9★']
+  const marquee = ar ? AR_MARQUEE : marqueeItems
 
   const headingText = ar ? t('hero.heading') : (heading || t('hero.heading'))
   const [headLead, headAccent] = ar ? [headingText, ''] : splitHeading(headingText)
@@ -146,17 +149,17 @@ export function HeroSection({
                     <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                   ))}
                 </div>
-                <p className="text-xs text-[#F7F4EC]/60 tracking-wide"><span className="text-[#F7F4EC] font-semibold">4.9/5</span> · 1,247 reviews</p>
+                <p className="text-xs text-[#F7F4EC]/60 tracking-wide"><span className="text-[#F7F4EC] font-semibold">4.9/5</span> · {tx('1,247 reviews', '1,247 تقييم')}</p>
               </div>
               <span className="hidden sm:block h-9 w-px bg-[var(--sf-gold)]/25" />
               <div>
                 <p className="text-2xl leading-none text-[#F7F4EC]" style={{ fontFamily: 'var(--sf-font-display)' }}>12,000+</p>
-                <p className="text-[10px] mt-1.5 text-[#F7F4EC]/55 tracking-[0.2em] uppercase">Customers</p>
+                <p className="text-[10px] mt-1.5 text-[#F7F4EC]/55 tracking-[0.2em] uppercase">{tx('Customers', 'عميل')}</p>
               </div>
               <span className="hidden sm:block h-9 w-px bg-[var(--sf-gold)]/25" />
               <div>
                 <p className="text-2xl leading-none text-[#F7F4EC]" style={{ fontFamily: 'var(--sf-font-display)' }}>100%</p>
-                <p className="text-[10px] mt-1.5 text-[#F7F4EC]/55 tracking-[0.2em] uppercase">Plant-based</p>
+                <p className="text-[10px] mt-1.5 text-[#F7F4EC]/55 tracking-[0.2em] uppercase">{tx('Plant-based', 'نباتي')}</p>
               </div>
             </div>
           </div>
@@ -168,14 +171,14 @@ export function HeroSection({
               <div className="absolute -inset-3 lux-arch border border-[var(--sf-gold)]/35 pointer-events-none" />
               <div className="lux-arch relative aspect-[3/4] bg-[var(--sf-dark-section)] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.8)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={HERO_PRODUCT_IMAGE} alt="Stemuvita™ Restore & Growth Hair Shampoo" className="absolute inset-0 w-full h-full object-cover object-[50%_30%]" />
+                <img src={HERO_PRODUCT_IMAGE} alt={tx('Stemuvita™ Restore & Growth Hair Shampoo', 'ستيموفيتا™ شامبو الترميم والنمو')} className="absolute inset-0 w-full h-full object-cover object-[50%_30%]" />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(8,23,17,0.92)_100%)]" />
                 <div className="absolute bottom-0 inset-x-0 p-6 flex items-end justify-between gap-4">
                   <div>
-                    <p className="text-[10px] tracking-[0.3em] uppercase text-[var(--sf-gold-light)]/80 mb-1.5">Stemuvita™ Hair Shampoo</p>
-                    <p className="text-2xl text-[#F7F4EC]" style={{ fontFamily: 'var(--sf-font-display)' }}>Restore &amp; Growth</p>
+                    <p className="text-[10px] tracking-[0.3em] uppercase text-[var(--sf-gold-light)]/80 mb-1.5">{tx('Stemuvita™ Hair Shampoo', 'ستيموفيتا™ شامبو الشعر')}</p>
+                    <p className="text-2xl text-[#F7F4EC]" style={{ fontFamily: 'var(--sf-font-display)' }}>{tx('Restore & Growth', 'الترميم والنمو')}</p>
                   </div>
-                  <div className="text-right">
+                  <div className="text-end">
                     <p className="text-2xl text-[var(--sf-gold-light)]" style={{ fontFamily: 'var(--sf-font-display)' }}>$49</p>
                     <p className="text-[11px] text-[#F7F4EC]/45 line-through">$100</p>
                   </div>
@@ -183,7 +186,7 @@ export function HeroSection({
               </div>
 
               <div className="absolute -left-14 bottom-24" style={{ zIndex: elemZ?.badge2 ?? 20 }}>
-                <RotatingSeal label="Clinically proven · Plant-based" />
+                <RotatingSeal label={tx('Clinically proven · Plant-based', 'مثبت سريريًا · نباتي')} caption={tx('See results', 'لاحظوا نتائج')} />
               </div>
 
               <div
@@ -191,7 +194,7 @@ export function HeroSection({
                 style={{ animation: 'float-badge 5s ease-in-out infinite', zIndex: elemZ?.badge1 ?? 20 }}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--sf-gold)]" />
-                <span className="text-[10px] tracking-[0.25em] uppercase text-[#F7F4EC]/85">Dermatologist tested</span>
+                <span className="text-[10px] tracking-[0.25em] uppercase text-[#F7F4EC]/85">{tx('Dermatologist tested', 'مُختبر من أطباء الجلد')}</span>
               </div>
             </div>
           </div>
@@ -199,7 +202,7 @@ export function HeroSection({
 
         {/* Scroll cue */}
         <div className="hidden lg:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-3 text-[#F7F4EC]/50" style={{ zIndex: elemZ?.scroll ?? 10 }}>
-          <span className="text-[9px] tracking-[0.4em] uppercase">Discover</span>
+          <span className="text-[9px] tracking-[0.4em] uppercase">{tx('Discover', 'اكتشف')}</span>
           <span className="relative block w-px h-10 bg-[var(--sf-gold)]/25 overflow-hidden">
             <span className="lux-scroll-dot absolute left-0 top-0 w-px h-3 bg-[var(--sf-gold-light)]" />
           </span>
@@ -211,7 +214,7 @@ export function HeroSection({
         <div className="flex animate-marquee whitespace-nowrap">
           {[...Array(2)].map((_, rep) => (
             <span key={rep} className="flex items-center gap-0">
-              {marqueeItems.map((item) => (
+              {marquee.map((item) => (
                 <span key={item} className="flex items-center gap-8 px-8">
                   <span className="text-[13px] italic tracking-wide text-[#F7F4EC]/75" style={{ fontFamily: 'var(--sf-font-display)', fontSize: '1.05rem' }}>{item}</span>
                   <span className="text-[var(--sf-gold)] text-[9px]">◆</span>

@@ -3,15 +3,17 @@ import { useState, useRef, useEffect } from 'react'
 import { Sun, Moon, Monitor } from 'lucide-react'
 import { useTheme } from '@/lib/theme'
 import type { ThemeMode } from '@/lib/theme'
+import { useTx } from '@/lib/i18n'
 
-const OPTIONS: { value: ThemeMode; icon: typeof Sun; label: string }[] = [
-  { value: 'light',  icon: Sun,     label: 'Light'  },
-  { value: 'dark',   icon: Moon,    label: 'Dark'   },
-  { value: 'system', icon: Monitor, label: 'System' },
+const OPTIONS: { value: ThemeMode; icon: typeof Sun; label: string; ar: string }[] = [
+  { value: 'light',  icon: Sun,     label: 'Light',  ar: 'فاتح' },
+  { value: 'dark',   icon: Moon,    label: 'Dark',   ar: 'داكن' },
+  { value: 'system', icon: Monitor, label: 'System', ar: 'تلقائي' },
 ]
 
 export function ThemeSwitcher() {
   const { mode, isDark, setMode } = useTheme()
+  const tx = useTx()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
@@ -32,7 +34,7 @@ export function ThemeSwitcher() {
         onClick={() => setOpen(o => !o)}
         title="Toggle theme"
         className="p-2 text-[var(--sf-text-muted)] hover:text-[var(--sf-gold-dark)] transition-colors duration-300"
-        aria-label="Theme"
+        aria-label={tx('Theme', 'المظهر')}
       >
         <ActiveIcon className="w-4 h-4" strokeWidth={1.5} />
       </button>
@@ -50,7 +52,7 @@ export function ThemeSwitcher() {
               }`}
             >
               <Icon className="w-3.5 h-3.5 flex-shrink-0" />
-              {label}
+              {tx(label, OPTIONS.find(o => o.label === label)?.ar ?? label)}
               {mode === value && <span className="ml-auto text-[var(--sf-gold-dark)]">✓</span>}
             </button>
           ))}

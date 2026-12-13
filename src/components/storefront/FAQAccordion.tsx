@@ -1,5 +1,5 @@
 'use client'
-import { useT, useLanguage } from '@/lib/i18n'
+import { useT, useLanguage, useTr } from '@/lib/i18n'
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { StorefrontIcon } from './StorefrontIcon'
@@ -16,6 +16,7 @@ export function FAQAccordion({ items, sfIconFaq = DEFAULT_SETTINGS.sfIconFaq }: 
   const t = useT()
   const { locale } = useLanguage()
   const ar = locale === 'ar'
+  const tr = useTr()
 
   const [open, setOpen] = useState<string | null>(null)
 
@@ -28,7 +29,7 @@ export function FAQAccordion({ items, sfIconFaq = DEFAULT_SETTINGS.sfIconFaq }: 
             <StorefrontIcon name={sfIconFaq} className="text-[var(--sf-gold-dark)]" style={{ width: 'var(--sf-icon-size)', height: 'var(--sf-icon-size)' }} />
           </div>
           <p className="lux-eyebrow mb-6">
-            Got Questions?
+            {ar ? t('faq.badge') : 'Got Questions?'}
           </p>
           <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[var(--sf-text)]">
             {ar ? t('faq.heading') : 'Frequently Asked Questions'}
@@ -49,7 +50,7 @@ export function FAQAccordion({ items, sfIconFaq = DEFAULT_SETTINGS.sfIconFaq }: 
                   className="w-full flex items-center justify-between px-1 py-6 text-left group"
                   aria-expanded={open === item.id}
                 >
-                  <span className="text-xl sm:text-[1.4rem] text-[var(--sf-text)] pr-4 group-hover:text-[var(--sf-gold-dark)] transition-colors" style={{ fontFamily: 'var(--sf-font-display)' }}>{item.question}</span>
+                  <span className="text-xl sm:text-[1.4rem] text-[var(--sf-text)] pr-4 group-hover:text-[var(--sf-gold-dark)] transition-colors" style={{ fontFamily: 'var(--sf-font-display)' }}>{tr(item.question)}</span>
                   <ChevronDown
                     className={`w-5 h-5 text-[var(--sf-gold-dark)] flex-shrink-0 transition-transform duration-300 ${
                       open === item.id ? 'rotate-180' : ''
@@ -63,7 +64,7 @@ export function FAQAccordion({ items, sfIconFaq = DEFAULT_SETTINGS.sfIconFaq }: 
                   style={{ transition: 'max-height 0.35s cubic-bezier(0.16,1,0.3,1), opacity 0.25s ease' }}
                 >
                   <p className="px-1 pb-6 text-[var(--sf-text-muted)] leading-relaxed max-w-2xl">
-                    {item.answer}
+                    {tr(item.answer)}
                   </p>
                 </div>
               </div>
@@ -73,15 +74,15 @@ export function FAQAccordion({ items, sfIconFaq = DEFAULT_SETTINGS.sfIconFaq }: 
 
         {/* Bottom CTA */}
         <ScrollReveal delay={100} className="mt-16 lux-forest lux-grain rounded-[var(--sf-radius-card)] p-10 text-center">
-          <p className="text-3xl text-[#F7F4EC] mb-2" style={{ fontFamily: 'var(--sf-font-display)' }}>Still have questions?</p>
+          <p className="text-3xl text-[#F7F4EC] mb-2" style={{ fontFamily: 'var(--sf-font-display)' }}>{tr('Still have questions?')}</p>
           <p className="text-sm text-[#F7F4EC]/60 mb-7">
-            Our team is happy to help — we typically respond in under 2 hours.
+            {tr('Our team is happy to help — we typically respond in under 2 hours.')}
           </p>
           <a
             href="/contact"
             className="lux-btn lux-btn-gold"
           >
-            Contact Support
+            {tr('Contact Support')}
           </a>
         </ScrollReveal>
       </div>

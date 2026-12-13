@@ -3,6 +3,7 @@ import { createContext, useContext, useState, useEffect, useCallback } from 'rea
 import type { ReactNode } from 'react'
 import en from '../../../messages/en.json'
 import ar from '../../../messages/ar.json'
+import { AR_DICT } from './ar-dict'
 
 export type Locale = 'en' | 'ar'
 
@@ -78,4 +79,22 @@ export function useLanguage() {
 // Shorthand hook — just for translations
 export function useT() {
   return useContext(LangContext).t
+}
+
+/**
+ * Inline translation for one-off UI strings: tx('Secure Checkout', 'دفع آمن').
+ * Shared or reused strings belong in messages/*.json and t() instead.
+ */
+export function useTx() {
+  const { locale } = useLanguage()
+  return (en: string, ar: string) => (locale === 'ar' ? ar : en)
+}
+
+/**
+ * Translate a fixed English string (UI copy or default store content) via
+ * AR_DICT. Unknown strings — e.g. text an admin typed in — stay as they are.
+ */
+export function useTr() {
+  const { locale } = useLanguage()
+  return (en: string) => (locale === 'ar' ? AR_DICT[en] ?? en : en)
 }

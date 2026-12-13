@@ -3,15 +3,15 @@ import Link from 'next/link'
 import { useState } from 'react'
 import type { StoreSettings } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
-import { useLanguage } from '@/lib/i18n'
+import { useLanguage, useTx } from '@/lib/i18n'
 import { productText } from '@/lib/catalog'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 const CERTIFICATIONS = [
-  { icon: '🌱', label: 'Vegan' },
-  { icon: '🐰', label: 'Cruelty-Free' },
-  { icon: '⚗️', label: 'pH Balanced' },
-  { icon: '♻️', label: 'Eco Packaging' },
+  { icon: '🌱', label: 'Vegan', ar: 'نباتي' },
+  { icon: '🐰', label: 'Cruelty-Free', ar: 'خالٍ من القسوة' },
+  { icon: '⚗️', label: 'pH Balanced', ar: 'متوازن الحموضة' },
+  { icon: '♻️', label: 'Eco Packaging', ar: 'تغليف صديق للبيئة' },
 ]
 
 interface FooterProps {
@@ -21,6 +21,7 @@ interface FooterProps {
 export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
   const [email, setEmail] = useState('')
   const { locale, t } = useLanguage()
+  const tx = useTx()
   const [subState, setSubState] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
 
   async function handleNewsletter(e: React.FormEvent) {
@@ -46,10 +47,10 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
       <div className="border-b border-[var(--sf-gold)]/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-wrap items-center justify-center gap-6 sm:gap-12">
           {[
-            { icon: '🔒', text: 'Secure Checkout', sub: 'SSL encrypted' },
-            { icon: '🚚', text: 'Free Shipping', sub: 'On orders $50+' },
-            { icon: '↩️', text: '30-Day Guarantee', sub: 'No questions asked' },
-            { icon: '🌿', text: '100% Plant-Based', sub: 'No nasty chemicals' },
+            { icon: '🔒', text: tx('Secure Checkout', 'دفع آمن'), sub: tx('SSL encrypted', 'مشفّر بتقنية SSL') },
+            { icon: '🚚', text: tx('Free Shipping', 'شحن مجاني'), sub: tx('On orders $50+', 'للطلبات فوق 50$') },
+            { icon: '↩️', text: tx('30-Day Guarantee', 'ضمان 30 يومًا'), sub: tx('No questions asked', 'دون أي أسئلة') },
+            { icon: '🌿', text: tx('100% Plant-Based', 'نباتي 100٪'), sub: tx('No nasty chemicals', 'بلا مواد كيميائية ضارة') },
           ].map((t) => (
             <div key={t.text} className="flex items-center gap-3">
               <span className="lux-medallion lux-medallion-dark !w-11 !h-11 text-lg"><EmojiIcon emoji={t.icon} /></span>
@@ -70,10 +71,10 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
               className="text-3xl tracking-[0.18em] text-[#F7F4EC] flex items-center gap-3"
               style={{ fontFamily: 'var(--sf-font-display)' }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/brand/crest-icon-gold.png" alt="" className="h-9 w-auto" />CELLAVIVA <span className="lux-gold-text italic tracking-normal">Lab</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/brand/crest-icon-gold.png" alt="" className="h-9 w-auto" />CELLAVIVA <span className="lux-gold-text italic tracking-normal">{tx('Lab', 'لاب')}</span>
             </span>
             <p className="mt-4 text-sm text-[#F1ECDF]/55 leading-relaxed max-w-xs">
-              {settings.storeTagline}
+              {locale === 'ar' ? 'مدعوم بالطبيعة، ومثبت بالعلم. عناية نباتية بالشعر لفروة رأس أكثر صحة وشعر أكثف.' : settings.storeTagline}
             </p>
 
             {/* Certifications */}
@@ -81,7 +82,7 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
               {CERTIFICATIONS.map((c) => (
                 <div key={c.label} className="flex flex-col items-center gap-1 border border-[var(--sf-gold)]/20 rounded-xl px-3 py-2.5 text-center">
                   <span className="text-lg text-[var(--sf-gold-light)]"><EmojiIcon emoji={c.icon} /></span>
-                  <span className="text-[9px] uppercase tracking-[0.15em] text-[#F1ECDF]/45">{c.label}</span>
+                  <span className="text-[9px] uppercase tracking-[0.15em] text-[#F1ECDF]/45">{locale === 'ar' ? c.ar : c.label}</span>
                 </div>
               ))}
             </div>
@@ -228,7 +229,9 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
         {/* Bottom bar */}
         <div className="mt-14 pt-8 border-t border-[var(--sf-gold)]/15 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-[11px] tracking-wide text-[#F1ECDF]/40">
-            {settings.copyrightText || `© ${new Date().getFullYear()} CELLAVIVA LAB. All rights reserved.`}
+            {locale === 'ar'
+              ? `© ${new Date().getFullYear()} CELLAVIVA LAB. جميع الحقوق محفوظة.`
+              : settings.copyrightText || `© ${new Date().getFullYear()} CELLAVIVA LAB. All rights reserved.`}
           </p>
           <div className="flex items-center gap-2 flex-wrap justify-center">
             {['Visa', 'Mastercard', 'Amex', 'PayPal', 'Apple Pay', 'Google Pay', 'Klarna'].map((p) => (

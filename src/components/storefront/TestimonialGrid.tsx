@@ -6,6 +6,27 @@ import type { Testimonial } from '@/types'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
 
+/** Arabic versions of the default testimonials, matched by their English text. */
+const AR_TEXT: Record<string, string> = {
+  "I've tried everything for my dry, flaky scalp. After just 3 weeks with Stemuvita, I finally have a healthy scalp and my hair has never looked better. Absolutely incredible.":
+    'جرّبت كل شيء لفروة رأسي الجافة والمتقشّرة. بعد 3 أسابيع فقط مع ستيموفيتا أصبحت فروة رأسي صحية أخيرًا، ولم يبدُ شعري أجمل من قبل. رائع حقًا.',
+  'The serum is a game changer. My hair feels thicker and looks fuller. My barber even asked what I was using. 100% recommend to anyone struggling with hair thinning.':
+    'السيروم غيّر كل شيء. شعري أصبح أكثف ويبدو ممتلئًا أكثر. حتى الحلاق سألني عمّا أستخدمه. أنصح به 100٪ لكل من يعاني من خفّة الشعر.',
+  "As someone with color-treated hair, I was nervous about trying something new. Cellaviva is gentle, effective, and my color lasts so much longer now. This is my permanent routine.":
+    'شعري مصبوغ، لذلك كنت متردّدة في تجربة شيء جديد. سيلافيفا لطيف وفعّال، ولوني يدوم أطول بكثير الآن. أصبح روتيني الدائم.',
+  'My hair was shedding so badly after pregnancy. A friend recommended Stemuvita and within 6 weeks the shedding reduced dramatically. I cried happy tears!':
+    'كان شعري يتساقط بشدّة بعد الحمل. نصحتني صديقة بستيموفيتا، وخلال 6 أسابيع انخفض التساقط بشكل كبير. بكيت من الفرح!',
+  'Skeptical at first but the science made sense. After a month my scalp is clear, hair is growing back in the temples. Real results, not marketing fluff.':
+    'كنت متشكّكًا في البداية لكن العلم كان منطقيًا. بعد شهر أصبحت فروة رأسي نظيفة، والشعر يعود للنمو عند الصدغين. نتائج حقيقية، لا مجرد تسويق.',
+  "Love that it's plant-based and still outperforms every chemical product I've tried. The smell is divine too — like a forest spa. I'm obsessed.":
+    'أحب أنه نباتي ومع ذلك يتفوّق على كل منتج كيميائي جرّبته. ورائحته رائعة أيضًا — كأنها منتجع في غابة. أنا مهووسة به.',
+}
+
+const AR_DATE: Record<string, string> = {
+  '5 days ago': 'قبل 5 أيام', '1 week ago': 'قبل أسبوع', '2 weeks ago': 'قبل أسبوعين', '3 weeks ago': 'قبل 3 أسابيع',
+  '1 month ago': 'قبل شهر', '2 months ago': 'قبل شهرين',
+}
+
 interface TestimonialGridProps {
   testimonials?: Testimonial[]
 }
@@ -29,7 +50,7 @@ export function TestimonialGrid({ testimonials = DEFAULT_SETTINGS.testimonials }
     <section className="py-28 lux-paper overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="text-center mb-14">
-          <p className="lux-eyebrow mb-6">Real customers · Real results</p>
+          <p className="lux-eyebrow mb-6">{ar ? t('testimonials.badge') : 'Real customers · Real results'}</p>
           <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)' }}>
             {ar ? t('testimonials.heading') : 'Rave Reviews From Happy Hair Days'}
           </h2>
@@ -40,7 +61,7 @@ export function TestimonialGrid({ testimonials = DEFAULT_SETTINGS.testimonials }
             <ScrollReveal key={t.id} delay={i * 80} direction="up" className="lux-card p-8 cursor-default h-full flex flex-col">
               <Quote className="w-7 h-7 text-[var(--sf-gold)]/50 mb-4" strokeWidth={1.25} />
               <StarRating rating={t.rating} />
-              <p className="mt-5 text-[var(--sf-text)] text-[1.15rem] leading-relaxed italic flex-1" style={{ fontFamily: 'var(--sf-font-display)' }}>&ldquo;{t.text}&rdquo;</p>
+              <p className="mt-5 text-[var(--sf-text)] text-[1.15rem] leading-relaxed italic flex-1" style={{ fontFamily: 'var(--sf-font-display)' }}>&ldquo;{(ar && AR_TEXT[t.text]) || t.text}&rdquo;</p>
               <div className="mt-7 pt-5 border-t border-[var(--sf-gold)]/15 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-[var(--sf-primary)] ring-1 ring-[var(--sf-gold)]/50 ring-offset-2 ring-offset-[var(--sf-ivory)] flex items-center justify-center text-[var(--sf-gold-light)] text-base flex-shrink-0" style={{ fontFamily: 'var(--sf-font-display)' }}>
@@ -48,13 +69,13 @@ export function TestimonialGrid({ testimonials = DEFAULT_SETTINGS.testimonials }
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-[var(--sf-text)]">{t.name}</p>
-                    <p className="text-xs text-gray-400">{t.date}</p>
+                    <p className="text-xs text-gray-400">{(ar && AR_DATE[t.date]) || t.date}</p>
                   </div>
                 </div>
                 {t.verified && (
                   <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-[var(--sf-gold-dark)] font-semibold">
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    Verified
+                    {ar ? 'موثّق' : 'Verified'}
                   </div>
                 )}
               </div>
@@ -64,9 +85,9 @@ export function TestimonialGrid({ testimonials = DEFAULT_SETTINGS.testimonials }
 
         <ScrollReveal delay={200} className="mt-14 flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12 text-center">
           {[
-            { value: '4.9', label: 'Average Rating', stars: true },
-            { value: '12K+', label: 'Verified Customers', stars: false },
-            { value: '94%', label: 'Report Visible Results', stars: false },
+            { value: '4.9', label: ar ? 'متوسط التقييم' : 'Average Rating', stars: true },
+            { value: '12K+', label: ar ? 'عميل موثّق' : 'Verified Customers', stars: false },
+            { value: '94%', label: ar ? 'لاحظوا نتائج واضحة' : 'Report Visible Results', stars: false },
           ].map((s, i) => (
             <Fragment key={s.value}>
             {i > 0 && <span aria-hidden className="hidden sm:block self-stretch w-px bg-gradient-to-b from-transparent via-[var(--sf-gold)]/40 to-transparent" />}

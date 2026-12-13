@@ -10,7 +10,7 @@ import { StorefrontIcon } from './StorefrontIcon'
 import { AuthButton } from './AuthButton'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { ThemeSwitcher } from './ThemeSwitcher'
-import { useLanguage, useT } from '@/lib/i18n'
+import { useLanguage, useT, useTx } from '@/lib/i18n'
 import type { NavLink } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
 
@@ -23,6 +23,7 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const t = useT()
+  const tx = useTx()
   const { isRTL } = useLanguage()
   const [searchQuery, setSearchQuery] = useState('')
   const { openCart, itemCount } = useCartStore()
@@ -56,7 +57,7 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className={`flex items-center justify-between transition-[height] duration-500 ${scrolled ? 'h-16' : 'h-[76px]'}`}>
             {/* Logo — crest + wordmark */}
-            <Link href="/" className="flex-shrink-0 group flex items-center gap-2 sm:gap-3" aria-label="CELLAVIVA LAB — Home">
+            <Link href="/" className="flex-shrink-0 group flex items-center gap-2 sm:gap-3" aria-label={tx('CELLAVIVA LAB — Home', 'CELLAVIVA LAB — الرئيسية')}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/brand/crest-icon.png"
@@ -67,7 +68,7 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
               />
               <span className="flex flex-col leading-none">
                 <span className="text-[1.05rem] sm:text-[1.35rem] tracking-[0.2em] text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)', fontWeight: 500 }}>CELLAVIVA</span>
-                <span className="hidden sm:block mt-1 text-[0.55rem] font-semibold tracking-[0.62em] text-[var(--sf-gold-dark)]">BOTANICAL LAB</span>
+                <span className="hidden sm:block mt-1 text-[0.55rem] font-semibold tracking-[0.62em] rtl:tracking-[0.08em] text-[var(--sf-gold-dark)]">{tx('BOTANICAL LAB', 'مختبر نباتي')}</span>
               </span>
             </Link>
 
@@ -103,7 +104,7 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
                 <Search style={{ width: 'var(--sf-icon-size)', height: 'var(--sf-icon-size)' }} />
               </button>
               <AuthButton />
-              <button onClick={openCart} className="relative p-2 text-[var(--sf-text-muted)] hover:text-[var(--sf-text)] transition-colors hover:scale-110 transform duration-150" aria-label="Cart">
+              <button onClick={openCart} className="relative p-2 text-[var(--sf-text-muted)] hover:text-[var(--sf-text)] transition-colors hover:scale-110 transform duration-150" aria-label={tx('Cart', 'السلة')}>
                 <StorefrontIcon name={sfIconCart} style={{ width: 'var(--sf-icon-size)', height: 'var(--sf-icon-size)' }} />
                 {mounted && count > 0 && (
                   <span className="absolute -top-0.5 -right-0.5 bg-[var(--sf-gold)] text-[var(--sf-ink)] text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center ring-2 ring-[var(--sf-bg)]">
@@ -111,7 +112,7 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
                   </span>
                 )}
               </button>
-              <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden p-2 text-[var(--sf-text-muted)] hover:text-[var(--sf-text)] transition-colors" aria-label="Menu">
+              <button onClick={() => setMobileOpen(!mobileOpen)} className="lg:hidden p-2 text-[var(--sf-text-muted)] hover:text-[var(--sf-text)] transition-colors" aria-label={tx('Menu', 'القائمة')}>
                 <span className={`transition-transform duration-200 inline-block ${mobileOpen ? 'rotate-90' : 'rotate-0'}`}>
                   {mobileOpen
                     ? <X style={{ width: 'var(--sf-icon-size)', height: 'var(--sf-icon-size)' }} />

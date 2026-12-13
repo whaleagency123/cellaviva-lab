@@ -1,5 +1,5 @@
 'use client'
-import { useT, useLanguage } from '@/lib/i18n'
+import { useT, useLanguage, useTr } from '@/lib/i18n'
 import { useState } from 'react'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { Star } from 'lucide-react'
@@ -18,6 +18,7 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases }
   const t = useT()
   const { locale } = useLanguage()
   const ar = locale === 'ar'
+  const tr = useTr()
   const [active, setActive] = useState(0)
   const safeCases = cases.length > 0 ? cases : DEFAULT_SETTINGS.beforeAfterCases
   const c = safeCases[active] ?? safeCases[0]
@@ -46,7 +47,7 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases }
               onClick={() => setActive(i)}
               className={`px-5 py-2 rounded-[var(--sf-radius-btn)] text-sm font-semibold transition-all ${active === i ? 'bg-[var(--sf-primary)] text-[#F7F4EC] shadow-[0_10px_24px_-12px_rgba(15,46,34,0.7)]' : 'bg-transparent text-[var(--sf-text-muted)] border border-[var(--sf-gold)]/35 hover:border-[var(--sf-gold)] hover:text-[var(--sf-text)]'}`}
             >
-              {cs.name} · {cs.duration}
+              {cs.name} · {tr(cs.duration)}
             </button>
           ))}
         </div>
@@ -58,7 +59,7 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases }
               {/* Before */}
               <div className="group relative overflow-hidden rounded-[var(--sf-radius-card)] aspect-square">
                 {c.beforeImage ? (
-                  <img src={c.beforeImage} alt={c.beforeLabel} className="absolute inset-0 w-full h-full object-cover" />
+                  <img src={c.beforeImage} alt={tr(c.beforeLabel)} className="absolute inset-0 w-full h-full object-cover" />
                 ) : (
                   <div className={`absolute inset-0 bg-gradient-to-br ${BG_BEFORE[active % BG_BEFORE.length]} flex items-end justify-center pb-6`}>
                     <div className="text-center">
@@ -76,18 +77,18 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases }
                     </div>
                   </div>
                 )}
-                <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-bold text-[var(--sf-text)]">
-                  {c.beforeLabel}
+                <div className="absolute top-4 start-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-bold text-[var(--sf-text)]">
+                  {tr(c.beforeLabel)}
                 </div>
-                <div className="absolute bottom-4 right-4 bg-[#FBF9F3]/90 rounded-full px-2.5 py-1 text-[10px] uppercase tracking-[0.15em] font-semibold text-[#8A5A2B]">
-                  {c.concern.split(' ').slice(0, 2).join(' ')}
+                <div className="absolute bottom-4 end-4 bg-[#FBF9F3]/90 rounded-full px-2.5 py-1 text-[10px] uppercase tracking-[0.15em] rtl:tracking-normal font-semibold text-[#8A5A2B]">
+                  {ar ? 'قبل الاستخدام' : c.concern.split(' ').slice(0, 2).join(' ')}
                 </div>
               </div>
 
               {/* After */}
               <div className="group relative overflow-hidden rounded-[var(--sf-radius-card)] aspect-square">
                 {c.afterImage ? (
-                  <img src={c.afterImage} alt={c.afterLabel} className="absolute inset-0 w-full h-full object-cover" />
+                  <img src={c.afterImage} alt={tr(c.afterLabel)} className="absolute inset-0 w-full h-full object-cover" />
                 ) : (
                   <div className={`absolute inset-0 bg-gradient-to-br ${BG_AFTER[active % BG_AFTER.length]} flex items-end justify-center pb-6`}>
                     <div className="text-center">
@@ -105,11 +106,11 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases }
                     </div>
                   </div>
                 )}
-                <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-bold text-[var(--sf-text)]">
-                  {c.afterLabel}
+                <div className="absolute top-4 start-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-bold text-[var(--sf-text)]">
+                  {tr(c.afterLabel)}
                 </div>
-                <div className="absolute bottom-4 right-4 bg-[var(--sf-primary)] rounded-full px-2.5 py-1 text-[10px] uppercase tracking-[0.15em] font-semibold text-[var(--sf-gold-light)]">
-                  {c.result.split(' ').slice(0, 2).join(' ')}
+                <div className="absolute bottom-4 end-4 bg-[var(--sf-primary)] rounded-full px-2.5 py-1 text-[10px] uppercase tracking-[0.15em] rtl:tracking-normal font-semibold text-[var(--sf-gold-light)]">
+                  {ar ? tr(c.afterLabel) : c.result.split(' ').slice(0, 2).join(' ')}
                 </div>
               </div>
             </div>
@@ -118,8 +119,8 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases }
             <div className="mt-4 lux-card p-4 flex items-center gap-4">
               <div className="lux-medallion flex-shrink-0 text-xl"><EmojiIcon emoji="📊" /></div>
               <div>
-                <p className="font-semibold text-[var(--sf-primary-dark)] text-lg">{c.result}</p>
-                <p className="text-xs text-[var(--sf-text-muted)]">{c.concern}</p>
+                <p className="font-semibold text-[var(--sf-primary-dark)] text-lg">{tr(c.result)}</p>
+                <p className="text-xs text-[var(--sf-text-muted)]">{tr(c.concern)}</p>
               </div>
             </div>
           </ScrollReveal>
@@ -133,7 +134,7 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases }
                 ))}
               </div>
               <p className="text-2xl text-[var(--sf-text)] leading-snug font-light italic mb-8" style={{ fontFamily: 'var(--sf-font-display)' }}>
-                "{c.quote}"
+                "{tr(c.quote)}"
               </p>
               <div className="flex items-center gap-4 pt-6 border-t border-[var(--sf-border)]/50">
                 <div className="w-12 h-12 rounded-full bg-[var(--sf-primary)] ring-1 ring-[var(--sf-gold)]/50 ring-offset-2 ring-offset-[var(--sf-ivory)] flex items-center justify-center text-[var(--sf-gold-light)] text-xl" style={{ fontFamily: 'var(--sf-font-display)' }}>
@@ -141,11 +142,11 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases }
                 </div>
                 <div>
                   <p className="font-semibold text-[var(--sf-text)]">{c.name}, {c.age}</p>
-                  <p className="text-sm text-[var(--sf-text-muted)]">{c.concern}</p>
+                  <p className="text-sm text-[var(--sf-text-muted)]">{tr(c.concern)}</p>
                 </div>
                 <div className="ml-auto border border-[var(--sf-gold)]/40 rounded-full px-4 py-1.5 text-center">
-                  <p className="text-[10px] font-semibold text-[var(--sf-gold-dark)] uppercase tracking-[0.2em]">Verified</p>
-                  <p className="text-xs text-[var(--sf-primary)]">{c.duration} result</p>
+                  <p className="text-[10px] font-semibold text-[var(--sf-gold-dark)] uppercase tracking-[0.2em]">{tr('Verified')}</p>
+                  <p className="text-xs text-[var(--sf-primary)]">{ar ? `${tr('result')}: ${tr(c.duration)}` : `${c.duration} result`}</p>
                 </div>
               </div>
             </div>
@@ -172,8 +173,8 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases }
             ].map((s) => (
               <div key={s.label} className="bg-white rounded-2xl p-5 border border-[var(--sf-border)]/50 text-center shadow-sm">
                 <p className="text-2xl mb-1"><EmojiIcon emoji={s.icon} /></p>
-                <p className="text-2xl font-bold text-[var(--sf-primary-dark)]" style={{ fontFamily: 'var(--sf-font-display)' }}>{s.value}</p>
-                <p className="text-xs text-[var(--sf-text-muted)] mt-1">{s.label}</p>
+                <p className="text-2xl font-bold text-[var(--sf-primary-dark)]" style={{ fontFamily: 'var(--sf-font-display)' }}>{tr(s.value)}</p>
+                <p className="text-xs text-[var(--sf-text-muted)] mt-1">{tr(s.label)}</p>
               </div>
             ))}
           </div>

@@ -222,7 +222,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
     {
       id: '2',
       question: 'How long before I see results?',
-      answer: 'Most customers report visible improvements within 2–4 weeks of consistent use. For best results, use the full Stemuvita™ routine — cleanse + serum — daily.',
+      answer: 'Most customers report visible improvements within 2–4 weeks of consistent use. For best results, use the full Stemuvita™ routine — shampoo + leave-in mask.',
     },
     {
       id: '3',

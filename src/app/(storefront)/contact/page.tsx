@@ -1,9 +1,11 @@
 'use client'
+import { useTr } from '@/lib/i18n'
 import { useState, useEffect } from 'react'
 import { Mail, Phone, MapPin, Send, CheckCircle, MessageCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 export default function ContactPage() {
+  const tr = useTr()
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' })
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
 
@@ -55,14 +57,13 @@ export default function ContactPage() {
           <div className="lg:col-span-2 space-y-8">
             <div>
               <p className="text-[var(--sf-gold-dark)] font-semibold text-sm uppercase tracking-widest mb-3">
-                Get in Touch
+                {tr("Get in Touch")}
               </p>
               <h1 className="text-4xl font-black text-[#1b1b1b]">
-                We'd Love to Hear From You
+                {tr("We'd Love to Hear From You")}
               </h1>
               <p className="mt-4 text-gray-600 leading-relaxed">
-                Have a question about our products, your order, or just want to say hello? Our team
-                typically responds within 24 hours.
+                {tr('Have a question about our products, your order, or just want to say hello? Our team typically responds within 24 hours.')}
               </p>
             </div>
 
@@ -75,7 +76,7 @@ export default function ContactPage() {
                   <Mail className="w-5 h-5 text-[var(--sf-primary)]" />
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400 uppercase tracking-wide mb-0.5">Email</p>
+                  <p className="text-xs text-gray-400 uppercase tracking-wide mb-0.5">{tr("Email")}</p>
                   <p className="text-sm font-semibold text-gray-800 group-hover:text-[var(--sf-primary)] transition-colors">
                     {contactEmail}
                   </p>
@@ -90,7 +91,7 @@ export default function ContactPage() {
                     <Phone className="w-5 h-5 text-[var(--sf-primary)]" />
                   </div>
                   <div>
-                    <p className="text-xs text-gray-400 uppercase tracking-wide mb-0.5">Phone</p>
+                    <p className="text-xs text-gray-400 uppercase tracking-wide mb-0.5">{tr("Phone")}</p>
                     <p className="text-sm font-semibold text-gray-800 group-hover:text-[var(--sf-primary)] transition-colors">
                       {contactPhone}
                     </p>
@@ -105,8 +106,8 @@ export default function ContactPage() {
                     <MapPin className="w-5 h-5 text-[var(--sf-primary)]" />
                   </div>
                   <div>
-                    <p className="text-xs text-gray-400 uppercase tracking-wide mb-0.5">Address</p>
-                    <p className="text-sm font-semibold text-gray-800">{contactAddress}</p>
+                    <p className="text-xs text-gray-400 uppercase tracking-wide mb-0.5">{tr("Address")}</p>
+                    <p className="text-sm font-semibold text-gray-800">{tr(contactAddress)}</p>
                   </div>
                 </div>
               )}
@@ -118,7 +119,7 @@ export default function ContactPage() {
                 className="flex items-center justify-center gap-3 w-full py-4 rounded-2xl font-bold text-white text-sm transition-all hover:opacity-90 shadow-sm"
                 style={{ background: '#25D366' }}>
                 <MessageCircle className="w-5 h-5" />
-                Chat on WhatsApp
+                {tr("Chat on WhatsApp")}
               </a>
             )}
           </div>
@@ -129,12 +130,12 @@ export default function ContactPage() {
               {status === 'success' ? (
                 <div className="flex flex-col items-center justify-center py-16 text-center">
                   <CheckCircle className="w-16 h-16 text-[var(--sf-gold-dark)] mb-4" />
-                  <h3 className="text-2xl font-black text-[#1b1b1b] mb-2">Message Sent!</h3>
+                  <h3 className="text-2xl font-black text-[#1b1b1b] mb-2">{tr("Message Sent!")}</h3>
                   <p className="text-gray-600">
                     Thanks for reaching out. We'll get back to you within 24 hours.
                   </p>
                   <button onClick={() => setStatus('idle')} className="mt-6 text-sm text-[var(--sf-primary)] underline">
-                    Send another message
+                    {tr("Send another message")}
                   </button>
                 </div>
               ) : (
@@ -142,16 +143,16 @@ export default function ContactPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                        Full Name <span className="text-red-400">*</span>
+                        {tr("Full Name")} <span className="text-red-400">*</span>
                       </label>
                       <input type="text" required value={form.name}
                         onChange={e => setForm({ ...form, name: e.target.value })}
-                        placeholder="Jane Smith"
+                        placeholder={tr("Jane Smith")}
                         className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-gold)] focus:border-transparent transition" />
                     </div>
                     <div>
                       <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                        Email Address <span className="text-red-400">*</span>
+                        {tr("Email Address")} <span className="text-red-400">*</span>
                       </label>
                       <input type="email" required value={form.email}
                         onChange={e => setForm({ ...form, email: e.target.value })}
@@ -162,7 +163,7 @@ export default function ContactPage() {
 
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                      Phone Number <span className="text-gray-400 font-normal">(optional)</span>
+                      {tr("Phone Number")} <span className="text-gray-400 font-normal">{tr("(optional)")}</span>
                     </label>
                     <input type="tel" value={form.phone}
                       onChange={e => setForm({ ...form, phone: e.target.value })}
@@ -172,21 +173,21 @@ export default function ContactPage() {
 
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 mb-1.5">
-                      Message <span className="text-red-400">*</span>
+                      {tr("Message")} <span className="text-red-400">*</span>
                     </label>
                     <textarea required rows={6} value={form.message}
                       onChange={e => setForm({ ...form, message: e.target.value })}
-                      placeholder="Tell us how we can help..."
+                      placeholder={tr("Tell us how we can help...")}
                       className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-gold)] focus:border-transparent transition resize-none" />
                   </div>
 
                   {status === 'error' && (
-                    <p className="text-sm text-red-500">Something went wrong. Please try again.</p>
+                    <p className="text-sm text-red-500">{tr("Something went wrong. Please try again.")}</p>
                   )}
 
                   <Button type="submit" size="lg" className="w-full" disabled={status === 'loading'}>
                     <Send className="w-4 h-4" />
-                    {status === 'loading' ? 'Sending...' : 'Send Message'}
+                    {status === 'loading' ? tr('Sending...') : tr('Send Message')}
                   </Button>
                 </form>
               )}

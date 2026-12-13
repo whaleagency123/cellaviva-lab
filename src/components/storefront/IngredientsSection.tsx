@@ -1,3 +1,5 @@
+'use client'
+import { useLanguage, useTr } from '@/lib/i18n'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import type { IngredientItem } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
@@ -19,16 +21,19 @@ interface IngredientsSectionProps {
 }
 
 export function IngredientsSection({ ingredients = DEFAULT_SETTINGS.ingredients }: IngredientsSectionProps) {
+  const { locale, t } = useLanguage()
+  const ar = locale === 'ar'
+  const tr = useTr()
   return (
     <section className="py-28 lux-forest lux-grain text-white overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal direction="up" className="text-center mb-16">
-          <p className="lux-eyebrow on-dark mb-6">The science</p>
+          <p className="lux-eyebrow on-dark mb-6">{ar ? t('ingredients.badge') : 'The science'}</p>
           <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[#F7F4EC]" style={{ fontFamily: 'var(--sf-font-display)' }}>
-            Every Ingredient Has<br className="hidden sm:block" /> A Reason to Be There
+            {ar ? t('ingredients.heading') : <>Every Ingredient Has<br className="hidden sm:block" /> A Reason to Be There</>}
           </h2>
           <p className="mt-4 text-white/55 max-w-xl mx-auto text-lg">
-            No fillers. No fragrance. No marketing fluff. Just clinically-active ingredients chosen for one purpose: making your hair grow back.
+            {tr('No fillers. No fragrance. No marketing fluff. Just clinically-active ingredients chosen for one purpose: making your hair grow back.')}
           </p>
         </ScrollReveal>
 
@@ -38,11 +43,11 @@ export function IngredientsSection({ ingredients = DEFAULT_SETTINGS.ingredients 
               <div className={`rounded-[var(--sf-radius-card)] p-6 h-full transition-all card-tilt ${ing.highlight ? 'bg-[var(--sf-primary)] text-white' : 'bg-white/8 text-white hover:bg-white/12'}`}>
                 <div className="flex items-start justify-between mb-4">
                   <span className="text-4xl"><EmojiIcon emoji={ing.icon} /></span>
-                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-white/20 text-white">{ing.role}</span>
+                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-white/20 text-white">{tr(ing.role)}</span>
                 </div>
-                <h3 className="text-lg font-semibold mb-1">{ing.name}</h3>
-                <p className={`text-xs mb-3 font-medium ${ing.highlight ? 'text-white/70' : 'text-white/45'}`}>Source: {ing.source}</p>
-                <p className={`text-sm leading-relaxed ${ing.highlight ? 'text-white/85' : 'text-white/65'}`}>{ing.description}</p>
+                <h3 className="text-lg font-semibold mb-1">{tr(ing.name)}</h3>
+                <p className={`text-xs mb-3 font-medium ${ing.highlight ? 'text-white/70' : 'text-white/45'}`}>{ar ? t('ingredients.sourceLabel') : 'Source:'} {tr(ing.source)}</p>
+                <p className={`text-sm leading-relaxed ${ing.highlight ? 'text-white/85' : 'text-white/65'}`}>{tr(ing.description)}</p>
               </div>
             </ScrollReveal>
           ))}
@@ -50,11 +55,11 @@ export function IngredientsSection({ ingredients = DEFAULT_SETTINGS.ingredients 
 
         <ScrollReveal direction="up">
           <div className="bg-white/8 rounded-[var(--sf-radius-card)] p-8 mb-10">
-            <h3 className="text-lg font-semibold text-center mb-6 text-[var(--sf-primary)]">What You Will NEVER Find in Stemuvita™</h3>
+            <h3 className="text-lg font-semibold text-center mb-6 text-[var(--sf-primary)]">{tr('What You Will NEVER Find in Stemuvita™')}</h3>
             <div className="flex flex-wrap justify-center gap-3">
               {['Sulfates (SLS/SLES)', 'Parabens', 'Silicones', 'Artificial Fragrances', 'Mineral Oil', 'Phthalates', 'Formaldehyde', 'Synthetic Dyes', 'Polyethylene Glycol', 'Triclosan'].map((item) => (
                 <span key={item} className="flex items-center gap-1.5 bg-white/8 rounded-full px-3.5 py-1.5 text-sm text-white/65">
-                  <span className="text-[var(--sf-gold)]/70">✗</span> {item}
+                  <span className="text-[var(--sf-gold)]/70">✗</span> {tr(item)}
                 </span>
               ))}
             </div>
@@ -66,7 +71,7 @@ export function IngredientsSection({ ingredients = DEFAULT_SETTINGS.ingredients 
             {CERTIFICATIONS.map((c) => (
               <div key={c.label} className="flex flex-col items-center gap-2 bg-white/8 rounded-2xl px-3 py-4 text-center">
                 <span className="text-2xl"><EmojiIcon emoji={c.icon} /></span>
-                <p className="text-xs font-semibold text-white/75 leading-tight">{c.label}</p>
+                <p className="text-xs font-semibold text-white/75 leading-tight">{tr(c.label)}</p>
               </div>
             ))}
           </div>

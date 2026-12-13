@@ -25,14 +25,16 @@ export function formatDate(dateString: string) {
   })
 }
 
-export function getDeliveryWindow() {
+export function getDeliveryWindow(locale: 'en' | 'ar' = 'en') {
   const start = new Date()
   start.setDate(start.getDate() + 3)
   const end = new Date()
   end.setDate(end.getDate() + 5)
   const fmt = (d: Date) =>
-    d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
-  return `${fmt(start)} - ${fmt(end)} Shipped`
+    d.toLocaleDateString(locale === 'ar' ? 'ar' : 'en-US', { month: 'short', day: 'numeric' })
+  return locale === 'ar'
+    ? `يُشحن بين ${fmt(start)} و${fmt(end)}`
+    : `${fmt(start)} - ${fmt(end)} Shipped`
 }
 
 export function slugify(text: string) {

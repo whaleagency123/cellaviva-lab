@@ -10,7 +10,7 @@ export function LanguageSwitcher() {
   const { locale, setLocale } = useLanguage()
 
   return (
-    <div className="flex items-center" role="group" aria-label="Language">
+    <div className="flex items-center" role="group" aria-label={locale === 'ar' ? 'اللغة' : 'Language'}>
       {LANGS.map((l, i) => {
         const active = locale === l.code
         return (

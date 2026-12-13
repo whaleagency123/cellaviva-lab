@@ -1,5 +1,5 @@
 'use client'
-import { useT, useLanguage } from '@/lib/i18n'
+import { useT, useLanguage, useTr } from '@/lib/i18n'
 import { useEffect, useRef } from 'react'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { CountUp } from '@/components/ui/count-up'
@@ -37,6 +37,7 @@ export function MetricsSection({ metrics = DEFAULT_SETTINGS.metrics }: MetricsSe
   const t = useT()
   const { locale } = useLanguage()
   const ar = locale === 'ar'
+  const tr = useTr()
 
   return (
     <section id="results" className="py-28 lux-ivory overflow-hidden">
@@ -47,12 +48,12 @@ export function MetricsSection({ metrics = DEFAULT_SETTINGS.metrics }: MetricsSe
               <div className="aspect-[4/5] rounded-[var(--sf-radius-card)] overflow-hidden img-zoom ring-1 ring-[var(--sf-gold)]/25">
                 {RESULTS_IMAGE ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={RESULTS_IMAGE} alt="Woman with healthy, shiny hair holding Stemuvita™ shampoo" className="w-full h-full object-cover object-top" />
+                  <img src={RESULTS_IMAGE} alt={tr("Woman with healthy, shiny hair holding Stemuvita™ shampoo")} className="w-full h-full object-cover object-top" />
                 ) : (
                   <div className="lux-forest lux-grain w-full h-full flex flex-col items-center justify-center text-center p-10">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src="/images/brand/crest-icon-gold.png" alt="" className="h-28 w-auto mb-8 opacity-90" style={{ animation: 'float 7s ease-in-out infinite' }} />
-                    <p className="lux-eyebrow on-dark mb-4">Cellaviva Lab</p>
+                    <p className="lux-eyebrow on-dark mb-4">{tr('Cellaviva Lab')}</p>
                     <p className="lux-display text-4xl text-[#F7F4EC]">{ar ? t('metrics.pureLabel') : <>Pure <em className="lux-gold-text">Plant Power</em></>}</p>
                   </div>
                 )}
@@ -65,12 +66,12 @@ export function MetricsSection({ metrics = DEFAULT_SETTINGS.metrics }: MetricsSe
           </ScrollReveal>
 
           <ScrollReveal direction="right">
-            <p className="lux-eyebrow lux-left mb-6">Clinical study results</p>
+            <p className="lux-eyebrow lux-left mb-6">{ar ? t('metrics.badge') : 'Clinical study results'}</p>
             <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[var(--sf-text)] mb-6" style={{ fontFamily: 'var(--sf-font-display)' }}>
-              Real Results,<br />Healthier Scalp
+              {ar ? 'نتائج حقيقية، فروة رأس أكثر صحة' : <>Real Results,<br />Healthier Scalp</>}
             </h2>
             <p className="text-[var(--sf-text-muted)] text-lg mb-10 leading-relaxed">
-              In an independent 8-week clinical study with 200 participants, Stemuvita™ delivered measurable improvements across every key scalp health metric.
+              {tr('In an independent 8-week clinical study with 200 participants, Stemuvita™ delivered measurable improvements across every key scalp health metric.')}
             </p>
             <div className="space-y-7">
               {metrics.map((m, i) => (
@@ -81,7 +82,7 @@ export function MetricsSection({ metrics = DEFAULT_SETTINGS.metrics }: MetricsSe
                     </span>
                   </div>
                   <div className="flex-1 pt-1">
-                    <p className="text-[var(--sf-text-muted)] font-medium leading-snug">{m.label}</p>
+                    <p className="text-[var(--sf-text-muted)] font-medium leading-snug">{tr(m.label)}</p>
                     <AnimatedBar value={m.value} color={BAR_COLORS[i % BAR_COLORS.length]} />
                   </div>
                 </div>

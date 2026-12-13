@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
+import { T } from '@/components/storefront/T'
 
 export const metadata: Metadata = {
   title: 'The Science',
@@ -90,12 +91,12 @@ export default function SciencePage() {
         <img src="/images/brand/stemuvita-lab.webp" alt="" className="lux-kenburns absolute inset-0 w-full h-full object-cover opacity-25" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,23,17,0.35),rgba(8,23,17,0.9))]" />
         <div className="relative max-w-4xl mx-auto text-center">
-          <p className="lux-eyebrow on-dark mb-6">Backed by Research</p>
+          <p className="lux-eyebrow on-dark mb-6"><T>Backed by Research</T></p>
           <h1 className="lux-display text-5xl sm:text-6xl lg:text-7xl mb-6 text-[#F7F4EC]">
-            The Science Behind <em className="lux-gold-text inline-block pr-[0.12em]">Stemuvita™</em>
+            <T ar="العلم وراء ستيموفيتا™">The Science Behind <em className="lux-gold-text inline-block pr-[0.12em]">Stemuvita™</em></T>
           </h1>
           <p className="text-[#F1ECDF]/70 text-lg max-w-2xl mx-auto leading-relaxed">
-            Three advanced actives — grape stem cells, exosomes and peptides — working together to restore and grow stronger, fuller hair.
+            <T>{'Three advanced actives — grape stem cells, exosomes and peptides — working together to restore and grow stronger, fuller hair.'}</T>
           </p>
         </div>
       </section>
@@ -104,24 +105,24 @@ export default function SciencePage() {
       <section className="py-24 px-4 lux-ivory">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div>
-            <p className="lux-eyebrow lux-left mb-5">Understanding Hair Loss</p>
+            <p className="lux-eyebrow lux-left mb-5"><T>Understanding Hair Loss</T></p>
             <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[var(--sf-text)] mb-6">
-              Why Hair Thins — <em className="lux-gold-text">And How to Restore It</em>
+              <T ar="لماذا يخفّ الشعر — وكيف تستعيده">Why Hair Thins — <em className="lux-gold-text">And How to Restore It</em></T>
             </h2>
             <p className="text-[var(--sf-text-muted)] text-lg leading-relaxed mb-5">
-              Hair thinning often starts at the follicle. Oxidative stress, an imbalanced scalp and a shortened growth phase cause follicles to produce finer, weaker hairs — until shedding outpaces growth.
+              <T>{'Hair thinning often starts at the follicle. Oxidative stress, an imbalanced scalp and a shortened growth phase cause follicles to produce finer, weaker hairs — until shedding outpaces growth.'}</T>
             </p>
             <p className="text-[var(--sf-text-muted)] text-lg leading-relaxed mb-8">
-              Stemuvita™ Restore &amp; Growth works on every step: protecting the follicle, revitalising the scalp and strengthening the hair so it can grow back fuller.
+              <T>{'Stemuvita™ Restore & Growth works on every step: protecting the follicle, revitalising the scalp and strengthening the hair so it can grow back fuller.'}</T>
             </p>
-            <Link href="/products/stemuvita" className="lux-btn lux-btn-emerald">Shop Stemuvita™</Link>
+            <Link href="/products/stemuvita" className="lux-btn lux-btn-emerald"><T>Shop Stemuvita™</T></Link>
           </div>
           <div className="grid grid-cols-2 gap-4">
             {PILLARS.map((c) => (
               <div key={c.title} className="lux-card p-6">
                 <div className="text-2xl mb-4 text-[var(--sf-gold-dark)]"><EmojiIcon emoji={c.icon} strokeWidth={1.5} /></div>
-                <h3 className="text-xl text-[var(--sf-text)] mb-2" style={{ fontFamily: 'var(--sf-font-display)' }}>{c.title}</h3>
-                <p className="text-xs text-[var(--sf-text-muted)] leading-relaxed">{c.body}</p>
+                <h3 className="text-xl text-[var(--sf-text)] mb-2" style={{ fontFamily: 'var(--sf-font-display)' }}><T>{c.title}</T></h3>
+                <p className="text-xs text-[var(--sf-text-muted)] leading-relaxed"><T>{c.body}</T></p>
               </div>
             ))}
           </div>
@@ -132,9 +133,9 @@ export default function SciencePage() {
       <section className="py-24 px-4 lux-forest lux-grain text-[#F7F4EC]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <p className="lux-eyebrow on-dark mb-5">The Formula</p>
+            <p className="lux-eyebrow on-dark mb-5"><T>The Formula</T></p>
             <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[#F7F4EC]">
-              Three Actives. <em className="lux-gold-text">One Purpose.</em>
+              <T ar="ثلاثة مكوّنات فعّالة. هدف واحد.">Three Actives. <em className="lux-gold-text">One Purpose.</em></T>
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -142,11 +143,11 @@ export default function SciencePage() {
               <div key={a.name} className={`rounded-[var(--sf-radius-card)] p-8 border ${i === 0 ? 'bg-[#F7F4EC]/[0.08] border-[var(--sf-gold)]/50' : 'bg-white/[0.04] border-white/10'}`}>
                 <div className="flex items-center justify-between mb-8">
                   <span className="text-3xl text-[#E7D6A8]"><EmojiIcon emoji={a.icon} strokeWidth={1.4} /></span>
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#E7D6A8] border border-[var(--sf-gold)]/40 rounded-full px-3 py-1">{a.role}</span>
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#E7D6A8] border border-[var(--sf-gold)]/40 rounded-full px-3 py-1"><T>{a.role}</T></span>
                 </div>
-                <h3 className="text-3xl text-[#F7F4EC] mb-1" style={{ fontFamily: 'var(--sf-font-display)' }}>{a.name}</h3>
-                <p className="text-xs italic text-[#E7D6A8]/80 mb-5">{a.latin}</p>
-                <p className="text-sm text-[#F1ECDF]/70 leading-relaxed">{a.body}</p>
+                <h3 className="text-3xl text-[#F7F4EC] mb-1" style={{ fontFamily: 'var(--sf-font-display)' }}><T>{a.name}</T></h3>
+                <p className="text-xs italic text-[#E7D6A8]/80 mb-5"><T>{a.latin}</T></p>
+                <p className="text-sm text-[#F1ECDF]/70 leading-relaxed"><T>{a.body}</T></p>
               </div>
             ))}
           </div>
@@ -157,17 +158,17 @@ export default function SciencePage() {
       <section className="py-24 px-4 lux-paper">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <p className="lux-eyebrow mb-5">The Mechanism</p>
+            <p className="lux-eyebrow mb-5"><T>The Mechanism</T></p>
             <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[var(--sf-text)]">
-              How <em className="lux-gold-text">Stemuvita™</em> Works
+              <T ar="كيف يعمل ستيموفيتا™">How <em className="lux-gold-text">Stemuvita™</em> Works</T>
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {HOW_IT_WORKS.map((step) => (
               <div key={step.step} className="border-t border-[var(--sf-gold)]/40 pt-6">
                 <div className="text-5xl lux-gold-text mb-4" style={{ fontFamily: 'var(--sf-font-display)' }}>{step.step}</div>
-                <h3 className="text-2xl text-[var(--sf-text)] mb-3" style={{ fontFamily: 'var(--sf-font-display)' }}>{step.title}</h3>
-                <p className="text-[var(--sf-text-muted)] text-sm leading-relaxed">{step.body}</p>
+                <h3 className="text-2xl text-[var(--sf-text)] mb-3" style={{ fontFamily: 'var(--sf-font-display)' }}><T>{step.title}</T></h3>
+                <p className="text-[var(--sf-text-muted)] text-sm leading-relaxed"><T>{step.body}</T></p>
               </div>
             ))}
           </div>
@@ -177,12 +178,12 @@ export default function SciencePage() {
       {/* Clinical study results */}
       <section className="py-24 px-4 lux-forest lux-grain text-[#F7F4EC]">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="lux-eyebrow on-dark mb-5">Clinical Study</p>
+          <p className="lux-eyebrow on-dark mb-5"><T>Clinical Study</T></p>
           <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[#F7F4EC] mb-6">
-            200 Participants. 8 Weeks. <em className="lux-gold-text">Real Results.</em>
+            <T ar="200 مشارك. 8 أسابيع. نتائج حقيقية.">200 Participants. 8 Weeks. <em className="lux-gold-text">Real Results.</em></T>
           </h2>
           <p className="text-[#F1ECDF]/65 text-lg mb-12 max-w-2xl mx-auto">
-            An independent, third-party double-blind study conducted with 200 participants over 8 weeks, using Stemuvita™ as the sole treatment intervention.
+            <T>{'An independent, third-party double-blind study conducted with 200 participants over 8 weeks, using Stemuvita™ as the sole treatment intervention.'}</T>
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
             {[
@@ -192,23 +193,23 @@ export default function SciencePage() {
             ].map((s) => (
               <div key={s.label} className="rounded-[var(--sf-radius-card)] border border-white/10 bg-white/[0.04] p-8">
                 <p className="text-5xl lux-gold-text mb-3" style={{ fontFamily: 'var(--sf-font-display)' }}>{s.value}</p>
-                <p className="text-[#F1ECDF]/65 text-sm">{s.label}</p>
+                <p className="text-[#F1ECDF]/65 text-sm"><T>{s.label}</T></p>
               </div>
             ))}
           </div>
-          <Link href="/products/stemuvita" className="lux-btn lux-btn-gold">Try Stemuvita™ Risk-Free →</Link>
+          <Link href="/products/stemuvita" className="lux-btn lux-btn-gold"><T>Try Stemuvita™ Risk-Free →</T></Link>
         </div>
       </section>
 
       {/* FAQ */}
       <section className="py-24 px-4 lux-ivory">
         <div className="max-w-3xl mx-auto">
-          <p className="lux-eyebrow mb-5">Questions</p>
-          <h2 className="lux-display text-[2.6rem] text-[var(--sf-text)] text-center mb-12">Science FAQs</h2>
+          <p className="lux-eyebrow mb-5"><T>Questions</T></p>
+          <h2 className="lux-display text-[2.6rem] text-[var(--sf-text)] text-center mb-12"><T>Science FAQs</T></h2>
           {FAQS.map((faq) => (
             <div key={faq.q} className="border-b border-[var(--sf-gold)]/30 py-6">
-              <h3 className="text-xl text-[var(--sf-text)] mb-3" style={{ fontFamily: 'var(--sf-font-display)' }}>{faq.q}</h3>
-              <p className="text-[var(--sf-text-muted)] text-sm leading-relaxed">{faq.a}</p>
+              <h3 className="text-xl text-[var(--sf-text)] mb-3" style={{ fontFamily: 'var(--sf-font-display)' }}><T>{faq.q}</T></h3>
+              <p className="text-[var(--sf-text-muted)] text-sm leading-relaxed"><T>{faq.a}</T></p>
             </div>
           ))}
         </div>

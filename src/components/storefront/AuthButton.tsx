@@ -3,9 +3,11 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { User } from 'lucide-react'
 import { useSession } from 'next-auth/react'
+import { useTx } from '@/lib/i18n'
 
 export function AuthButton() {
   const { data: session, status } = useSession()
+  const tx = useTx()
 
   if (status === 'loading') {
     return <div className="w-7 h-7 flex-shrink-0" />
@@ -40,7 +42,7 @@ export function AuthButton() {
     <Link
       href="/login"
       className="p-2 text-[var(--sf-text-muted)] hover:text-[var(--sf-text)] transition-colors hover:scale-110 transform duration-150"
-      aria-label="Sign In"
+      aria-label={tx('Sign In', 'تسجيل الدخول')}
     >
       <User style={{ width: 'var(--sf-icon-size)', height: 'var(--sf-icon-size)' }} />
     </Link>

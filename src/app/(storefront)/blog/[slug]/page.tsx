@@ -4,6 +4,8 @@ import { ChevronRight } from 'lucide-react'
 import { prisma } from '@/lib/prisma'
 import { notFound } from 'next/navigation'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
+import { T, LocalDate, ArticleBody } from '@/components/storefront/T'
+import { BLOG_BODY_AR } from '@/lib/blog-ar'
 
 interface Post {
   id: string
@@ -76,8 +78,8 @@ For the vast majority of cases — gradual thinning, increased shedding, recedin
   {
     id: 'seed-2',
     slug: 'plant-stem-cells-hair-growth',
-    title: 'Plant Stem Cells & Hair Growth: The Science Behind Stemuvita™',
-    excerpt: 'Botanical stem cell technology is the newest breakthrough in scalp science.',
+    title: 'Grape Stem Cells, Exosomes & Peptides: The Science Behind Stemuvita™',
+    excerpt: 'How the three actives in the Stemuvita™ collection work together for the scalp and hair.',
     coverEmoji: '🌿',
     category: 'Ingredients',
     createdAt: '2026-04-18T00:00:00Z',
@@ -89,38 +91,37 @@ Plant stem cells are the undifferentiated, self-renewing cells found in the meri
 
 Hair follicles contain their own adult stem cell population, housed in a structure called the "bulge." These follicular stem cells are responsible for regenerating the hair follicle with each new growth cycle. As we age — or under chronic stress and DHT exposure — these stem cells become less active, leading to progressively shorter growth cycles and thinner hair.
 
-Plant stem cell extracts contain phytohormones, flavonoids, and growth-signalling peptides that have been shown to:
+Plant stem cell extracts are rich in antioxidants and bioactive compounds. In hair care they are used to:
 
-- **Stimulate quiescent (dormant) follicular stem cells** back into active growth
-- **Protect follicular cells from oxidative stress**, a key driver of premature follicle miniaturisation
-- **Modulate DHT signalling** at the receptor level without systemic hormonal effects
-- **Support the extracellular matrix** that anchors hair follicles to the scalp dermis
+- **Protect the follicle** from oxidative stress, a key driver of premature follicle miniaturisation
+- **Support the growth phase** of the hair cycle
+- **Care for the scalp** as the environment every hair grows from
 
-## The Clinical Evidence
+## Three Actives, One Purpose
 
-A 2019 peer-reviewed study published in the *Journal of Cosmetic Dermatology* examined a concentrated apple stem cell extract on human scalp tissue. After 28 days, follicle vitality markers increased by 80%, and hair density scores improved significantly versus the placebo group.
+The Stemuvita™ formula combines grape stem cells with two complementary actives that work on different levels at the same time:
 
-Subsequent trials with malus domestica (apple) and uttwiler spätlauber (a heritage Swiss apple variety) stem cell extracts showed:
+- **Grape stem cells** protect the follicle and support a longer growth phase
+- **Exosomes** deliver growth signals that revitalise the scalp
+- **Peptides** strengthen the follicles and the hair fibre
 
-- Increased lifespan of hair follicle cells in culture
-- Stimulation of dormant hair follicle stem cells
-- 41% improvement in hair density after 4 weeks topical application
+Most hair loss treatments on the market rely on chemical inhibitors or mechanical scalp stimulation. Stemuvita™ takes a different, plant-based route: it focuses on caring for the follicle and the scalp so hair can grow stronger.
 
-## Why Stemuvita™ Uses This Technology
+## The Stemuvita™ Collection
 
-Most hair loss treatments on the market target DHT through chemical inhibitors or use mechanical scalp stimulation (like minoxidil's vasodilation effect). Plant stem cell technology works differently — it targets the follicle's own regenerative capacity.
-
-The Stemuvita™ formula combines grape stem cells with two complementary actives — exosomes and peptides — that work on different mechanisms simultaneously: grape stem cells protect the follicle, exosomes deliver the signals that revitalise it, and peptides strengthen the hair and support growth. This multi-pathway approach is why we see the results we do in clinical evaluation.
+- **Restore & Growth Shampoo** — cleanses the scalp and delivers all three actives with every wash
+- **Leave-In Mask** — no-rinse care for damaged and dry hair: repair, shine and frizz control
+- **Growth Hair Serum** — coming soon and available for pre-order
 
 ## What to Expect
 
-Plant stem cell actives require consistent use over time — they're not an overnight solution. Most users notice reduced shedding within 2–4 weeks, improved scalp condition within 4 weeks, and visible new growth at the 6–8 week mark. Full density improvement continues at 3–6 months.`,
+Botanical actives require consistent use over time — they're not an overnight solution. Most users notice reduced shedding within 2–4 weeks, improved scalp condition within 4 weeks, and visible new growth at the 6–8 week mark. Full density improvement continues at 3–6 months.`,
   },
   {
     id: 'seed-3',
     slug: 'complete-scalp-routine',
-    title: 'The Complete 2-Step Scalp Routine for Maximum Hair Density',
-    excerpt: 'Using just a shampoo isn\'t enough if you want real results.',
+    title: 'The Complete Stemuvita™ Routine: Shampoo, Leave-In Mask & Growth Serum',
+    excerpt: 'Using just a shampoo isn\'t enough if you want real results. Here\'s how to build the full routine.',
     coverEmoji: '🧴',
     category: 'Hair Care',
     createdAt: '2026-03-24T00:00:00Z',
@@ -130,9 +131,9 @@ Most people approach hair loss with a single product — usually a shampoo. The 
 
 Leave-in treatments, conversely, have all the time they need — but they land on a scalp that may be blocked with sebum, dead skin cells, and product buildup. Active ingredients can't reach the follicle opening if the surface isn't clear.
 
-The most effective approach is a two-step system that addresses both problems.
+The most effective approach is a routine that addresses both problems: a treatment shampoo for the scalp, followed by leave-in care for the hair itself.
 
-## Step 1: The Stemuvita™ Hair Cleanse
+## Step 1: The Stemuvita™ Restore & Growth Shampoo
 
 **What it does:** Removes buildup and delivers a targeted dose of active ingredients *while* cleansing.
 
@@ -150,27 +151,31 @@ The most effective approach is a two-step system that addresses both problems.
 
 **Frequency:** 3–4 times per week. Daily use is fine for most hair types but not necessary for results.
 
-## Step 2: The Stemuvita™ Scalp Serum
+## Step 2: The Stemuvita™ Leave-In Mask
 
-**What it does:** Delivers a concentrated, sustained dose of follicle-activating actives overnight — when the scalp's repair processes are most active.
+**What it does:** Intensive no-rinse care for damaged and dry hair. It repairs damaged hair, adds a silky shine and keeps frizz under control — and keeps working long after you step out of the shower.
 
 **How to use it correctly:**
 
-1. Apply to a clean, dry or towel-dried scalp. Applying to dirty hair reduces efficacy — the Cleanse and Serum should always be used in the same session.
+1. Wash your hair with the Restore & Growth Shampoo.
 
-2. Use the dropper to apply 4–6 drops directly to areas of concern — typically the crown, hairline, and temples.
+2. Gently towel-dry so the hair is damp, not dripping.
 
-3. Massage with your fingertips for 1–2 minutes using the same circular motion technique.
+3. Work a small amount through the lengths and ends. Start with less — you can always add more.
 
-4. Do not rinse. The formula is specifically designed to be non-greasy and absorb fully within 60 seconds.
+4. Do not rinse. Style as usual.
 
-5. Leave in overnight. Sleep is when cellular repair, protein synthesis, and growth hormone release all peak — this is when you want the actives to be present and active.
+## Step 3: The Stemuvita™ Growth Hair Serum — Coming Soon
+
+Our new Growth Hair Serum completes the routine. It stimulates new growth in thinning areas, strengthens and protects the hair, nourishes deeply and helps hair grow long and strong.
+
+The serum is not on sale yet, but you can pre-order it now — pre-orders ship first, as soon as it launches.
 
 ## The Combined Effect
 
-Clinical participants who used both products as a routine saw 2× faster improvement versus those using either product alone. The mechanism is additive: the Cleanse creates an optimal scalp environment and initial stimulation; the Serum provides sustained follicular activation.
+Each step has its own job: the shampoo cares for the scalp where hair grows, the leave-in mask protects and repairs the hair you already have, and the growth serum will add targeted support for new growth.
 
-Think of it this way: the Cleanse clears the path, the Serum builds the road.
+Think of it this way: the shampoo prepares the ground, the mask protects every strand.
 
 ## Tracking Your Progress
 
@@ -189,10 +194,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }).catch(() => null)
 
   const post = dbPost ?? SEED_POSTS.find((p) => p.slug === slug)
-  if (!post) return { title: 'Article Not Found | CELLAVIVA Blog' }
+  if (!post) return { title: 'Article Not Found' }
 
   return {
-    title: `${post.title} | CELLAVIVA Blog`,
+    title: post.title,
     description: post.excerpt.slice(0, 160),
     openGraph: {
       title: post.title,
@@ -200,39 +205,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: 'article',
     },
   }
-}
-
-function formatDate(d: string | Date) {
-  return new Date(d).toLocaleDateString('en-IE', { day: 'numeric', month: 'long', year: 'numeric' })
-}
-
-function renderMarkdown(body: string) {
-  const lines = body.split('\n')
-  const elements: React.ReactNode[] = []
-  let key = 0
-
-  for (const line of lines) {
-    const k = key++
-    if (line.startsWith('## ')) {
-      elements.push(<h2 key={k} className="text-2xl font-black text-gray-900 mt-10 mb-4">{line.slice(3)}</h2>)
-    } else if (line.startsWith('### ')) {
-      elements.push(<h3 key={k} className="text-xl font-bold text-gray-800 mt-7 mb-3">{line.slice(4)}</h3>)
-    } else if (line.startsWith('- ')) {
-      elements.push(
-        <li key={k} className="ml-5 list-disc text-gray-700 leading-relaxed mb-1"
-          dangerouslySetInnerHTML={{ __html: line.slice(2).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>') }} />
-      )
-    } else if (line.trim() === '') {
-      elements.push(<div key={k} className="h-2" />)
-    } else {
-      elements.push(
-        <p key={k} className="text-gray-700 leading-relaxed mb-2"
-          dangerouslySetInnerHTML={{ __html: line.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>') }} />
-      )
-    }
-  }
-
-  return elements
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -256,11 +228,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       {/* Breadcrumb */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <nav className="flex items-center gap-2 text-xs text-gray-400">
-          <Link href="/" className="hover:text-[var(--sf-primary)]">Home</Link>
-          <ChevronRight className="w-3 h-3" />
-          <Link href="/blog" className="hover:text-[var(--sf-primary)]">Blog</Link>
-          <ChevronRight className="w-3 h-3" />
-          <span className="text-gray-600 font-medium truncate max-w-[200px]">{post.title}</span>
+          <Link href="/" className="hover:text-[var(--sf-primary)]"><T>{"Home"}</T></Link>
+          <ChevronRight className="w-3 h-3 rtl:rotate-180" />
+          <Link href="/blog" className="hover:text-[var(--sf-primary)]"><T>{"Blog"}</T></Link>
+          <ChevronRight className="w-3 h-3 rtl:rotate-180" />
+          <span className="text-gray-600 font-medium truncate max-w-[200px]"><T>{post.title}</T></span>
         </nav>
       </div>
 
@@ -270,12 +242,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <header className="mb-10">
           <div className="flex items-center gap-2 mb-4">
             <span className="text-xs font-semibold bg-emerald-100 text-emerald-700 rounded-full px-2.5 py-0.5">
-              {post.category}
+              <T>{post.category}</T>
             </span>
-            <span className="text-xs text-gray-400">{formatDate(post.createdAt)}</span>
+            <span className="text-xs text-gray-400"><LocalDate iso={String(post.createdAt)} /></span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-black text-gray-900 leading-tight mb-6">{post.title}</h1>
-          <p className="text-xl text-gray-600 leading-relaxed">{post.excerpt}</p>
+          <h1 className="text-4xl sm:text-5xl font-black text-gray-900 leading-tight mb-6"><T>{post.title}</T></h1>
+          <p className="text-xl text-gray-600 leading-relaxed"><T>{post.excerpt}</T></p>
         </header>
 
         {/* Cover */}
@@ -284,20 +256,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </div>
 
         {/* Body */}
-        <div className="prose max-w-none">
-          {renderMarkdown(post.body)}
-        </div>
+        <ArticleBody en={post.body} ar={BLOG_BODY_AR[post.slug]} />
 
         {/* CTA */}
         <div className="mt-16 bg-[var(--sf-primary-dark)] rounded-3xl p-8 text-white text-center">
-          <p className="text-[var(--sf-gold-dark)] font-semibold text-sm uppercase tracking-widest mb-3">Ready to try it?</p>
-          <h3 className="text-2xl font-black mb-3">Put the science to work for your hair</h3>
+          <p className="text-[var(--sf-gold-dark)] font-semibold text-sm uppercase tracking-widest mb-3"><T>{"Ready to try it?"}</T></p>
+          <h3 className="text-2xl font-black mb-3"><T>{"Put the science to work for your hair"}</T></h3>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link href="/products" className="inline-flex items-center justify-center gap-2 bg-[var(--sf-gold)] hover:bg-[var(--sf-primary)] text-white font-bold px-6 py-3 rounded-2xl text-sm transition-colors">
-              Shop All Products →
+              <T>{"Shop All Products →"}</T>
             </Link>
             <Link href="/quiz" className="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/20 hover:bg-white/20 text-white font-semibold px-6 py-3 rounded-2xl text-sm transition-colors">
-              Take the Hair Quiz
+              <T>{"Take the Hair Quiz"}</T>
             </Link>
           </div>
         </div>
@@ -305,7 +275,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
       {/* Related posts */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <h2 className="text-2xl font-black text-gray-900 mb-6">More from the Journal</h2>
+        <h2 className="text-2xl font-black text-gray-900 mb-6"><T>{"More from the Journal"}</T></h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {relatedSeed.map((related) => (
             <Link key={related.id} href={`/blog/${related.slug}`} className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-gray-100 flex gap-4 p-5">
@@ -313,8 +283,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 <EmojiIcon emoji={related.coverEmoji} />
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-black text-gray-900 group-hover:text-[var(--sf-primary)] transition-colors leading-snug line-clamp-2">{related.title}</p>
-                <p className="text-xs text-gray-400 mt-1">{related.category}</p>
+                <p className="text-sm font-black text-gray-900 group-hover:text-[var(--sf-primary)] transition-colors leading-snug line-clamp-2"><T>{related.title}</T></p>
+                <p className="text-xs text-gray-400 mt-1"><T>{related.category}</T></p>
               </div>
             </Link>
           ))}

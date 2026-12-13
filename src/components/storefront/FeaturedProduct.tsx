@@ -1,4 +1,5 @@
 'use client'
+import { useLanguage, useTr } from '@/lib/i18n'
 import Link from 'next/link'
 import { Star, Calendar, Shield, Truck, RotateCcw, Zap } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -24,6 +25,9 @@ const FEATURED: Product = {
 
 export function FeaturedProduct() {
   const { addItem } = useCartStore()
+  const { locale, t } = useLanguage()
+  const ar = locale === 'ar'
+  const tr = useTr()
 
   return (
     <section className="py-28 lux-paper overflow-hidden">
@@ -31,13 +35,13 @@ export function FeaturedProduct() {
         {/* Heading */}
         <ScrollReveal className="text-center mb-14">
           <p className="lux-eyebrow mb-6">
-            Bestseller
+            {tr('Bestseller')}
           </p>
           <h2
             className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[var(--sf-text)]"
             style={{ fontFamily: 'var(--sf-font-display)' }}
           >
-            Start Your Routine Today
+            {ar ? t('featuredProduct.heading') : 'Start Your Routine Today'}
           </h2>
         </ScrollReveal>
 
@@ -48,16 +52,16 @@ export function FeaturedProduct() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={FEATURED.images[0]}
-                alt={FEATURED.title}
+                alt={tr(FEATURED.title)}
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(8,23,17,0.75)_100%)]" />
               <div className="absolute top-5 left-5 rounded-full bg-[var(--sf-ink)]/70 backdrop-blur-md border border-[var(--sf-gold)]/40 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.25em] text-[var(--sf-gold-light)]">
-                Bestseller
+                {tr('Bestseller')}
               </div>
               <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
                 <p className="text-[#F7F4EC] text-2xl" style={{ fontFamily: 'var(--sf-font-display)' }}>Stemuvita™</p>
-                <p className="text-[10px] uppercase tracking-[0.25em] text-[#F7F4EC]/70">Restore &amp; Growth</p>
+                <p className="text-[10px] uppercase tracking-[0.25em] text-[#F7F4EC]/70">{tr('Restore & Growth')}</p>
               </div>
             </ScrollReveal>
 
@@ -66,10 +70,10 @@ export function FeaturedProduct() {
               {/* Urgency ticker */}
               <div className="inline-flex items-center gap-2 bg-[var(--sf-ink)] border border-[var(--sf-gold)]/40 rounded-full px-3.5 py-1.5 text-[10px] uppercase tracking-[0.2em] font-semibold text-[var(--sf-gold-light)] mb-5">
                 <Zap className="w-3 h-3 text-[var(--sf-gold)] fill-[var(--sf-gold)]" />
-                SELLING OUT FAST — 93% SOLD
+                {tr('SELLING OUT FAST — 93% SOLD')}
               </div>
 
-              <h3 className="lux-display text-[2.2rem] text-[var(--sf-text)] mb-2">{FEATURED.title}</h3>
+              <h3 className="lux-display text-[2.2rem] text-[var(--sf-text)] mb-2">{tr(FEATURED.title)}</h3>
 
               {/* Rating */}
               <div className="flex items-center gap-2 mb-4">
@@ -78,11 +82,11 @@ export function FeaturedProduct() {
                     <Star key={i} className="w-4 h-4 text-amber-400 fill-amber-400" />
                   ))}
                 </div>
-                <span className="text-sm text-gray-500">(1,247 reviews)</span>
+                <span className="text-sm text-gray-500">{tr('(1,247 reviews)')}</span>
               </div>
 
               <p className="text-[var(--sf-text-muted)] text-sm leading-relaxed mb-6">
-                {FEATURED.description} Zero harsh sulfates, no parabens — just pure plant science.
+                {tr(FEATURED.description)} {tr('Zero harsh sulfates, no parabens — just pure plant science.')}
               </p>
 
               {/* Price */}
@@ -94,7 +98,7 @@ export function FeaturedProduct() {
                   {formatPrice(FEATURED.price)}
                 </span>
                 <span className="bg-[var(--sf-gold)] text-[var(--sf-ink)] text-[10px] tracking-[0.12em] font-bold px-2.5 py-0.5 rounded-full">
-                  51% OFF
+                  {tr('51% OFF')}
                 </span>
               </div>
 
@@ -102,7 +106,7 @@ export function FeaturedProduct() {
               <div className="flex items-center gap-2 text-sm text-[var(--sf-text-muted)] mb-6 p-3 bg-[var(--sf-bg)] rounded-xl">
                 <Calendar className="w-4 h-4 text-[var(--sf-primary)]" />
                 <span>
-                  <strong>{getDeliveryWindow()}</strong> if ordered now
+                  <strong>{getDeliveryWindow(locale)}</strong> {tr('if ordered now')}
                 </span>
               </div>
 
@@ -115,7 +119,7 @@ export function FeaturedProduct() {
                 ].map(({ icon: Icon, label }) => (
                   <div key={label} className="flex items-center gap-1.5 text-xs text-[var(--sf-text-muted)]">
                     <Icon className="w-3.5 h-3.5 text-[var(--sf-primary)]" />
-                    {label}
+                    {tr(label)}
                   </div>
                 ))}
               </div>
@@ -126,18 +130,18 @@ export function FeaturedProduct() {
                   className="lux-btn lux-btn-emerald w-full"
                   onClick={() => addItem(FEATURED)}
                 >
-                  Add to Cart — {formatPrice(FEATURED.salePrice!)}
+                  {tr('Add to Cart —')} {formatPrice(FEATURED.salePrice!)}
                 </button>
                 <Link
                   href="/products/stemuvita"
                   className="lux-btn lux-btn-ghost w-full text-[var(--sf-text)] border-[var(--sf-gold)]/50 hover:border-[var(--sf-gold)]"
                 >
-                  View Full Details
+                  {tr('View Full Details')}
                 </Link>
               </div>
 
               <div className="mt-4 text-center text-xs text-gray-400">
-                Also available: Express Checkout with PayPal
+                {tr('Also available: Express Checkout with PayPal')}
               </div>
             </ScrollReveal>
           </div>

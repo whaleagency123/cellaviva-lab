@@ -1,4 +1,5 @@
 'use client'
+import { useTr } from '@/lib/i18n'
 import { Suspense, useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
@@ -16,6 +17,7 @@ interface VerifyResult {
 }
 
 function SuccessContent() {
+  const tr = useTr()
   const params = useSearchParams()
   const piId = params.get('payment_intent')
   const redirectStatus = params.get('redirect_status')
@@ -32,7 +34,7 @@ function SuccessContent() {
     }
     if (redirectStatus === 'failed') {
       setStatus('error')
-      setErrMsg('Your payment was not completed. Please return to checkout and try again.')
+      setErrMsg(tr('Your payment was not completed. Please return to checkout and try again.'))
       return
     }
 
@@ -44,12 +46,12 @@ function SuccessContent() {
           setStatus('success')
           trackPurchase({ orderId: d.orderId ?? piId, value: d.total })
         } else {
-          setErrMsg(d.error ?? 'Could not verify your payment.')
+          setErrMsg(d.error ?? tr('Could not verify your payment.'))
           setStatus('error')
         }
       })
       .catch(() => {
-        setErrMsg('Could not reach server. Please contact support if payment was taken.')
+        setErrMsg(tr('Could not reach server. Please contact support if payment was taken.'))
         setStatus('error')
       })
   }, [piId, redirectStatus])
@@ -62,8 +64,8 @@ function SuccessContent() {
         {status === 'loading' && (
           <div className="bg-white rounded-3xl shadow-sm p-10 text-center">
             <Loader2 className="w-12 h-12 text-[#3a79a9] animate-spin mx-auto mb-4" />
-            <h2 className="text-xl font-bold text-gray-800 mb-1">Confirming your payment…</h2>
-            <p className="text-sm text-gray-400">Please wait a moment.</p>
+            <h2 className="text-xl font-bold text-gray-800 mb-1">{tr("Confirming your payment…")}</h2>
+            <p className="text-sm text-gray-400">{tr("Please wait a moment.")}</p>
           </div>
         )}
 
@@ -73,14 +75,14 @@ function SuccessContent() {
             <div className="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-5">
               <XCircle className="w-8 h-8 text-red-400" />
             </div>
-            <h2 className="text-2xl font-black text-gray-900 mb-2">Payment Issue</h2>
+            <h2 className="text-2xl font-black text-gray-900 mb-2">{tr("Payment Issue")}</h2>
             <p className="text-gray-500 text-sm mb-6">{errMsg}</p>
             <div className="flex flex-col gap-3">
               <Link href="/checkout" className="flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#3a79a9] text-white font-semibold text-sm hover:bg-[#266396] transition-colors">
-                Return to Checkout
+                {tr("Return to Checkout")}
               </Link>
               <Link href="/contact" className="text-sm text-gray-400 underline hover:text-gray-600">
-                Contact Support
+                {tr("Contact Support")}
               </Link>
             </div>
           </div>
@@ -93,10 +95,10 @@ function SuccessContent() {
               <CheckCircle className="w-10 h-10 text-emerald-600" />
             </div>
 
-            <h1 className="text-3xl font-black text-gray-900 mb-2">Order Confirmed!</h1>
+            <h1 className="text-3xl font-black text-gray-900 mb-2">{tr("Order Confirmed!")}</h1>
             <p className="text-gray-500 mb-1 text-sm leading-relaxed">
-              {data?.customerName ? `Thank you, ${data.customerName.split(' ')[0]}!` : 'Thank you for your order!'}{' '}
-              Your payment was processed successfully.
+              {data?.customerName ? `${tr('Thank you,')} ${data.customerName.split(' ')[0]}!` : tr('Thank you for your order!')}{' '}
+              {tr("Your payment was processed successfully.")}
             </p>
             {data?.customerEmail && (
               <p className="text-gray-400 text-xs mb-6">
@@ -109,12 +111,12 @@ function SuccessContent() {
               <div className="bg-[#f6f5f3] rounded-2xl px-5 py-4 text-left mb-6 space-y-2">
                 {data.orderId && (
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-400">Order ID</span>
+                    <span className="text-gray-400">{tr("Order ID")}</span>
                     <span className="font-mono text-xs font-semibold text-gray-700">#{data.orderId.slice(-8).toUpperCase()}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-400">Amount Paid</span>
+                  <span className="text-gray-400">{tr("Amount Paid")}</span>
                   <span className="font-bold text-gray-900">{formatPrice(data.total)}</span>
                 </div>
               </div>
@@ -132,8 +134,8 @@ function SuccessContent() {
                     <s.icon className="w-5 h-5" />
                   </div>
                   <div className="pt-1.5">
-                    <p className={`text-sm font-bold ${s.done ? 'text-gray-900' : 'text-gray-400'}`}>{s.label}</p>
-                    <p className="text-xs text-gray-400 mt-0.5">{s.desc}</p>
+                    <p className={`text-sm font-bold ${s.done ? 'text-gray-900' : 'text-gray-400'}`}>{tr(s.label)}</p>
+                    <p className="text-xs text-gray-400 mt-0.5">{tr(s.desc)}</p>
                   </div>
                 </div>
               ))}
@@ -141,19 +143,19 @@ function SuccessContent() {
 
             <div className="flex flex-col gap-3">
               <Link href="/track-order" className="flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#3a79a9] text-white font-semibold text-sm hover:bg-[#266396] transition-colors">
-                Track Your Order <ArrowRight className="w-4 h-4" />
+                {tr("Track Your Order")} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </Link>
               <Link href="/products" className="px-6 py-3 rounded-2xl border border-gray-200 text-sm font-semibold text-gray-600 hover:border-gray-300 transition-colors">
-                Continue Shopping
+                {tr("Continue Shopping")}
               </Link>
             </div>
           </div>
         )}
 
         <p className="text-center text-sm text-gray-400 mt-6">
-          Questions?{' '}
+          {tr('Questions?')}{' '}
           <Link href="/contact" className="text-[#3a79a9] underline font-medium">
-            Contact support
+            {tr("Contact support")}
           </Link>
         </p>
       </div>
