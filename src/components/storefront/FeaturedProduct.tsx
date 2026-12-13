@@ -10,7 +10,7 @@ import type { Product } from '@/types'
 const FEATURED: Product = {
   id: 'featured-stemuvita',
   slug: 'stemuvita',
-  title: 'Stemuvita™ Hair Cleanse',
+  title: 'Stemuvita™ Restore & Growth Shampoo',
   description: 'Plant-based scalp cleanser powered by botanical stem cell technology.',
   price: 100,
   salePrice: 49,

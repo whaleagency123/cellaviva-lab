@@ -15,8 +15,9 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     const body = await req.json()
     const { title, description, price, salePrice, stock, images, featured, status, comingSoon, isBundle, bundleProductIds } = body
 
-    const active = status !== undefined ? status === 'ACTIVE' : undefined
-    const isComing = active !== undefined ? (!active && status === 'DRAFT') : undefined
+    // PREORDER = buyable now, ships at launch (active + comingSoon)
+    const active = status !== undefined ? (status === 'ACTIVE' || status === 'PREORDER') : undefined
+    const isComing = status !== undefined ? (status === 'PREORDER' || (!active && status === 'DRAFT')) : undefined
 
     const product = await prisma.product.update({
       where: { id },

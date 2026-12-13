@@ -8,37 +8,10 @@ import { useCartStore } from '@/store/cart'
 import { formatPrice } from '@/lib/utils'
 import type { Product } from '@/types'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
+import { CartItemTitle, CartThumb } from '@/components/storefront/CartItemTitle'
+import { FALLBACK_PRODUCTS } from '@/lib/catalog'
 
-const UPSELL_PRODUCTS: Product[] = [
-  {
-    id: 'prod_stemuvita_01',
-    slug: 'stemuvita',
-    title: 'Stemuvita™ Hair Cleanse',
-    description: 'Plant-based scalp cleanser. Reduces shedding by 91% in 8 weeks.',
-    price: 100,
-    salePrice: 49,
-    stock: 47,
-    images: [],
-    featured: true,
-    active: true,
-    createdAt: '',
-    updatedAt: '',
-  },
-  {
-    id: 'prod_stemuvita_serum_01',
-    slug: 'stemuvita-serum',
-    title: 'Stemuvita™ Scalp Serum',
-    description: 'Leave-in serum that stimulates follicle health overnight.',
-    price: 80,
-    salePrice: 42,
-    stock: 63,
-    images: [],
-    featured: false,
-    active: true,
-    createdAt: '',
-    updatedAt: '',
-  },
-]
+const UPSELL_PRODUCTS: Product[] = FALLBACK_PRODUCTS
 
 export default function CartPage() {
   const { items, removeItem, updateQty, addItem, total } = useCartStore()
@@ -151,7 +124,7 @@ export default function CartPage() {
                         href={`/products/${product.slug}`}
                         className="text-sm sm:text-base font-bold text-gray-900 hover:text-[#3a79a9] transition-colors leading-snug"
                       >
-                        {product.title}
+                        <CartItemTitle product={product} />
                       </Link>
                       <button onClick={() => removeItem(product.id)} className="p-1 text-gray-300 hover:text-red-400 transition-colors flex-shrink-0">
                         <X className="w-4 h-4" />
@@ -198,9 +171,9 @@ export default function CartPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {upsell.map((product) => (
                     <div key={product.id} className="flex gap-3 p-4 bg-[#f8f9f4] rounded-2xl border border-gray-100 hover:border-gray-200 hover:shadow-sm transition-all cursor-default">
-                      <div className="w-14 h-14 bg-[var(--sf-accent-light)] rounded-xl flex-shrink-0 flex items-center justify-center text-2xl"><EmojiIcon emoji="🌿" /></div>
+                      <CartThumb product={product} className="w-14 h-14 rounded-xl" />
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs font-bold text-gray-900 leading-snug mb-1">{product.title}</p>
+                        <p className="text-xs font-bold text-gray-900 leading-snug mb-1"><CartItemTitle product={product} /></p>
                         <p className="text-xs text-gray-500 line-clamp-1 mb-2">{product.description}</p>
                         <div className="flex items-center justify-between">
                           <span className="text-sm font-black text-[#3a79a9]">{formatPrice(product.salePrice ?? product.price)}</span>

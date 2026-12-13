@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Track Your Order | CELLAVIVA',
+  title: 'Track Your Order',
   description: 'Track the status of your CELLAVIVA order in real time.',
   robots: { index: false, follow: false },
 }

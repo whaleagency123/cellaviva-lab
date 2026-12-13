@@ -12,6 +12,8 @@ export interface Product {
   images: string[]
   featured: boolean
   active: boolean
+  /** Active + comingSoon = pre-order; inactive + comingSoon = teaser only. */
+  comingSoon?: boolean
   isBundle?: boolean
   bundleProductIds?: string[]
   createdAt: string

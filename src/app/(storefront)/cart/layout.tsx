@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Your Cart | CELLAVIVA',
+  title: 'Your Cart',
   description: 'Review your CELLAVIVA order. Free shipping on orders over $50.',
   robots: { index: false, follow: false },
 }

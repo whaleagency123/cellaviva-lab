@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | CELLAVIVA',
+  title: 'Privacy Policy',
   description: 'Learn how CELLAVIVA collects, uses, and protects your personal data in compliance with GDPR.',
 }
 

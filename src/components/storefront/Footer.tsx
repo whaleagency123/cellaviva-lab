@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { useState } from 'react'
 import type { StoreSettings } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
-import { useT } from '@/lib/i18n'
+import { useLanguage } from '@/lib/i18n'
+import { productText } from '@/lib/catalog'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 const CERTIFICATIONS = [
@@ -19,7 +20,7 @@ interface FooterProps {
 
 export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
   const [email, setEmail] = useState('')
-  const t = useT()
+  const { locale, t } = useLanguage()
   const [subState, setSubState] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
 
   async function handleNewsletter(e: React.FormEvent) {
@@ -153,9 +154,9 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
             <h4 className="text-[var(--sf-gold-light)] font-semibold mb-5 text-[10px] uppercase tracking-[0.3em]">{t('footer.shopTitle')}</h4>
             <ul className="space-y-2.5">
               {[
-                ['Stemuvita™ Cleanser', '/products/stemuvita'],
-                ['Stemuvita™ Serum', '/products/stemuvita-serum'],
-                ['Complete Bundle', '/products'],
+                [productText({ slug: 'stemuvita', title: '', description: '' }, locale).title, '/products/stemuvita'],
+                [productText({ slug: 'stemuvita-leave-in-mask', title: '', description: '' }, locale).title, '/products/stemuvita-leave-in-mask'],
+                [`${productText({ slug: 'stemuvita-serum', title: '', description: '' }, locale).title} · ${t('shop.preOrder')}`, '/products/stemuvita-serum'],
                 [t('nav.shopAll'), '/products'],
                 [t('trackOrder.title'), '/track-order'],
                 ...(settings.subscriptionsEnabled !== 'false' ? [[t('footer.subscribeAndSave'), '/products/stemuvita']] : []),

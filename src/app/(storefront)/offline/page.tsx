@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
-export const metadata = { title: 'You are offline — CELLAVIVA' }
+export const metadata = { title: 'You are offline' }
 
 export default function OfflinePage() {
   return (

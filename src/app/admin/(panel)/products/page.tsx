@@ -3,8 +3,7 @@ import { useState, useRef, useEffect } from 'react'
 import {
   Plus, Search, Edit2, Trash2, X,
   Globe, AlertTriangle, Star, Archive, Eye,
-  Upload, ImageIcon, Loader2,
-} from 'lucide-react'
+  Upload, ImageIcon, Loader2, Clock } from 'lucide-react'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 interface Variant {
@@ -15,7 +14,7 @@ interface Variant {
 interface ProductFull {
   id: string; slug: string; title: string; description: string
   vendor: string; productType: string; tags: string[]
-  status: 'ACTIVE' | 'DRAFT' | 'ARCHIVED'; featured: boolean
+  status: 'ACTIVE' | 'PREORDER' | 'DRAFT' | 'ARCHIVED'; featured: boolean
   price: number; salePrice: number | null; stock: number
   sku: string; barcode: string; weight: number; weightUnit: 'kg' | 'g' | 'lb' | 'oz'
   trackInventory: boolean; seoTitle: string; seoDescription: string
@@ -73,11 +72,12 @@ const MOCK_PRODUCTS: ProductFull[] = [
 
 const STATUS_BADGE: Record<string, string> = {
   ACTIVE: 'bg-emerald-500/15 text-emerald-400',
+  PREORDER: 'bg-sky-500/15 text-sky-400',
   DRAFT: 'bg-amber-500/15 text-amber-400',
   ARCHIVED: 'bg-white/8 text-white/40',
 }
 const STATUS_ICON: Record<string, React.ElementType> = {
-  ACTIVE: Eye, DRAFT: Edit2, ARCHIVED: Archive,
+  ACTIVE: Eye, PREORDER: Clock, DRAFT: Edit2, ARCHIVED: Archive,
 }
 
 const EMPTY_PRODUCT: ProductFull = {
@@ -94,7 +94,8 @@ const INPUT = 'w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5
 
 function dbToAdmin(p: any): ProductFull {
   let status: ProductFull['status'] = 'ARCHIVED'
-  if (p.active) status = 'ACTIVE'
+  if (p.active && p.comingSoon) status = 'PREORDER'
+  else if (p.active) status = 'ACTIVE'
   else if (p.comingSoon) status = 'DRAFT'
   return {
     id: p.id, slug: p.slug, title: p.title, description: p.description,
@@ -190,7 +191,7 @@ export default function ProductsAdminPage() {
       images:      editProduct.images,
       featured:    editProduct.featured,
       status:      editProduct.status,
-      comingSoon:  editProduct.status === 'DRAFT',
+      comingSoon:  editProduct.status === 'DRAFT' || editProduct.status === 'PREORDER',
       isBundle:         editProduct.isBundle,
       bundleProductIds: editProduct.isBundle ? editProduct.bundleProductIds : [],
     }
@@ -275,7 +276,7 @@ export default function ProductsAdminPage() {
               className="pl-9 pr-4 py-2 text-sm bg-white/5 border border-white/10 text-white placeholder-white/25 rounded-xl focus:outline-none focus:border-[#4ade80] w-72 transition-colors" />
           </div>
           <div className="flex rounded-xl border border-white/10 overflow-hidden text-sm">
-            {['ALL', 'ACTIVE', 'DRAFT', 'ARCHIVED'].map((s) => (
+            {['ALL', 'ACTIVE', 'PREORDER', 'DRAFT', 'ARCHIVED'].map((s) => (
               <button key={s} onClick={() => setStatusFilter(s)}
                 className={`px-3 py-2 font-medium transition-colors ${statusFilter === s ? 'bg-[#4ade80] text-[#0b0d13]' : 'text-white/40 hover:bg-white/5 hover:text-white/70'}`}>
                 {s === 'ALL' ? 'All' : s.charAt(0) + s.slice(1).toLowerCase()}
@@ -396,6 +397,7 @@ export default function ProductsAdminPage() {
                   onChange={(e) => setEditProduct({ ...ep, status: e.target.value as ProductFull['status'] })}
                   className="text-xs bg-white/5 border border-white/10 text-white rounded-lg px-2 py-1.5 focus:outline-none focus:border-[#4ade80]">
                   <option value="ACTIVE" className="bg-[#13161f]">Active</option>
+                  <option value="PREORDER" className="bg-[#13161f]">Pre-order (buyable, ships at launch)</option>
                   <option value="DRAFT" className="bg-[#13161f]">Draft</option>
                   <option value="ARCHIVED" className="bg-[#13161f]">Archived</option>
                 </select>

@@ -6,7 +6,7 @@ import { EmojiIcon } from '@/components/ui/EmojiIcon'
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'Hair Care Blog | CELLAVIVA',
+  title: 'Hair Care Blog',
   description: 'Expert guides on hair loss, scalp health, and plant-based hair care from the CELLAVIVA team.',
 }
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { prisma } from '@/lib/prisma'
+import { CATALOG } from '@/lib/catalog'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -15,11 +16,13 @@ export async function generateMetadata({ params }: Omit<Props, 'children'>): Pro
     select: { title: true, description: true, images: true },
   }).catch(() => null)
 
-  const title = product?.title ?? slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
-  const description = product?.description?.slice(0, 160) ?? 'Plant-based hair care by CELLAVIVA. Clinically proven results.'
+  const entry = CATALOG[slug]
+  const title = product?.title ?? entry?.title.en ?? slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
+  const description = (product?.description ?? entry?.description.en)?.slice(0, 160) ?? 'Plant-based hair care by CELLAVIVA. Clinically proven results.'
 
   return {
-    title: `${title} | CELLAVIVA`,
+    // The root layout's title template already appends "| CELLAVIVA".
+    title,
     description,
     openGraph: {
       title,

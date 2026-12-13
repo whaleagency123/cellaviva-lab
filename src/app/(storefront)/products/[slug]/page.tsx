@@ -4,112 +4,17 @@ import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import {
   Star, ShieldCheck, Truck, RefreshCw, ChevronRight,
-  Minus, Plus, Share2, CheckCircle2, Loader2,
+  Minus, Plus, Share2, CheckCircle2, Loader2, Clock,
 } from 'lucide-react'
 import { useCartStore } from '@/store/cart'
 import { formatPrice } from '@/lib/utils'
 import type { Product } from '@/types'
 import { WishlistButton } from '@/components/storefront/WishlistButton'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
-
-// ─── Static product data (matches products/page.tsx) ─────────────────────────
-const ALL_PRODUCTS: Product[] = [
-  {
-    id: 'prod_stemuvita_01',
-    slug: 'stemuvita',
-    title: 'Stemuvita™ Hair Cleanse',
-    description:
-      'Our flagship plant-based scalp cleanser powered by botanical stem cell technology. Gently removes buildup while delivering targeted nourishment deep into hair follicles. Clinically proven to reduce shedding by 91% in 8 weeks.',
-    price: 100,
-    salePrice: 49,
-    stock: 47,
-    images: ['/images/brand/stemuvita-lab.webp', '/images/brand/stemuvita-marble.webp', '/images/brand/stemuvita-flatlay.webp', '/images/brand/stemuvita-model.webp'],
-    featured: true,
-    active: true,
-    createdAt: '2024-01-01T00:00:00Z',
-    updatedAt: '2024-01-01T00:00:00Z',
-  },
-  {
-    id: 'prod_stemuvita_serum_01',
-    slug: 'stemuvita-serum',
-    title: 'Stemuvita™ Scalp Serum',
-    description:
-      'The perfect complement to the Hair Cleanse. This concentrated leave-in serum delivers a powerful dose of plant stem cell actives directly to the scalp, stimulating follicle health and accelerating the regrowth cycle overnight.',
-    price: 80,
-    salePrice: 42,
-    stock: 63,
-    images: ['/images/serum-1.svg'],
-    featured: false,
-    active: true,
-    createdAt: '2024-01-01T00:00:00Z',
-    updatedAt: '2024-01-01T00:00:00Z',
-  },
-]
-
-const PRODUCT_DETAILS: Record<string, {
-  benefits: string[]
-  ingredients: { name: string; benefit: string }[]
-  howToUse: string[]
-  faqs: { q: string; a: string }[]
-}> = {
-  stemuvita: {
-    benefits: [
-      '91% reduction in hair shedding in 8 weeks',
-      'Hair loss protection with grape stem cells, exosomes and peptides',
-      'Hair growth stimulation at the follicle',
-      'Frizz control support',
-      'Weightless hydration for every hair type',
-    ],
-    ingredients: [
-      { name: 'Grape Stem Cells', benefit: 'Protect the follicle and support a longer growth phase' },
-      { name: 'Exosomes', benefit: 'Deliver growth signals to revitalise the scalp' },
-      { name: 'Peptides', benefit: 'Strengthen follicles and prolong the hair growth phase' },
-    ],
-    howToUse: [
-      'Wet hair thoroughly with warm water',
-      'Apply a generous amount to the scalp and massage in circular motions for 2–3 minutes',
-      'Leave in for 60 seconds to allow actives to penetrate',
-      'Rinse thoroughly and follow with Scalp Serum for best results',
-      'Use 3–4 times per week for optimal results',
-    ],
-    faqs: [
-      { q: 'How long before I see results?', a: 'Most customers notice reduced shedding within 2–4 weeks. Visible new growth typically appears at 6–8 weeks. Clinical results were measured at the 8-week mark.' },
-      { q: 'Is it safe for colour-treated hair?', a: 'Yes. The formula is sulfate-free and pH-balanced, making it safe for all hair types including colour-treated, chemically processed, and bleached hair.' },
-      { q: 'Can I use it with other hair products?', a: 'Yes. Stemuvita™ is compatible with all conditioners and styling products. For maximum results, use with the Scalp Serum as a complete routine.' },
-      { q: 'What if it does not work for me?', a: 'We offer a 30-day money-back guarantee. If you are not satisfied for any reason, contact our team and we will issue a full refund — no questions asked.' },
-    ],
-  },
-  'stemuvita-serum': {
-    benefits: [
-      '94% of users saw visible new growth in 8 weeks',
-      'Leave-in formula works overnight while you sleep',
-      'Concentrated plant stem cell actives at 3× cleanser strength',
-      'Reduces scalp oiliness and regulates sebum production',
-      'Non-greasy, absorbs in under 60 seconds',
-    ],
-    ingredients: [
-      { name: 'Concentrated Stem Cell Complex', benefit: 'Triple-strength follicle activation' },
-      { name: 'Redensyl®', benefit: 'Clinically proven hair density booster' },
-      { name: 'Capixyl™', benefit: 'Anchors hair at the root' },
-      { name: 'Peppermint Oil', benefit: 'Stimulates blood flow to follicles' },
-      { name: 'Hyaluronic Acid', benefit: 'Deep hydration for the scalp' },
-      { name: 'Zinc PCA', benefit: 'Controls sebum and scalp oiliness' },
-    ],
-    howToUse: [
-      'Apply to a clean, dry or towel-dried scalp',
-      'Use the dropper to apply directly to areas of concern',
-      'Massage gently with fingertips for 1–2 minutes',
-      'Do not rinse — leave in overnight for best results',
-      'Use nightly or at least 5 times per week',
-    ],
-    faqs: [
-      { q: 'Do I need to rinse it out?', a: 'No. The serum is designed as a leave-in treatment. Apply before bed and let it work overnight while you sleep.' },
-      { q: 'Can I use it alone without the cleanser?', a: 'Yes, though clinical results are strongest when used as a complete routine with the Hair Cleanse. The serum alone still provides significant benefits.' },
-      { q: 'Will it make my hair greasy?', a: 'No. The formula is specifically engineered to be non-greasy and absorbs fully within 60 seconds. Most users cannot feel it after application.' },
-      { q: 'How long does one bottle last?', a: 'One 50ml bottle lasts approximately 4–6 weeks with nightly use, depending on hair thickness and scalp surface area.' },
-    ],
-  },
-}
+import { ProductVisual } from '@/components/storefront/ProductVisual'
+import { ProductCard } from '../ProductCard'
+import { useLanguage } from '@/lib/i18n'
+import { CATALOG, FALLBACK_PRODUCTS, isPreOrder, productText, sortCollection } from '@/lib/catalog'
 
 interface ReviewData {
   id: string
@@ -151,6 +56,7 @@ export default function ProductPage() {
   const params = useParams()
   const slug = params?.slug as string
   const { addItem } = useCartStore()
+  const { locale, t } = useLanguage()
 
   // Live product from DB (falls back to static if API unavailable)
   const [dbProduct, setDbProduct] = useState<Product | null>(null)
@@ -166,9 +72,16 @@ export default function ProductPage() {
       .catch(() => {})
   }, [slug])
 
-  const product = dbProduct ?? ALL_PRODUCTS.find((p) => p.slug === slug)
-  const details  = PRODUCT_DETAILS[slug] ?? PRODUCT_DETAILS['stemuvita']
-  const related  = dbRelated.length > 0 ? dbRelated : ALL_PRODUCTS.filter((p) => p.slug !== slug)
+  const product = dbProduct ?? FALLBACK_PRODUCTS.find((p) => p.slug === slug)
+  const entry    = CATALOG[slug]
+  const details  = {
+    story:       entry?.story[locale] ?? '',
+    benefits:    entry?.benefits[locale] ?? [],
+    ingredients: entry?.ingredients[locale] ?? [],
+    howToUse:    entry?.howToUse[locale] ?? [],
+    faqs:        entry?.faqs[locale] ?? [],
+  }
+  const related  = sortCollection(dbRelated.length > 0 ? dbRelated : FALLBACK_PRODUCTS.filter((p) => p.slug !== slug))
   const relatedProducts = related.filter((p) => !p.isBundle)
   const bundleOffers    = dbRelated.filter((p) => p.isBundle && p.slug !== slug)
   const includedProducts = product?.isBundle
@@ -205,9 +118,9 @@ export default function ProductPage() {
     return (
       <div className="min-h-screen bg-[#f8f9f4] flex items-center justify-center">
         <div className="text-center">
-          <p className="text-6xl mb-4"><EmojiIcon emoji="🌿" /></p>
-          <h1 className="text-2xl font-black text-gray-900 mb-2">Product not found</h1>
-          <Link href="/products" className="text-[var(--sf-primary)] underline">Browse all products</Link>
+          <p className="text-6xl mb-4 text-[var(--sf-gold-dark)]"><EmojiIcon emoji="🌿" /></p>
+          <h1 className="lux-display text-3xl text-[var(--sf-text)] mb-2">{t('shop.notFound')}</h1>
+          <Link href="/products" className="text-[var(--sf-gold-dark)] underline">{t('shop.browseAll')}</Link>
         </div>
       </div>
     )
@@ -221,6 +134,10 @@ export default function ProductPage() {
   const displayRating = reviews.length ? avgRating : 4.9
   const reviewCount = reviews.length || 1247
   const outOfStock = product.stock <= 0
+  const preOrder = isPreOrder(product)
+  // Rating badges only where there are real reviews, or on the bestseller with its existing figures.
+  const showRating = !preOrder && (reviews.length > 0 || product.featured)
+  const text = productText(product, locale)
 
   function handleAddToCart() {
     if (outOfStock) return
@@ -268,16 +185,16 @@ export default function ProductPage() {
       '@type': 'Offer',
       price: activePrice,
       priceCurrency: 'EUR',
-      availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      availability: preOrder ? 'https://schema.org/PreOrder' : product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       url: productUrl,
     },
-    aggregateRating: {
+    ...(showRating ? { aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: displayRating.toFixed(1),
       reviewCount: reviewCount,
       bestRating: '5',
       worstRating: '1',
-    },
+    } } : {}),
   }
 
   const breadcrumbSchema = {
@@ -310,11 +227,11 @@ export default function ProductPage() {
       {/* Breadcrumb */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <nav className="flex items-center gap-2 text-xs text-gray-400">
-          <Link href="/" className="hover:text-[var(--sf-primary)]">Home</Link>
-          <ChevronRight className="w-3 h-3" />
-          <Link href="/products" className="hover:text-[var(--sf-primary)]">Products</Link>
-          <ChevronRight className="w-3 h-3" />
-          <span className="text-gray-600 font-medium">{product.title}</span>
+          <Link href="/" className="hover:text-[var(--sf-primary)]">{t('shop.home')}</Link>
+          <ChevronRight className="w-3 h-3 rtl:rotate-180" />
+          <Link href="/products" className="hover:text-[var(--sf-primary)]">{t('shop.products')}</Link>
+          <ChevronRight className="w-3 h-3 rtl:rotate-180" />
+          <span className="text-gray-600 font-medium">{text.title}</span>
         </nav>
       </div>
 
@@ -325,43 +242,37 @@ export default function ProductPage() {
           {/* LEFT: Product visual */}
           <div className="space-y-4">
             <div className="relative aspect-square bg-gradient-to-br from-[var(--sf-accent-light)] to-[#C9D8C9] rounded-[var(--sf-radius-card)] overflow-hidden flex items-center justify-center ring-1 ring-[var(--sf-gold)]/25 shadow-[0_40px_80px_-50px_rgba(8,23,17,0.5)]">
-              {product.featured && (
-                <div className="absolute top-5 left-5 z-10 bg-[var(--sf-ink)]/75 backdrop-blur-md border border-[var(--sf-gold)]/40 text-[var(--sf-gold-light)] text-[10px] uppercase tracking-[0.25em] rounded-full px-3.5 py-1.5">
-                  Bestseller
+              {preOrder ? (
+                <div className="absolute top-5 start-5 z-10 lux-btn-gold text-[var(--sf-ink)] text-[10px] uppercase tracking-[0.25em] font-semibold rounded-full px-3.5 py-1.5">
+                  {t('shop.preOrder')}
+                </div>
+              ) : product.featured && (
+                <div className="absolute top-5 start-5 z-10 bg-[var(--sf-ink)]/75 backdrop-blur-md border border-[var(--sf-gold)]/40 text-[var(--sf-gold-light)] text-[10px] uppercase tracking-[0.25em] rounded-full px-3.5 py-1.5">
+                  {t('shop.bestseller')}
                 </div>
               )}
               {discount > 0 && (
-                <div className="absolute top-5 right-5 z-10 bg-[var(--sf-gold)] text-[var(--sf-ink)] text-[10px] tracking-[0.15em] font-bold rounded-full px-3 py-1.5">
-                  {discount}% OFF
+                <div className="absolute top-5 end-5 z-10 bg-[var(--sf-gold)] text-[var(--sf-ink)] text-[10px] tracking-[0.15em] font-bold rounded-full px-3 py-1.5">
+                  {t('shop.off', { pct: discount })}
                 </div>
               )}
 
-              {product.images && product.images.length > 0 ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={product.images[activeImage]}
-                  alt={product.title}
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
-              ) : (
-                <div className="text-center">
-                  <div className="text-[140px] leading-none select-none"><EmojiIcon emoji={product.slug === 'stemuvita-serum' ? '💧' : '🌿'} /></div>
-                  <p className="text-[var(--sf-primary-dark)] font-bold mt-2 text-sm">{product.title}</p>
-                </div>
-              )}
+              <ProductVisual src={product.images?.[activeImage]} alt={text.title} icon={text.icon} label={text.title} />
 
               {/* Floating badges */}
-              <div className="absolute bottom-5 left-5 z-10 bg-white/90 backdrop-blur-sm rounded-2xl px-3 py-2 shadow-sm">
+              {showRating && (<>
+              <div className="absolute bottom-5 start-5 z-10 bg-white/90 backdrop-blur-sm rounded-2xl px-3 py-2 shadow-sm">
                 <div className="flex items-center gap-1.5">
                   <StarRow rating={5} />
                   <span className="text-xs font-bold text-gray-700">{displayRating.toFixed(1)}</span>
                 </div>
-                <p className="text-[10px] text-gray-500 mt-0.5">{reviewCount.toLocaleString()} reviews</p>
+                <p className="text-[10px] text-gray-500 mt-0.5">{t('shop.reviews', { count: reviewCount.toLocaleString() })}</p>
               </div>
-              <div className="absolute bottom-5 right-5 z-10 bg-[var(--sf-primary-dark)]/90 backdrop-blur-sm rounded-2xl px-3 py-2 text-white shadow-sm text-center">
+              <div className="absolute bottom-5 end-5 z-10 bg-[var(--sf-primary-dark)]/90 backdrop-blur-sm rounded-2xl px-3 py-2 text-white shadow-sm text-center">
                 <p className="text-xs font-black">94%</p>
-                <p className="text-[10px] text-white/70">saw results</p>
+                <p className="text-[10px] text-white/70">{t('shop.sawResults')}</p>
               </div>
+              </>)}
             </div>
 
             {/* Thumbnail strip — only shown when product has multiple images */}
@@ -376,7 +287,7 @@ export default function ProductPage() {
                     }`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={img} alt={`${product.title} ${idx + 1}`} className="w-full h-full object-cover" />
+                    <img src={img} alt={`${text.title} ${idx + 1}`} className="w-full h-full object-cover" />
                   </button>
                 ))}
               </div>
@@ -385,9 +296,9 @@ export default function ProductPage() {
             {/* Trust row */}
             <div className="grid grid-cols-3 gap-3">
               {[
-                { icon: '🚚', label: 'Free shipping', sub: 'on orders $50+' },
-                { icon: '🛡️', label: '30-day returns', sub: 'no questions asked' },
-                { icon: '🌿', label: '100% plant-based', sub: 'vegan & cruelty-free' },
+                { icon: '🚚', label: t('shop.freeShipping'), sub: t('shop.freeShippingSub') },
+                { icon: '🛡️', label: t('shop.returns'), sub: t('shop.returnsSub') },
+                { icon: '🌿', label: t('shop.plantBased'), sub: t('shop.plantBasedSub') },
               ].map((t) => (
                 <div key={t.label} className="bg-white rounded-2xl p-3 text-center border border-gray-100">
                   <p className="text-xl mb-1"><EmojiIcon emoji={t.icon} /></p>
@@ -403,16 +314,17 @@ export default function ProductPage() {
             {/* Title + rating */}
             <div>
               <p className="text-[var(--sf-gold-dark)] font-semibold text-xs uppercase tracking-widest mb-2">
-                {product.featured ? 'Bestseller · ' : ''}Clinically Proven
+                {preOrder ? `${t('shop.preOrder')} · ${t('shop.comingSoon')}` : text.tagline || t('shop.clinicallyProven')}
               </p>
-              <h1 className="lux-display text-[2.6rem] sm:text-[3.2rem] text-[var(--sf-text)] mb-4">{product.title}</h1>
-              <div className="flex items-center gap-3">
+              <h1 className="lux-display text-[2.6rem] sm:text-[3.2rem] text-[var(--sf-text)] mb-4">{text.title}</h1>
+              {showRating && <div className="flex items-center gap-3">
                 <StarRow rating={Math.round(displayRating)} size="lg" />
                 <span className="text-sm font-bold text-gray-700">{displayRating.toFixed(1)}</span>
                 <a href="#reviews" className="text-sm text-[var(--sf-primary)] hover:underline">
-                  {reviewCount.toLocaleString()} reviews
+                  {t('shop.reviews', { count: reviewCount.toLocaleString() })}
                 </a>
-              </div>
+              </div>}
+              <p className="mt-4 text-[var(--sf-text-muted)] leading-relaxed">{text.description}</p>
             </div>
 
             {/* Price */}
@@ -422,7 +334,7 @@ export default function ProductPage() {
                 <>
                   <span className="text-xl text-gray-400 line-through">{formatPrice(product.price)}</span>
                   <span className="border border-[var(--sf-gold)]/60 text-[var(--sf-gold-dark)] text-[11px] tracking-[0.12em] uppercase font-semibold px-3 py-1 rounded-full">
-                    Save {formatPrice(product.price - product.salePrice)}
+                    {t('shop.save', { amount: formatPrice(product.price - product.salePrice) })}
                   </span>
                 </>
               )}
@@ -439,13 +351,17 @@ export default function ProductPage() {
             </ul>
 
             {/* Stock warning */}
-            {outOfStock ? (
+            {preOrder && !outOfStock ? (
+              <p className="text-sm text-[var(--sf-gold-dark)] border border-[var(--sf-gold)]/40 rounded-2xl px-4 py-3 bg-[var(--sf-ivory)]">
+                <Clock className="inline w-4 h-4 -mt-0.5 me-1" /> {t('shop.preOrderNote')}
+              </p>
+            ) : outOfStock ? (
               <p className="text-sm font-semibold text-gray-400">
-                {product.isBundle ? 'Out of Stock — one or more included products is unavailable' : 'Out of Stock'}
+                {t('shop.outOfStock')}
               </p>
             ) : (
               <p className="text-sm font-semibold text-[var(--sf-gold-dark)]">
-                <EmojiIcon emoji="⚡" /> Only {product.stock} left in stock — order soon
+                <EmojiIcon emoji="⚡" /> {t('shop.lowStock', { count: product.stock })}
               </p>
             )}
 
@@ -473,17 +389,17 @@ export default function ProductPage() {
                 className={`lux-btn flex-1 ${
                   outOfStock
                     ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                    : added
+                    : added || preOrder
                     ? 'lux-btn-gold'
                     : 'lux-btn-emerald'
                 }`}
               >
                 {outOfStock ? (
-                  'Out of Stock'
+                  t('shop.outOfStock')
                 ) : added ? (
-                  <><CheckCircle2 className="w-4 h-4" /> Added to Cart!</>
+                  <><CheckCircle2 className="w-4 h-4" /> {t('shop.added')}</>
                 ) : (
-                  <>Add to Cart · {formatPrice(activePrice * qty)}</>
+                  <>{preOrder ? t('shop.preOrderNow') : t('shop.addToCart')} · {formatPrice(activePrice * qty)}</>
                 )}
               </button>
 
@@ -491,30 +407,30 @@ export default function ProductPage() {
             </div>
 
             {/* Subscribe & save */}
-            {subscriptionsEnabled && !outOfStock && (
+            {subscriptionsEnabled && !outOfStock && !preOrder && (
               <div className="bg-[var(--sf-accent-light)] rounded-2xl p-4 flex items-start gap-3">
                 <RefreshCw className="w-5 h-5 text-[var(--sf-primary)] flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-sm font-bold text-[var(--sf-primary-dark)]">Subscribe & Save 15%</p>
+                  <p className="text-sm font-bold text-[var(--sf-primary-dark)]">{t('shop.subscribe')}</p>
                   <p className="text-xs text-[var(--sf-primary)] mt-0.5">
-                    {formatPrice(activePrice * 0.85)}/month · Cancel anytime · Free delivery
+                    {t('shop.subscribeSub', { price: formatPrice(activePrice * 0.85) })}
                   </p>
                 </div>
               </div>
             )}
 
             {/* Delivery estimate */}
-            <div className="flex items-center gap-2 text-sm text-gray-500 bg-white rounded-2xl border border-gray-100 px-4 py-3">
+            {!preOrder && <div className="flex items-center gap-2 text-sm text-gray-500 bg-white rounded-2xl border border-gray-100 px-4 py-3">
               <Truck className="w-4 h-4 text-[var(--sf-gold-dark)] flex-shrink-0" />
               <span>
-                Order now — estimated delivery{' '}
+                {t('shop.delivery')}{' '}
                 <strong className="text-gray-800">
-                  {new Date(Date.now() + 4 * 86400000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
+                  {new Date(Date.now() + 4 * 86400000).toLocaleDateString(locale === 'ar' ? 'ar' : 'en-GB', { day: 'numeric', month: 'short' })}
                   {' – '}
-                  {new Date(Date.now() + 7 * 86400000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
+                  {new Date(Date.now() + 7 * 86400000).toLocaleDateString(locale === 'ar' ? 'ar' : 'en-GB', { day: 'numeric', month: 'short' })}
                 </strong>
               </span>
-            </div>
+            </div>}
           </div>
         </div>
       </div>
@@ -522,17 +438,17 @@ export default function ProductPage() {
       {/* Sticky mobile ATC */}
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-100 px-4 py-3 flex gap-3 shadow-lg">
         <div className="flex-1">
-          <p className="text-xs font-semibold text-gray-700 truncate">{product.title}</p>
+          <p className="text-xs font-semibold text-gray-700 truncate">{text.title}</p>
           <p className="text-lg font-black text-[var(--sf-primary)]">{formatPrice(activePrice)}</p>
         </div>
         <button
           onClick={handleAddToCart}
           disabled={outOfStock}
           className={`flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold transition-all flex-shrink-0 ${
-            outOfStock ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : added ? 'bg-[var(--sf-gold)] text-white' : 'bg-[var(--sf-primary-dark)] text-white'
+            outOfStock ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : added || preOrder ? 'bg-[var(--sf-gold)] text-[var(--sf-ink)]' : 'bg-[var(--sf-primary-dark)] text-white'
           }`}
         >
-          {outOfStock ? 'Out of Stock' : added ? 'Added ✓' : 'Add to Cart'}
+          {outOfStock ? t('shop.outOfStock') : added ? `${t('shop.addedShort')} ✓` : preOrder ? t('shop.preOrderNow') : t('shop.addToCart')}
         </button>
       </div>
 
@@ -541,11 +457,11 @@ export default function ProductPage() {
         <div className="border-b border-gray-200 mb-8">
           <div className="flex gap-6 overflow-x-auto">
             {([
-              { id: 'description', label: 'Description' },
-              { id: 'ingredients', label: 'Ingredients' },
-              { id: 'how-to', label: 'How to Use' },
-              { id: 'faq', label: 'FAQs' },
-            ] as const).map((tab) => (
+              { id: 'description', label: t('shop.tabDescription'), show: true },
+              { id: 'ingredients', label: t('shop.tabIngredients'), show: details.ingredients.length > 0 },
+              { id: 'how-to', label: t('shop.tabHowTo'), show: details.howToUse.length > 0 },
+              { id: 'faq', label: t('shop.tabFaq'), show: details.faqs.length > 0 },
+            ] as const).filter((tab) => tab.show).map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
@@ -563,11 +479,9 @@ export default function ProductPage() {
 
         <div className="max-w-3xl">
           {activeTab === 'description' && (
-            <div className="prose prose-sm text-gray-600 leading-relaxed">
-              <p className="text-base leading-relaxed">{product.description}</p>
-              <p className="mt-4">
-                Formulated over 4 years of research by a team of trichologists and cosmetic chemists, Stemuvita™ targets hair loss at its root cause: poor follicle health, DHT accumulation, and reduced scalp circulation. Unlike conventional shampoos that only clean the hair shaft, Stemuvita™ delivers active botanical compounds directly to the follicle.
-              </p>
+            <div className="text-[var(--sf-text-muted)] leading-relaxed">
+              <p className="text-base leading-relaxed">{text.description}</p>
+              {details.story && <p className="mt-4 text-sm">{details.story}</p>}
             </div>
           )}
 
@@ -618,23 +532,24 @@ export default function ProductPage() {
         </div>
       </div>
 
-      {/* Reviews section */}
+      {/* Reviews section (not for pre-order products) */}
+      {!preOrder && (
       <div id="reviews" className="bg-white border-t border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <div className="flex items-center justify-between mb-10 flex-wrap gap-4">
             <div>
-              <h2 className="lux-display text-[2.6rem] text-[var(--sf-text)]">Customer Reviews</h2>
-              <div className="flex items-center gap-2 mt-2">
+              <h2 className="lux-display text-[2.6rem] text-[var(--sf-text)]">{t('shop.customerReviews')}</h2>
+              {showRating && <div className="flex items-center gap-2 mt-2">
                 <StarRow rating={5} size="lg" />
                 <span className="font-black text-gray-900">{displayRating.toFixed(1)}</span>
-                <span className="text-gray-400 text-sm">based on {reviewCount.toLocaleString()} reviews</span>
-              </div>
+                <span className="text-gray-400 text-sm">{t('shop.basedOn', { count: reviewCount.toLocaleString() })}</span>
+              </div>}
             </div>
             <button
               onClick={() => setShowReviewForm(true)}
               className="px-5 py-2.5 bg-[var(--sf-primary-dark)] text-white rounded-2xl text-sm font-semibold hover:bg-[var(--sf-primary)] transition-colors"
             >
-              Write a Review
+              {t('shop.writeReview')}
             </button>
           </div>
 
@@ -738,6 +653,8 @@ export default function ProductPage() {
         </div>
       </div>
 
+      )}
+
       {/* What's included (bundle's own page) */}
       {product?.isBundle && includedProducts.length > 0 && (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
@@ -761,33 +678,10 @@ export default function ProductPage() {
       {/* Related products */}
       {(relatedProducts.length > 0 || bundleOffers.length > 0) && (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <h2 className="lux-display text-[2.4rem] text-[var(--sf-text)] mb-2">Complete Your Routine</h2>
-          <p className="text-gray-500 text-sm mb-8">Customers who use both products see 2× faster results.</p>
+          <h2 className="lux-display text-[2.4rem] text-[var(--sf-text)] mb-2">{t('shop.completeRoutine')}</h2>
+          <p className="text-[var(--sf-text-muted)] text-sm mb-8">{t('shop.completeRoutineSub')}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {relatedProducts.map((rel) => {
-              const relDiscount = rel.salePrice
-                ? Math.round(((rel.price - rel.salePrice) / rel.price) * 100)
-                : 0
-              return (
-                <div key={rel.id} className="bg-white rounded-3xl border border-gray-100 p-6 hover:shadow-md transition-shadow">
-                  <div className="aspect-square bg-[var(--sf-accent-light)] rounded-2xl flex items-center justify-center text-7xl mb-5">
-                    <EmojiIcon emoji={rel.slug === 'stemuvita-serum' ? '💧' : '🌿'} />
-                  </div>
-                  <p className="font-black text-gray-900 mb-1">{rel.title}</p>
-                  <div className="flex items-baseline gap-2 mb-4">
-                    <span className="text-xl font-black text-[var(--sf-primary)]">{formatPrice(rel.salePrice ?? rel.price)}</span>
-                    {rel.salePrice && <span className="text-sm text-gray-400 line-through">{formatPrice(rel.price)}</span>}
-                    {relDiscount > 0 && <span className="text-[10px] bg-[var(--sf-gold)] text-[var(--sf-ink)] font-bold tracking-[0.1em] px-2 py-0.5 rounded-full">{relDiscount}% OFF</span>}
-                  </div>
-                  <Link
-                    href={`/products/${rel.slug}`}
-                    className="block w-full text-center bg-[var(--sf-primary-dark)] text-white rounded-2xl py-3 text-sm font-semibold hover:bg-[var(--sf-primary)] transition-colors"
-                  >
-                    View Product
-                  </Link>
-                </div>
-              )
-            })}
+            {relatedProducts.map((rel) => <ProductCard key={rel.id} product={rel} />)}
 
             {/* Real admin-created bundle offers */}
             {bundleOffers.map((bundle) => {

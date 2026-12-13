@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Sign In | CELLAVIVA',
+  title: 'Sign In',
   description: 'Sign in to your CELLAVIVA account to manage orders and subscriptions.',
   robots: { index: false, follow: false },
 }

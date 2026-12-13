@@ -51,8 +51,9 @@ export async function POST(req: NextRequest) {
       slug = `${baseSlug}-${suffix++}`
     }
 
-    const active = status === 'ACTIVE'
-    const isComing = !active && status === 'DRAFT'
+    // PREORDER = buyable now, ships at launch (active + comingSoon)
+    const active = status === 'ACTIVE' || status === 'PREORDER'
+    const isComing = status === 'PREORDER' || (!active && status === 'DRAFT')
 
     const product = await prisma.product.create({
       data: {

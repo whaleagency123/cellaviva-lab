@@ -15,6 +15,7 @@ import {
 import { useCartStore } from '@/store/cart'
 import { formatPrice } from '@/lib/utils'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
+import { CartItemTitle, CartThumb } from '@/components/storefront/CartItemTitle'
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!)
 
@@ -664,9 +665,9 @@ export default function CheckoutPage() {
               <div className="space-y-4 mb-5">
                 {items.map(({ product, quantity }) => (
                   <div key={product.id} className="flex gap-4">
-                    <div className="w-14 h-14 bg-[#d1dee6] rounded-2xl flex-shrink-0 flex items-center justify-center text-xl"><EmojiIcon emoji="🌿" /></div>
+                    <CartThumb product={product} className="w-14 h-14 rounded-2xl" />
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-gray-900 leading-snug">{product.title}</p>
+                      <p className="text-sm font-semibold text-gray-900 leading-snug"><CartItemTitle product={product} /></p>
                       <p className="text-xs text-gray-400 mt-0.5">Qty: {quantity}</p>
                       <p className="text-sm font-bold text-[#3a79a9] mt-1">
                         {formatPrice((product.salePrice ?? product.price) * quantity)}
