@@ -596,6 +596,15 @@ p { text-wrap: pretty; }
   box-shadow: 0 0 0 1px rgba(231, 214, 168, 0.35);
 }
 
+/* Static panel (forms, checkout) — a lux-card that does not lift on hover */
+.lux-panel {
+  background: var(--sf-ivory);
+  border: 1px solid color-mix(in srgb, var(--sf-border) 80%, transparent);
+  border-radius: var(--sf-radius-card);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset, 0 24px 48px -32px rgba(8, 23, 17, 0.25);
+}
+[data-theme="dark"] .lux-panel { box-shadow: 0 24px 48px -32px rgba(0,0,0,0.6); }
+
 /* Section backgrounds */
 .lux-paper {
   background-color: var(--sf-bg);

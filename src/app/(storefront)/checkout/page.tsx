@@ -10,7 +10,7 @@ import {
   useElements,
 } from '@stripe/react-stripe-js'
 import {
-  ShoppingBag, ArrowLeft, Lock, Truck, Shield, CreditCard, CheckCircle2, ChevronRight,
+  ShoppingBag, ArrowLeft, Lock, Truck, CreditCard, CheckCircle2, ChevronRight,
   Tag, X, Loader2, Smartphone, Banknote, MessageCircle,
 } from 'lucide-react'
 import { useCartStore } from '@/store/cart'
@@ -116,8 +116,16 @@ const COUNTRIES = [
   { code: 'SN', name: '🇸🇳 Senegal' },
 ]
 
-const INPUT = 'w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#3a79a9]/40 transition-shadow'
-const LABEL = 'block text-sm font-semibold text-gray-700 mb-1.5'
+const INPUT = 'w-full bg-[var(--sf-bg)] border border-[var(--sf-border)] rounded-xl px-4 py-3 text-sm text-[var(--sf-text)] placeholder:text-[var(--sf-text-muted)]/60 focus:outline-none focus:border-[var(--sf-gold)] focus:ring-2 focus:ring-[var(--sf-gold)]/25 transition'
+const LABEL = 'block text-[11px] uppercase tracking-[0.18em] text-[var(--sf-text-muted)] mb-2'
+const PANEL = 'lux-panel p-7 sm:p-8'
+const H2 = 'lux-display text-2xl text-[var(--sf-text)] mb-6'
+const REQ = 'text-[var(--sf-gold-dark)]'
+const OPT = 'normal-case tracking-normal text-[var(--sf-text-muted)]/70'
+/** Selectable payment option card. */
+const optionCls = (on: boolean) => `flex items-center gap-4 p-4 rounded-2xl border cursor-pointer transition-all ${on ? 'border-[var(--sf-gold)] bg-[var(--sf-gold)]/[0.07] shadow-[0_12px_30px_-20px_rgba(154,122,67,0.6)]' : 'border-[var(--sf-border)] hover:border-[var(--sf-gold)]/60'}`
+const radioCls = (on: boolean) => `w-5 h-5 rounded-full border flex items-center justify-center flex-shrink-0 transition-colors ${on ? 'border-[var(--sf-gold)]' : 'border-[var(--sf-border)]'}`
+const ICON_WRAP = 'w-10 h-10 rounded-full bg-[var(--sf-primary)]/10 text-[var(--sf-primary)] flex items-center justify-center flex-shrink-0'
 
 // ─── Step 2: Payment form (must be inside <Elements>) ────────────────────────
 function PaymentForm({
@@ -158,15 +166,15 @@ function PaymentForm({
 
   return (
     <form onSubmit={handlePay} className="space-y-5">
-      <div className="bg-white rounded-3xl shadow-sm p-7">
-        <div className="flex items-center gap-2 mb-5">
-          <CreditCard className="w-5 h-5 text-[#3a79a9]" />
-          <h2 className="text-xl font-black text-gray-900">{tr("Payment")}</h2>
+      <div className={PANEL}>
+        <div className="flex items-center gap-3 mb-5">
+          <span className={ICON_WRAP}><CreditCard className="w-5 h-5" /></span>
+          <h2 className="lux-display text-2xl text-[var(--sf-text)]">{tr("Payment")}</h2>
         </div>
 
         {/* Accepted card logos */}
         <div className="flex items-center gap-2 mb-5">
-          <span className="text-xs text-gray-400">{tr("Accepted:")}</span>
+          <span className="text-xs text-[var(--sf-text-muted)]">{tr("Accepted:")}</span>
           {/* Visa */}
           <svg viewBox="0 0 60 20" className="h-5" aria-label="Visa">
             <text x="0" y="16" fontSize="18" fontWeight="bold" fill="#1A1F71" fontFamily="Arial">VISA</text>
@@ -179,8 +187,8 @@ function PaymentForm({
           </svg>
           {/* Amex */}
           <span className="text-[10px] font-bold text-[#016fd0] border border-[#016fd0] rounded px-1 py-0.5">AMEX</span>
-          <Lock className="w-3.5 h-3.5 text-gray-300 ml-auto" />
-          <span className="text-[10px] text-gray-400">{tr("SSL Secured")}</span>
+          <Lock className="w-3.5 h-3.5 text-[var(--sf-gold-dark)] ms-auto" />
+          <span className="text-[10px] uppercase tracking-[0.15em] text-[var(--sf-text-muted)]">{tr("SSL Secured")}</span>
         </div>
 
         {/* Stripe PaymentElement */}
@@ -203,14 +211,14 @@ function PaymentForm({
           type="button"
           onClick={onBack}
           disabled={status === 'processing'}
-          className="flex items-center gap-2 px-5 py-3.5 rounded-2xl border border-gray-200 text-sm font-semibold text-gray-600 hover:border-gray-300 transition-colors disabled:opacity-40"
+          className="lux-btn lux-btn-ghost !px-5 text-[var(--sf-text)] disabled:opacity-40"
         >
-          <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> Edit details
+          <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {tr("Edit details")}
         </button>
         <button
           type="submit"
           disabled={!stripe || status === 'processing'}
-          className="flex-1 flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#3a79a9] text-white text-sm font-bold hover:bg-[#266396] transition-colors disabled:opacity-50"
+          className="lux-btn lux-btn-gold flex-1 disabled:opacity-50"
         >
           <Lock className="w-4 h-4" />
           {status === 'processing' ? tr('Processing…') : `${tr('Pay')} ${formatPrice(total)}`}
@@ -426,16 +434,17 @@ export default function CheckoutPage() {
     const waNumber = whatsappNumber.replace(/\D/g, '') || '9613054122'
     const waUrl = `https://wa.me/${waNumber}?text=${msg}`
     return (
-      <div className="min-h-screen bg-[#f6f5f3] flex items-center justify-center px-4 py-16">
-        <div className="max-w-md w-full text-center">
-          <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <CheckCircle2 className="w-10 h-10 text-green-500" />
+      <div className="lux-paper min-h-screen flex items-center justify-center px-4 py-20">
+        <div className="lux-panel max-w-md w-full text-center p-8 sm:p-10">
+          <div className="w-20 h-20 rounded-full border border-[var(--sf-gold)]/50 bg-[var(--sf-gold)]/10 flex items-center justify-center mx-auto mb-6">
+            <CheckCircle2 className="w-9 h-9 text-[var(--sf-gold-dark)]" strokeWidth={1.5} />
           </div>
-          <h2 className="text-2xl font-black text-gray-900 mb-2">{tr("Order Placed!")}</h2>
-          <p className="text-gray-500 mb-1">
-            {tr('Order')} <span className="font-bold text-gray-700">#{manualOrderData.orderId.slice(0,10).toUpperCase()}</span>
+          <p className="lux-eyebrow mb-3">{ar ? 'شكرًا لك' : 'Thank you'}</p>
+          <h2 className="lux-display text-4xl text-[var(--sf-text)] mb-3">{tr("Order Placed!")}</h2>
+          <p className="text-[var(--sf-text-muted)] mb-1">
+            {tr('Order')} <span dir="ltr" className="font-semibold tracking-wider text-[var(--sf-text)]">#{manualOrderData.orderId.slice(0,10).toUpperCase()}</span>
           </p>
-          <p className="text-gray-500 mb-8">
+          <p className="text-[var(--sf-text-muted)] leading-relaxed mb-8">
             {manualOrderData.paymentMethod === 'whish'
               ? tr('Please send payment via Whish Money. Our team will confirm your order via WhatsApp.')
               : manualOrderData.paymentMethod === 'cod'
@@ -445,22 +454,22 @@ export default function CheckoutPage() {
 
           {/* WhatsApp button */}
           <a href={waUrl} target="_blank" rel="noreferrer"
-            className="flex items-center justify-center gap-3 w-full py-4 rounded-2xl font-bold text-white text-sm mb-3 transition-all hover:opacity-90"
-            style={{ background: '#25D366' }}>
+            className="lux-btn w-full text-white mb-4 hover:opacity-95"
+            style={{ background: '#1FA855' }}>
             <MessageCircle className="w-5 h-5" />
             {tr("Send Order via WhatsApp")}
           </a>
 
           {/* Whish instructions */}
           {manualOrderData.paymentMethod === 'whish' && (
-            <div className="bg-purple-50 border border-purple-200 rounded-2xl p-4 mb-4 text-start">
-              <p className="font-bold text-purple-700 text-sm mb-1">{tr("Whish Payment Instructions")}</p>
-              <ol className="text-purple-700 text-xs leading-relaxed space-y-1 list-decimal ps-4">
+            <div className="rounded-2xl border border-[var(--sf-gold)]/40 bg-[var(--sf-gold)]/[0.06] p-5 mb-6 text-start">
+              <p className="lux-eyebrow lux-left mb-3">{tr("Whish Payment Instructions")}</p>
+              <ol className="text-[var(--sf-text)] text-sm leading-relaxed space-y-1.5 list-decimal ps-4 marker:text-[var(--sf-gold-dark)]">
                 <li>{ar ? 'افتح تطبيق Whish واختر «إرسال الأموال».' : 'Open your Whish app and choose “Send Money”.'}</li>
                 <li>
                   {ar ? 'أرسل إلى رقمنا: ' : 'Send to our number: '}
                   <span dir="ltr" className="font-bold">{whatsappNumber}</span>
-                  <button type="button" onClick={() => navigator.clipboard?.writeText(whatsappNumber.replace(/\s/g, ''))} className="ms-2 underline">
+                  <button type="button" onClick={() => navigator.clipboard?.writeText(whatsappNumber.replace(/\s/g, ''))} className="ms-2 text-xs uppercase tracking-[0.15em] text-[var(--sf-gold-dark)] underline underline-offset-4">
                     {ar ? 'نسخ' : 'Copy'}
                   </button>
                 </li>
@@ -471,7 +480,7 @@ export default function CheckoutPage() {
           )}
 
           <Link href="/products"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#2B5E3F] text-white font-semibold text-sm hover:bg-[#1B3E2A] transition-colors">
+            className="lux-btn lux-btn-ghost text-[var(--sf-text)]">
             {tr("Continue Shopping")}
           </Link>
         </div>
@@ -481,12 +490,12 @@ export default function CheckoutPage() {
 
   if (items.length === 0) {
     return (
-      <div className="min-h-screen bg-[#f6f5f3] flex items-center justify-center px-4">
+      <div className="lux-paper min-h-screen flex items-center justify-center px-4 py-20">
         <div className="text-center">
-          <ShoppingBag className="w-16 h-16 text-gray-200 mx-auto mb-4" />
-          <h2 className="text-2xl font-black text-gray-900 mb-2">{tr("Your cart is empty")}</h2>
-          <p className="text-gray-500 mb-6">{tr("Add some products before checking out.")}</p>
-          <Link href="/products" className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#3a79a9] text-white font-semibold text-sm hover:bg-[#266396] transition-colors">
+          <ShoppingBag className="w-14 h-14 text-[var(--sf-gold)] mx-auto mb-6" strokeWidth={1.2} />
+          <h2 className="lux-display text-4xl text-[var(--sf-text)] mb-3">{tr("Your cart is empty")}</h2>
+          <p className="text-[var(--sf-text-muted)] mb-8">{tr("Add some products before checking out.")}</p>
+          <Link href="/products" className="lux-btn lux-btn-gold">
             {tr("Shop Now")}
           </Link>
         </div>
@@ -495,56 +504,62 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f6f5f3]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div className="lux-paper min-h-screen">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20">
         {/* Back */}
-        <Link href="/products" className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#3a79a9] transition-colors mb-8">
-          <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {tr("Continue Shopping")}
+        <Link href="/products" className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[var(--sf-text-muted)] hover:text-[var(--sf-gold-dark)] transition-colors mb-8">
+          <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" /> {tr("Continue Shopping")}
         </Link>
 
-        {/* Step indicator */}
-        <div className="flex items-center gap-3 mb-8">
-          <div className={`flex items-center gap-2 text-sm font-semibold ${step === 1 ? 'text-[#3a79a9]' : 'text-emerald-600'}`}>
-            {step === 2 ? <CheckCircle2 className="w-4 h-4" /> : <span className="w-5 h-5 rounded-full bg-[#3a79a9] text-white flex items-center justify-center text-xs">1</span>}
-            {tr("Contact & Shipping")}
-          </div>
-          <ChevronRight className="w-4 h-4 text-gray-300 rtl:rotate-180" />
-          <div className={`flex items-center gap-2 text-sm font-semibold ${step === 2 ? 'text-[#3a79a9]' : 'text-gray-300'}`}>
-            <span className={`w-5 h-5 rounded-full flex items-center justify-center text-xs ${step === 2 ? 'bg-[#3a79a9] text-white' : 'bg-gray-200 text-gray-400'}`}>2</span>
-            {tr("Payment")}
+        {/* Title + step indicator */}
+        <div className="mb-10">
+          <p className="lux-eyebrow lux-left mb-3">{ar ? 'دفع آمن' : 'Secure Checkout'}</p>
+          <h1 className="lux-display text-4xl sm:text-5xl text-[var(--sf-text)] mb-7">{ar ? 'إتمام الطلب' : 'Checkout'}</h1>
+          <div className="flex items-center gap-4">
+            <div className={`flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] ${step === 1 ? 'text-[var(--sf-text)]' : 'text-[var(--sf-gold-dark)]'}`}>
+              <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs border ${step === 1 ? 'bg-[var(--sf-primary)] border-[var(--sf-primary)] text-[#F7F4EC]' : 'border-[var(--sf-gold)] text-[var(--sf-gold-dark)]'}`}>
+                {step === 2 ? <CheckCircle2 className="w-4 h-4" /> : '1'}
+              </span>
+              {tr("Contact & Shipping")}
+            </div>
+            <span className="h-px w-10 sm:w-16 bg-gradient-to-r from-[var(--sf-gold)] to-[var(--sf-gold)]/20" />
+            <div className={`flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] ${step === 2 ? 'text-[var(--sf-text)]' : 'text-[var(--sf-text-muted)]/70'}`}>
+              <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs border ${step === 2 ? 'bg-[var(--sf-primary)] border-[var(--sf-primary)] text-[#F7F4EC]' : 'border-[var(--sf-border)]'}`}>2</span>
+              {tr("Payment")}
+            </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-10">
           {/* Left column */}
           <div className="lg:col-span-3">
             {/* ── Step 1: Contact & Shipping ── */}
             {step === 1 && (
-              <form onSubmit={handleManualOrder} className="space-y-5">
-                <div className="bg-white rounded-3xl shadow-sm p-7">
-                  <h2 className="text-xl font-black text-gray-900 mb-5">{tr("Contact Information")}</h2>
+              <form onSubmit={paymentMethod === 'card' ? handleContinue : handleManualOrder} className="space-y-5">
+                <div className={PANEL}>
+                  <h2 className={H2}>{tr("Contact Information")}</h2>
                   <div className="space-y-4">
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className={LABEL}>{tr("First Name")} <span className="text-red-400">*</span></label>
+                        <label className={LABEL}>{tr("First Name")} <span className={REQ}>*</span></label>
                         <input required value={form.firstName} onChange={(e) => setField('firstName', e.target.value)} className={INPUT} placeholder={tr("Jane")} />
                       </div>
                       <div>
-                        <label className={LABEL}>{tr("Last Name")} <span className="text-red-400">*</span></label>
+                        <label className={LABEL}>{tr("Last Name")} <span className={REQ}>*</span></label>
                         <input required value={form.lastName} onChange={(e) => setField('lastName', e.target.value)} className={INPUT} placeholder={tr("Smith")} />
                       </div>
                     </div>
                     <div>
-                      <label className={LABEL}>{tr("Email Address")} <span className="text-red-400">*</span></label>
+                      <label className={LABEL}>{tr("Email Address")} <span className={REQ}>*</span></label>
                       <input required type="email" value={form.email} onChange={(e) => setField('email', e.target.value)} className={INPUT} placeholder="jane@example.com" />
                     </div>
                     <div>
                       <label className={LABEL}>{tr("Phone")} {paymentMethod === 'card'
-                        ? <span className="text-gray-400 font-normal">{tr("(optional)")}</span>
-                        : <span className="text-red-400">*</span>}</label>
+                        ? <span className={OPT}>{tr("(optional)")}</span>
+                        : <span className={REQ}>*</span>}</label>
                       <input type="tel" dir="ltr" required={paymentMethod !== 'card'} value={form.phone} onChange={(e) => setField('phone', e.target.value)} className={INPUT} placeholder="+961 3 000 000" />
                       {paymentMethod !== 'card' && (
-                        <p className="mt-1.5 text-xs text-gray-400">
+                        <p className="mt-2 text-xs text-[var(--sf-text-muted)]">
                           {ar ? 'نتواصل معك على هذا الرقم عبر واتساب لتأكيد الطلب والتوصيل.' : 'We contact you on this number via WhatsApp to confirm your order and delivery.'}
                         </p>
                       )}
@@ -552,26 +567,26 @@ export default function CheckoutPage() {
                   </div>
                 </div>
 
-                <div className="bg-white rounded-3xl shadow-sm p-7">
-                  <h2 className="text-xl font-black text-gray-900 mb-5">{tr("Shipping Address")}</h2>
+                <div className={PANEL}>
+                  <h2 className={H2}>{tr("Shipping Address")}</h2>
                   <div className="space-y-4">
                     <div>
-                      <label className={LABEL}>{tr("Address")} <span className="text-red-400">*</span></label>
+                      <label className={LABEL}>{tr("Address")} <span className={REQ}>*</span></label>
                       <input required value={form.address} onChange={(e) => setField('address', e.target.value)} className={INPUT} placeholder={ar ? 'الشارع، المبنى، الطابق' : 'Street, building, floor'} />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className={LABEL}>{tr("City")} <span className="text-red-400">*</span></label>
+                        <label className={LABEL}>{tr("City")} <span className={REQ}>*</span></label>
                         <input required value={form.city} onChange={(e) => setField('city', e.target.value)} className={INPUT} placeholder={ar ? 'بيروت' : 'Beirut'} />
                       </div>
                       <div>
-                        <label className={LABEL}>{tr("Postal Code")} <span className="text-gray-400 font-normal">{tr("(optional)")}</span></label>
+                        <label className={LABEL}>{tr("Postal Code")} <span className={OPT}>{tr("(optional)")}</span></label>
                         <input value={form.postalCode} onChange={(e) => setField('postalCode', e.target.value)} className={INPUT} placeholder={ar ? 'إن وُجد' : 'If any'} />
                       </div>
                     </div>
                     {showCountry && (
                       <div>
-                        <label className={LABEL}>{tr("Country")} <span className="text-red-400">*</span></label>
+                        <label className={LABEL}>{tr("Country")} <span className={REQ}>*</span></label>
                         <select required value={form.country} onChange={(e) => setField('country', e.target.value)} className={INPUT}>
                           {COUNTRIES.map((c) => (
                             <option key={c.code} value={c.code}>{ar ? `${c.name.split(' ')[0]} ${regionName(c.code)}` : c.name}</option>
@@ -583,58 +598,58 @@ export default function CheckoutPage() {
                 </div>
 
                 {/* ── Payment Method ── */}
-                <div className="bg-white rounded-3xl shadow-sm p-7">
-                  <h2 className="text-xl font-black text-gray-900 mb-5">{tr("Payment Method")}</h2>
+                <div className={PANEL}>
+                  <h2 className={H2}>{tr("Payment Method")}</h2>
                   <div className="space-y-3">
                     {/* Credit Card — hidden when admin disables card payments */}
                     {cardEnabled && (
-                      <label className={`flex items-center gap-4 p-4 rounded-2xl border-2 cursor-pointer transition-all ${paymentMethod === 'card' ? 'border-[#3a79a9] bg-blue-50' : 'border-gray-100 hover:border-gray-200'}`}>
+                      <label className={optionCls(paymentMethod === 'card')}>
                         <input type="radio" name="paymentMethod" value="card" checked={paymentMethod === 'card'} onChange={() => setPaymentMethod('card')} className="sr-only" />
-                        <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${paymentMethod === 'card' ? 'border-[#3a79a9] bg-[#3a79a9]' : 'border-gray-300'}`}>
-                          {paymentMethod === 'card' && <div className="w-2 h-2 rounded-full bg-white" />}
+                        <div className={radioCls(paymentMethod === 'card')}>
+                          {paymentMethod === 'card' && <div className="w-2.5 h-2.5 rounded-full bg-[var(--sf-gold)]" />}
                         </div>
-                        <CreditCard className="w-5 h-5 text-[#3a79a9] flex-shrink-0" />
+                        <span className={ICON_WRAP}><CreditCard className="w-5 h-5" /></span>
                         <div>
-                          <p className="font-bold text-gray-900 text-sm">{tr("Credit / Debit Card")}</p>
-                          <p className="text-xs text-gray-400">{tr("Visa, Mastercard, Amex — Secured by Stripe")}</p>
+                          <p className="text-[1.05rem] text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)' }}>{tr("Credit / Debit Card")}</p>
+                          <p className="text-xs text-[var(--sf-text-muted)]">{tr("Visa, Mastercard, Amex — Secured by Stripe")}</p>
                         </div>
                       </label>
                     )}
 
                     {/* Whish Money */}
-                    <label className={`flex items-center gap-4 p-4 rounded-2xl border-2 cursor-pointer transition-all ${paymentMethod === 'whish' ? 'border-purple-500 bg-purple-50' : 'border-gray-100 hover:border-gray-200'}`}>
+                    <label className={optionCls(paymentMethod === 'whish')}>
                       <input type="radio" name="paymentMethod" value="whish" checked={paymentMethod === 'whish'} onChange={() => setPaymentMethod('whish')} className="sr-only" />
-                      <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${paymentMethod === 'whish' ? 'border-purple-500 bg-purple-500' : 'border-gray-300'}`}>
-                        {paymentMethod === 'whish' && <div className="w-2 h-2 rounded-full bg-white" />}
+                      <div className={radioCls(paymentMethod === 'whish')}>
+                        {paymentMethod === 'whish' && <div className="w-2.5 h-2.5 rounded-full bg-[var(--sf-gold)]" />}
                       </div>
-                      <Smartphone className="w-5 h-5 text-purple-500 flex-shrink-0" />
+                      <span className={ICON_WRAP}><Smartphone className="w-5 h-5" /></span>
                       <div>
-                        <p className="font-bold text-gray-900 text-sm">{tr("Whish Money")}</p>
-                        <p className="text-xs text-gray-400">
+                        <p className="text-[1.05rem] text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)' }}>{tr("Whish Money")}</p>
+                        <p className="text-xs text-[var(--sf-text-muted)] leading-relaxed">
                           {ar ? 'حوّل المبلغ عبر تطبيق Whish إلى ' : 'Transfer the amount via the Whish app to '}
-                          <span dir="ltr" className="font-semibold text-gray-600">{whatsappNumber}</span>
+                          <span dir="ltr" className="font-semibold text-[var(--sf-gold-dark)]">{whatsappNumber}</span>
                           {ar ? ' — نؤكّد طلبك عبر واتساب' : ' — we confirm via WhatsApp'}
                         </p>
                       </div>
                     </label>
 
                     {/* Cash on Delivery */}
-                    <label className={`flex items-center gap-4 p-4 rounded-2xl border-2 cursor-pointer transition-all ${paymentMethod === 'cod' ? 'border-green-500 bg-green-50' : 'border-gray-100 hover:border-gray-200'}`}>
+                    <label className={optionCls(paymentMethod === 'cod')}>
                       <input type="radio" name="paymentMethod" value="cod" checked={paymentMethod === 'cod'} onChange={() => setPaymentMethod('cod')} className="sr-only" />
-                      <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${paymentMethod === 'cod' ? 'border-green-500 bg-green-500' : 'border-gray-300'}`}>
-                        {paymentMethod === 'cod' && <div className="w-2 h-2 rounded-full bg-white" />}
+                      <div className={radioCls(paymentMethod === 'cod')}>
+                        {paymentMethod === 'cod' && <div className="w-2.5 h-2.5 rounded-full bg-[var(--sf-gold)]" />}
                       </div>
-                      <Banknote className="w-5 h-5 text-green-600 flex-shrink-0" />
+                      <span className={ICON_WRAP}><Banknote className="w-5 h-5" /></span>
                       <div>
-                        <p className="font-bold text-gray-900 text-sm">{tr("Cash on Delivery")}</p>
-                        <p className="text-xs text-gray-400">{tr("Pay when your order arrives")}</p>
+                        <p className="text-[1.05rem] text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)' }}>{tr("Cash on Delivery")}</p>
+                        <p className="text-xs text-[var(--sf-text-muted)]">{tr("Pay when your order arrives")}</p>
                       </div>
                     </label>
                   </div>
                 </div>
 
                 {intentError && (
-                  <div className="bg-red-50 border border-red-100 rounded-2xl px-5 py-4">
+                  <div className="rounded-2xl border border-red-300/60 bg-red-500/[0.06] px-5 py-4">
                     <p className="text-sm text-red-600">{intentError}</p>
                   </div>
                 )}
@@ -642,27 +657,23 @@ export default function CheckoutPage() {
                 <button
                   type="submit"
                   disabled={loadingIntent}
-                  className={`w-full flex items-center justify-center gap-2 px-6 py-4 rounded-2xl text-white text-sm font-bold transition-colors disabled:opacity-50 ${
-                    paymentMethod === 'cod' ? 'bg-green-600 hover:bg-green-700' :
-                    paymentMethod === 'whish' ? 'bg-purple-600 hover:bg-purple-700' :
-                    'bg-[#25D366] hover:bg-[#1ebe5d]'
-                  }`}
+                  className="lux-btn lux-btn-gold w-full !py-[1.15rem] disabled:opacity-50"
                 >
                   {paymentMethod === 'cod' ? <Banknote className="w-4 h-4" /> :
                    paymentMethod === 'whish' ? <Smartphone className="w-4 h-4" /> :
-                   <MessageCircle className="w-4 h-4" />}
+                   <CreditCard className="w-4 h-4" />}
                   {loadingIntent ? tr('Placing order…') :
                    paymentMethod === 'cod' ? tr('Place Order — Cash on Delivery') :
                    paymentMethod === 'whish' ? tr('Place Order — Pay via Whish') :
-                   tr('Continue to Payment via WhatsApp')}
-                  <ChevronRight className="w-4 h-4" />
+                   tr('Continue to Payment')}
+                  <ChevronRight className="w-4 h-4 rtl:rotate-180" />
                 </button>
 
                 {/* Trust strip */}
-                <div className="flex items-center justify-center gap-5 text-xs text-gray-400">
-                  <span className="flex items-center gap-1.5"><Lock className="w-3.5 h-3.5" /> {tr("SSL Secured")}</span>
-                  <span className="flex items-center gap-1.5"><Shield className="w-3.5 h-3.5" /> {tr("Stripe Payments")}</span>
-                  <span className="flex items-center gap-1.5"><Truck className="w-3.5 h-3.5" /> {tr("Fast Delivery")}</span>
+                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] uppercase tracking-[0.18em] text-[var(--sf-text-muted)]">
+                  <span className="flex items-center gap-1.5"><Lock className="w-3.5 h-3.5 text-[var(--sf-gold-dark)]" /> {tr("SSL Secured")}</span>
+                  <span className="flex items-center gap-1.5"><MessageCircle className="w-3.5 h-3.5 text-[var(--sf-gold-dark)]" /> {ar ? 'تأكيد عبر واتساب' : 'WhatsApp confirmation'}</span>
+                  <span className="flex items-center gap-1.5"><Truck className="w-3.5 h-3.5 text-[var(--sf-gold-dark)]" /> {tr("Fast Delivery")}</span>
                 </div>
               </form>
             )}
@@ -676,7 +687,7 @@ export default function CheckoutPage() {
                   appearance: {
                     theme: 'stripe',
                     variables: {
-                      colorPrimary: '#3a79a9',
+                      colorPrimary: '#1F4D3A',
                       fontFamily: 'DM Sans, system-ui, sans-serif',
                       borderRadius: '12px',
                       spacingUnit: '4px',
@@ -698,16 +709,16 @@ export default function CheckoutPage() {
 
           {/* Right: Order summary */}
           <div className="lg:col-span-2">
-            <div className="bg-white rounded-3xl shadow-sm p-7 sticky top-6">
-              <h2 className="text-xl font-black text-gray-900 mb-5">{tr("Order Summary")}</h2>
+            <div className={`${PANEL} lg:sticky lg:top-28`}>
+              <h2 className={H2}>{tr("Order Summary")}</h2>
               <div className="space-y-4 mb-5">
                 {items.map(({ product, quantity }) => (
                   <div key={product.id} className="flex gap-4">
-                    <CartThumb product={product} className="w-14 h-14 rounded-2xl" />
+                    <CartThumb product={product} className="w-16 h-16 rounded-xl border border-[var(--sf-border)]" />
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-gray-900 leading-snug"><CartItemTitle product={product} /></p>
-                      <p className="text-xs text-gray-400 mt-0.5">{tr('Qty:')} {quantity}</p>
-                      <p className="text-sm font-bold text-[#3a79a9] mt-1">
+                      <p className="text-[1.02rem] text-[var(--sf-text)] leading-snug" style={{ fontFamily: 'var(--sf-font-display)' }}><CartItemTitle product={product} /></p>
+                      <p className="text-[11px] uppercase tracking-[0.15em] text-[var(--sf-text-muted)] mt-1">{tr('Qty:')} {quantity}</p>
+                      <p className="text-sm text-[var(--sf-gold-dark)] mt-1">
                         {formatPrice((product.salePrice ?? product.price) * quantity)}
                       </p>
                     </div>
@@ -718,13 +729,13 @@ export default function CheckoutPage() {
               {step === 1 && (
                 <div className="mb-4">
                   {appliedDiscount ? (
-                    <div className="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5">
+                    <div className="flex items-center justify-between border border-[var(--sf-gold)]/50 bg-[var(--sf-gold)]/[0.07] rounded-xl px-3.5 py-2.5">
                       <div className="flex items-center gap-2">
-                        <Tag className="w-4 h-4 text-emerald-600" />
-                        <span className="text-sm font-bold text-emerald-700 font-mono">{appliedDiscount.code}</span>
-                        <span className="text-xs text-emerald-600">−{formatPrice(appliedDiscount.discountAmount)}</span>
+                        <Tag className="w-4 h-4 text-[var(--sf-gold-dark)]" />
+                        <span className="text-sm font-semibold text-[var(--sf-text)] font-mono">{appliedDiscount.code}</span>
+                        <span className="text-xs text-[var(--sf-primary)]">−{formatPrice(appliedDiscount.discountAmount)}</span>
                       </div>
-                      <button onClick={() => setAppliedDiscount(null)} className="p-1 text-emerald-400 hover:text-emerald-600 transition-colors">
+                      <button onClick={() => setAppliedDiscount(null)} className="p-1 text-[var(--sf-text-muted)] hover:text-[var(--sf-gold-dark)] transition-colors">
                         <X className="w-4 h-4" />
                       </button>
                     </div>
@@ -735,12 +746,12 @@ export default function CheckoutPage() {
                         onChange={(e) => setDiscountInput(e.target.value.toUpperCase())}
                         onKeyDown={(e) => e.key === 'Enter' && applyDiscount()}
                         placeholder={tr("Promo code")}
-                        className="flex-1 border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm font-mono uppercase placeholder:normal-case placeholder:font-sans placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#3a79a9]/40 transition-shadow"
+                        className="flex-1 min-w-0 bg-[var(--sf-bg)] border border-[var(--sf-border)] rounded-xl px-3.5 py-2.5 text-sm text-[var(--sf-text)] font-mono uppercase placeholder:normal-case placeholder:font-sans placeholder:text-[var(--sf-text-muted)]/60 focus:outline-none focus:border-[var(--sf-gold)] focus:ring-2 focus:ring-[var(--sf-gold)]/25 transition"
                       />
                       <button
                         onClick={applyDiscount}
                         disabled={discountLoading || !discountInput.trim()}
-                        className="px-4 py-2.5 rounded-xl bg-gray-100 text-sm font-semibold text-gray-700 hover:bg-gray-200 transition-colors disabled:opacity-50 flex items-center gap-1.5"
+                        className="px-4 py-2.5 rounded-xl border border-[var(--sf-gold)]/60 text-[11px] uppercase tracking-[0.18em] text-[var(--sf-text)] hover:bg-[var(--sf-gold)]/10 transition-colors disabled:opacity-40 flex items-center gap-1.5"
                       >
                         {discountLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : tr('Apply')}
                       </button>
@@ -750,35 +761,35 @@ export default function CheckoutPage() {
                 </div>
               )}
 
-              <div className="border-t border-gray-100 pt-4 space-y-2">
-                <div className="flex justify-between text-sm text-gray-500">
+              <div className="border-t border-[var(--sf-border)] pt-4 space-y-2.5">
+                <div className="flex justify-between text-sm text-[var(--sf-text-muted)]">
                   <span>{tr("Subtotal")}</span>
-                  <span className="font-semibold text-gray-800">{formatPrice(cartTotal)}</span>
+                  <span className="text-[var(--sf-text)]">{formatPrice(cartTotal)}</span>
                 </div>
-                <div className="flex justify-between text-sm text-gray-500">
+                <div className="flex justify-between text-sm text-[var(--sf-text-muted)]">
                   <span>{tr("Shipping")}</span>
-                  <span className={`font-semibold ${shipping === 0 ? 'text-emerald-600' : 'text-gray-800'}`}>
+                  <span className={shipping === 0 ? 'uppercase tracking-[0.15em] text-xs text-[var(--sf-primary)] font-semibold' : 'text-[var(--sf-text)]'}>
                     {shipping === 0 ? tr('FREE') : formatPrice(shipping)}
                   </span>
                 </div>
                 {shipping > 0 && (
-                  <p className="text-xs text-gray-400">{tr('Add')} {formatPrice(50 - cartTotal)} {tr('more for free shipping')}</p>
+                  <p className="text-xs text-[var(--sf-text-muted)]">{tr('Add')} {formatPrice(50 - cartTotal)} {tr('more for free shipping')}</p>
                 )}
                 {discountAmount > 0 && (
-                  <div className="flex justify-between text-sm text-emerald-600">
+                  <div className="flex justify-between text-sm text-[var(--sf-primary)]">
                     <span className="flex items-center gap-1.5"><Tag className="w-3.5 h-3.5" /> {tr("Discount")}</span>
                     <span className="font-semibold">−{formatPrice(discountAmount)}</span>
                   </div>
                 )}
-                <div className="border-t border-gray-100 pt-3 flex justify-between">
-                  <span className="font-bold text-gray-900">{tr("Total")}</span>
-                  <span className="font-black text-xl text-[#3a79a9]">{formatPrice(Math.max(0, orderTotal))}</span>
+                <div className="border-t border-[var(--sf-border)] pt-4 mt-1 flex items-baseline justify-between">
+                  <span className="text-[11px] uppercase tracking-[0.2em] text-[var(--sf-text)]">{tr("Total")}</span>
+                  <span className="lux-display text-3xl text-[var(--sf-gold-dark)]">{formatPrice(Math.max(0, orderTotal))}</span>
                 </div>
               </div>
-              <p className="text-center text-xs text-gray-400 mt-5">
+              <p className="text-center text-xs text-[var(--sf-text-muted)] leading-relaxed mt-6">
                 {tr('By continuing, you agree to our')}{' '}
-                <Link href="/terms" className="underline hover:text-gray-600">{tr("Terms")}</Link> {tr('and')}{' '}
-                <Link href="/privacy" className="underline hover:text-gray-600">{tr("Privacy Policy")}</Link>.
+                <Link href="/terms" className="underline underline-offset-2 hover:text-[var(--sf-gold-dark)]">{tr("Terms")}</Link> {tr('and')}{' '}
+                <Link href="/privacy" className="underline underline-offset-2 hover:text-[var(--sf-gold-dark)]">{tr("Privacy Policy")}</Link>.
               </p>
             </div>
           </div>

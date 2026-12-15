@@ -227,6 +227,7 @@ export const AR_DICT: Record<string, string> = {
   'One or more products are unavailable': 'بعض المنتجات غير متوفرة حاليًا',
   'Missing required fields': 'يرجى تعبئة جميع الحقول المطلوبة',
   'Failed to create order': 'تعذّر إنشاء الطلب، حاول مرة أخرى',
+  'Edit details': 'تعديل البيانات',
   'Hello CELLAVIVA, I have a question...': 'مرحبًا سيلافيفا، لدي سؤال...',
   'Shipping Address': 'عنوان الشحن',
   Address: 'العنوان',
