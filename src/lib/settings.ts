@@ -93,6 +93,7 @@ async function fetchStoreSettings(): Promise<StoreSettings> {
       sliderAfterLabel:    m.sliderAfterLabel    ?? DEFAULT_SETTINGS.sliderAfterLabel,
       pageSections:        parseJSON(m.pageSections, DEFAULT_SETTINGS.pageSections),
       subscriptionsEnabled: m.subscriptionsEnabled ?? DEFAULT_SETTINGS.subscriptionsEnabled,
+      checkoutShowCountry:  m.checkoutShowCountry  ?? DEFAULT_SETTINGS.checkoutShowCountry,
     }
   } catch {
     return DEFAULT_SETTINGS

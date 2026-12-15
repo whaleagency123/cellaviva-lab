@@ -1,7 +1,13 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.10.155"],
+  // Pin the project root: a stray lockfile in the home folder otherwise makes
+  // Next.js pick the wrong workspace root.
+  turbopack: {
+    root: path.join(__dirname),
+  },
   typescript: {
     ignoreBuildErrors: true,
   },

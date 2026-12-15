@@ -119,13 +119,16 @@
 
 html {
   scroll-behavior: smooth;
+  /* clip, not hidden: hidden turns the page into a scroll box and breaks position: sticky */
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
   background: var(--sf-bg, #F5F0E1);
   color: var(--sf-text, #2D1A0E);
   overflow-x: hidden;
+  overflow-x: clip;
   font-family: var(--sf-font-body, var(--font-body, 'DM Sans', system-ui, sans-serif));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -648,7 +651,22 @@ p { text-wrap: pretty; }
   -webkit-backdrop-filter: saturate(140%) blur(14px);
   border-bottom: 1px solid color-mix(in srgb, var(--sf-gold) 22%, transparent);
 }
+.lux-header { animation: hero-fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .lux-header.is-scrolled { box-shadow: 0 12px 40px -24px rgba(8, 23, 17, 0.35); }
+/* After the visitor has scrolled past the hero top, the header glides back in from above. */
+.lux-header.is-pinned {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  animation: lux-header-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes lux-header-in {
+  from { transform: translateY(-100%); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lux-header, .lux-header.is-pinned { animation: none; }
+}
 .lux-nav-link {
   position: relative;
   white-space: nowrap;

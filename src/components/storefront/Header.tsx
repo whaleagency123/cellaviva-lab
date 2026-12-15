@@ -31,9 +31,14 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
   const count = itemCount()
   const [mounted, setMounted] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  // Pinned = scrolled far enough that the header has left the screen; it then slides back in.
+  const [pinned, setPinned] = useState(false)
   useEffect(() => setMounted(true), [])
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12)
+      setPinned(window.scrollY > 160)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -50,9 +55,10 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
 
   return (
     <>
+      {/* Keeps the page from jumping up while the header is lifted out of the flow */}
+      {pinned && <div aria-hidden className="h-[76px]" />}
       <header
-        className={`lux-header sticky top-0 z-50 transition-shadow duration-500 ${scrolled ? 'is-scrolled' : ''}`}
-        style={{ animation: 'hero-fade-up 0.5s cubic-bezier(0.16,1,0.3,1) both' }}
+        className={`lux-header relative z-50 transition-shadow duration-500 ${scrolled ? 'is-scrolled' : ''} ${pinned ? 'is-pinned' : ''}`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className={`flex items-center justify-between transition-[height] duration-500 ${scrolled ? 'h-16' : 'h-[76px]'}`}>
