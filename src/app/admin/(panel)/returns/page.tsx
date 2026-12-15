@@ -36,7 +36,7 @@ interface ReturnRequest {
 const MOCK_RETURNS: ReturnRequest[] = [
   {
     id: 'RET-001', orderId: 'ORD-4810', customer: 'Emma Wilson', email: 'emma@example.com',
-    product: 'Stemuvita™ Hair Cleanse', qty: 1, reason: 'Damaged / Defective',
+    product: 'Stemuvita Hair Cleanse', qty: 1, reason: 'Damaged / Defective',
     details: 'The bottle arrived cracked and product was leaking. Package was damaged in transit.',
     status: 'APPROVED', requestedAt: '2026-05-22', refundAmount: 49, refundMethod: 'Original Payment',
     timeline: [
@@ -48,7 +48,7 @@ const MOCK_RETURNS: ReturnRequest[] = [
   },
   {
     id: 'RET-002', orderId: 'ORD-4805', customer: 'Lucas Becker', email: 'lucas@example.com',
-    product: 'Stemuvita™ Scalp Serum', qty: 1, reason: 'No results',
+    product: 'Stemuvita Scalp Serum', qty: 1, reason: 'No results',
     details: 'Used for 3 weeks, did not see any improvement. Product did not work for me.',
     status: 'REQUESTED', requestedAt: '2026-05-24', refundAmount: 42, refundMethod: 'Store Credit',
     timeline: [
@@ -60,7 +60,7 @@ const MOCK_RETURNS: ReturnRequest[] = [
   },
   {
     id: 'RET-003', orderId: 'ORD-4799', customer: 'Isabelle Morel', email: 'isabelle@example.com',
-    product: 'Stemuvita™ Hair Cleanse', qty: 2, reason: 'Allergic reaction',
+    product: 'Stemuvita Hair Cleanse', qty: 2, reason: 'Allergic reaction',
     details: 'Developed redness on scalp after first use. Had to stop using immediately.',
     status: 'REFUNDED', requestedAt: '2026-05-15', refundAmount: 98, refundMethod: 'Original Payment',
     timeline: [
@@ -72,7 +72,7 @@ const MOCK_RETURNS: ReturnRequest[] = [
   },
   {
     id: 'RET-004', orderId: 'ORD-4791', customer: 'Marco Ricci', email: 'marco@example.com',
-    product: 'Stemuvita™ Hair Cleanse', qty: 1, reason: 'Changed mind',
+    product: 'Stemuvita Hair Cleanse', qty: 1, reason: 'Changed mind',
     details: 'Decided I want to try a different product. Unopened bottle.',
     status: 'REJECTED', requestedAt: '2026-05-10', refundAmount: 49, refundMethod: 'Store Credit',
     timeline: [
@@ -84,7 +84,7 @@ const MOCK_RETURNS: ReturnRequest[] = [
   },
   {
     id: 'RET-005', orderId: 'ORD-4783', customer: 'Chloe Bernard', email: 'chloe@example.com',
-    product: 'Stemuvita™ Scalp Serum', qty: 1, reason: 'Wrong item sent',
+    product: 'Stemuvita Scalp Serum', qty: 1, reason: 'Wrong item sent',
     details: 'I ordered the Hair Cleanse but received the Scalp Serum instead.',
     status: 'ITEM_RECEIVED', requestedAt: '2026-05-18', refundAmount: 42, refundMethod: 'Original Payment',
     timeline: [

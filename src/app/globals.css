@@ -68,6 +68,11 @@
   color: var(--sf-text);
 }
 
+/* Logo: colour version in light mode, white version in dark mode */
+.logo-dark { display: none; }
+[data-theme="dark"] .logo-light { display: none; }
+[data-theme="dark"] .logo-dark { display: block; }
+
 /* Dark header */
 [data-theme="dark"] header {
   background-color: rgba(10, 24, 18, 0.9) !important;

@@ -216,18 +216,18 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   faqItems: [
     {
       id: '1',
-      question: 'What makes Stemuvita™ different from other hair products?',
-      answer: 'Stemuvita™ uses 100% plant-derived stem cell technology with zero harsh sulfates, parabens, or silicones. Our formula is clinically tested and proven to show results in as little as 4 weeks.',
+      question: 'What makes Stemuvita different from other hair products?',
+      answer: 'Stemuvita uses 100% plant-derived stem cell technology with zero harsh sulfates, parabens, or silicones. Our formula is clinically tested and proven to show results in as little as 4 weeks.',
     },
     {
       id: '2',
       question: 'How long before I see results?',
-      answer: 'Most customers report visible improvements within 2–4 weeks of consistent use. For best results, use the full Stemuvita™ routine — shampoo + leave-in mask.',
+      answer: 'Most customers report visible improvements within 2–4 weeks of consistent use. For best results, use the full Stemuvita routine — shampoo + leave-in mask.',
     },
     {
       id: '3',
       question: 'Is it suitable for all hair types?',
-      answer: 'Yes. Stemuvita™ is formulated for all hair types including oily, dry, curly, straight, color-treated, and chemically processed hair.',
+      answer: 'Yes. Stemuvita is formulated for all hair types including oily, dry, curly, straight, color-treated, and chemically processed hair.',
     },
     {
       id: '4',
@@ -304,7 +304,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
     {
       id: '1',
       title: '30-Day Money-Back Guarantee',
-      body: "Try Stemuvita™ completely risk-free for 30 days. If you don't see a meaningful reduction in shedding, we'll refund you in full — no questions, no hoops, no return shipping required.",
+      body: "Try Stemuvita completely risk-free for 30 days. If you don't see a meaningful reduction in shedding, we'll refund you in full — no questions, no hoops, no return shipping required.",
     },
     {
       id: '2',
@@ -322,8 +322,8 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   storeName: 'CELLAVIVA',
   storeTagline: 'Powered by nature, backed by science. Plant-based hair care for a healthier scalp and visible regrowth — clinically proven in 8 weeks.',
   storeEmail: 'hello@cellaviva.com',
-  storePhone: '+353 1 234 5678',
-  storeWhatsapp: '',
+  storePhone: '+961 3 054 122',
+  storeWhatsapp: '+961 3 054 122',
   storeVat: '',
   storeAddress: 'Beirut, Lebanon',
   checkoutShowCountry: 'true',
@@ -332,7 +332,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   socialTikTok: 'https://tiktok.com/@cellaviva',
   socialTwitter: '',
   footerTagline: 'Powered by nature, backed by science.',
-  copyrightText: '© 2026 CELLAVIVA LAB. All rights reserved. Registered in Ireland.',
+  copyrightText: '© 2026 CELLAVIVA LAB. All rights reserved.',
 
   // ── Before/After drag slider ─────────────────────────────────────────────
   sliderTitle: 'See The Difference',

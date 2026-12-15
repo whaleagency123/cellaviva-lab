@@ -19,7 +19,7 @@ interface HeroSectionProps {
 }
 
 const HERO_FALLBACK_IMAGE = '/images/brand/atelier-greenhouse.webp'
-const HERO_PRODUCT_IMAGE = '/images/brand/stemuvita-marble.webp'
+const HERO_PRODUCT_IMAGE = '/images/brand/stemuvita-duo.webp'
 
 /** "Your Scalp's New Favorite Routine" → ["Your Scalp's New", "Favorite Routine"] */
 function splitHeading(text: string): [string, string] {
@@ -171,16 +171,16 @@ export function HeroSection({
               <div className="absolute -inset-3 lux-arch border border-[var(--sf-gold)]/35 pointer-events-none" />
               <div className="lux-arch relative aspect-[3/4] bg-[var(--sf-dark-section)] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.8)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={HERO_PRODUCT_IMAGE} alt={tx('Stemuvita™ Restore & Growth Hair Shampoo', 'ستيموفيتا™ شامبو الترميم والنمو')} className="absolute inset-0 w-full h-full object-cover object-[50%_30%]" />
+                <img src={HERO_PRODUCT_IMAGE} alt={tx('Stemuvita Restore & Growth Shampoo and Leave-In Mask', 'ستيموفيتا شامبو الترميم والنمو وماسك الشعر بدون غسل')} className="absolute inset-0 w-full h-full object-cover object-center" />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(8,23,17,0.92)_100%)]" />
                 <div className="absolute bottom-0 inset-x-0 p-6 flex items-end justify-between gap-4">
                   <div>
-                    <p className="text-[10px] tracking-[0.3em] uppercase text-[var(--sf-gold-light)]/80 mb-1.5">{tx('Stemuvita™ Hair Shampoo', 'ستيموفيتا™ شامبو الشعر')}</p>
-                    <p className="text-2xl text-[#F7F4EC]" style={{ fontFamily: 'var(--sf-font-display)' }}>{tx('Restore & Growth', 'الترميم والنمو')}</p>
+                    <p className="text-[10px] tracking-[0.3em] uppercase text-[var(--sf-gold-light)]/80 mb-1.5">{tx('The Stemuvita Duo', 'ثنائي ستيموفيتا')}</p>
+                    <p className="text-2xl text-[#F7F4EC]" style={{ fontFamily: 'var(--sf-font-display)' }}>{tx('Shampoo & Leave-In Mask', 'شامبو وماسك بدون غسل')}</p>
                   </div>
                   <div className="text-end">
+                    <p className="text-[10px] tracking-[0.2em] uppercase text-[#F7F4EC]/55">{tx('From', 'ابتداءً من')}</p>
                     <p className="text-2xl text-[var(--sf-gold-light)]" style={{ fontFamily: 'var(--sf-font-display)' }}>$49</p>
-                    <p className="text-[11px] text-[#F7F4EC]/45 line-through">$100</p>
                   </div>
                 </div>
               </div>

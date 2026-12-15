@@ -67,12 +67,14 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-5 gap-10">
           {/* Brand */}
           <div className="md:col-span-2">
-            <span
-              className="text-3xl tracking-[0.18em] text-[#F7F4EC] flex items-center gap-3"
-              style={{ fontFamily: 'var(--sf-font-display)' }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}<img src="/images/brand/crest-icon-gold.png" alt="" className="h-9 w-auto" />CELLAVIVA <span className="lux-gold-text italic tracking-normal">{tx('Lab', 'لاب')}</span>
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/company/logo-cellaviva-lab-white.png"
+              alt="CELLAVIVA LAB — we care we share"
+              width={467}
+              height={153}
+              className="h-16 w-auto"
+            />
             <p className="mt-4 text-sm text-[#F1ECDF]/55 leading-relaxed max-w-xs">
               {locale === 'ar' ? 'مدعوم بالطبيعة، ومثبت بالعلم. عناية نباتية بالشعر لفروة رأس أكثر صحة وشعر أكثف.' : settings.storeTagline}
             </p>
@@ -180,8 +182,7 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
                 [t('nav.theScience'), '/science'],
                 [t('nav.takeTheQuiz'), '/quiz'],
                 [t('nav.contact'), '/contact'],
-                [t('footer.privacyPolicy'), '/privacy'],
-                [t('footer.termsOfService'), '/terms'],
+                [t('nav.blog'), '/blog'],
               ].map(([label, href]) => (
                 <li key={label}>
                   <Link href={href} className="text-sm text-[#F1ECDF]/65 hover:text-[var(--sf-gold-light)] transition-colors">
@@ -226,18 +227,52 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-14 pt-8 border-t border-[var(--sf-gold)]/15 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-[11px] tracking-wide text-[#F1ECDF]/40">
-            {locale === 'ar'
-              ? `© ${new Date().getFullYear()} CELLAVIVA LAB. جميع الحقوق محفوظة.`
-              : settings.copyrightText || `© ${new Date().getFullYear()} CELLAVIVA LAB. All rights reserved.`}
-          </p>
-          <div className="flex items-center gap-2 flex-wrap justify-center">
-            {['Visa', 'Mastercard', 'Amex', 'PayPal', 'Apple Pay', 'Google Pay', 'Klarna'].map((p) => (
-              <span key={p} className="border border-white/10 rounded px-2 py-1 text-[10px] text-[#F1ECDF]/45 font-medium tracking-wide">{p}</span>
+        {/* Legal bar */}
+        <div className="mt-14 pt-8 border-t border-[var(--sf-gold)]/15">
+          <nav aria-label={tx('Legal', 'روابط قانونية')} className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 mb-6">
+            {[
+              [tx('Privacy Policy', 'سياسة الخصوصية'), '/privacy'],
+              [tx('Imprint', 'بيانات الناشر'), '/imprint'],
+              [tx('Terms of Service', 'شروط الخدمة'), '/terms'],
+              [tx('Contact', 'اتصل بنا'), '/contact'],
+            ].map(([label, href]) => (
+              <Link key={href} href={href} className="text-[11px] uppercase tracking-[0.18em] text-[#F1ECDF]/60 hover:text-[var(--sf-gold-light)] transition-colors">
+                {label}
+              </Link>
             ))}
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('open-cookie-settings'))}
+              className="text-[11px] uppercase tracking-[0.18em] text-[#F1ECDF]/60 hover:text-[var(--sf-gold-light)] transition-colors"
+            >
+              {tx('Cookie Settings', 'إعدادات ملفات تعريف الارتباط')}
+            </button>
+          </nav>
+
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-5">
+            <p className="text-[11px] tracking-wide text-[#F1ECDF]/45 text-center lg:text-start">
+              {locale === 'ar'
+                ? `© ${new Date().getFullYear()} CELLAVIVA LAB. جميع الحقوق محفوظة.`
+                : settings.copyrightText || `© ${new Date().getFullYear()} CELLAVIVA LAB. All rights reserved.`}
+            </p>
+            <div className="flex items-center gap-2 flex-wrap justify-center" aria-label={tx('Payment methods', 'طرق الدفع')}>
+              {['Visa', 'Mastercard', 'Amex', 'PayPal', 'Apple Pay', 'Google Pay', 'Klarna'].map((p) => (
+                <span key={p} className="border border-white/10 rounded px-2 py-1 text-[10px] text-[#F1ECDF]/45 font-medium tracking-wide">{p}</span>
+              ))}
+            </div>
           </div>
+        </div>
+
+        {/* Agency credit */}
+        <div className="mt-6 pt-5 border-t border-white/[0.06] text-center">
+          <a
+            href="https://whaleagency.company"
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.25em] text-[#F1ECDF]/40 hover:text-[var(--sf-gold-light)] transition-colors"
+          >
+            {tx('Powered by', 'بدعم من')} <span dir="ltr" className="normal-case tracking-[0.08em] text-[#F1ECDF]/70">Whaleagency.company</span>
+          </a>
         </div>
       </div>
     </footer>

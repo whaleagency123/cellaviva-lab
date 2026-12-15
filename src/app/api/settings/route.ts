@@ -3,6 +3,7 @@ import { revalidatePath } from 'next/cache'
 import { cookies } from 'next/headers'
 import { prisma } from '@/lib/prisma'
 import type { StoreSettings } from '@/types'
+import { DEFAULT_SETTINGS } from '@/lib/defaults'
 
 const SESSION_COOKIE = 'admin_session'
 const SESSION_VALUE  = 'cv-admin-sess-2026-authenticated'
@@ -18,6 +19,10 @@ export async function GET() {
     const rows = await prisma.storeSettings.findMany()
     const map: Record<string, string> = {}
     for (const r of rows) map[r.key] = r.value
+    // Contact details fall back to the defaults until they are saved in the admin.
+    for (const k of ['storePhone', 'storeWhatsapp', 'storeEmail', 'storeAddress'] as const) {
+      if (!map[k]) map[k] = DEFAULT_SETTINGS[k]
+    }
     return NextResponse.json(map)
   } catch {
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })

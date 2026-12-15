@@ -30,6 +30,15 @@ export function CookieConsent() {
 
   useEffect(() => {
     if (!getStored()) setVisible(true)
+    // "Cookie Settings" in the footer reopens the banner with the current choices.
+    const reopen = () => {
+      const stored = getStored()
+      if (stored) setConsent({ ...stored, necessary: true })
+      setExpanded(true)
+      setVisible(true)
+    }
+    window.addEventListener('open-cookie-settings', reopen)
+    return () => window.removeEventListener('open-cookie-settings', reopen)
   }, [])
 
   function save(c: ConsentState) {

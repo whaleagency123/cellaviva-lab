@@ -43,7 +43,7 @@ The most common form of hair loss, affecting roughly 50% of men by age 50 and up
 
 Iron deficiency is the leading nutritional cause of hair loss, especially in women. Deficiencies in biotin, zinc, vitamin D, and protein also disrupt the growth cycle. Crash diets are a common culprit.
 
-**What works:** Blood tests can identify deficiencies, and a balanced diet addresses the root cause. On the scalp, peptides (as in Stemuvita™) help strengthen the hair fibre while the body catches up.
+**What works:** Blood tests can identify deficiencies, and a balanced diet addresses the root cause. On the scalp, peptides (as in Stemuvita) help strengthen the hair fibre while the body catches up.
 
 ### 3. Chronic Stress (Telogen Effluvium)
 
@@ -78,8 +78,8 @@ For the vast majority of cases — gradual thinning, increased shedding, recedin
   {
     id: 'seed-2',
     slug: 'plant-stem-cells-hair-growth',
-    title: 'Grape Stem Cells, Exosomes & Peptides: The Science Behind Stemuvita™',
-    excerpt: 'How the three actives in the Stemuvita™ collection work together for the scalp and hair.',
+    title: 'Grape Stem Cells, Exosomes & Peptides: The Science Behind Stemuvita',
+    excerpt: 'How the three actives in the Stemuvita collection work together for the scalp and hair.',
     coverEmoji: '🌿',
     category: 'Ingredients',
     createdAt: '2026-04-18T00:00:00Z',
@@ -99,15 +99,15 @@ Plant stem cell extracts are rich in antioxidants and bioactive compounds. In ha
 
 ## Three Actives, One Purpose
 
-The Stemuvita™ formula combines grape stem cells with two complementary actives that work on different levels at the same time:
+The Stemuvita formula combines grape stem cells with two complementary actives that work on different levels at the same time:
 
 - **Grape stem cells** protect the follicle and support a longer growth phase
 - **Exosomes** deliver growth signals that revitalise the scalp
 - **Peptides** strengthen the follicles and the hair fibre
 
-Most hair loss treatments on the market rely on chemical inhibitors or mechanical scalp stimulation. Stemuvita™ takes a different, plant-based route: it focuses on caring for the follicle and the scalp so hair can grow stronger.
+Most hair loss treatments on the market rely on chemical inhibitors or mechanical scalp stimulation. Stemuvita takes a different, plant-based route: it focuses on caring for the follicle and the scalp so hair can grow stronger.
 
-## The Stemuvita™ Collection
+## The Stemuvita Collection
 
 - **Restore & Growth Shampoo** — cleanses the scalp and delivers all three actives with every wash
 - **Leave-In Mask** — no-rinse care for damaged and dry hair: repair, shine and frizz control
@@ -120,7 +120,7 @@ Botanical actives require consistent use over time — they're not an overnight 
   {
     id: 'seed-3',
     slug: 'complete-scalp-routine',
-    title: 'The Complete Stemuvita™ Routine: Shampoo, Leave-In Mask & Growth Serum',
+    title: 'The Complete Stemuvita Routine: Shampoo, Leave-In Mask & Growth Serum',
     excerpt: 'Using just a shampoo isn\'t enough if you want real results. Here\'s how to build the full routine.',
     coverEmoji: '🧴',
     category: 'Hair Care',
@@ -133,7 +133,7 @@ Leave-in treatments, conversely, have all the time they need — but they land o
 
 The most effective approach is a routine that addresses both problems: a treatment shampoo for the scalp, followed by leave-in care for the hair itself.
 
-## Step 1: The Stemuvita™ Restore & Growth Shampoo
+## Step 1: The Stemuvita Restore & Growth Shampoo
 
 **What it does:** Removes buildup and delivers a targeted dose of active ingredients *while* cleansing.
 
@@ -151,7 +151,7 @@ The most effective approach is a routine that addresses both problems: a treatme
 
 **Frequency:** 3–4 times per week. Daily use is fine for most hair types but not necessary for results.
 
-## Step 2: The Stemuvita™ Leave-In Mask
+## Step 2: The Stemuvita Leave-In Mask
 
 **What it does:** Intensive no-rinse care for damaged and dry hair. It repairs damaged hair, adds a silky shine and keeps frizz under control — and keeps working long after you step out of the shower.
 
@@ -165,7 +165,7 @@ The most effective approach is a routine that addresses both problems: a treatme
 
 4. Do not rinse. Style as usual.
 
-## Step 3: The Stemuvita™ Growth Hair Serum — Coming Soon
+## Step 3: The Stemuvita Growth Hair Serum — Coming Soon
 
 Our new Growth Hair Serum completes the routine. It stimulates new growth in thinning areas, strengthens and protects the hair, nourishes deeply and helps hair grow long and strong.
 

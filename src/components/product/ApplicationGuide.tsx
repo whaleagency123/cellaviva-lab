@@ -6,7 +6,7 @@ const steps = [
   },
   {
     n: '02',
-    title: 'Apply Stemuvita™ Cleanser',
+    title: 'Apply Stemuvita Cleanser',
     desc: 'Dispense a coin-sized amount directly onto the scalp. Gently massage in circular motions for 2–3 minutes.',
   },
   {
@@ -22,7 +22,7 @@ const steps = [
   {
     n: '05',
     title: 'Apply the Serum',
-    desc: 'While hair is still damp, apply 3–4 drops of Stemuvita™ Serum to the scalp. Do not rinse. Style as usual.',
+    desc: 'While hair is still damp, apply 3–4 drops of Stemuvita Serum to the scalp. Do not rinse. Style as usual.',
   },
 ]
 

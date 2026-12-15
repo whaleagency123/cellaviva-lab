@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
+import { resolveCartProductIds } from '@/lib/cart-products'
 
 export async function POST(req: NextRequest) {
   try {
@@ -7,23 +8,26 @@ export async function POST(req: NextRequest) {
     const {
       customerName, customerEmail, customerPhone,
       address, city, country, postalCode,
-      cartItems, shippingAmount, discountCode,
+      shippingAmount, discountCode,
       discountAmount, paymentMethod,
     } = body
 
-    if (!customerName || !customerEmail || !cartItems?.length) {
+    if (!customerName || !customerEmail || !body.cartItems?.length) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
     }
 
     // Fetch product prices from DB
+    const cartItems = await resolveCartProductIds(body.cartItems as { productId: string; slug?: string; quantity: number }[])
     const productIds = cartItems.map((i: any) => i.productId)
     const products   = await prisma.product.findMany({ where: { id: { in: productIds } } })
     const productMap = Object.fromEntries(products.map(p => [p.id, p]))
+    if (cartItems.some((i: any) => !productMap[i.productId])) {
+      return NextResponse.json({ error: 'One or more products are unavailable' }, { status: 400 })
+    }
 
     let subtotal = 0
     const lineItems = cartItems.map((i: any) => {
       const product = productMap[i.productId]
-      if (!product) throw new Error(`Product not found: ${i.productId}`)
       const unitPrice = product.salePrice ?? product.price
       subtotal += unitPrice * i.quantity
       return { productId: i.productId, quantity: i.quantity, price: unitPrice }
@@ -59,6 +63,7 @@ export async function POST(req: NextRequest) {
       shippingAddress: { address, city, country, postalCode },
       items: order.lineItems.map(li => ({
         title:    li.product.title,
+        preOrder: li.product.active && li.product.comingSoon,
         quantity: li.quantity,
         price:    li.price,
       })),

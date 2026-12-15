@@ -29,7 +29,7 @@ export function SubscriptionSection({ perks = DEFAULT_SETTINGS.subscriptionPerks
                   {ar ? t('subscription.heading') : <>Never Run Out.<br />Always Save 15%.</>}
                 </h2>
                 <p className="text-white/65 text-lg mb-8 leading-relaxed">
-                  {ar ? t('subscription.subtext') : 'Join over 4,200 subscribers who get Stemuvita™ delivered automatically — and keep the results they\'ve worked for.'}
+                  {ar ? t('subscription.subtext') : 'Join over 4,200 subscribers who get Stemuvita delivered automatically — and keep the results they\'ve worked for.'}
                 </p>
                 <ul className="space-y-3 mb-10">
                   {perks.map((p) => (

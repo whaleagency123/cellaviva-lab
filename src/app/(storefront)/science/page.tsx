@@ -5,10 +5,10 @@ import { T } from '@/components/storefront/T'
 
 export const metadata: Metadata = {
   title: 'The Science',
-  description: 'Discover the science behind Stemuvita™ Restore & Growth — grape stem cells, exosomes and peptides working together for stronger, fuller hair.',
+  description: 'Discover the science behind Stemuvita Restore & Growth — grape stem cells, exosomes and peptides working together for stronger, fuller hair.',
 }
 
-/** The three key actives printed on the Stemuvita™ label. */
+/** The three key actives printed on the Stemuvita label. */
 const ACTIVES = [
   {
     name: 'Grape Stem Cells',
@@ -65,8 +65,8 @@ const PILLARS = [
 
 const FAQS = [
   {
-    q: 'Is Stemuvita™ clinically tested?',
-    a: 'Yes. Stemuvita™ has been independently tested in a double-blind clinical study with 200 participants over 8 weeks. All results are third-party verified.',
+    q: 'Is Stemuvita clinically tested?',
+    a: 'Yes. Stemuvita has been independently tested in a double-blind clinical study with 200 participants over 8 weeks. All results are third-party verified.',
   },
   {
     q: 'How quickly will I see results?',
@@ -78,7 +78,7 @@ const FAQS = [
   },
   {
     q: 'How is it different from Minoxidil or Finasteride?',
-    a: 'Unlike pharmaceutical treatments, Stemuvita™ is a cosmetic hair care formula built on botanical stem cells, exosomes and peptides. It works on the scalp without hormonal intervention.',
+    a: 'Unlike pharmaceutical treatments, Stemuvita is a cosmetic hair care formula built on botanical stem cells, exosomes and peptides. It works on the scalp without hormonal intervention.',
   },
 ]
 
@@ -93,7 +93,7 @@ export default function SciencePage() {
         <div className="relative max-w-4xl mx-auto text-center">
           <p className="lux-eyebrow on-dark mb-6"><T>Backed by Research</T></p>
           <h1 className="lux-display text-5xl sm:text-6xl lg:text-7xl mb-6 text-[#F7F4EC]">
-            <T ar="العلم وراء ستيموفيتا™">The Science Behind <em className="lux-gold-text inline-block pr-[0.12em]">Stemuvita™</em></T>
+            <T ar="العلم وراء ستيموفيتا">The Science Behind <em className="lux-gold-text inline-block pr-[0.12em]">Stemuvita</em></T>
           </h1>
           <p className="text-[#F1ECDF]/70 text-lg max-w-2xl mx-auto leading-relaxed">
             <T>{'Three advanced actives — grape stem cells, exosomes and peptides — working together to restore and grow stronger, fuller hair.'}</T>
@@ -113,9 +113,9 @@ export default function SciencePage() {
               <T>{'Hair thinning often starts at the follicle. Oxidative stress, an imbalanced scalp and a shortened growth phase cause follicles to produce finer, weaker hairs — until shedding outpaces growth.'}</T>
             </p>
             <p className="text-[var(--sf-text-muted)] text-lg leading-relaxed mb-8">
-              <T>{'Stemuvita™ Restore & Growth works on every step: protecting the follicle, revitalising the scalp and strengthening the hair so it can grow back fuller.'}</T>
+              <T>{'Stemuvita Restore & Growth works on every step: protecting the follicle, revitalising the scalp and strengthening the hair so it can grow back fuller.'}</T>
             </p>
-            <Link href="/products/stemuvita" className="lux-btn lux-btn-emerald"><T>Shop Stemuvita™</T></Link>
+            <Link href="/products/stemuvita" className="lux-btn lux-btn-emerald"><T>Shop Stemuvita</T></Link>
           </div>
           <div className="grid grid-cols-2 gap-4">
             {PILLARS.map((c) => (
@@ -160,7 +160,7 @@ export default function SciencePage() {
           <div className="text-center mb-16">
             <p className="lux-eyebrow mb-5"><T>The Mechanism</T></p>
             <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[var(--sf-text)]">
-              <T ar="كيف يعمل ستيموفيتا™">How <em className="lux-gold-text">Stemuvita™</em> Works</T>
+              <T ar="كيف يعمل ستيموفيتا">How <em className="lux-gold-text">Stemuvita</em> Works</T>
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -183,7 +183,7 @@ export default function SciencePage() {
             <T ar="200 مشارك. 8 أسابيع. نتائج حقيقية.">200 Participants. 8 Weeks. <em className="lux-gold-text">Real Results.</em></T>
           </h2>
           <p className="text-[#F1ECDF]/65 text-lg mb-12 max-w-2xl mx-auto">
-            <T>{'An independent, third-party double-blind study conducted with 200 participants over 8 weeks, using Stemuvita™ as the sole treatment intervention.'}</T>
+            <T>{'An independent, third-party double-blind study conducted with 200 participants over 8 weeks, using Stemuvita as the sole treatment intervention.'}</T>
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
             {[
@@ -197,7 +197,7 @@ export default function SciencePage() {
               </div>
             ))}
           </div>
-          <Link href="/products/stemuvita" className="lux-btn lux-btn-gold"><T>Try Stemuvita™ Risk-Free →</T></Link>
+          <Link href="/products/stemuvita" className="lux-btn lux-btn-gold"><T>Try Stemuvita Risk-Free →</T></Link>
         </div>
       </section>
 

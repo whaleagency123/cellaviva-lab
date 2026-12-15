@@ -43,7 +43,7 @@ const TEMPLATES: Template[] = [
     <div>
       <span style="display:inline-block;background:var(--sf-primary,#3a79a9);color:#fff;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:4px 14px;border-radius:999px;margin-bottom:20px;">Best Seller</span>
       <h1 style="font-family:var(--sf-font-display,Georgia,serif);font-size:clamp(2rem,4vw,3.25rem);font-weight:700;color:var(--sf-text,#222);line-height:1.15;margin-bottom:20px;">Nature's Answer to Hair Loss</h1>
-      <p style="font-size:1rem;color:#666;line-height:1.75;margin-bottom:32px;">Stemuvita™ blends 11 plant-derived actives to nourish your scalp, reduce shedding, and restore shine — without a single harsh chemical.</p>
+      <p style="font-size:1rem;color:#666;line-height:1.75;margin-bottom:32px;">Stemuvita blends 11 plant-derived actives to nourish your scalp, reduce shedding, and restore shine — without a single harsh chemical.</p>
       <a href="/products" style="display:inline-block;background:var(--sf-primary,#3a79a9);color:#fff;padding:14px 36px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;">Shop the Routine</a>
     </div>
     <div style="background:linear-gradient(135deg,var(--sf-primary,#3a79a9)22,#e8f4f8);border-radius:32px;height:380px;display:flex;align-items:center;justify-content:center;font-size:64px;"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
@@ -68,7 +68,7 @@ const TEMPLATES: Template[] = [
     description: 'Three feature cards with emoji icon, heading, and description.',
     html: `<section style="background:var(--sf-bg,#f6f5f3);padding:80px 24px;">
   <div style="max-width:1120px;margin:0 auto;text-align:center;">
-    <h2 style="font-family:var(--sf-font-display,Georgia,serif);font-size:clamp(1.75rem,4vw,2.75rem);font-weight:700;color:var(--sf-text,#222);margin-bottom:16px;">Why Stemuvita™ Works</h2>
+    <h2 style="font-family:var(--sf-font-display,Georgia,serif);font-size:clamp(1.75rem,4vw,2.75rem);font-weight:700;color:var(--sf-text,#222);margin-bottom:16px;">Why Stemuvita Works</h2>
     <p style="color:#666;max-width:560px;margin:0 auto 56px;line-height:1.75;">Three core pillars behind every drop.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;">
       <div style="background:#fff;border-radius:24px;padding:40px 32px;box-shadow:0 2px 24px rgba(0,0,0,.06);">
@@ -138,7 +138,7 @@ const TEMPLATES: Template[] = [
       <div>
         <p style="color:var(--sf-primary,#3a79a9);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;">Step 02</p>
         <h3 style="font-family:var(--sf-font-display,Georgia,serif);font-size:1.75rem;font-weight:700;color:var(--sf-text,#222);margin-bottom:16px;">Daily Ritual, Lasting Results</h3>
-        <p style="color:#666;line-height:1.75;">Two minutes a day with Stemuvita™ — apply, massage, and let the formula work overnight. No rinsing required for the serum.</p>
+        <p style="color:#666;line-height:1.75;">Two minutes a day with Stemuvita — apply, massage, and let the formula work overnight. No rinsing required for the serum.</p>
       </div>
       <div style="background:linear-gradient(135deg,#f0ebe4,#e8e0d8);border-radius:28px;height:280px;display:flex;align-items:center;justify-content:center;font-size:72px;"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
     </div>
@@ -205,7 +205,7 @@ const TEMPLATES: Template[] = [
     html: `<section style="background:var(--sf-primary,#3a79a9);padding:80px 24px;text-align:center;">
   <div style="max-width:640px;margin:0 auto;">
     <h2 style="font-family:var(--sf-font-display,Georgia,serif);font-size:clamp(1.75rem,4vw,2.75rem);font-weight:700;color:#fff;margin-bottom:20px;">Ready to Transform Your Hair?</h2>
-    <p style="color:rgba(255,255,255,.75);font-size:1.05rem;line-height:1.7;margin-bottom:36px;">Join 12,000+ customers who've made Stemuvita™ part of their daily routine. Free shipping on orders $50+.</p>
+    <p style="color:rgba(255,255,255,.75);font-size:1.05rem;line-height:1.7;margin-bottom:36px;">Join 12,000+ customers who've made Stemuvita part of their daily routine. Free shipping on orders $50+.</p>
     <a href="/products" style="display:inline-block;background:#fff;color:var(--sf-primary,#3a79a9);padding:15px 44px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;">Shop Now — Free Shipping</a>
   </div>
 </section>`,
@@ -251,7 +251,7 @@ const TEMPLATES: Template[] = [
       <div style="text-align:center;">
         <div style="width:56px;height:56px;border-radius:50%;background:var(--sf-primary,#3a79a9);color:#fff;font-size:1.25rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">1</div>
         <h4 style="font-weight:700;color:var(--sf-text,#222);margin-bottom:10px;font-size:1.05rem;">Cleanse</h4>
-        <p style="color:#888;font-size:.9rem;line-height:1.7;">Apply the Stemuvita™ Cleanser to wet hair. Massage gently for 60 seconds.</p>
+        <p style="color:#888;font-size:.9rem;line-height:1.7;">Apply the Stemuvita Cleanser to wet hair. Massage gently for 60 seconds.</p>
       </div>
       <div style="text-align:center;">
         <div style="width:56px;height:56px;border-radius:50%;background:var(--sf-primary,#3a79a9);color:#fff;font-size:1.25rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">2</div>
@@ -295,7 +295,7 @@ const TEMPLATES: Template[] = [
   <div style="max-width:720px;margin:0 auto;">
     <p style="text-transform:uppercase;font-size:12px;letter-spacing:.18em;color:var(--sf-primary,#3a79a9);font-weight:700;margin-bottom:20px;">Our Story</p>
     <h2 style="font-family:var(--sf-font-display,Georgia,serif);font-size:clamp(1.75rem,4vw,2.75rem);font-weight:700;color:var(--sf-text,#222);line-height:1.25;margin-bottom:28px;">Born From Frustration.<br>Built on Science.</h2>
-    <p style="color:#666;line-height:1.85;font-size:1.05rem;margin-bottom:36px;">CELLAVIVA started when our founder watched her mother struggle with postpartum hair loss for years. After finding nothing that worked — only expensive products full of chemicals — she partnered with trichologists to create a genuinely effective, clean formula. Stemuvita™ was born.</p>
+    <p style="color:#666;line-height:1.85;font-size:1.05rem;margin-bottom:36px;">CELLAVIVA started when our founder watched her mother struggle with postpartum hair loss for years. After finding nothing that worked — only expensive products full of chemicals — she partnered with trichologists to create a genuinely effective, clean formula. Stemuvita was born.</p>
     <a href="/about" style="color:var(--sf-primary,#3a79a9);font-weight:700;text-decoration:none;font-size:.95rem;border-bottom:2px solid var(--sf-primary,#3a79a9);padding-bottom:2px;">Read the full story →</a>
   </div>
 </section>`,
@@ -356,7 +356,7 @@ const TEMPLATES: Template[] = [
   <div style="max-width:960px;margin:0 auto;">
     <h2 style="font-family:var(--sf-font-display,Georgia,serif);font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;color:var(--sf-text,#222);text-align:center;margin-bottom:48px;">Frequently Asked Questions</h2>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;">
-      <div style="background:var(--sf-bg,#f6f5f3);border-radius:20px;padding:28px;"><h4 style="font-weight:700;color:var(--sf-text,#222);margin-bottom:10px;">Is it safe for colour-treated hair?</h4><p style="color:#666;font-size:.9rem;line-height:1.7;">Yes — Stemuvita™ is sulfate-free and safe for all hair types including colour-treated, bleached, and keratin-treated hair.</p></div>
+      <div style="background:var(--sf-bg,#f6f5f3);border-radius:20px;padding:28px;"><h4 style="font-weight:700;color:var(--sf-text,#222);margin-bottom:10px;">Is it safe for colour-treated hair?</h4><p style="color:#666;font-size:.9rem;line-height:1.7;">Yes — Stemuvita is sulfate-free and safe for all hair types including colour-treated, bleached, and keratin-treated hair.</p></div>
       <div style="background:var(--sf-bg,#f6f5f3);border-radius:20px;padding:28px;"><h4 style="font-weight:700;color:var(--sf-text,#222);margin-bottom:10px;">How long before I see results?</h4><p style="color:#666;font-size:.9rem;line-height:1.7;">Most customers notice reduced shedding within 2–3 weeks and visible regrowth by week 6–8 with daily use.</p></div>
       <div style="background:var(--sf-bg,#f6f5f3);border-radius:20px;padding:28px;"><h4 style="font-weight:700;color:var(--sf-text,#222);margin-bottom:10px;">Do you offer a guarantee?</h4><p style="color:#666;font-size:.9rem;line-height:1.7;">Absolutely. We offer a 30-day hassle-free money-back guarantee. If you're not satisfied, we'll refund in full — no questions asked.</p></div>
       <div style="background:var(--sf-bg,#f6f5f3);border-radius:20px;padding:28px;"><h4 style="font-weight:700;color:var(--sf-text,#222);margin-bottom:10px;">Can I use it every day?</h4><p style="color:#666;font-size:.9rem;line-height:1.7;">Yes — daily use is recommended for best results. The cleanser can be used 3–5× per week; the serum is designed for daily application.</p></div>

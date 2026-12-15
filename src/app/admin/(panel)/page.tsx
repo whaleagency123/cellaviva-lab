@@ -66,12 +66,12 @@ const SUMMARY: Record<Range, { revenue: string; orders: string; sessions: string
 }
 
 const LOW_STOCK = [
-  { name: 'Stemuvita™ Hair Cleanse', stock: 47, threshold: 50 },
-  { name: 'Stemuvita™ Scalp Serum',  stock: 63, threshold: 50 },
+  { name: 'Stemuvita Hair Cleanse', stock: 47, threshold: 50 },
+  { name: 'Stemuvita Scalp Serum',  stock: 63, threshold: 50 },
 ]
 const TOP_PRODUCTS = [
-  { name: 'Stemuvita™ Hair Cleanse', units: 847, revenue: 41503, pct: 71, color: '#4ade80' },
-  { name: 'Stemuvita™ Scalp Serum',  units: 400, revenue: 16800, pct: 29, color: '#f59e0b' },
+  { name: 'Stemuvita Hair Cleanse', units: 847, revenue: 41503, pct: 71, color: '#4ade80' },
+  { name: 'Stemuvita Scalp Serum',  units: 400, revenue: 16800, pct: 29, color: '#f59e0b' },
 ]
 const ACTIVITY = [
   { time: '2 min ago',  text: 'New order #ORD-4822 from Nina Park',        type: 'order'    },

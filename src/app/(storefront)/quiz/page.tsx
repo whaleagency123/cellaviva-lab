@@ -88,8 +88,8 @@ const RESULTS: Record<ResultKey, Result> = {
     icon: '🌿',
     subtitle: { en: 'Your scalp needs protection at the root.', ar: 'فروة رأسك تحتاج إلى حماية من الجذور.' },
     description: {
-      en: 'The Stemuvita™ Restore & Growth Shampoo is your ideal first step. Grape stem cells protect the follicle, exosomes revitalise the scalp and peptides strengthen the hair to reduce shedding at the root.',
-      ar: 'شامبو ستيموفيتا™ للترميم والنمو هو خطوتك الأولى المثالية. تحمي الخلايا الجذعية من العنب البصيلة، وتنشّط الإكسوسومات فروة الرأس، وتقوّي الببتيدات الشعر لتقليل التساقط من الجذور.',
+      en: 'The Stemuvita Restore & Growth Shampoo is your ideal first step. Grape stem cells protect the follicle, exosomes revitalise the scalp and peptides strengthen the hair to reduce shedding at the root.',
+      ar: 'شامبو ستيموفيتا للترميم والنمو هو خطوتك الأولى المثالية. تحمي الخلايا الجذعية من العنب البصيلة، وتنشّط الإكسوسومات فروة الرأس، وتقوّي الببتيدات الشعر لتقليل التساقط من الجذور.',
     },
     cta: { en: 'Shop the Shampoo', ar: 'تسوّق الشامبو' },
     benefits: [
@@ -103,8 +103,8 @@ const RESULTS: Record<ResultKey, Result> = {
     icon: '✨',
     subtitle: { en: 'Your hair needs repair, shine and frizz control.', ar: 'شعرك يحتاج إلى الترميم واللمعان والتحكّم في التجعّد.' },
     description: {
-      en: 'The Stemuvita™ Leave-In Mask is made for damaged and dry hair. Apply it to damp hair after washing and leave it in — it repairs damaged hair, adds a silky shine and keeps frizz under control.',
-      ar: 'ماسك ستيموفيتا™ بدون غسل مخصّص للشعر التالف والجاف. يوضع على الشعر الرطب بعد الغسل ويُترك، فيرمّم الشعر التالف ويمنحه لمعانًا حريريًا ويحافظ عليه خاليًا من التجعّد.',
+      en: 'The Stemuvita Leave-In Mask is made for damaged and dry hair. Apply it to damp hair after washing and leave it in — it repairs damaged hair, adds a silky shine and keeps frizz under control.',
+      ar: 'ماسك ستيموفيتا بدون غسل مخصّص للشعر التالف والجاف. يوضع على الشعر الرطب بعد الغسل ويُترك، فيرمّم الشعر التالف ويمنحه لمعانًا حريريًا ويحافظ عليه خاليًا من التجعّد.',
     },
     cta: { en: 'Shop the Leave-In Mask', ar: 'تسوّق الماسك' },
     benefits: [
@@ -119,8 +119,8 @@ const RESULTS: Record<ResultKey, Result> = {
     preOrder: true,
     subtitle: { en: 'Your hair needs a boost to grow.', ar: 'شعرك يحتاج إلى دفعة ليَنمو.' },
     description: {
-      en: 'The new Stemuvita™ Growth Hair Serum stimulates new growth in thinning areas, reduces shedding of weak hair, nourishes deeply and helps hair grow long and strong.',
-      ar: 'سيروم ستيموفيتا™ الجديد لنمو الشعر يحفّز نمو شعر جديد في المناطق الخفيفة، ويقلّل تساقط الشعر الضعيف، ويغذّيه بعمق، ويساعده على النمو طويلًا وقويًا.',
+      en: 'The new Stemuvita Growth Hair Serum stimulates new growth in thinning areas, reduces shedding of weak hair, nourishes deeply and helps hair grow long and strong.',
+      ar: 'سيروم ستيموفيتا الجديد لنمو الشعر يحفّز نمو شعر جديد في المناطق الخفيفة، ويقلّل تساقط الشعر الضعيف، ويغذّيه بعمق، ويساعده على النمو طويلًا وقويًا.',
     },
     cta: { en: 'Pre-order the Serum', ar: 'اطلب السيروم مسبقًا' },
     benefits: [
@@ -132,7 +132,7 @@ const RESULTS: Record<ResultKey, Result> = {
   routine: {
     slug: 'stemuvita',
     icon: '✨',
-    title: { en: 'The Complete Stemuvita™ Routine', ar: 'روتين ستيموفيتا™ المتكامل' },
+    title: { en: 'The Complete Stemuvita Routine', ar: 'روتين ستيموفيتا المتكامل' },
     subtitle: { en: 'Based on your answers, you need a full-spectrum approach.', ar: 'بناءً على إجاباتك، تحتاج إلى عناية شاملة.' },
     description: {
       en: 'Cleanse with the Restore & Growth Shampoo to protect the scalp, then care with the Leave-In Mask for repair and shine. Add the new Growth Hair Serum — available for pre-order — to support regrowth.',

@@ -126,7 +126,7 @@ function SuccessContent() {
             <div className="space-y-4 mb-8 text-left">
               {[
                 { icon: CheckCircle, label: 'Payment Received', desc: 'Your payment was securely processed via Stripe.', done: true },
-                { icon: Package, label: 'Order Processing', desc: 'We are preparing your Stemuvita™ products for dispatch.', done: true },
+                { icon: Package, label: 'Order Processing', desc: 'We are preparing your Stemuvita products for dispatch.', done: true },
                 { icon: Mail, label: 'Confirmation Email', desc: 'A receipt and tracking link will arrive in your inbox shortly.', done: false },
               ].map((s) => (
                 <div key={s.label} className="flex gap-4">

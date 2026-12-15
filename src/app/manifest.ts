@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'CELLAVIVA — Plant-Based Hair Care',
     short_name: 'CELLAVIVA',
-    description: 'Stemuvita™ — the plant-based hair care system clinically proven to reduce shedding and restore shine.',
+    description: 'Stemuvita — the plant-based hair care system clinically proven to reduce shedding and restore shine.',
     start_url: '/',
     display: 'standalone',
     background_color: '#f8f9f4',

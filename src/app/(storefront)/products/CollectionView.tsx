@@ -64,16 +64,26 @@ export function CollectionView({ products, teasers, query }: { products: Product
                 return (
                   <div key={product.id} className="lux-card overflow-hidden select-none">
                     <div className="relative aspect-[4/5]">
-                      <ProductVisual src={product.images?.[0]} alt={text.title} icon={text.icon} label={text.title} className="grayscale-[40%] opacity-90" />
+                      {product.images?.[0] ? (
+                        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,#FBF8F1,#EDE4D2)]">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={product.images[0]} alt={text.title} className="absolute inset-0 w-full h-full object-contain p-10 pb-16 drop-shadow-[0_18px_22px_rgba(20,39,24,0.22)]" />
+                        </div>
+                      ) : (
+                        <ProductVisual alt={text.title} icon={text.icon} label={text.title} className="grayscale-[40%] opacity-90" />
+                      )}
                       <span className="absolute bottom-5 inset-x-0 mx-auto w-max z-10 bg-[var(--sf-ivory)]/90 backdrop-blur text-[var(--sf-text)] text-xs px-4 py-2 rounded-full">
                         <EmojiIcon emoji="🔒" /> {t('shop.notAvailable')}
                       </span>
                     </div>
                     <div className="p-7">
                       <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--sf-gold-dark)] mb-2">{t('shop.comingSoon')}</p>
-                      <h3 className="text-2xl text-[var(--sf-text)] mb-2" style={{ fontFamily: 'var(--sf-font-display)' }}>{text.title}</h3>
-                      <p className="text-[var(--sf-text-muted)] text-sm line-clamp-2 mb-4">{text.description}</p>
-                      <p className="text-xl text-[var(--sf-text-muted)]" style={{ fontFamily: 'var(--sf-font-display)' }}>{formatPrice(product.salePrice ?? product.price)}</p>
+                      <h3 className="text-2xl text-[var(--sf-text)] mb-1" style={{ fontFamily: 'var(--sf-font-display)' }}>{text.title}</h3>
+                      {text.tagline && <p className="text-xs italic text-[var(--sf-gold-dark)] mb-3">{text.tagline}</p>}
+                      <p className="text-[var(--sf-text-muted)] text-sm line-clamp-3 mb-4">{text.description}</p>
+                      {(product.salePrice ?? product.price) > 0 && (
+                        <p className="text-xl text-[var(--sf-text-muted)]" style={{ fontFamily: 'var(--sf-font-display)' }}>{formatPrice(product.salePrice ?? product.price)}</p>
+                      )}
                       <button disabled className="mt-5 w-full lux-btn lux-btn-ghost opacity-60 cursor-not-allowed">{t('shop.notifyMe')}</button>
                     </div>
                   </div>

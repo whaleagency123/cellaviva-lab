@@ -3,9 +3,11 @@ import { z } from 'zod'
 import { getStripe } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
 import { rateLimit } from '@/lib/rate-limit'
+import { resolveCartProductIds } from '@/lib/cart-products'
 
 const CartItemSchema = z.object({
   productId: z.string().min(1),
+  slug: z.string().max(120).optional().nullable(),
   quantity: z.number().int().positive().max(99),
 })
 
@@ -31,7 +33,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Invalid request', details: body.error.flatten() }, { status: 400 })
     }
 
-    const { customerName, customerEmail, customerPhone, cartItems, shippingAmount, discountCode, discountAmount } = body.data
+    const { customerName, customerEmail, customerPhone, shippingAmount, discountCode, discountAmount } = body.data
+    const cartItems = await resolveCartProductIds(body.data.cartItems)
 
     // Always fetch and verify prices server-side — never trust client-supplied amounts
     const ids = cartItems.map((c) => c.productId)

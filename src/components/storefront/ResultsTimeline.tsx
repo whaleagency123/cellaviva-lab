@@ -33,7 +33,7 @@ export function ResultsTimeline({ timeline = DEFAULT_SETTINGS.timeline }: Result
             {ar ? t('timeline.heading') : <>What to Expect,<br className="hidden sm:block" /> Week by Week</>}
           </h2>
           <p className="mt-4 text-[var(--sf-text-muted)] max-w-xl mx-auto text-lg">
-            {tr('Unlike conventional shampoos, Stemuvita™ works at the follicle level — results build progressively and keep improving.')}
+            {tr('Unlike conventional shampoos, Stemuvita works at the follicle level — results build progressively and keep improving.')}
           </p>
         </ScrollReveal>
 

@@ -172,7 +172,7 @@ export default function AppearancePage() {
               borderRadius: theme.sfRadiusCard === 'xl' ? '24px' : theme.sfRadiusCard === 'lg' ? '16px' : theme.sfRadiusCard === 'md' ? '12px' : theme.sfRadiusCard === 'sm' ? '8px' : '0px',
             }}
           >
-            <p className="font-semibold mb-1" style={{ color: theme.sfText }}>Stemuvita™ Hair Cleanse</p>
+            <p className="font-semibold mb-1" style={{ color: theme.sfText }}>Stemuvita Hair Cleanse</p>
             <p className="text-sm mb-3" style={{ color: theme.sfTextMuted }}>Plant-based · Sulfate-Free · Clinically Proven</p>
             <p className="text-xl font-bold" style={{ color: theme.sfPrimary }}>$49</p>
           </div>

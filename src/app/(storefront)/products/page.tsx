@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { prisma } from '@/lib/prisma'
-import { CATALOG, FALLBACK_PRODUCTS, sortCollection } from '@/lib/catalog'
+import { CATALOG, FALLBACK_PRODUCTS, FALLBACK_TEASERS, sortCollection } from '@/lib/catalog'
 import type { Product } from '@/types'
 import { CollectionView } from './CollectionView'
 
@@ -8,7 +8,7 @@ export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'The Collection',
-  description: 'Shop the Stemuvita™ collection: Restore & Growth Shampoo, Leave-In Mask and the new Growth Hair Serum — available for pre-order.',
+  description: 'Shop the Stemuvita collection: Restore & Growth Shampoo, Leave-In Mask and the new Growth Hair Serum for pre-order — with the Conditioner coming soon.',
 }
 
 export default async function ProductsPage({
@@ -43,10 +43,15 @@ export default async function ProductsPage({
   }
   const products = sortCollection(source).filter(p => !query || matches(p))
 
+  // Announced products: from the admin if any are set up, otherwise the built-in ones.
+  const teasers: Product[] = comingSoonProducts.length > 0
+    ? (JSON.parse(JSON.stringify(comingSoonProducts)) as Product[])
+    : FALLBACK_TEASERS
+
   return (
     <CollectionView
       products={products}
-      teasers={JSON.parse(JSON.stringify(comingSoonProducts)) as Product[]}
+      teasers={teasers}
       query={q ?? ''}
     />
   )

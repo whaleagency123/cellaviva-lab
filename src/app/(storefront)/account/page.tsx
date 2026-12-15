@@ -47,7 +47,7 @@ interface Address {
 const MOCK_SUBSCRIPTIONS: Subscription[] = [
   {
     id: 'sub_001',
-    product: 'Stemuvita™ Hair Cleanse',
+    product: 'Stemuvita Hair Cleanse',
     price: 41.65,
     interval: 'Every 30 days',
     nextDelivery: '24 Jun 2026',

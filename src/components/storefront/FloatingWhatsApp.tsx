@@ -1,10 +1,13 @@
 'use client'
 import { useState, useEffect } from 'react'
+import { useLanguage } from '@/lib/i18n'
 
 export function FloatingWhatsApp() {
   const [phone, setPhone]       = useState('')
   const [visible, setVisible]   = useState(false)
   const [tooltip, setTooltip]   = useState(false)
+  const { locale } = useLanguage()
+  const ar = locale === 'ar'
 
   useEffect(() => {
     fetch('/api/settings')
@@ -20,22 +23,22 @@ export function FloatingWhatsApp() {
 
   if (!visible || !phone) return null
 
-  const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent('Hello CELLAVIVA! I have a question about your products.')}`
+  const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(ar ? 'مرحبًا سيلافيفا! لدي سؤال عن منتجاتكم.' : 'Hello CELLAVIVA! I have a question about your products.')}`
 
   return (
     <a
       href={waUrl}
       target="_blank"
       rel="noreferrer"
-      aria-label="Chat on WhatsApp"
+      aria-label={ar ? 'تواصل معنا عبر واتساب' : 'Chat on WhatsApp'}
       onMouseEnter={() => setTooltip(true)}
       onMouseLeave={() => setTooltip(false)}
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-3 group"
+      className="fixed bottom-6 end-6 z-50 flex items-center gap-3 group"
     >
       {/* Tooltip */}
       {tooltip && (
         <div className="bg-gray-900 text-white text-xs font-semibold px-3 py-2 rounded-xl whitespace-nowrap shadow-lg">
-          Chat with us on WhatsApp
+          {ar ? 'تواصل معنا عبر واتساب أو اطلب مباشرةً' : 'Chat or order with us on WhatsApp'}
         </div>
       )}
 

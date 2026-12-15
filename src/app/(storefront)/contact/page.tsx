@@ -45,7 +45,7 @@ export default function ContactPage() {
   }
 
   const waUrl = contactWhatsapp
-    ? `https://wa.me/${contactWhatsapp.replace(/\D/g, '')}?text=${encodeURIComponent('Hello CELLAVIVA, I have a question...')}`
+    ? `https://wa.me/${contactWhatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(tr('Hello CELLAVIVA, I have a question...'))}`
     : null
 
   return (

@@ -34,8 +34,8 @@ const SEED_POSTS: Post[] = [
   {
     id: 'seed-2',
     slug: 'plant-stem-cells-hair-growth',
-    title: 'Grape Stem Cells, Exosomes & Peptides: The Science Behind Stemuvita™',
-    excerpt: 'How the three actives in the Stemuvita™ collection work together — grape stem cells protect the follicle, exosomes revitalise the scalp and peptides strengthen the hair.',
+    title: 'Grape Stem Cells, Exosomes & Peptides: The Science Behind Stemuvita',
+    excerpt: 'How the three actives in the Stemuvita collection work together — grape stem cells protect the follicle, exosomes revitalise the scalp and peptides strengthen the hair.',
     coverEmoji: '🌿',
     category: 'Ingredients',
     createdAt: '2026-04-18T00:00:00Z',
@@ -43,7 +43,7 @@ const SEED_POSTS: Post[] = [
   {
     id: 'seed-3',
     slug: 'complete-scalp-routine',
-    title: 'The Complete Stemuvita™ Routine: Shampoo, Leave-In Mask & Growth Serum',
+    title: 'The Complete Stemuvita Routine: Shampoo, Leave-In Mask & Growth Serum',
     excerpt: 'Using just a shampoo isn\'t enough if you want real results. Here\'s how to combine the Restore & Growth Shampoo, the Leave-In Mask and the new Growth Hair Serum.',
     coverEmoji: '🧴',
     category: 'Hair Care',

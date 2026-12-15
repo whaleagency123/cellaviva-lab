@@ -55,7 +55,7 @@ export function IngredientsSection({ ingredients = DEFAULT_SETTINGS.ingredients 
 
         <ScrollReveal direction="up">
           <div className="bg-white/8 rounded-[var(--sf-radius-card)] p-8 mb-10">
-            <h3 className="text-lg font-semibold text-center mb-6 text-[var(--sf-primary)]">{tr('What You Will NEVER Find in Stemuvita™')}</h3>
+            <h3 className="text-lg font-semibold text-center mb-6 text-[var(--sf-primary)]">{tr('What You Will NEVER Find in Stemuvita')}</h3>
             <div className="flex flex-wrap justify-center gap-3">
               {['Sulfates (SLS/SLES)', 'Parabens', 'Silicones', 'Artificial Fragrances', 'Mineral Oil', 'Phthalates', 'Formaldehyde', 'Synthetic Dyes', 'Polyethylene Glycol', 'Triclosan'].map((item) => (
                 <span key={item} className="flex items-center gap-1.5 bg-white/8 rounded-full px-3.5 py-1.5 text-sm text-white/65">

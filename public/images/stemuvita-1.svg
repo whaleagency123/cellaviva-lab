@@ -19,7 +19,7 @@
   <!-- Label -->
   <rect x="325" y="280" width="150" height="180" rx="8" fill="white" opacity="0.9"/>
   <!-- Label text -->
-  <text x="400" y="330" font-family="Georgia, serif" font-size="14" fill="#142718" text-anchor="middle" font-weight="bold">Stemuvita™</text>
+  <text x="400" y="330" font-family="Georgia, serif" font-size="14" fill="#142718" text-anchor="middle" font-weight="bold">Stemuvita</text>
   <text x="400" y="355" font-family="Arial, sans-serif" font-size="10" fill="#2E5B41" text-anchor="middle">HAIR CLEANSE</text>
   <line x1="340" y1="370" x2="460" y2="370" stroke="#D8F3DC" stroke-width="1"/>
   <text x="400" y="395" font-family="Arial, sans-serif" font-size="9" fill="#52796F" text-anchor="middle">Plant-Based Formula</text>

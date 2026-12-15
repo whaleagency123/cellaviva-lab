@@ -39,14 +39,14 @@ interface Subscription {
 }
 
 const MOCK_SUBS: Subscription[] = [
-  { id: 'SUB-1001', customer: 'Sarah Miller', email: 'sarah.miller@email.com', phone: '+44 7911 123456', plan: 'Monthly', status: 'ACTIVE', product: 'Stemuvita™ Hair Cleanse', price: 39, nextBilling: '2026-06-25', startDate: '2025-06-25', totalRevenue: 468, totalOrders: 12 },
-  { id: 'SUB-1002', customer: 'Nina Park', email: 'nina@example.com', phone: '+1 555-0192', plan: 'Quarterly', status: 'ACTIVE', product: 'Stemuvita™ Hair Cleanse', price: 105, nextBilling: '2026-07-10', startDate: '2025-10-10', totalRevenue: 315, totalOrders: 3 },
-  { id: 'SUB-1003', customer: 'Amara Lawal', email: 'amara@example.com', phone: '+234 800 0001', plan: 'Monthly', status: 'PAUSED', product: 'Stemuvita™ Scalp Serum', price: 39, nextBilling: '—', startDate: '2025-09-01', totalRevenue: 273, totalOrders: 7, pausedReason: 'Travelling abroad' },
-  { id: 'SUB-1004', customer: 'Priya Kumar', email: 'priya@example.com', phone: '+91 9800 000001', plan: 'Annual', status: 'ACTIVE', product: 'Stemuvita™ Hair Cleanse', price: 372, nextBilling: '2027-01-14', startDate: '2026-01-14', totalRevenue: 372, totalOrders: 1 },
-  { id: 'SUB-1005', customer: 'James Thompson', email: 'james@example.com', phone: '+1 555-0200', plan: 'Monthly', status: 'CANCELLED', product: 'Stemuvita™ Hair Cleanse', price: 39, nextBilling: '—', startDate: '2025-03-01', totalRevenue: 195, totalOrders: 5, cancelledReason: 'Too expensive' },
-  { id: 'SUB-1006', customer: 'Maria Gonzalez', email: 'maria@example.com', phone: '+34 600 000001', plan: 'Monthly', status: 'ACTIVE', product: 'Stemuvita™ Scalp Serum', price: 39, nextBilling: '2026-06-18', startDate: '2026-01-18', totalRevenue: 195, totalOrders: 5 },
-  { id: 'SUB-1007', customer: 'Yuki Tanaka', email: 'yuki@example.com', phone: '+81 90 0000 0001', plan: 'Quarterly', status: 'ACTIVE', product: 'Stemuvita™ Hair Cleanse', price: 105, nextBilling: '2026-08-02', startDate: '2025-11-02', totalRevenue: 420, totalOrders: 4 },
-  { id: 'SUB-1008', customer: 'Fatima Al-Hassan', email: 'fatima@example.com', phone: '+971 50 000 0001', plan: 'Monthly', status: 'PAUSED', product: 'Stemuvita™ Hair Cleanse', price: 39, nextBilling: '—', startDate: '2025-07-20', totalRevenue: 351, totalOrders: 9, pausedReason: 'On break' },
+  { id: 'SUB-1001', customer: 'Sarah Miller', email: 'sarah.miller@email.com', phone: '+44 7911 123456', plan: 'Monthly', status: 'ACTIVE', product: 'Stemuvita Hair Cleanse', price: 39, nextBilling: '2026-06-25', startDate: '2025-06-25', totalRevenue: 468, totalOrders: 12 },
+  { id: 'SUB-1002', customer: 'Nina Park', email: 'nina@example.com', phone: '+1 555-0192', plan: 'Quarterly', status: 'ACTIVE', product: 'Stemuvita Hair Cleanse', price: 105, nextBilling: '2026-07-10', startDate: '2025-10-10', totalRevenue: 315, totalOrders: 3 },
+  { id: 'SUB-1003', customer: 'Amara Lawal', email: 'amara@example.com', phone: '+234 800 0001', plan: 'Monthly', status: 'PAUSED', product: 'Stemuvita Scalp Serum', price: 39, nextBilling: '—', startDate: '2025-09-01', totalRevenue: 273, totalOrders: 7, pausedReason: 'Travelling abroad' },
+  { id: 'SUB-1004', customer: 'Priya Kumar', email: 'priya@example.com', phone: '+91 9800 000001', plan: 'Annual', status: 'ACTIVE', product: 'Stemuvita Hair Cleanse', price: 372, nextBilling: '2027-01-14', startDate: '2026-01-14', totalRevenue: 372, totalOrders: 1 },
+  { id: 'SUB-1005', customer: 'James Thompson', email: 'james@example.com', phone: '+1 555-0200', plan: 'Monthly', status: 'CANCELLED', product: 'Stemuvita Hair Cleanse', price: 39, nextBilling: '—', startDate: '2025-03-01', totalRevenue: 195, totalOrders: 5, cancelledReason: 'Too expensive' },
+  { id: 'SUB-1006', customer: 'Maria Gonzalez', email: 'maria@example.com', phone: '+34 600 000001', plan: 'Monthly', status: 'ACTIVE', product: 'Stemuvita Scalp Serum', price: 39, nextBilling: '2026-06-18', startDate: '2026-01-18', totalRevenue: 195, totalOrders: 5 },
+  { id: 'SUB-1007', customer: 'Yuki Tanaka', email: 'yuki@example.com', phone: '+81 90 0000 0001', plan: 'Quarterly', status: 'ACTIVE', product: 'Stemuvita Hair Cleanse', price: 105, nextBilling: '2026-08-02', startDate: '2025-11-02', totalRevenue: 420, totalOrders: 4 },
+  { id: 'SUB-1008', customer: 'Fatima Al-Hassan', email: 'fatima@example.com', phone: '+971 50 000 0001', plan: 'Monthly', status: 'PAUSED', product: 'Stemuvita Hair Cleanse', price: 39, nextBilling: '—', startDate: '2025-07-20', totalRevenue: 351, totalOrders: 9, pausedReason: 'On break' },
 ]
 
 

@@ -34,8 +34,8 @@ export const AR_DICT: Record<string, string> = {
 
   // ── Home: timeline ──────────────────────────────────────────────────────
   'Your treatment journey': 'رحلة العناية بشعرك',
-  'Unlike conventional shampoos, Stemuvita™ works at the follicle level — results build progressively and keep improving.':
-    'على عكس الشامبو التقليدي، يعمل ستيموفيتا™ على مستوى البصيلة — تتراكم النتائج تدريجيًا وتستمر في التحسّن.',
+  'Unlike conventional shampoos, Stemuvita works at the follicle level — results build progressively and keep improving.':
+    'على عكس الشامبو التقليدي، يعمل ستيموفيتا على مستوى البصيلة — تتراكم النتائج تدريجيًا وتستمر في التحسّن.',
   'Week 1–2': 'الأسبوع 1–2',
   'Week 3–4': 'الأسبوع 3–4',
   'Week 5–8': 'الأسبوع 5–8',
@@ -59,8 +59,8 @@ export const AR_DICT: Record<string, string> = {
   // ── Home: metrics ───────────────────────────────────────────────────────
   'Cellaviva Lab': 'سيلافيفا لاب',
   'Clinical study results': 'نتائج الدراسة السريرية',
-  'In an independent 8-week clinical study with 200 participants, Stemuvita™ delivered measurable improvements across every key scalp health metric.':
-    'في دراسة سريرية مستقلة لمدة 8 أسابيع شملت 200 مشارك، حقّق ستيموفيتا™ تحسّنًا ملموسًا في كل مؤشرات صحة فروة الرأس الرئيسية.',
+  'In an independent 8-week clinical study with 200 participants, Stemuvita delivered measurable improvements across every key scalp health metric.':
+    'في دراسة سريرية مستقلة لمدة 8 أسابيع شملت 200 مشارك، حقّق ستيموفيتا تحسّنًا ملموسًا في كل مؤشرات صحة فروة الرأس الرئيسية.',
   'reported less scalp irritation after 4 weeks': 'أفادوا بتهيّج أقل في فروة الرأس بعد 4 أسابيع',
   'noticed visibly reduced hair shedding': 'لاحظوا انخفاضًا واضحًا في تساقط الشعر',
   'said hair felt stronger and thicker overall': 'قالوا إن شعرهم أصبح أقوى وأكثف',
@@ -84,7 +84,7 @@ export const AR_DICT: Record<string, string> = {
     'ناقلات حيوية دقيقة توصل إشارات النمو إلى فروة الرأس، فتساعد على إنعاش البصيلات المتعبة واستعادة توازن فروة الرأس.',
   'Signal peptides that anchor the hair in the follicle, strengthen the fibre and stimulate new growth — for fuller hair with less breakage.':
     'ببتيدات إشارية تثبّت الشعرة في البصيلة وتقوّي الألياف وتحفّز نموًا جديدًا — لشعر أكثف وتكسّر أقل.',
-  'What You Will NEVER Find in Stemuvita™': 'ما لن تجده أبدًا في ستيموفيتا™',
+  'What You Will NEVER Find in Stemuvita': 'ما لن تجده أبدًا في ستيموفيتا',
   'Sulfates (SLS/SLES)': 'الكبريتات (SLS/SLES)',
   Parabens: 'البارابين',
   Silicones: 'السيليكون',
@@ -143,20 +143,20 @@ export const AR_DICT: Record<string, string> = {
   'Leave-In Mask Subscription': 'اشتراك الماسك بدون غسل',
   'Delivered every 30 days': 'يُوصَل كل 30 يومًا',
   'Save 15%': 'وفّر 15٪',
-  'Stemuvita™ Restore & Growth Shampoo': 'ستيموفيتا™ شامبو الترميم والنمو',
+  'Stemuvita Restore & Growth Shampoo': 'ستيموفيتا شامبو الترميم والنمو',
   'Plant-based scalp cleanser powered by botanical stem cell technology.': 'منظّف نباتي لفروة الرأس بتقنية الخلايا الجذعية النباتية.',
 
   // ── Home: guarantee ─────────────────────────────────────────────────────
   '30-DAY': '30 يومًا',
   Money: 'استرداد',
   back: 'المبلغ',
-  "We're so confident in Stemuvita™ that we put our money where our formula is. No results in 30 days = full refund. Simple as that.":
-    'نحن واثقون جدًا من ستيموفيتا™ لدرجة أننا نضمنه بأموالنا. لا نتائج خلال 30 يومًا = استرداد كامل. بهذه البساطة.',
+  "We're so confident in Stemuvita that we put our money where our formula is. No results in 30 days = full refund. Simple as that.":
+    'نحن واثقون جدًا من ستيموفيتا لدرجة أننا نضمنه بأموالنا. لا نتائج خلال 30 يومًا = استرداد كامل. بهذه البساطة.',
   '30-Day Money-Back Guarantee': 'ضمان استرداد المبلغ خلال 30 يومًا',
   'Easy Returns': 'إرجاع سهل',
   '7-Day Customer Support': 'دعم العملاء 7 أيام في الأسبوع',
-  "Try Stemuvita™ completely risk-free for 30 days. If you don't see a meaningful reduction in shedding, we'll refund you in full — no questions, no hoops, no return shipping required.":
-    'جرّب ستيموفيتا™ دون أي مخاطرة لمدة 30 يومًا. إذا لم تلاحظ انخفاضًا ملموسًا في التساقط، نعيد لك المبلغ كاملًا — دون أسئلة أو تعقيدات أو شحن للإرجاع.',
+  "Try Stemuvita completely risk-free for 30 days. If you don't see a meaningful reduction in shedding, we'll refund you in full — no questions, no hoops, no return shipping required.":
+    'جرّب ستيموفيتا دون أي مخاطرة لمدة 30 يومًا. إذا لم تلاحظ انخفاضًا ملموسًا في التساقط، نعيد لك المبلغ كاملًا — دون أسئلة أو تعقيدات أو شحن للإرجاع.',
   'Changed your mind? Return any unopened product within 90 days of purchase for a full refund. Products at least 50% unused qualify for a partial refund under our satisfaction guarantee.':
     'غيّرت رأيك؟ أعد أي منتج غير مفتوح خلال 90 يومًا من الشراء لاسترداد كامل المبلغ. المنتجات غير المستخدمة بنسبة 50٪ على الأقل يحق لها استرداد جزئي ضمن ضمان الرضا.',
   'Our hair care specialists are available 7 days a week via live chat, email, and phone. Average response time under 2 hours. Real humans — no bots, no scripts.':
@@ -178,15 +178,15 @@ export const AR_DICT: Record<string, string> = {
 
   // ── Home: FAQ ───────────────────────────────────────────────────────────
   'Got Questions?': 'لديك أسئلة؟',
-  'What makes Stemuvita™ different from other hair products?': 'ما الذي يميّز ستيموفيتا™ عن منتجات الشعر الأخرى؟',
-  'Stemuvita™ uses 100% plant-derived stem cell technology with zero harsh sulfates, parabens, or silicones. Our formula is clinically tested and proven to show results in as little as 4 weeks.':
-    'يعتمد ستيموفيتا™ على تقنية خلايا جذعية نباتية 100٪، دون كبريتات قاسية أو بارابين أو سيليكون. تركيبتنا مُختبرة سريريًا وتُظهر نتائج خلال 4 أسابيع فقط.',
+  'What makes Stemuvita different from other hair products?': 'ما الذي يميّز ستيموفيتا عن منتجات الشعر الأخرى؟',
+  'Stemuvita uses 100% plant-derived stem cell technology with zero harsh sulfates, parabens, or silicones. Our formula is clinically tested and proven to show results in as little as 4 weeks.':
+    'يعتمد ستيموفيتا على تقنية خلايا جذعية نباتية 100٪، دون كبريتات قاسية أو بارابين أو سيليكون. تركيبتنا مُختبرة سريريًا وتُظهر نتائج خلال 4 أسابيع فقط.',
   'How long before I see results?': 'متى سأرى النتائج؟',
-  'Most customers report visible improvements within 2–4 weeks of consistent use. For best results, use the full Stemuvita™ routine — shampoo + leave-in mask.':
-    'يلاحظ معظم العملاء تحسّنًا واضحًا خلال 2–4 أسابيع من الاستخدام المنتظم. للحصول على أفضل النتائج، استخدم روتين ستيموفيتا™ الكامل — الشامبو مع الماسك بدون غسل.',
+  'Most customers report visible improvements within 2–4 weeks of consistent use. For best results, use the full Stemuvita routine — shampoo + leave-in mask.':
+    'يلاحظ معظم العملاء تحسّنًا واضحًا خلال 2–4 أسابيع من الاستخدام المنتظم. للحصول على أفضل النتائج، استخدم روتين ستيموفيتا الكامل — الشامبو مع الماسك بدون غسل.',
   'Is it suitable for all hair types?': 'هل هو مناسب لجميع أنواع الشعر؟',
-  'Yes. Stemuvita™ is formulated for all hair types including oily, dry, curly, straight, color-treated, and chemically processed hair.':
-    'نعم. ستيموفيتا™ مصمّم لجميع أنواع الشعر، بما في ذلك الدهني والجاف والمجعّد والناعم والمصبوغ والمعالج كيميائيًا.',
+  'Yes. Stemuvita is formulated for all hair types including oily, dry, curly, straight, color-treated, and chemically processed hair.':
+    'نعم. ستيموفيتا مصمّم لجميع أنواع الشعر، بما في ذلك الدهني والجاف والمجعّد والناعم والمصبوغ والمعالج كيميائيًا.',
   'Do you offer free shipping?': 'هل تقدّمون شحنًا مجانيًا؟',
   'We offer free worldwide shipping on all orders over $50. Standard delivery takes 3–7 business days depending on your location.':
     'نقدّم شحنًا مجانيًا إلى جميع أنحاء العالم للطلبات فوق 50$. يستغرق التوصيل العادي 3–7 أيام عمل حسب موقعك.',
@@ -224,6 +224,10 @@ export const AR_DICT: Record<string, string> = {
   'Email Address': 'البريد الإلكتروني',
   Phone: 'الهاتف',
   '(optional)': '(اختياري)',
+  'One or more products are unavailable': 'بعض المنتجات غير متوفرة حاليًا',
+  'Missing required fields': 'يرجى تعبئة جميع الحقول المطلوبة',
+  'Failed to create order': 'تعذّر إنشاء الطلب، حاول مرة أخرى',
+  'Hello CELLAVIVA, I have a question...': 'مرحبًا سيلافيفا، لدي سؤال...',
   'Shipping Address': 'عنوان الشحن',
   Address: 'العنوان',
   City: 'المدينة',
@@ -253,7 +257,7 @@ export const AR_DICT: Record<string, string> = {
   'Payment Received': 'تم استلام الدفع',
   'Your payment was securely processed via Stripe.': 'تمت معالجة الدفع بأمان عبر Stripe.',
   'Order Processing': 'تجهيز الطلب',
-  'We are preparing your Stemuvita™ products for dispatch.': 'نقوم بتجهيز منتجات ستيموفيتا™ الخاصة بك للشحن.',
+  'We are preparing your Stemuvita products for dispatch.': 'نقوم بتجهيز منتجات ستيموفيتا الخاصة بك للشحن.',
   'Confirmation Email': 'بريد التأكيد',
   'A receipt and tracking link will arrive in your inbox shortly.': 'سيصلك الإيصال ورابط التتبّع إلى بريدك قريبًا.',
   'Track Your Order': 'تتبّع طلبك',
@@ -476,8 +480,8 @@ export const AR_DICT: Record<string, string> = {
   "Three advanced actives — grape stem cells, exosomes and peptides — working together to restore and grow stronger, fuller hair.": "ثلاثة مكوّنات فعّالة متقدّمة — الخلايا الجذعية للعنب والإكسوسومات والببتيدات — تعمل معًا لترميم الشعر وجعله أقوى وأكثف.",
   "Understanding Hair Loss": "فهم تساقط الشعر",
   "Hair thinning often starts at the follicle. Oxidative stress, an imbalanced scalp and a shortened growth phase cause follicles to produce finer, weaker hairs — until shedding outpaces growth.": "غالبًا ما تبدأ خفّة الشعر من البصيلة. الإجهاد التأكسدي وعدم توازن فروة الرأس وقِصر مرحلة النمو تجعل البصيلات تنتج شعرًا أرفع وأضعف — حتى يتجاوز التساقط النمو.",
-  "Stemuvita™ Restore & Growth works on every step: protecting the follicle, revitalising the scalp and strengthening the hair so it can grow back fuller.": "يعمل ستيموفيتا™ للترميم والنمو على كل خطوة: يحمي البصيلة، وينعش فروة الرأس، ويقوّي الشعر ليعود أكثف.",
-  "Shop Stemuvita™": "تسوّق ستيموفيتا™",
+  "Stemuvita Restore & Growth works on every step: protecting the follicle, revitalising the scalp and strengthening the hair so it can grow back fuller.": "يعمل ستيموفيتا للترميم والنمو على كل خطوة: يحمي البصيلة، وينعش فروة الرأس، ويقوّي الشعر ليعود أكثف.",
+  "Shop Stemuvita": "تسوّق ستيموفيتا",
   "Hair Loss Protection": "حماية من تساقط الشعر",
   "Shields the follicle from the stress that leads to shedding": "يحمي البصيلة من الإجهاد الذي يؤدي إلى التساقط",
   "Growth Stimulation": "تحفيز النمو",
@@ -502,21 +506,21 @@ export const AR_DICT: Record<string, string> = {
   "Peptides anchor and reinforce the hair, supporting the anagen (active growth) phase for visibly fuller hair.": "تثبّت الببتيدات الشعر وتقوّيه، وتدعم مرحلة النمو النشط لشعر أكثف بشكل واضح.",
   "With continued use, hair feels stronger and smoother — with less frizz and weightless hydration from root to tip.": "مع الاستمرار في الاستخدام يصبح الشعر أقوى وأنعم — مع تجعّد أقل وترطيب خفيف من الجذور حتى الأطراف.",
   "Clinical Study": "الدراسة السريرية",
-  "An independent, third-party double-blind study conducted with 200 participants over 8 weeks, using Stemuvita™ as the sole treatment intervention.": "دراسة مستقلة مزدوجة التعمية أجراها طرف ثالث على 200 مشارك لمدة 8 أسابيع، باستخدام ستيموفيتا™ كعلاج وحيد.",
+  "An independent, third-party double-blind study conducted with 200 participants over 8 weeks, using Stemuvita as the sole treatment intervention.": "دراسة مستقلة مزدوجة التعمية أجراها طرف ثالث على 200 مشارك لمدة 8 أسابيع، باستخدام ستيموفيتا كعلاج وحيد.",
   "Reported less scalp irritation after 4 weeks": "أفادوا بتهيّج أقل في فروة الرأس بعد 4 أسابيع",
   "Noticed visibly reduced hair shedding": "لاحظوا انخفاضًا واضحًا في تساقط الشعر",
   "Said hair felt stronger and thicker": "قالوا إن شعرهم أصبح أقوى وأكثف",
-  "Try Stemuvita™ Risk-Free →": "جرّب ستيموفيتا™ دون مخاطرة ←",
+  "Try Stemuvita Risk-Free →": "جرّب ستيموفيتا دون مخاطرة ←",
   "Questions": "أسئلة",
   "Science FAQs": "أسئلة شائعة عن العلم",
-  "Is Stemuvita™ clinically tested?": "هل ستيموفيتا™ مُختبر سريريًا؟",
-  "Yes. Stemuvita™ has been independently tested in a double-blind clinical study with 200 participants over 8 weeks. All results are third-party verified.": "نعم. خضع ستيموفيتا™ لاختبار مستقل في دراسة سريرية مزدوجة التعمية شملت 200 مشارك لمدة 8 أسابيع. جميع النتائج موثّقة من طرف ثالث.",
+  "Is Stemuvita clinically tested?": "هل ستيموفيتا مُختبر سريريًا؟",
+  "Yes. Stemuvita has been independently tested in a double-blind clinical study with 200 participants over 8 weeks. All results are third-party verified.": "نعم. خضع ستيموفيتا لاختبار مستقل في دراسة سريرية مزدوجة التعمية شملت 200 مشارك لمدة 8 أسابيع. جميع النتائج موثّقة من طرف ثالث.",
   "How quickly will I see results?": "متى سأرى النتائج؟",
   "Most users notice reduced shedding within 3–4 weeks. Visible regrowth typically appears between weeks 5–8. Full transformation results are seen at the 12-week mark.": "يلاحظ معظم المستخدمين انخفاض التساقط خلال 3–4 أسابيع. يظهر النمو الجديد عادةً بين الأسبوعين 5 و8، والتحوّل الكامل عند الأسبوع 12.",
   "What makes grape stem cells, exosomes and peptides work together?": "كيف تعمل الخلايا الجذعية للعنب والإكسوسومات والببتيدات معًا؟",
   "Each active works on a different step: grape stem cells protect the follicle, exosomes deliver the signals that revitalise it, and peptides strengthen the hair and support growth. Together they care for the whole hair cycle.": "يعمل كل مكوّن على خطوة مختلفة: الخلايا الجذعية للعنب تحمي البصيلة، والإكسوسومات توصل الإشارات التي تنعشها، والببتيدات تقوّي الشعر وتدعم نموه. معًا يعتنون بدورة الشعر كاملة.",
   "How is it different from Minoxidil or Finasteride?": "ما الفرق بينه وبين المينوكسيديل أو الفيناسترايد؟",
-  "Unlike pharmaceutical treatments, Stemuvita™ is a cosmetic hair care formula built on botanical stem cells, exosomes and peptides. It works on the scalp without hormonal intervention.": "على عكس العلاجات الدوائية، ستيموفيتا™ تركيبة تجميلية للعناية بالشعر تعتمد على الخلايا الجذعية النباتية والإكسوسومات والببتيدات. يعمل على فروة الرأس دون تدخّل هرموني.",
+  "Unlike pharmaceutical treatments, Stemuvita is a cosmetic hair care formula built on botanical stem cells, exosomes and peptides. It works on the scalp without hormonal intervention.": "على عكس العلاجات الدوائية، ستيموفيتا تركيبة تجميلية للعناية بالشعر تعتمد على الخلايا الجذعية النباتية والإكسوسومات والببتيدات. يعمل على فروة الرأس دون تدخّل هرموني.",
 
   // ── About page ────────────────────────────────────────────────────────
   "Our Story": "قصتنا",
@@ -529,7 +533,7 @@ export const AR_DICT: Record<string, string> = {
   "Hair health shouldn't require a chemistry degree": "صحة الشعر لا تحتاج إلى شهادة في الكيمياء",
   "Tested. Proven. Published.": "مُختبر. مُثبت. منشور.",
   "CELLAVIVA was founded by a team of trichologists, plant scientists, and product developers united by one mission: to end hair loss without harsh chemicals.": "أسّس سيلافيفا فريق من أخصائيي الشعر وعلماء النبات ومطوّري المنتجات يجمعهم هدف واحد: إنهاء تساقط الشعر دون مواد كيميائية قاسية.",
-  "We spent 4 years in our Dublin lab developing the Stemuvita™ formula — a clinically validated blend of botanical stem cell activators that target the root cause of hair loss at the follicle level.": "قضينا 4 سنوات في مختبرنا في دبلن لتطوير تركيبة ستيموفيتا™ — مزيج مُثبت سريريًا من منشّطات الخلايا الجذعية النباتية يستهدف السبب الجذري لتساقط الشعر على مستوى البصيلة.",
+  "We spent 4 years in our Dublin lab developing the Stemuvita formula — a clinically validated blend of botanical stem cell activators that target the root cause of hair loss at the follicle level.": "قضينا 4 سنوات في مختبرنا في دبلن لتطوير تركيبة ستيموفيتا — مزيج مُثبت سريريًا من منشّطات الخلايا الجذعية النباتية يستهدف السبب الجذري لتساقط الشعر على مستوى البصيلة.",
   "No sulfates. No parabens. No hormone disruptors. Just pure plant science, rigorously tested and proven to work for over 12,000 customers worldwide.": "بلا كبريتات ولا بارابين ولا مواد تُخلّ بالهرمونات. فقط علم نباتي نقي، مُختبر بدقة وأثبت فعاليته لأكثر من 12,000 عميل حول العالم.",
   "Independent double-blind clinical trial conducted at University College Dublin (2023–2024), n=148 participants, 8-week protocol.": "تجربة سريرية مستقلة مزدوجة التعمية أُجريت في جامعة كوليدج دبلن (2023–2024)، بمشاركة 148 شخصًا، وفق بروتوكول مدته 8 أسابيع.",
   "reduction in shedding after 8 weeks": "انخفاض في التساقط بعد 8 أسابيع",
@@ -539,13 +543,13 @@ export const AR_DICT: Record<string, string> = {
   // ── Blog ──────────────────────────────────────────────────────────────
   "Expert-backed guides on hair loss, scalp health, and the plant science behind healthy hair.": "أدلة مدعومة بالخبراء عن تساقط الشعر وصحة فروة الرأس والعلم النباتي وراء الشعر الصحي.",
   "Why Is My Hair Falling Out? The 6 Most Common Causes": "لماذا يتساقط شعري؟ الأسباب الستة الأكثر شيوعًا",
-  "Grape Stem Cells, Exosomes & Peptides: The Science Behind Stemuvita™": "الخلايا الجذعية للعنب والإكسوسومات والببتيدات: العلم وراء ستيموفيتا™",
-  "The Complete Stemuvita™ Routine: Shampoo, Leave-In Mask & Growth Serum": "روتين ستيموفيتا™ الكامل: الشامبو والماسك بدون غسل وسيروم النمو",
+  "Grape Stem Cells, Exosomes & Peptides: The Science Behind Stemuvita": "الخلايا الجذعية للعنب والإكسوسومات والببتيدات: العلم وراء ستيموفيتا",
+  "The Complete Stemuvita Routine: Shampoo, Leave-In Mask & Growth Serum": "روتين ستيموفيتا الكامل: الشامبو والماسك بدون غسل وسيروم النمو",
   "Experiencing excessive shedding can be alarming, but most cases are treatable. Here's what the science says about the top causes of hair loss in men and women — and what actually works.": "قد يكون التساقط المفرط مقلقًا، لكن معظم الحالات قابلة للعلاج. إليك ما يقوله العلم عن أبرز أسباب تساقط الشعر لدى الرجال والنساء — وما الذي ينجح فعلًا.",
-  "How the three actives in the Stemuvita™ collection work together — grape stem cells protect the follicle, exosomes revitalise the scalp and peptides strengthen the hair.": "كيف تعمل المكوّنات الثلاثة في مجموعة ستيموفيتا™ معًا — الخلايا الجذعية للعنب تحمي البصيلة، والإكسوسومات تنعش فروة الرأس، والببتيدات تقوّي الشعر.",
+  "How the three actives in the Stemuvita collection work together — grape stem cells protect the follicle, exosomes revitalise the scalp and peptides strengthen the hair.": "كيف تعمل المكوّنات الثلاثة في مجموعة ستيموفيتا معًا — الخلايا الجذعية للعنب تحمي البصيلة، والإكسوسومات تنعش فروة الرأس، والببتيدات تقوّي الشعر.",
   "Using just a shampoo isn't enough if you want real results. Here's how to combine the Restore & Growth Shampoo, the Leave-In Mask and the new Growth Hair Serum.": "الشامبو وحده لا يكفي إذا أردت نتائج حقيقية. إليك كيف تجمع بين شامبو الترميم والنمو والماسك بدون غسل وسيروم النمو الجديد.",
   "Experiencing excessive shedding can be alarming, but most cases are treatable.": "قد يكون التساقط المفرط مقلقًا، لكن معظم الحالات قابلة للعلاج.",
-  "How the three actives in the Stemuvita™ collection work together for the scalp and hair.": "كيف تعمل المكوّنات الثلاثة في مجموعة ستيموفيتا™ معًا لصالح فروة الرأس والشعر.",
+  "How the three actives in the Stemuvita collection work together for the scalp and hair.": "كيف تعمل المكوّنات الثلاثة في مجموعة ستيموفيتا معًا لصالح فروة الرأس والشعر.",
   "Using just a shampoo isn't enough if you want real results. Here's how to build the full routine.": "الشامبو وحده لا يكفي إذا أردت نتائج حقيقية. إليك كيف تبني الروتين الكامل.",
   "Results": "النتائج",
 
@@ -553,5 +557,5 @@ export const AR_DICT: Record<string, string> = {
   "After": "بعد",
   "Jane": "ليلى",
   "Smith": "حداد",
-  "Woman with healthy, shiny hair holding Stemuvita™ shampoo": "امرأة بشعر صحي ولامع تحمل شامبو ستيموفيتا™",
+  "Woman with healthy, shiny hair holding Stemuvita shampoo": "امرأة بشعر صحي ولامع تحمل شامبو ستيموفيتا",
 }

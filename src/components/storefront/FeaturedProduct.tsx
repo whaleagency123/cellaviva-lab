@@ -11,7 +11,7 @@ import type { Product } from '@/types'
 const FEATURED: Product = {
   id: 'featured-stemuvita',
   slug: 'stemuvita',
-  title: 'Stemuvita™ Restore & Growth Shampoo',
+  title: 'Stemuvita Restore & Growth Shampoo',
   description: 'Plant-based scalp cleanser powered by botanical stem cell technology.',
   price: 100,
   salePrice: 49,
@@ -60,7 +60,7 @@ export function FeaturedProduct() {
                 {tr('Bestseller')}
               </div>
               <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
-                <p className="text-[#F7F4EC] text-2xl" style={{ fontFamily: 'var(--sf-font-display)' }}>Stemuvita™</p>
+                <p className="text-[#F7F4EC] text-2xl" style={{ fontFamily: 'var(--sf-font-display)' }}>Stemuvita</p>
                 <p className="text-[10px] uppercase tracking-[0.25em] text-[#F7F4EC]/70">{tr('Restore & Growth')}</p>
               </div>
             </ScrollReveal>

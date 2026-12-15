@@ -48,7 +48,7 @@ export function MetricsSection({ metrics = DEFAULT_SETTINGS.metrics }: MetricsSe
               <div className="aspect-[4/5] rounded-[var(--sf-radius-card)] overflow-hidden img-zoom ring-1 ring-[var(--sf-gold)]/25">
                 {RESULTS_IMAGE ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={RESULTS_IMAGE} alt={tr("Woman with healthy, shiny hair holding Stemuvita™ shampoo")} className="w-full h-full object-cover object-top" />
+                  <img src={RESULTS_IMAGE} alt={tr("Woman with healthy, shiny hair holding Stemuvita shampoo")} className="w-full h-full object-cover object-top" />
                 ) : (
                   <div className="lux-forest lux-grain w-full h-full flex flex-col items-center justify-center text-center p-10">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -71,7 +71,7 @@ export function MetricsSection({ metrics = DEFAULT_SETTINGS.metrics }: MetricsSe
               {ar ? 'نتائج حقيقية، فروة رأس أكثر صحة' : <>Real Results,<br />Healthier Scalp</>}
             </h2>
             <p className="text-[var(--sf-text-muted)] text-lg mb-10 leading-relaxed">
-              {tr('In an independent 8-week clinical study with 200 participants, Stemuvita™ delivered measurable improvements across every key scalp health metric.')}
+              {tr('In an independent 8-week clinical study with 200 participants, Stemuvita delivered measurable improvements across every key scalp health metric.')}
             </p>
             <div className="space-y-7">
               {metrics.map((m, i) => (

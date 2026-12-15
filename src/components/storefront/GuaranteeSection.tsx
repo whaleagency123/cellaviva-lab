@@ -50,7 +50,7 @@ export function GuaranteeSection({
             <div>
               <h3 className="lux-display text-3xl text-[var(--sf-text)]">{ar ? t('guarantee.heading') : 'Zero Risk. Try It Free.'}</h3>
               <p className="text-[var(--sf-text-muted)] mt-1.5 text-sm leading-relaxed">
-                {tr("We're so confident in Stemuvita™ that we put our money where our formula is. No results in 30 days = full refund. Simple as that.")}
+                {tr("We're so confident in Stemuvita that we put our money where our formula is. No results in 30 days = full refund. Simple as that.")}
               </p>
               <a href="/products/stemuvita" className="inline-block mt-4 text-[11px] uppercase tracking-[0.22em] font-semibold text-[var(--sf-gold-dark)] link-underline">
                 {ar ? t('guarantee.tryRiskFree') : 'Try risk-free →'}

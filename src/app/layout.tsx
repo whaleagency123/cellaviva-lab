@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     default: 'CELLAVIVA — Plant-Based Hair Care',
     template: '%s | CELLAVIVA',
   },
-  description: 'Stemuvita™ — the plant-based hair care system clinically proven to reduce shedding, nourish your scalp, and restore shine in 4 weeks.',
+  description: 'Stemuvita — the plant-based hair care system clinically proven to reduce shedding, nourish your scalp, and restore shine in 4 weeks.',
   keywords: ['hair care', 'plant-based', 'scalp health', 'stemuvita', 'cellaviva', 'hair loss', 'hair growth'],
   authors: [{ name: 'CELLAVIVA', url: BASE_URL }],
   creator: 'CELLAVIVA',

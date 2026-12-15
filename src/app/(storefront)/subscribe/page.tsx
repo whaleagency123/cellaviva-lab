@@ -65,8 +65,8 @@ const COPY = {
   title1: { en: 'Never Run Out.', ar: 'لن ينفد منك أبدًا.' },
   title2: { en: 'Always Save.', ar: 'ووفّر دائمًا.' },
   intro: {
-    en: 'Get your Stemuvita™ favourites delivered automatically every 30 days and save 15%. Pause or cancel anytime — no commitment.',
-    ar: 'احصل على منتجات ستيموفيتا™ المفضّلة لديك تلقائيًا كل 30 يومًا ووفّر 15٪. أوقف أو ألغِ في أي وقت — بلا التزام.',
+    en: 'Get your Stemuvita favourites delivered automatically every 30 days and save 15%. Pause or cancel anytime — no commitment.',
+    ar: 'احصل على منتجات ستيموفيتا المفضّلة لديك تلقائيًا كل 30 يومًا ووفّر 15٪. أوقف أو ألغِ في أي وقت — بلا التزام.',
   },
   popular: { en: 'Most Popular', ar: 'الأكثر طلبًا' },
   perMonth: { en: '/ month', ar: '/ شهريًا' },

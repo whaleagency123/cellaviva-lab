@@ -18,7 +18,9 @@ import { formatPrice } from '@/lib/utils'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
 import { CartItemTitle, CartThumb } from '@/components/storefront/CartItemTitle'
 
-const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!)
+// Card payment needs a Stripe key; without one the checkout offers Whish and cash on delivery only.
+const STRIPE_KEY = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+const stripePromise = STRIPE_KEY ? loadStripe(STRIPE_KEY) : null
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 interface ContactForm {
@@ -232,7 +234,7 @@ export default function CheckoutPage() {
   const [intentError, setIntentError] = useState('')
 
   // Card payment enabled check (WhatsApp / COD / Whish are unaffected)
-  const [cardEnabled, setCardEnabled] = useState(true)
+  const [cardEnabled, setCardEnabled] = useState(Boolean(STRIPE_KEY))
   useEffect(() => {
     fetch('/api/admin/payments')
       .then(r => r.json())
@@ -259,8 +261,8 @@ export default function CheckoutPage() {
   }, [])
 
   // Payment method
-  const [paymentMethod, setPaymentMethod] = useState<'card' | 'whish' | 'cod'>('card')
-  const [whatsappNumber, setWhatsappNumber] = useState('')
+  const [paymentMethod, setPaymentMethod] = useState<'card' | 'whish' | 'cod'>(STRIPE_KEY ? 'card' : 'whish')
+  const [whatsappNumber, setWhatsappNumber] = useState('+961 3 054 122')
   const [showCountry, setShowCountry] = useState(true)
   const [manualOrderDone, setManualOrderDone] = useState(false)
   const [manualOrderData, setManualOrderData] = useState<any>(null)
@@ -323,7 +325,7 @@ export default function CheckoutPage() {
     const method = order.paymentMethod === 'whish' ? '💳 Whish Money'
                  : order.paymentMethod === 'cod'   ? '💵 Cash on Delivery'
                  :                                   '💳 Credit / Debit Card'
-    const items  = order.items.map((i: any) => `  • ${i.title} × ${i.quantity} = $${(i.price * i.quantity).toFixed(2)}`).join('\n')
+    const items  = order.items.map((i: any) => `  • ${i.title}${i.preOrder ? ' (PRE-ORDER)' : ''} × ${i.quantity} = $${(i.price * i.quantity).toFixed(2)}`).join('\n')
     const addr   = order.shippingAddress
     return encodeURIComponent(
       `🛒 *New Order — CELLAVIVA*\n\n` +
@@ -359,6 +361,7 @@ export default function CheckoutPage() {
           postalCode:    form.postalCode,
           cartItems: items.map(i => ({
             productId: i.product.id,
+            slug:      i.product.slug,
             quantity:  i.quantity,
           })),
           shippingAmount: shipping,
@@ -368,7 +371,7 @@ export default function CheckoutPage() {
         }),
       })
       const data = await res.json()
-      if (!res.ok) throw new Error(data.error ?? tr('Could not place order'))
+      if (!res.ok) throw new Error(data.error ? tr(data.error) : tr('Could not place order'))
       clearCart()
       setManualOrderData(data)
       setManualOrderDone(true)
@@ -396,6 +399,7 @@ export default function CheckoutPage() {
           customerPhone: form.phone,
           cartItems: items.map((i) => ({
             productId: i.product.id,
+            slug: i.product.slug,
             quantity: i.quantity,
             clientPrice: i.product.salePrice ?? i.product.price,
           })),
@@ -405,7 +409,7 @@ export default function CheckoutPage() {
         }),
       })
       const data = await res.json()
-      if (!res.ok) throw new Error(data.error ?? tr('Could not create payment session'))
+      if (!res.ok) throw new Error(typeof data.error === 'string' ? tr(data.error) : tr('Could not create payment session'))
       setClientSecret(data.clientSecret)
       setIntentTotal(data.total)
       setStep(2)
@@ -451,11 +455,18 @@ export default function CheckoutPage() {
           {manualOrderData.paymentMethod === 'whish' && (
             <div className="bg-purple-50 border border-purple-200 rounded-2xl p-4 mb-4 text-start">
               <p className="font-bold text-purple-700 text-sm mb-1">{tr("Whish Payment Instructions")}</p>
-              <p className="text-purple-600 text-xs leading-relaxed">
-                {ar
-                  ? `افتح تطبيق Whish ← إرسال الأموال ← أدخل رقم Whish الخاص بنا (يصلك عبر واتساب) ← المبلغ: $${manualOrderData.total.toFixed(2)} ← أرسل لقطة شاشة للتأكيد.`
-                  : `Open your Whish app → Send Money → Enter our Whish number (sent via WhatsApp) → Amount: $${manualOrderData.total.toFixed(2)} → Send screenshot to confirm.`}
-              </p>
+              <ol className="text-purple-700 text-xs leading-relaxed space-y-1 list-decimal ps-4">
+                <li>{ar ? 'افتح تطبيق Whish واختر «إرسال الأموال».' : 'Open your Whish app and choose “Send Money”.'}</li>
+                <li>
+                  {ar ? 'أرسل إلى رقمنا: ' : 'Send to our number: '}
+                  <span dir="ltr" className="font-bold">{whatsappNumber}</span>
+                  <button type="button" onClick={() => navigator.clipboard?.writeText(whatsappNumber.replace(/\s/g, ''))} className="ms-2 underline">
+                    {ar ? 'نسخ' : 'Copy'}
+                  </button>
+                </li>
+                <li>{ar ? 'المبلغ: ' : 'Amount: '}<span dir="ltr" className="font-bold">${manualOrderData.total.toFixed(2)}</span></li>
+                <li>{ar ? 'أرسل لقطة شاشة للتحويل عبر واتساب، وسنؤكّد طلبك.' : 'Send a screenshot of the transfer via WhatsApp and we will confirm your order.'}</li>
+              </ol>
             </div>
           )}
 
@@ -528,8 +539,15 @@ export default function CheckoutPage() {
                       <input required type="email" value={form.email} onChange={(e) => setField('email', e.target.value)} className={INPUT} placeholder="jane@example.com" />
                     </div>
                     <div>
-                      <label className={LABEL}>{tr("Phone")} <span className="text-gray-400 font-normal">{tr("(optional)")}</span></label>
-                      <input type="tel" value={form.phone} onChange={(e) => setField('phone', e.target.value)} className={INPUT} placeholder="+353 87 000 0000" />
+                      <label className={LABEL}>{tr("Phone")} {paymentMethod === 'card'
+                        ? <span className="text-gray-400 font-normal">{tr("(optional)")}</span>
+                        : <span className="text-red-400">*</span>}</label>
+                      <input type="tel" dir="ltr" required={paymentMethod !== 'card'} value={form.phone} onChange={(e) => setField('phone', e.target.value)} className={INPUT} placeholder="+961 3 000 000" />
+                      {paymentMethod !== 'card' && (
+                        <p className="mt-1.5 text-xs text-gray-400">
+                          {ar ? 'نتواصل معك على هذا الرقم عبر واتساب لتأكيد الطلب والتوصيل.' : 'We contact you on this number via WhatsApp to confirm your order and delivery.'}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -539,16 +557,16 @@ export default function CheckoutPage() {
                   <div className="space-y-4">
                     <div>
                       <label className={LABEL}>{tr("Address")} <span className="text-red-400">*</span></label>
-                      <input required value={form.address} onChange={(e) => setField('address', e.target.value)} className={INPUT} placeholder="123 Main Street" />
+                      <input required value={form.address} onChange={(e) => setField('address', e.target.value)} className={INPUT} placeholder={ar ? 'الشارع، المبنى، الطابق' : 'Street, building, floor'} />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <label className={LABEL}>{tr("City")} <span className="text-red-400">*</span></label>
-                        <input required value={form.city} onChange={(e) => setField('city', e.target.value)} className={INPUT} placeholder="Dublin" />
+                        <input required value={form.city} onChange={(e) => setField('city', e.target.value)} className={INPUT} placeholder={ar ? 'بيروت' : 'Beirut'} />
                       </div>
                       <div>
-                        <label className={LABEL}>{tr("Postal Code")} <span className="text-red-400">*</span></label>
-                        <input required value={form.postalCode} onChange={(e) => setField('postalCode', e.target.value)} className={INPUT} placeholder="D01 A1B2" />
+                        <label className={LABEL}>{tr("Postal Code")} <span className="text-gray-400 font-normal">{tr("(optional)")}</span></label>
+                        <input value={form.postalCode} onChange={(e) => setField('postalCode', e.target.value)} className={INPUT} placeholder={ar ? 'إن وُجد' : 'If any'} />
                       </div>
                     </div>
                     {showCountry && (
@@ -592,7 +610,11 @@ export default function CheckoutPage() {
                       <Smartphone className="w-5 h-5 text-purple-500 flex-shrink-0" />
                       <div>
                         <p className="font-bold text-gray-900 text-sm">{tr("Whish Money")}</p>
-                        <p className="text-xs text-gray-400">{tr("Pay via Whish app — we confirm via WhatsApp")}</p>
+                        <p className="text-xs text-gray-400">
+                          {ar ? 'حوّل المبلغ عبر تطبيق Whish إلى ' : 'Transfer the amount via the Whish app to '}
+                          <span dir="ltr" className="font-semibold text-gray-600">{whatsappNumber}</span>
+                          {ar ? ' — نؤكّد طلبك عبر واتساب' : ' — we confirm via WhatsApp'}
+                        </p>
                       </div>
                     </label>
 

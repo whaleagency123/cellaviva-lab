@@ -58,8 +58,8 @@ const FUNNEL = [
 ]
 
 const TOP_PRODUCTS = [
-  { name: 'Stemuvita™ Hair Cleanse', units: 512, revenue: 25088, pct: 100 },
-  { name: 'Stemuvita™ Scalp Serum', units: 208, revenue: 8736, pct: 35 },
+  { name: 'Stemuvita Hair Cleanse', units: 512, revenue: 25088, pct: 100 },
+  { name: 'Stemuvita Scalp Serum', units: 208, revenue: 8736, pct: 35 },
 ]
 
 const GEO = [

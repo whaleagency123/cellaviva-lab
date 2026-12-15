@@ -62,20 +62,24 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className={`flex items-center justify-between transition-[height] duration-500 ${scrolled ? 'h-16' : 'h-[76px]'}`}>
-            {/* Logo — crest + wordmark */}
-            <Link href="/" className="flex-shrink-0 group flex items-center gap-2 sm:gap-3" aria-label={tx('CELLAVIVA LAB — Home', 'CELLAVIVA LAB — الرئيسية')}>
+            {/* Logo — official CELLAVIVA LAB logo (colour in light mode, white in dark mode) */}
+            <Link href="/" dir="ltr" className="flex-shrink-0 flex items-center" aria-label={tx('CELLAVIVA LAB — Home', 'CELLAVIVA LAB — الرئيسية')}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/brand/crest-icon.png"
-                alt=""
-                width={24}
-                height={40}
-                className="logo-img h-8 sm:h-10 w-auto transition-transform duration-500 group-hover:-rotate-6"
+                src="/images/company/logo-cellaviva-lab.png"
+                alt="CELLAVIVA LAB — we care we share"
+                width={467}
+                height={153}
+                className="logo-light h-11 sm:h-[52px] w-auto"
               />
-              <span className="flex flex-col leading-none">
-                <span className="text-[1.05rem] sm:text-[1.35rem] tracking-[0.2em] text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)', fontWeight: 500 }}>CELLAVIVA</span>
-                <span className="hidden sm:block mt-1 text-[0.55rem] font-semibold tracking-[0.62em] rtl:tracking-[0.08em] text-[var(--sf-gold-dark)]">{tx('BOTANICAL LAB', 'مختبر نباتي')}</span>
-              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/company/logo-cellaviva-lab-white.png"
+                alt="CELLAVIVA LAB — we care we share"
+                width={467}
+                height={153}
+                className="logo-dark h-11 sm:h-[52px] w-auto"
+              />
             </Link>
 
             {/* Desktop Nav */}

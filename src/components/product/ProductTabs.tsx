@@ -111,7 +111,7 @@ const content: Record<string, React.ReactNode> = {
   different: (
     <div className="prose prose-sm max-w-none">
       <p className="text-gray-600 leading-relaxed mb-4">
-        Stemuvita™ is the only hair cleanser on the market powered by <strong>botanical stem cell
+        Stemuvita is the only hair cleanser on the market powered by <strong>botanical stem cell
         technology</strong> — extracted from plant cells that have the unique ability to regenerate and
         repair damaged tissue, including scalp tissue.
       </p>
@@ -139,7 +139,7 @@ const content: Record<string, React.ReactNode> = {
     <div>
       <div className="mb-6">
         <h3 className="text-sm font-bold text-gray-900 mb-1">Active Key Ingredients</h3>
-        <p className="text-xs text-gray-400">Highlighted in green — the core science behind Stemuvita™</p>
+        <p className="text-xs text-gray-400">Highlighted in green — the core science behind Stemuvita</p>
       </div>
       <div className="space-y-2 mb-8">
         {FULL_INGREDIENTS.map((ing) => (

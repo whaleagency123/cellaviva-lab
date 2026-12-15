@@ -54,7 +54,7 @@ const MOCK_ORDERS: OrderDetail[] = [
     id: 'ORD-4822', customer: 'Nina Park', email: 'nina@example.com', phone: '+1 555-0192',
     date: '2026-05-25T11:04:00Z', status: 'PENDING', payment: 'PAID', total: 49, subtotal: 49, shipping: 0, tax: 3.92,
     shippingAddress: { line1: '14 Rosewood Ave', city: 'Amsterdam', country: 'Netherlands', zip: '1012 AB' },
-    items: [{ name: 'Stemuvita™ Hair Cleanse', qty: 1, price: 49, sku: 'STV-HC-001' }],
+    items: [{ name: 'Stemuvita Hair Cleanse', qty: 1, price: 49, sku: 'STV-HC-001' }],
     timeline: [
       { status: 'Order placed', date: '2026-05-25 11:04' },
       { status: 'Payment confirmed', date: '2026-05-25 11:04', note: 'Stripe charge ID: ch_3Nxk...' },
@@ -66,8 +66,8 @@ const MOCK_ORDERS: OrderDetail[] = [
     date: '2026-05-24T10:32:00Z', status: 'DELIVERED', payment: 'PAID', total: 98, subtotal: 98, shipping: 0, tax: 7.84,
     shippingAddress: { line1: '88 King St', city: 'London', country: 'UK', zip: 'EC1A 1BB' },
     items: [
-      { name: 'Stemuvita™ Hair Cleanse', qty: 1, price: 49, sku: 'STV-HC-001' },
-      { name: 'Stemuvita™ Scalp Serum', qty: 1, price: 49, sku: 'STV-SS-001' },
+      { name: 'Stemuvita Hair Cleanse', qty: 1, price: 49, sku: 'STV-HC-001' },
+      { name: 'Stemuvita Scalp Serum', qty: 1, price: 49, sku: 'STV-SS-001' },
     ],
     timeline: [
       { status: 'Order placed', date: '2026-05-24 10:32' },
@@ -83,7 +83,7 @@ const MOCK_ORDERS: OrderDetail[] = [
     id: 'ORD-4820', customer: 'James Thompson', email: 'james@example.com', phone: '+1 555-0123',
     date: '2026-05-24T09:14:00Z', status: 'SHIPPED', payment: 'PAID', total: 49, subtotal: 49, shipping: 0, tax: 3.92,
     shippingAddress: { line1: '5 Oak Lane', city: 'Berlin', country: 'Germany', zip: '10115' },
-    items: [{ name: 'Stemuvita™ Hair Cleanse', qty: 1, price: 49, sku: 'STV-HC-001' }],
+    items: [{ name: 'Stemuvita Hair Cleanse', qty: 1, price: 49, sku: 'STV-HC-001' }],
     timeline: [
       { status: 'Order placed', date: '2026-05-24 09:14' },
       { status: 'Shipped via PostNL', date: '2026-05-24 15:00', note: 'Tracking: PN9876543210' },
@@ -95,8 +95,8 @@ const MOCK_ORDERS: OrderDetail[] = [
     date: '2026-05-23T18:55:00Z', status: 'PROCESSING', payment: 'PAID', total: 91, subtotal: 91, shipping: 0, tax: 7.28,
     shippingAddress: { line1: '22 Maple Dr', city: 'Paris', country: 'France', zip: '75001' },
     items: [
-      { name: 'Stemuvita™ Scalp Serum', qty: 1, price: 42, sku: 'STV-SS-001' },
-      { name: 'Stemuvita™ Hair Cleanse', qty: 1, price: 49, sku: 'STV-HC-001' },
+      { name: 'Stemuvita Scalp Serum', qty: 1, price: 42, sku: 'STV-SS-001' },
+      { name: 'Stemuvita Hair Cleanse', qty: 1, price: 49, sku: 'STV-HC-001' },
     ],
     timeline: [
       { status: 'Order placed', date: '2026-05-23 18:55' },
@@ -108,7 +108,7 @@ const MOCK_ORDERS: OrderDetail[] = [
     id: 'ORD-4818', customer: 'Priya Kumar', email: 'priya@example.com', phone: '+1 555-0167',
     date: '2026-05-23T14:22:00Z', status: 'PENDING', payment: 'AUTHORIZED', total: 49, subtotal: 49, shipping: 0, tax: 3.92,
     shippingAddress: { line1: '3 Birch St', city: 'Milan', country: 'Italy', zip: '20121' },
-    items: [{ name: 'Stemuvita™ Hair Cleanse', qty: 1, price: 49, sku: 'STV-HC-001' }],
+    items: [{ name: 'Stemuvita Hair Cleanse', qty: 1, price: 49, sku: 'STV-HC-001' }],
     timeline: [
       { status: 'Order placed', date: '2026-05-23 14:22' },
       { status: 'Payment authorized', date: '2026-05-23 14:22' },
@@ -120,8 +120,8 @@ const MOCK_ORDERS: OrderDetail[] = [
     date: '2026-05-22T20:40:00Z', status: 'DELIVERED', payment: 'PAID', total: 140, subtotal: 140, shipping: 0, tax: 11.2,
     shippingAddress: { line1: '17 Cedar Blvd', city: 'Madrid', country: 'Spain', zip: '28001' },
     items: [
-      { name: 'Stemuvita™ Hair Cleanse', qty: 2, price: 49, sku: 'STV-HC-001' },
-      { name: 'Stemuvita™ Scalp Serum', qty: 1, price: 42, sku: 'STV-SS-001' },
+      { name: 'Stemuvita Hair Cleanse', qty: 2, price: 49, sku: 'STV-HC-001' },
+      { name: 'Stemuvita Scalp Serum', qty: 1, price: 42, sku: 'STV-SS-001' },
     ],
     timeline: [
       { status: 'Order placed', date: '2026-05-22 20:40' },
