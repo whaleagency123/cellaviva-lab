@@ -13,6 +13,7 @@ import type { Product } from '@/types'
 import { WishlistButton } from '@/components/storefront/WishlistButton'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
 import { ProductVisual } from '@/components/storefront/ProductVisual'
+import { GalleryStage } from '@/components/storefront/GalleryStage'
 import { ProductCard } from '../ProductCard'
 import { useLanguage } from '@/lib/i18n'
 import { CATALOG, FALLBACK_PRODUCTS, isPreOrder, productText, sortCollection } from '@/lib/catalog'
@@ -262,7 +263,7 @@ export default function ProductPage() {
                 </div>
               )}
 
-              <ProductVisual src={product.images?.[activeImage]} alt={text.title} icon={text.icon} label={text.title} />
+              <GalleryStage images={product.images} active={activeImage} onChange={setActiveImage} alt={text.title} icon={text.icon} label={text.title} rtl={locale === 'ar'} />
 
               {/* Floating badges */}
               {showRating && (<>
@@ -288,7 +289,7 @@ export default function ProductPage() {
                     key={idx}
                     onClick={() => setActiveImage(idx)}
                     className={`flex-shrink-0 w-16 h-16 rounded-xl overflow-hidden border-2 transition-all ${
-                      activeImage === idx ? 'border-[var(--sf-primary)] scale-105' : 'border-gray-200 hover:border-[var(--sf-gold)]'
+                      activeImage === idx ? 'border-[var(--sf-gold)] scale-105 shadow-[0_8px_20px_-10px_rgba(197,164,109,0.8)]' : 'border-gray-200 opacity-70 hover:opacity-100 hover:border-[var(--sf-gold)]'
                     }`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}

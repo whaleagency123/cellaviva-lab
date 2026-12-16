@@ -4,6 +4,7 @@ import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import type { IngredientItem } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
+import { TiltCard } from '@/components/ui/TiltCard'
 
 const CERTIFICATIONS = [
   { label: '100% Vegan', icon: '🌱' },
@@ -40,22 +41,23 @@ export function IngredientsSection({ ingredients = DEFAULT_SETTINGS.ingredients 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-16">
           {ingredients.map((ing, i) => (
             <ScrollReveal key={ing.id} direction="up" delay={i * 80}>
-              <div className={`rounded-[var(--sf-radius-card)] p-6 h-full transition-all card-tilt ${ing.highlight ? 'bg-[var(--sf-primary)] text-white' : 'bg-white/8 text-white hover:bg-white/12'}`}>
+              <TiltCard className={`rounded-[var(--sf-radius-card)] p-6 h-full ${ing.highlight ? 'bg-[var(--sf-primary)] text-white' : 'bg-white/8 text-white hover:bg-white/12'}`}>
                 <div className="flex items-start justify-between mb-4">
-                  <span className="text-4xl"><EmojiIcon emoji={ing.icon} /></span>
+                  {/* The icon draws itself in gold when the card appears, and again on hover. */}
+                  <span className="lux-icon-draw text-4xl text-[var(--sf-gold-light)]"><EmojiIcon emoji={ing.icon} strokeWidth={1.4} /></span>
                   <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-white/20 text-white">{tr(ing.role)}</span>
                 </div>
                 <h3 className="text-lg font-semibold mb-1">{tr(ing.name)}</h3>
                 <p className={`text-xs mb-3 font-medium ${ing.highlight ? 'text-white/70' : 'text-white/45'}`}>{ar ? t('ingredients.sourceLabel') : 'Source:'} {tr(ing.source)}</p>
                 <p className={`text-sm leading-relaxed ${ing.highlight ? 'text-white/85' : 'text-white/65'}`}>{tr(ing.description)}</p>
-              </div>
+              </TiltCard>
             </ScrollReveal>
           ))}
         </div>
 
         <ScrollReveal direction="up">
           <div className="bg-white/8 rounded-[var(--sf-radius-card)] p-8 mb-10">
-            <h3 className="text-lg font-semibold text-center mb-6 text-[var(--sf-primary)]">{tr('What You Will NEVER Find in Stemuvita')}</h3>
+            <h3 className="text-2xl text-center mb-6 text-[#E7D6A8]" style={{ fontFamily: 'var(--sf-font-display)' }}>{tr('What You Will NEVER Find in Stemuvita')}</h3>
             <div className="flex flex-wrap justify-center gap-3">
               {['Sulfates (SLS/SLES)', 'Parabens', 'Silicones', 'Artificial Fragrances', 'Mineral Oil', 'Phthalates', 'Formaldehyde', 'Synthetic Dyes', 'Polyethylene Glycol', 'Triclosan'].map((item) => (
                 <span key={item} className="flex items-center gap-1.5 bg-white/8 rounded-full px-3.5 py-1.5 text-sm text-white/65">

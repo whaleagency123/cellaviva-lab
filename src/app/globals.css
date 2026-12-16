@@ -830,3 +830,86 @@ html:not([dir="rtl"]) .sf-root main h3.font-black { font-family: var(--sf-font-d
   .lux-tl-fill { transform: none; }
   .lux-tl-card:not(.is-lit) { opacity: 1; }
 }
+
+/* ─── Ingredient cards: tilt, cursor light, gold border sheen, drawn icon ─ */
+.lux-tilt {
+  --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 0%;
+  position: relative;
+  isolation: isolate;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease, box-shadow 0.5s ease;
+  will-change: transform;
+}
+.lux-tilt:hover {
+  transition: transform 0.12s linear, background-color 0.4s ease, box-shadow 0.5s ease;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55), 0 0 0 1px color-mix(in srgb, var(--sf-gold) 30%, transparent);
+}
+/* soft light following the cursor */
+.lux-tilt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(231, 214, 168, 0.16), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+}
+.lux-tilt:hover::after { opacity: 1; }
+/* gold sheen running once along the border */
+.lux-tilt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, var(--sf-gold-light) 48%, var(--sf-gold) 52%, transparent 65%) no-repeat;
+  background-size: 300% 100%;
+  background-position: 120% 0;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+}
+.lux-tilt:hover::before { opacity: 1; animation: lux-border-sweep 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes lux-border-sweep {
+  from { background-position: 120% 0; }
+  to   { background-position: -20% 0; }
+}
+/* icon strokes draw in when the card is revealed, and redraw on hover */
+.is-revealed .lux-icon-draw :is(path, circle, line, polyline, ellipse, rect, polygon) {
+  stroke-dasharray: 100;
+  animation: lux-icon-draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.35s both;
+}
+.lux-tilt:hover .lux-icon-draw :is(path, circle, line, polyline, ellipse, rect, polygon) {
+  stroke-dasharray: 100;
+  animation: lux-icon-redraw 1.1s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes lux-icon-draw   { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes lux-icon-redraw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .lux-tilt { transform: none !important; }
+  .lux-tilt:hover::before { animation: none; opacity: 0; }
+  .lux-icon-draw :is(path, circle, line, polyline, ellipse, rect, polygon) { animation: none !important; stroke-dasharray: none; }
+}
+
+/* ─── Product gallery: cross-fade, hover zoom ───────────────────────── */
+.lux-gallery { --zx: 50%; --zy: 50%; touch-action: pan-y; }
+.lux-gallery-img {
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: var(--zx) var(--zy);
+  user-select: none;
+}
+.lux-gallery-img.is-active { opacity: 1; transform: scale(1); }
+.lux-gallery.is-zooming { cursor: zoom-in; }
+.lux-gallery.is-zooming .lux-gallery-img.is-active {
+  transform: scale(1.7);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lux-gallery-img { transition: none; transform: none !important; }
+}
