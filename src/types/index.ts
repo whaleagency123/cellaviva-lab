@@ -127,6 +127,8 @@ export interface BeforeAfterCase {
   afterLabel: string
   beforeImage?: string
   afterImage?: string
+  /** The photos are illustrations, not the customer's own: shows a caption saying so. */
+  illustrative?: boolean
 }
 
 export interface ComparisonRow {

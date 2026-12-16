@@ -59,7 +59,7 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases }
               {/* Before */}
               <div className="group relative overflow-hidden rounded-[var(--sf-radius-card)] aspect-square">
                 {c.beforeImage ? (
-                  <img src={c.beforeImage} alt={tr(c.beforeLabel)} className="absolute inset-0 w-full h-full object-cover" />
+                  <img src={c.beforeImage} alt={tr(c.beforeLabel)} className="absolute inset-0 w-full h-full object-cover object-[50%_40%] transition-transform duration-700 group-hover:scale-105" />
                 ) : (
                   <div className={`absolute inset-0 bg-gradient-to-br ${BG_BEFORE[active % BG_BEFORE.length]} flex items-end justify-center pb-6`}>
                     <div className="text-center">
@@ -88,7 +88,7 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases }
               {/* After */}
               <div className="group relative overflow-hidden rounded-[var(--sf-radius-card)] aspect-square">
                 {c.afterImage ? (
-                  <img src={c.afterImage} alt={tr(c.afterLabel)} className="absolute inset-0 w-full h-full object-cover" />
+                  <img src={c.afterImage} alt={tr(c.afterLabel)} className="absolute inset-0 w-full h-full object-cover object-[50%_40%] transition-transform duration-700 group-hover:scale-105" />
                 ) : (
                   <div className={`absolute inset-0 bg-gradient-to-br ${BG_AFTER[active % BG_AFTER.length]} flex items-end justify-center pb-6`}>
                     <div className="text-center">
@@ -114,6 +114,12 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases }
                 </div>
               </div>
             </div>
+
+            {c.illustrative && (c.beforeImage || c.afterImage) && (
+              <p className="mt-2 text-[11px] text-[var(--sf-text-muted)] text-center">
+                {ar ? 'صور توضيحية، وليست صور العميلة نفسها' : "Illustrative images, not the customer's own photos"}
+              </p>
+            )}
 
             {/* Stat bar */}
             <div className="mt-4 lux-card p-4 flex items-center gap-4">

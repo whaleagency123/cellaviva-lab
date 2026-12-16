@@ -254,8 +254,9 @@ export const DEFAULT_SETTINGS: StoreSettings = {
       quote: "I was losing handfuls in the shower every day. After 8 weeks on Stemuvita, my drain is almost completely clear. I genuinely can't believe the difference.",
       beforeLabel: 'Before',
       afterLabel: '8 Weeks',
-      beforeImage: '',
-      afterImage: '',
+      beforeImage: '/images/brand/before-sarah.webp',
+      afterImage: '/images/brand/after-sarah.webp',
+      illustrative: true,
     },
     {
       id: '2',
