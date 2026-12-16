@@ -11,6 +11,7 @@ import { AuthButton } from './AuthButton'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { ThemeSwitcher } from './ThemeSwitcher'
 import { useLanguage, useT, useTx } from '@/lib/i18n'
+import { CART_BUMP_EVENT } from '@/lib/fly-to-cart'
 import type { NavLink } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
 
@@ -29,6 +30,19 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
   const { openCart, itemCount } = useCartStore()
   const router = useRouter()
   const count = itemCount()
+  // The cart icon bumps when a product lands in it (see flyToCart).
+  const [bumping, setBumping] = useState(false)
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>
+    const onBump = () => {
+      setBumping(false)
+      requestAnimationFrame(() => setBumping(true))
+      clearTimeout(timer)
+      timer = setTimeout(() => setBumping(false), 700)
+    }
+    window.addEventListener(CART_BUMP_EVENT, onBump)
+    return () => { window.removeEventListener(CART_BUMP_EVENT, onBump); clearTimeout(timer) }
+  }, [])
   const [mounted, setMounted] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   // Pinned = scrolled far enough that the header has left the screen; it then slides back in.
@@ -114,10 +128,10 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
                 <Search style={{ width: 'var(--sf-icon-size)', height: 'var(--sf-icon-size)' }} />
               </button>
               <AuthButton />
-              <button onClick={openCart} className="relative p-2 text-[var(--sf-text-muted)] hover:text-[var(--sf-text)] transition-colors hover:scale-110 transform duration-150" aria-label={tx('Cart', 'السلة')}>
+              <button onClick={openCart} data-cart-target className={`relative p-2 text-[var(--sf-text-muted)] hover:text-[var(--sf-text)] transition-colors hover:scale-110 transform duration-150 ${bumping ? 'lux-cart-bump' : ''}`} aria-label={tx('Cart', 'السلة')}>
                 <StorefrontIcon name={sfIconCart} style={{ width: 'var(--sf-icon-size)', height: 'var(--sf-icon-size)' }} />
                 {mounted && count > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 bg-[var(--sf-gold)] text-[var(--sf-ink)] text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center ring-2 ring-[var(--sf-bg)]">
+                  <span key={count} className="lux-cart-count absolute -top-0.5 -right-0.5 bg-[var(--sf-gold)] text-[var(--sf-ink)] text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center ring-2 ring-[var(--sf-bg)]">
                     {count}
                   </span>
                 )}

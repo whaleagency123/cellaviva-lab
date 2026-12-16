@@ -256,7 +256,12 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
                 : settings.copyrightText || `© ${new Date().getFullYear()} CELLAVIVA LAB. All rights reserved.`}
             </p>
             <div className="flex items-center gap-2 flex-wrap justify-center" aria-label={tx('Payment methods', 'طرق الدفع')}>
-              {['Visa', 'Mastercard', 'Amex', 'PayPal', 'Apple Pay', 'Google Pay', 'Klarna'].map((p) => (
+              {/* Only methods the shop really offers; card wallets once Stripe is configured. */}
+              {[
+                ...(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ? ['Visa', 'Mastercard', 'Apple Pay', 'Google Pay'] : []),
+                'Whish',
+                tx('Cash on Delivery', 'الدفع عند الاستلام'),
+              ].map((p) => (
                 <span key={p} className="border border-white/10 rounded px-2 py-1 text-[10px] text-[#F1ECDF]/45 font-medium tracking-wide">{p}</span>
               ))}
             </div>

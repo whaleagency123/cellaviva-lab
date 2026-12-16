@@ -1,4 +1,5 @@
 'use client'
+import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { Star, ArrowRight } from 'lucide-react'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
@@ -49,6 +50,30 @@ function RotatingSeal({ label, caption }: { label: string; caption: string }) {
   )
 }
 
+/**
+ * Scroll parallax for the hero: writes the scroll distance into --hero-p on the
+ * section, and layers with .lux-parallax move by it times their --depth.
+ * Runs only while the hero is on screen; off for reduced motion.
+ */
+function useHeroParallax() {
+  const ref = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const y = Math.min(window.scrollY, el.offsetHeight)
+      el.style.setProperty('--hero-p', String(Math.round(y)))
+    }
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(frame) }
+  }, [])
+  return ref
+}
+
 export function HeroSection({
   heading = DEFAULT_SETTINGS.heroHeading,
   subtext = DEFAULT_SETTINGS.heroSubtext,
@@ -72,13 +97,14 @@ export function HeroSection({
   const headingText = ar ? t('hero.heading') : (heading || t('hero.heading'))
   const [headLead, headAccent] = ar ? [headingText, ''] : splitHeading(headingText)
   const bgImage = image || HERO_FALLBACK_IMAGE
+  const heroRef = useHeroParallax()
 
   return (
     <>
       {/* ── HERO ─────────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-[var(--sf-ink)] text-[#F7F4EC] min-h-[calc(100svh-110px)] lg:min-h-[88vh] flex items-center">
+      <section ref={heroRef} className="relative overflow-hidden bg-[var(--sf-ink)] text-[#F7F4EC] min-h-[calc(100svh-110px)] lg:min-h-[88vh] flex items-center">
         {/* Media layer */}
-        <div className="absolute inset-0" style={{ zIndex: elemZ?.bg ?? 0 }}>
+        <div className="absolute inset-0 lux-parallax" style={{ zIndex: elemZ?.bg ?? 0, '--depth': 0.3 } as React.CSSProperties}>
           {video ? (
             <video
               key={video}
@@ -116,17 +142,25 @@ export function HeroSection({
               {ar ? t('hero.badge') : (badgeText || t('hero.badge'))}
             </p>
 
-            <h1
-              className="animate-hero-heading lux-display text-[clamp(2.9rem,7.2vw,6.4rem)] text-[#F7F4EC] mb-8"
-            >
-              {headLead}
+            <h1 className="lux-display text-[clamp(2.9rem,7.2vw,6.4rem)] text-[#F7F4EC] mb-7">
+              {/* Each line rises out of its own mask, one after the other. */}
+              <span className="lux-reveal-mask">
+                <span className="lux-reveal-line" style={{ animationDelay: '0.25s' }}>{headLead}</span>
+              </span>
               {headAccent && (
                 <>
                   {' '}
-                  <em className="lux-gold-text block pb-2">{headAccent}</em>
+                  <span className="lux-reveal-mask">
+                    <span className="lux-reveal-line" style={{ animationDelay: '0.42s' }}>
+                      <em className="lux-gold-text block pb-2">{headAccent}</em>
+                    </span>
+                  </span>
                 </>
               )}
             </h1>
+
+            {/* A fine gold rule draws itself under the heading. */}
+            <span className="lux-hero-rule mb-8" aria-hidden />
 
             <p className="animate-hero-sub text-base sm:text-lg text-[#F7F4EC]/72 leading-relaxed mb-11 max-w-lg font-light">
               {ar ? t('hero.subtext') : (subtext || t('hero.subtext'))}
@@ -166,7 +200,7 @@ export function HeroSection({
 
           {/* ── Right: Arched botanical cabinet ────────────────────────── */}
           <div className="lg:col-span-5 animate-hero-image hidden md:flex justify-center lg:justify-end" style={{ position: 'relative', zIndex: elemZ?.card ?? 'auto' }}>
-            <div className="relative w-full max-w-[400px]">
+            <div className="relative w-full max-w-[400px] lux-parallax" style={{ '--depth': -0.12 } as React.CSSProperties}>
               {/* gold outline offset frame */}
               <div className="absolute -inset-3 lux-arch border border-[var(--sf-gold)]/35 pointer-events-none" />
               <div className="lux-arch relative aspect-[3/4] bg-[var(--sf-dark-section)] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.8)]">

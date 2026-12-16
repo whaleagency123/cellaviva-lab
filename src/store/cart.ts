@@ -7,7 +7,8 @@ import { trackAddToCart } from '@/lib/pixels'
 interface CartState {
   items: CartItem[]
   isOpen: boolean
-  addItem: (product: Product, qty?: number) => void
+  /** Adds to the cart. Opens the drawer unless `open: false` (e.g. while the fly-to-cart animation runs). */
+  addItem: (product: Product, qty?: number, opts?: { open?: boolean }) => void
   removeItem: (productId: string) => void
   updateQty: (productId: string, qty: number) => void
   clearCart: () => void
@@ -23,7 +24,8 @@ export const useCartStore = create<CartState>()(
       items: [],
       isOpen: false,
 
-      addItem: (product, qty = 1) => {
+      addItem: (product, qty = 1, opts) => {
+        const open = opts?.open ?? true
         trackAddToCart({ id: product.id, name: product.title, price: product.salePrice ?? product.price, qty })
         set((state) => {
           const existing = state.items.find((i) => i.product.id === product.id)
@@ -34,10 +36,10 @@ export const useCartStore = create<CartState>()(
                   ? { ...i, quantity: i.quantity + qty }
                   : i
               ),
-              isOpen: true,
+              isOpen: open || state.isOpen,
             }
           }
-          return { items: [...state.items, { product, quantity: qty }], isOpen: true }
+          return { items: [...state.items, { product, quantity: qty }], isOpen: open || state.isOpen }
         })
       },
 

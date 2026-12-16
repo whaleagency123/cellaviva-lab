@@ -720,3 +720,113 @@ html:not([dir="rtl"]) .sf-root main h3.font-black { font-family: var(--sf-font-d
 .sf-root .text-gray-900 { color: var(--sf-text); }
 .sf-root .bg-amber-400 { background-color: var(--sf-gold) !important; }
 .sf-root .text-orange-500 { color: var(--sf-gold-dark) !important; }
+
+/* ─── Hero entrance: masked line reveal, gold rule, scroll parallax ───── */
+.lux-reveal-mask {
+  display: block;
+  overflow: hidden;
+  /* room for descenders and Arabic marks inside the mask */
+  padding-block: 0.08em 0.14em;
+  margin-block: -0.08em -0.14em;
+}
+[dir="rtl"] .lux-reveal-mask { padding-block: 0.2em 0.25em; margin-block: -0.2em -0.25em; }
+.lux-reveal-line {
+  display: block;
+  animation: lux-line-rise 1.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes lux-line-rise {
+  from { transform: translateY(110%); opacity: 0; }
+  40%  { opacity: 1; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.lux-hero-rule {
+  display: block;
+  width: min(180px, 45%);
+  height: 1px;
+  background: linear-gradient(90deg, var(--sf-gold-light), var(--sf-gold) 45%, transparent);
+  transform-origin: left center;
+  animation: lux-rule-draw 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.85s both;
+}
+[dir="rtl"] .lux-hero-rule {
+  background: linear-gradient(270deg, var(--sf-gold-light), var(--sf-gold) 45%, transparent);
+  transform-origin: right center;
+}
+@keyframes lux-rule-draw {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.lux-parallax {
+  transform: translate3d(0, calc(var(--hero-p, 0) * var(--depth, 0) * 1px), 0);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lux-reveal-line, .lux-hero-rule { animation: none !important; }
+  .lux-parallax { transform: none !important; }
+}
+
+/* ─── Add-to-cart feedback ───────────────────────────────────────────── */
+/* Header cart icon bumps when a product lands; the count badge pops on change. */
+.lux-cart-bump { animation: lux-cart-bump 0.65s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes lux-cart-bump {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.28) rotate(-8deg); color: var(--sf-gold-dark); }
+  65%  { transform: scale(0.94) rotate(4deg); }
+  100% { transform: scale(1); }
+}
+.lux-cart-count { animation: lux-count-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes lux-count-pop {
+  from { transform: scale(0.2); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+/* The check in the "Added" button draws itself; the label slides in. */
+.lux-check-draw :is(path, circle, polyline) {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: lux-check-draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.05s forwards;
+}
+@keyframes lux-check-draw { to { stroke-dashoffset: 0; } }
+.lux-added-in { display: inline-block; animation: hero-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+/* Cart drawer items glide in one after another. */
+.lux-stagger-in { animation: lux-stagger-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes lux-stagger-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: none; }
+}
+[dir="rtl"] .lux-stagger-in { animation-name: lux-stagger-in-rtl; }
+@keyframes lux-stagger-in-rtl {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lux-cart-bump, .lux-cart-count, .lux-added-in, .lux-stagger-in { animation: none !important; }
+  .lux-check-draw :is(path, circle, polyline) { animation: none !important; stroke-dashoffset: 0; }
+}
+
+/* ─── Results timeline: gold line fills with scroll, weeks light up ──── */
+.lux-tl-fill {
+  background: linear-gradient(90deg, #C9D8C9, var(--sf-primary) 45%, var(--sf-gold) 85%, var(--sf-gold-light));
+  transform: scaleX(var(--tl-progress, 0));
+  transform-origin: left center;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--sf-gold) 55%, transparent);
+  border-radius: 2px;
+}
+[dir="rtl"] .lux-tl-fill {
+  background: linear-gradient(270deg, #C9D8C9, var(--sf-primary) 45%, var(--sf-gold) 85%, var(--sf-gold-light));
+  transform-origin: right center;
+}
+/* Tailwind v4 centres the dot with the `translate` property, so scale with `scale`. */
+.lux-tl-dot { transition: scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.6s ease, background-color 0.6s ease; }
+.lux-tl-dot.is-lit {
+  scale: 1.35;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sf-gold) 25%, transparent), 0 0 18px color-mix(in srgb, var(--sf-gold) 70%, transparent);
+}
+.lux-tl-card { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s ease, border-color 0.7s ease, opacity 0.7s ease; }
+.lux-tl-card:not(.is-lit) { opacity: 0.62; }
+.lux-tl-card.is-lit {
+  border-color: color-mix(in srgb, var(--sf-gold) 70%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sf-gold) 35%, transparent), 0 30px 60px -30px color-mix(in srgb, var(--sf-gold) 55%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lux-tl-fill { transform: none; }
+  .lux-tl-card:not(.is-lit) { opacity: 1; }
+}

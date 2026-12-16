@@ -1,9 +1,11 @@
 'use client'
 import { useLanguage, useTr } from '@/lib/i18n'
 import Link from 'next/link'
-import { Star, Calendar, Shield, Truck, RotateCcw, Zap } from 'lucide-react'
+import { useState } from 'react'
+import { Star, Calendar, Shield, Truck, RotateCcw, Zap, CheckCircle2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useCartStore } from '@/store/cart'
+import { flyToCart } from '@/lib/fly-to-cart'
 import { formatPrice, getDeliveryWindow } from '@/lib/utils'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import type { Product } from '@/types'
@@ -23,8 +25,18 @@ const FEATURED: Product = {
   updatedAt: new Date().toISOString(),
 }
 
+const CARD_PAYMENTS = Boolean(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)
+
 export function FeaturedProduct() {
-  const { addItem } = useCartStore()
+  const { addItem, openCart } = useCartStore()
+  const [added, setAdded] = useState(false)
+
+  function handleAdd(e: React.MouseEvent<HTMLButtonElement>) {
+    addItem(FEATURED, 1, { open: false })
+    setAdded(true)
+    setTimeout(() => setAdded(false), 2200)
+    void flyToCart(e.currentTarget, FEATURED.images?.[0]).then(() => setTimeout(openCart, 250))
+  }
   const { locale, t } = useLanguage()
   const ar = locale === 'ar'
   const tr = useTr()
@@ -127,10 +139,14 @@ export function FeaturedProduct() {
               {/* Actions */}
               <div className="space-y-3">
                 <button
-                  className="lux-btn lux-btn-emerald w-full"
-                  onClick={() => addItem(FEATURED)}
+                  className={`lux-btn w-full ${added ? 'lux-btn-gold' : 'lux-btn-emerald'}`}
+                  onClick={handleAdd}
                 >
-                  {tr('Add to Cart —')} {formatPrice(FEATURED.salePrice!)}
+                  {added ? (
+                    <><CheckCircle2 className="w-4 h-4 lux-check-draw" /> <span className="lux-added-in">{t('shop.added')}</span></>
+                  ) : (
+                    <>{tr('Add to Cart —')} {formatPrice(FEATURED.salePrice!)}</>
+                  )}
                 </button>
                 <Link
                   href="/products/stemuvita"
@@ -140,8 +156,11 @@ export function FeaturedProduct() {
                 </Link>
               </div>
 
-              <div className="mt-4 text-center text-xs text-gray-400">
-                {tr('Also available: Express Checkout with PayPal')}
+              {/* Only methods the shop really offers: wallets appear once Stripe is configured. */}
+              <div className="mt-4 text-center text-xs text-[var(--sf-text-muted)]">
+                {CARD_PAYMENTS
+                  ? tr('Also available at checkout: Apple Pay & Google Pay')
+                  : tr('Pay at checkout with Whish or cash on delivery')}
               </div>
             </ScrollReveal>
           </div>

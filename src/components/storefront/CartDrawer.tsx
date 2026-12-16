@@ -86,9 +86,10 @@ export function CartDrawer() {
             </div>
           ) : (
             <>
-              <div className="space-y-4">
-                {items.map(({ product, quantity }) => (
-                  <div key={product.id} className="flex gap-4 py-4 border-b border-gray-50">
+              {/* Remounts on every open, so the items glide in one after another. */}
+              <div key={isOpen ? 'open' : 'closed'} className="space-y-4">
+                {items.map(({ product, quantity }, idx) => (
+                  <div key={product.id} className="lux-stagger-in flex gap-4 py-4 border-b border-gray-50" style={{ animationDelay: `${120 + idx * 80}ms` }}>
                     <CartThumb product={product} className="w-20 h-20 rounded-xl" />
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-semibold text-gray-900"><CartItemTitle product={product} className="block truncate" /></p>

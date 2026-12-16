@@ -7,6 +7,7 @@ import {
   Minus, Plus, Share2, CheckCircle2, Loader2, Clock,
 } from 'lucide-react'
 import { useCartStore } from '@/store/cart'
+import { flyToCart } from '@/lib/fly-to-cart'
 import { formatPrice } from '@/lib/utils'
 import type { Product } from '@/types'
 import { WishlistButton } from '@/components/storefront/WishlistButton'
@@ -139,11 +140,15 @@ export default function ProductPage() {
   const showRating = !preOrder && (reviews.length > 0 || product.featured)
   const text = productText(product, locale)
 
-  function handleAddToCart() {
+  function handleAddToCart(e: React.MouseEvent<HTMLButtonElement>) {
     if (outOfStock) return
-    addItem(product!, qty)
+    // Button turns into a gold check, the bottle flies to the cart icon, then the drawer opens.
+    addItem(product!, qty, { open: false })
     setAdded(true)
-    setTimeout(() => setAdded(false), 2000)
+    setTimeout(() => setAdded(false), 2200)
+    void flyToCart(e.currentTarget, product!.images?.[activeImage] ?? product!.images?.[0]).then(() => {
+      setTimeout(() => useCartStore.getState().openCart(), 250)
+    })
   }
 
   async function submitReview(e: React.FormEvent) {
@@ -397,7 +402,7 @@ export default function ProductPage() {
                 {outOfStock ? (
                   t('shop.outOfStock')
                 ) : added ? (
-                  <><CheckCircle2 className="w-4 h-4" /> {t('shop.added')}</>
+                  <><CheckCircle2 className="w-4 h-4 lux-check-draw" /> <span className="lux-added-in">{t('shop.added')}</span></>
                 ) : (
                   <>{preOrder ? t('shop.preOrderNow') : t('shop.addToCart')} · {formatPrice(activePrice * qty)}</>
                 )}

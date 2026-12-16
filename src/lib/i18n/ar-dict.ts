@@ -116,7 +116,8 @@ export const AR_DICT: Record<string, string> = {
   '30-Day Returns': 'إرجاع خلال 30 يومًا',
   'Add to Cart —': 'أضف إلى السلة —',
   'View Full Details': 'عرض التفاصيل الكاملة',
-  'Also available: Express Checkout with PayPal': 'متاح أيضًا: دفع سريع عبر PayPal',
+  'Also available at checkout: Apple Pay & Google Pay': 'متاح أيضًا عند الدفع: Apple Pay وGoogle Pay',
+  'Pay at checkout with Whish or cash on delivery': 'ادفع عند إتمام الطلب عبر Whish أو نقدًا عند الاستلام',
   'Restore & Growth': 'الترميم والنمو',
 
   // ── Home: subscription ──────────────────────────────────────────────────
