@@ -58,8 +58,29 @@ function RatingBar({ label, pct }: { label: string; pct: number }) {
   )
 }
 
+type SideMediaItem = { video?: string; image: string; alt?: { en: string; ar: string } }
+
+/** Photo or short clip in a gold-ringed portrait frame beside a tab's text. */
+function SideMedia({ media, locale }: { media: SideMediaItem; locale: string }) {
+  return (
+    <div className={`relative mx-auto w-full max-w-[260px] ${media.video ? 'aspect-[9/16]' : 'aspect-[2/3]'} rounded-[var(--sf-radius-card)] overflow-hidden ring-1 ring-[var(--sf-accent)]/40 shadow-lg`}>
+      {media.video ? (
+        <AmbientVideo src={media.video} poster={media.image} className="absolute inset-0 w-full h-full object-cover" />
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={media.image} alt={media.alt ? media.alt[locale === 'ar' ? 'ar' : 'en'] : ''} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+      )}
+    </div>
+  )
+}
+
+/** Photo shown beside the description. */
+const DESCRIPTION_MEDIA: Record<string, SideMediaItem> = {
+  'stemuvita-serum': { image: '/images/brand/serum-braid.webp', alt: { en: 'Long braided hair tied with a ribbon', ar: 'شعر طويل مضفور ومربوط بشريطة' } },
+}
+
 /** Photo or short clip shown next to the how-to steps. */
-const HOW_TO_MEDIA: Record<string, { video?: string; image: string; alt?: { en: string; ar: string } }> = {
+const HOW_TO_MEDIA: Record<string, SideMediaItem> = {
   stemuvita: { image: '/images/brand/shampoo-lather.webp', alt: { en: 'Lathering shampoo into the scalp', ar: 'تدليك الشامبو في فروة الرأس' } },
   'stemuvita-leave-in-mask': { video: '/videos/mask-apply.mp4', image: '/videos/mask-apply-poster.webp' },
 }
@@ -519,9 +540,12 @@ export default function ProductPage() {
 
         <div className="max-w-3xl">
           {activeTab === 'description' && (
-            <div className="text-[var(--sf-text-muted)] leading-relaxed">
-              <p className="text-base leading-relaxed">{text.description}</p>
-              {details.story && <p className="mt-4 text-sm">{details.story}</p>}
+            <div className={DESCRIPTION_MEDIA[product.slug] ? 'grid gap-8 md:grid-cols-[1fr_260px] items-start' : ''}>
+              <div className="text-[var(--sf-text-muted)] leading-relaxed">
+                <p className="text-base leading-relaxed">{text.description}</p>
+                {details.story && <p className="mt-4 text-sm">{details.story}</p>}
+              </div>
+              {DESCRIPTION_MEDIA[product.slug] && <SideMedia media={DESCRIPTION_MEDIA[product.slug]} locale={locale} />}
             </div>
           )}
 
@@ -548,19 +572,7 @@ export default function ProductPage() {
                   </li>
                 ))}
               </ol>
-              {HOW_TO_MEDIA[product.slug] && (() => {
-                const media = HOW_TO_MEDIA[product.slug]
-                return (
-                  <div className={`relative mx-auto w-full max-w-[260px] ${media.video ? 'aspect-[9/16]' : 'aspect-[2/3]'} rounded-[var(--sf-radius-card)] overflow-hidden ring-1 ring-[var(--sf-accent)]/40 shadow-lg`}>
-                    {media.video ? (
-                      <AmbientVideo src={media.video} poster={media.image} className="absolute inset-0 w-full h-full object-cover" />
-                    ) : (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={media.image} alt={media.alt ? media.alt[locale === 'ar' ? 'ar' : 'en'] : ''} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
-                    )}
-                  </div>
-                )
-              })()}
+              {HOW_TO_MEDIA[product.slug] && <SideMedia media={HOW_TO_MEDIA[product.slug]} locale={locale} />}
             </div>
           )}
 
