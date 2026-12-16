@@ -1,15 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { revalidatePath } from 'next/cache'
-import { cookies } from 'next/headers'
 import { prisma } from '@/lib/prisma'
-
-const SESSION_COOKIE = 'admin_session'
-const SESSION_VALUE  = 'cv-admin-sess-2026-authenticated'
-
-async function isAdmin() {
-  const jar = await cookies()
-  return jar.get(SESSION_COOKIE)?.value === SESSION_VALUE
-}
+import { isAdminSession as isAdmin } from '@/lib/permissions'
 
 export async function GET() {
   if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })

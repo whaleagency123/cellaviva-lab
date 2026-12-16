@@ -1,17 +1,16 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { getToken } from 'next-auth/jwt'
-
-const ADMIN_COOKIE = 'admin_session'
-const ADMIN_TOKEN  = 'cv-admin-sess-2026-authenticated'
+import { ADMIN_COOKIE, verifyAdminSessionToken } from '@/lib/admin-session'
 
 export default async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl
 
-  // ── Admin routes: cookie-based auth ──────────────────────────
+  // ── Admin pages: signed session cookie ───────────────────────
+  // (Admin API routes check the session themselves via @/lib/permissions.)
   if (pathname.startsWith('/admin') && !pathname.startsWith('/admin/login')) {
-    const session = req.cookies.get(ADMIN_COOKIE)?.value
-    if (session !== ADMIN_TOKEN) {
+    const session = await verifyAdminSessionToken(req.cookies.get(ADMIN_COOKIE)?.value)
+    if (!session) {
       const loginUrl = new URL('/admin/login', req.url)
       loginUrl.searchParams.set('from', pathname)
       return NextResponse.redirect(loginUrl)

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
+import { isAdminSession as isAdmin } from '@/lib/permissions'
 
 const patchSchema = z.object({
   status: z.enum(['PENDING', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED']).optional(),
@@ -11,7 +12,9 @@ interface Params {
   params: Promise<{ id: string }>
 }
 
+// Admin only: order status and payment status must never be set by shoppers.
 export async function PATCH(req: NextRequest, { params }: Params) {
+  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
     const { id } = await params
     const body = await req.json()
@@ -32,7 +35,9 @@ export async function PATCH(req: NextRequest, { params }: Params) {
   }
 }
 
+// Admin only: the order holds the customer's name, address and phone.
 export async function GET(_req: NextRequest, { params }: Params) {
+  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
     const { id } = await params
     const order = await prisma.order.findUniqueOrThrow({

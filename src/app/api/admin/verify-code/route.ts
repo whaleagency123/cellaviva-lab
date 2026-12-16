@@ -1,8 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { verifyCode } from '@/lib/verification'
 import { createAdmin } from '@/lib/admin-users'
+import { getAdminUser } from '@/lib/permissions'
+import { rateLimit } from '@/lib/rate-limit'
 
 export async function POST(request: NextRequest) {
+  const rl = await rateLimit(request, 'admin-verify-code', { limit: 10, windowMs: 15 * 60 * 1000 })
+  if (!rl.ok) {
+    return NextResponse.json({ error: 'Too many attempts. Please try again later.' }, { status: 429, headers: { 'Retry-After': String(rl.retryAfter) } })
+  }
+
   const { token, code, password } = await request.json()
 
   if (!token || !code) {
@@ -15,6 +22,14 @@ export async function POST(request: NextRequest) {
   }
 
   if (password) {
+    // Creating an admin account needs a signed-in super admin (invites are sent by one).
+    const me = await getAdminUser()
+    if (me?.role !== 'super_admin') {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+    if (typeof password !== 'string' || password.length < 8) {
+      return NextResponse.json({ error: 'Password must be at least 8 characters' }, { status: 400 })
+    }
     await createAdmin(entry.username, entry.email, password, 'admin')
   }
 

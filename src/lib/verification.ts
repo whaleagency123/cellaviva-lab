@@ -1,6 +1,8 @@
 import { randomInt } from 'crypto'
 import { prisma } from './prisma'
 
+const MAX_CODE_ATTEMPTS = 5
+
 export function generateCode(): string {
   return String(randomInt(100000, 999999))
 }
@@ -24,7 +26,19 @@ export async function verifyCode(
     await prisma.verificationCode.delete({ where: { token } }).catch(() => {})
     return null
   }
-  if (entry.code !== code) return null
+  if (entry.code !== code) {
+    // Five wrong guesses and the code is gone: a 6-digit code must not be brute-forced.
+    const key = `verify-fail:${token}`
+    const fails = await prisma.rateLimit.upsert({
+      where: { key },
+      create: { key, count: 1, resetAt: entry.expiresAt },
+      update: { count: { increment: 1 } },
+    }).catch(() => null)
+    if (!fails || fails.count >= MAX_CODE_ATTEMPTS) {
+      await prisma.verificationCode.delete({ where: { token } }).catch(() => {})
+    }
+    return null
+  }
   await prisma.verificationCode.delete({ where: { token } }).catch(() => {})
   return { email: entry.email, username: entry.username }
 }

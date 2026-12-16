@@ -2,11 +2,7 @@ import { NextResponse, NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { cookies } from 'next/headers'
 import type { Plugin } from '@/types'
-
-async function isAdmin() {
-  const jar = await cookies()
-  return !!(jar.get('admin_session')?.value)
-}
+import { isAdminSession as isAdmin } from '@/lib/permissions'
 
 const BUILTIN_PLUGINS: Plugin[] = [
   // ── Analytics ────────────────────────────────────────────────────────────

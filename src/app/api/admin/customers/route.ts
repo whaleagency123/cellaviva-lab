@@ -1,14 +1,6 @@
 import { NextResponse } from 'next/server'
-import { cookies } from 'next/headers'
 import { prisma } from '@/lib/prisma'
-
-const SESSION_COOKIE = 'admin_session'
-const SESSION_VALUE  = 'cv-admin-sess-2026-authenticated'
-
-async function isAdmin() {
-  const jar = await cookies()
-  return jar.get(SESSION_COOKIE)?.value === SESSION_VALUE
-}
+import { isAdminSession as isAdmin } from '@/lib/permissions'
 
 function deriveStatus(lastOrderDate: string): 'ACTIVE' | 'NEW' | 'AT_RISK' | 'CHURNED' {
   const days = (Date.now() - new Date(lastOrderDate).getTime()) / 86_400_000

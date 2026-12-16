@@ -1,16 +1,19 @@
 import { getAdminByUsername, getAdminByEmail, verifyPassword, createAdmin, getAllAdmins } from './admin-users'
 
-export const SESSION_TOKEN = 'cv-admin-sess-2026-authenticated'
-export const COOKIE_NAME   = 'admin_session'
+/**
+ * Create the first super admin from ADMIN_EMAIL / ADMIN_PASSWORD / ADMIN_USERNAME
+ * when the database has no admins yet. There is deliberately no built-in fallback
+ * password: without these variables no admin is created and nobody can log in.
+ */
+export async function ensureDefaultAdmin(): Promise<void> {
+  const email = process.env.ADMIN_EMAIL?.trim()
+  const password = process.env.ADMIN_PASSWORD
+  const username = process.env.ADMIN_USERNAME?.trim() || 'Admin'
+  if (!email || !password || password.length < 8) return
 
-const DEFAULT_USERNAME = process.env.ADMIN_USERNAME ?? 'Admin'
-const DEFAULT_PASSWORD = process.env.ADMIN_PASSWORD ?? 'Zxcvbnm@2026'
-const DEFAULT_EMAIL    = process.env.ADMIN_EMAIL    ?? 'admin@cellaviva.com'
-
-async function ensureDefaultAdmin() {
   const all = await getAllAdmins()
   if (all.length === 0) {
-    await createAdmin(DEFAULT_USERNAME, DEFAULT_EMAIL, DEFAULT_PASSWORD, 'super_admin')
+    await createAdmin(username, email, password, 'super_admin', [])
   }
 }
 

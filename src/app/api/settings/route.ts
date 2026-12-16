@@ -1,17 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { revalidatePath } from 'next/cache'
-import { cookies } from 'next/headers'
 import { prisma } from '@/lib/prisma'
 import type { StoreSettings } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
-
-const SESSION_COOKIE = 'admin_session'
-const SESSION_VALUE  = 'cv-admin-sess-2026-authenticated'
-
-async function isAdmin() {
-  const jar = await cookies()
-  return jar.get(SESSION_COOKIE)?.value === SESSION_VALUE
-}
+import { isAdminSession as isAdmin } from '@/lib/permissions'
 
 /** Settings that only the admin may read (bank details for payouts). */
 function isPrivateKey(key: string) {

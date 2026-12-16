@@ -2,6 +2,7 @@ import 'server-only'
 import { cookies } from 'next/headers'
 import { prisma } from './prisma'
 import { PERMISSION_KEYS } from './permissions-shared'
+import { ADMIN_COOKIE, verifyAdminSessionToken } from './admin-session'
 
 export type { Permission } from './permissions-shared'
 export { PERMISSION_KEYS, PERMISSION_LABELS } from './permissions-shared'
@@ -15,25 +16,17 @@ export interface AdminUserWithPerms {
   permissions: Permission[]
 }
 
-const SESSION_COOKIE = 'admin_session'
-const SESSION_VALUE  = 'cv-admin-sess-2026-authenticated'
-const USER_ID_COOKIE = 'admin_user_id'
-
+/**
+ * The admin signed in on this request, from the signed session cookie.
+ * Returns null when the cookie is missing, forged or expired, or the admin no longer exists.
+ */
 export async function getAdminUser(): Promise<AdminUserWithPerms | null> {
   try {
-    const jar     = await cookies()
-    const session = jar.get(SESSION_COOKIE)?.value
-    if (session !== SESSION_VALUE) return null
+    const jar = await cookies()
+    const session = await verifyAdminSessionToken(jar.get(ADMIN_COOKIE)?.value)
+    if (!session) return null
 
-    const userId = jar.get(USER_ID_COOKIE)?.value
-
-    if (!userId) {
-      const su = await prisma.adminUser.findFirst({ where: { role: 'super_admin' } })
-      if (!su) return null
-      return { id: su.id, username: su.username, email: su.email, role: su.role, permissions: [...PERMISSION_KEYS] }
-    }
-
-    const user = await prisma.adminUser.findUnique({ where: { id: userId } })
+    const user = await prisma.adminUser.findUnique({ where: { id: session.uid } })
     if (!user) return null
 
     const permissions: Permission[] =
@@ -54,11 +47,7 @@ export async function hasPermission(perm: Permission): Promise<boolean> {
   return user.permissions.includes(perm)
 }
 
+/** True when the request carries a valid admin session for an existing admin. */
 export async function isAdminSession(): Promise<boolean> {
-  try {
-    const jar = await cookies()
-    return jar.get(SESSION_COOKIE)?.value === SESSION_VALUE
-  } catch {
-    return false
-  }
+  return (await getAdminUser()) !== null
 }

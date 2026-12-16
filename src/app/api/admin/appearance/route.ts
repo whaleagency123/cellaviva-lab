@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { THEME_DEFAULTS } from '@/lib/storefront-theme-shared'
+import { isAdminSession as isAdmin } from '@/lib/permissions'
 
 const SF_KEYS = Object.keys(THEME_DEFAULTS)
 
@@ -19,6 +20,7 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
     const body: Record<string, string> = await req.json()
     const filtered = Object.fromEntries(

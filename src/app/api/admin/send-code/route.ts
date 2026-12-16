@@ -4,6 +4,7 @@ import { generateCode, storeCode } from '@/lib/verification'
 import { sendVerificationEmail, sendPasswordResetEmail } from '@/lib/email'
 import { getAllAdmins } from '@/lib/admin-users'
 import { rateLimit } from '@/lib/rate-limit'
+import { getAdminUser } from '@/lib/permissions'
 
 export async function POST(request: NextRequest) {
   const rl = await rateLimit(request, 'send-code', { limit: 5, windowMs: 15 * 60 * 1000 })
@@ -29,8 +30,16 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  // For invite: email must not already be taken
+  if (purpose !== 'reset' && purpose !== 'invite') {
+    return NextResponse.json({ error: 'Invalid purpose' }, { status: 400 })
+  }
+
+  // For invite: only a signed-in super admin may invite, and the email must not already be taken
   if (purpose === 'invite') {
+    const me = await getAdminUser()
+    if (me?.role !== 'super_admin') {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
     const admins = await getAllAdmins()
     if (admins.some(u => u.email.toLowerCase() === email.toLowerCase())) {
       return NextResponse.json({ error: 'An admin with this email already exists' }, { status: 409 })

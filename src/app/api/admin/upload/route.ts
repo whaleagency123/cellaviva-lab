@@ -1,12 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { writeFile, mkdir } from 'fs/promises'
 import { join, extname } from 'path'
-import { cookies } from 'next/headers'
-
-async function isAdmin() {
-  const jar = await cookies()
-  return !!(jar.get('admin_session')?.value)
-}
+import { isAdminSession as isAdmin } from '@/lib/permissions'
 
 const IMAGE_EXTS = new Set(['.jpg', '.jpeg', '.png', '.gif', '.webp', '.avif'])
 const VIDEO_EXTS = new Set(['.mp4', '.webm', '.mov', '.avi', '.mkv', '.ogv'])

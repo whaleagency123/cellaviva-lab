@@ -1,8 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { verifyCode } from '@/lib/verification'
 import { getAllAdmins, updateAdminPassword } from '@/lib/admin-users'
+import { rateLimit } from '@/lib/rate-limit'
 
 export async function POST(request: NextRequest) {
+  const rl = await rateLimit(request, 'admin-reset-password', { limit: 10, windowMs: 15 * 60 * 1000 })
+  if (!rl.ok) {
+    return NextResponse.json({ error: 'Too many attempts. Please try again later.' }, { status: 429, headers: { 'Retry-After': String(rl.retryAfter) } })
+  }
+
   const { token, code, newPassword } = await request.json()
 
   if (!token || !code || !newPassword) {
