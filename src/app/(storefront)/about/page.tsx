@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { FlaskConical, ShieldCheck, HandHeart } from 'lucide-react'
 import { T } from '@/components/storefront/T'
+import { AmbientVideo } from '@/components/ui/AmbientVideo'
 
 export const metadata: Metadata = {
   title: 'About Us',
@@ -148,6 +149,18 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Nature band */}
+      <section className="relative overflow-hidden h-[70vh] min-h-[420px] max-h-[720px] flex items-end text-[#F7F4EC]">
+        <AmbientVideo src="/videos/birch-forest.mp4" poster="/videos/birch-forest-poster.webp" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,34,25,0.05)_0%,rgba(14,34,25,0.25)_45%,rgba(14,34,25,0.85)_100%)]" aria-hidden />
+        <div className="relative w-full max-w-6xl mx-auto px-4 pb-14 sm:pb-20">
+          <p className="lux-eyebrow on-dark lux-left mb-5"><T ar="متجذّرون في الطبيعة">Rooted in nature</T></p>
+          <h2 className="lux-display text-[2.4rem] sm:text-[3.4rem] text-[#F7F4EC] max-w-2xl">
+            <T ar="العلم يبدأ من النبات">Science that starts <em className="lux-gold-text">with the plant</em></T>
+          </h2>
         </div>
       </section>
 
