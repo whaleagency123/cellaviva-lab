@@ -3,11 +3,12 @@ import { useT, useLanguage, useTr } from '@/lib/i18n'
 import { useEffect, useRef } from 'react'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { CountUp } from '@/components/ui/count-up'
+import { AmbientVideo } from '@/components/ui/AmbientVideo'
 import type { MetricItem } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
 
-/** Picture next to the study results. Leave empty to show the brand placeholder. */
-const RESULTS_IMAGE = '/images/brand/stemuvita-model.webp'
+/** Clip next to the study results. Set to null to show the brand placeholder. */
+const RESULTS_VIDEO: { src: string; poster: string } | null = { src: '/videos/model-hair.mp4', poster: '/videos/model-hair-poster.webp' }
 
 const BAR_COLORS = ['bg-[var(--sf-primary)]', 'bg-[linear-gradient(90deg,#9A7A43,#D9BE86)]', 'bg-[#5E9479]']
 
@@ -45,10 +46,15 @@ export function MetricsSection({ metrics = DEFAULT_SETTINGS.metrics }: MetricsSe
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <ScrollReveal direction="left">
             <div className="relative">
-              <div className="aspect-[4/5] rounded-[var(--sf-radius-card)] overflow-hidden img-zoom ring-1 ring-[var(--sf-gold)]/25">
-                {RESULTS_IMAGE ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={RESULTS_IMAGE} alt={tr("Woman with healthy, shiny hair holding Stemuvita shampoo")} className="w-full h-full object-cover object-top" />
+              <div className="relative aspect-[4/5] rounded-[var(--sf-radius-card)] overflow-hidden img-zoom ring-1 ring-[var(--sf-gold)]/25">
+                {RESULTS_VIDEO ? (
+                  <>
+                    <AmbientVideo src={RESULTS_VIDEO.src} poster={RESULTS_VIDEO.poster} className="w-full h-full object-cover object-[50%_35%]" />
+                    {/* Stock footage: label it so it is not read as a study or customer result */}
+                    <span className="absolute top-4 start-4 rounded-full bg-black/45 backdrop-blur-sm px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-white/85">
+                      {ar ? 'عارضة أزياء' : 'Model'}
+                    </span>
+                  </>
                 ) : (
                   <div className="lux-forest lux-grain w-full h-full flex flex-col items-center justify-center text-center p-10">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
