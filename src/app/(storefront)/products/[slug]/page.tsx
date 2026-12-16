@@ -58,9 +58,10 @@ function RatingBar({ label, pct }: { label: string; pct: number }) {
   )
 }
 
-/** Short application clips shown next to the how-to steps. */
-const HOW_TO_VIDEO: Record<string, { src: string; poster: string }> = {
-  'stemuvita-leave-in-mask': { src: '/videos/mask-apply.mp4', poster: '/videos/mask-apply-poster.webp' },
+/** Photo or short clip shown next to the how-to steps. */
+const HOW_TO_MEDIA: Record<string, { video?: string; image: string; alt?: { en: string; ar: string } }> = {
+  stemuvita: { image: '/images/brand/shampoo-lather.webp', alt: { en: 'Lathering shampoo into the scalp', ar: 'تدليك الشامبو في فروة الرأس' } },
+  'stemuvita-leave-in-mask': { video: '/videos/mask-apply.mp4', image: '/videos/mask-apply-poster.webp' },
 }
 
 export default function ProductPage() {
@@ -536,7 +537,7 @@ export default function ProductPage() {
           )}
 
           {activeTab === 'how-to' && (
-            <div className={HOW_TO_VIDEO[product.slug] ? 'grid gap-8 md:grid-cols-[1fr_260px] items-start' : ''}>
+            <div className={HOW_TO_MEDIA[product.slug] ? 'grid gap-8 md:grid-cols-[1fr_260px] items-start' : ''}>
               <ol className="space-y-4">
                 {details.howToUse.map((step, i) => (
                   <li key={i} className="flex gap-4">
@@ -547,11 +548,19 @@ export default function ProductPage() {
                   </li>
                 ))}
               </ol>
-              {HOW_TO_VIDEO[product.slug] && (
-                <div className="relative mx-auto w-full max-w-[260px] aspect-[9/16] rounded-[var(--sf-radius-card)] overflow-hidden ring-1 ring-[var(--sf-accent)]/40 shadow-lg">
-                  <AmbientVideo src={HOW_TO_VIDEO[product.slug].src} poster={HOW_TO_VIDEO[product.slug].poster} className="absolute inset-0 w-full h-full object-cover" />
-                </div>
-              )}
+              {HOW_TO_MEDIA[product.slug] && (() => {
+                const media = HOW_TO_MEDIA[product.slug]
+                return (
+                  <div className={`relative mx-auto w-full max-w-[260px] ${media.video ? 'aspect-[9/16]' : 'aspect-[2/3]'} rounded-[var(--sf-radius-card)] overflow-hidden ring-1 ring-[var(--sf-accent)]/40 shadow-lg`}>
+                    {media.video ? (
+                      <AmbientVideo src={media.video} poster={media.image} className="absolute inset-0 w-full h-full object-cover" />
+                    ) : (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={media.image} alt={media.alt ? media.alt[locale === 'ar' ? 'ar' : 'en'] : ''} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                    )}
+                  </div>
+                )
+              })()}
             </div>
           )}
 
