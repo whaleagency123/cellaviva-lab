@@ -563,4 +563,13 @@ export const AR_DICT: Record<string, string> = {
   "Jane": "ليلى",
   "Smith": "حداد",
   "Woman with healthy, shiny hair holding Stemuvita shampoo": "امرأة بشعر صحي ولامع تحمل شامبو ستيموفيتا",
+  // Checkout errors from the server (src/lib/order-pricing.ts)
+  "Invalid or expired discount code": "رمز الخصم غير صالح أو منتهي الصلاحية",
+  "This discount code has expired": "انتهت صلاحية رمز الخصم هذا",
+  "This discount code has reached its usage limit": "وصل رمز الخصم هذا إلى الحد الأقصى للاستخدام",
+  "Invalid cart": "محتوى السلة غير صالح",
+  "Invalid payment method": "طريقة الدفع غير صالحة",
+  "The order total is too low for card payment": "مجموع الطلب أقل من الحد الأدنى للدفع بالبطاقة",
+  "Could not determine order total": "تعذّر حساب مجموع الطلب",
+  "Too many requests": "طلبات كثيرة جدًا، يرجى المحاولة بعد قليل",
 }

@@ -1,56 +1,67 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { resolveCartProductIds } from '@/lib/cart-products'
+import { rateLimit } from '@/lib/rate-limit'
+import { priceOrder, type CartLineInput } from '@/lib/order-pricing'
 
+const PAYMENT_METHODS = new Set(['whish', 'cod'])
+const text = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
+
+/** Whish / cash-on-delivery orders: saved as pending, paid outside the site. */
 export async function POST(req: NextRequest) {
+  const rl = await rateLimit(req, 'manual-order', { limit: 10, windowMs: 60 * 1000 })
+  if (!rl.ok) {
+    return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
+  }
   try {
     const body = await req.json()
-    const {
-      customerName, customerEmail, customerPhone,
-      address, city, country, postalCode,
-      shippingAmount, discountCode,
-      discountAmount, paymentMethod,
-    } = body
+    const customerName  = text(body.customerName, 120)
+    const customerEmail = text(body.customerEmail, 200)
+    const customerPhone = text(body.customerPhone, 30)
+    const address    = text(body.address, 200)
+    const city       = text(body.city, 100)
+    const country    = text(body.country, 60)
+    const postalCode = text(body.postalCode, 30)
+    const paymentMethod = text(body.paymentMethod, 20)
 
-    if (!customerName || !customerEmail || !body.cartItems?.length) {
+    if (!customerName || !customerEmail || !Array.isArray(body.cartItems) || body.cartItems.length === 0) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
     }
-
-    // Fetch product prices from DB
-    const cartItems = await resolveCartProductIds(body.cartItems as { productId: string; slug?: string; quantity: number }[])
-    const productIds = cartItems.map((i: any) => i.productId)
-    const products   = await prisma.product.findMany({ where: { id: { in: productIds } } })
-    const productMap = Object.fromEntries(products.map(p => [p.id, p]))
-    if (cartItems.some((i: any) => !productMap[i.productId])) {
-      return NextResponse.json({ error: 'One or more products are unavailable' }, { status: 400 })
+    if (!PAYMENT_METHODS.has(paymentMethod)) {
+      return NextResponse.json({ error: 'Invalid payment method' }, { status: 400 })
     }
 
-    let subtotal = 0
-    const lineItems = cartItems.map((i: any) => {
-      const product = productMap[i.productId]
-      const unitPrice = product.salePrice ?? product.price
-      subtotal += unitPrice * i.quantity
-      return { productId: i.productId, quantity: i.quantity, price: unitPrice }
-    })
-
-    const total = Math.max(0, subtotal + (shippingAmount ?? 0) - (discountAmount ?? 0))
+    // Prices, stock, shipping and discount from the database — the request's
+    // shippingAmount and discountAmount are ignored.
+    const priced = await priceOrder(body.cartItems as CartLineInput[], body.discountCode)
+    if (!priced.ok) {
+      return NextResponse.json({ error: priced.error }, { status: priced.status })
+    }
+    const { total, discountCode, discountAmount } = priced
+    const lineItems = priced.lines.map((l) => ({ productId: l.productId, quantity: l.quantity, price: l.price }))
 
     const order = await prisma.order.create({
       data: {
         customerName,
         customerEmail,
-        customerPhone: customerPhone ?? '',
+        customerPhone,
         shippingAddress: { address, city, country, postalCode },
         lineItems: { create: lineItems },
         status:        'PENDING',
         paymentStatus: 'PENDING',
-        stripePaymentId: `${paymentMethod?.toUpperCase() ?? 'MANUAL'}-${Date.now()}`,
-        discountCode:    discountCode ?? null,
-        discountAmount:  discountAmount ?? 0,
+        stripePaymentId: `${paymentMethod.toUpperCase()}-${Date.now()}`,
+        discountCode,
+        discountAmount,
         total,
       },
       include: { lineItems: { include: { product: true } } },
     })
+
+    if (discountCode) {
+      await prisma.discountCode.updateMany({
+        where: { code: discountCode, active: true },
+        data: { usedCount: { increment: 1 } },
+      }).catch(() => {}) // non-fatal
+    }
 
     return NextResponse.json({
       ok: true,

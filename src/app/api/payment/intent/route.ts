@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { getStripe } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
 import { rateLimit } from '@/lib/rate-limit'
-import { resolveCartProductIds } from '@/lib/cart-products'
+import { priceOrder } from '@/lib/order-pricing'
 
 const CartItemSchema = z.object({
   productId: z.string().min(1),
@@ -16,9 +16,10 @@ const BodySchema = z.object({
   customerEmail: z.string().email(),
   customerPhone: z.string().max(30).optional().default(''),
   cartItems: z.array(CartItemSchema).min(1).max(20),
-  shippingAmount: z.number().min(0).max(500),
+  // Ignored: shipping and discount are always computed on the server (src/lib/order-pricing.ts).
+  shippingAmount: z.number().optional(),
   discountCode: z.string().max(50).optional().nullable(),
-  discountAmount: z.number().min(0).max(10000).optional().default(0),
+  discountAmount: z.number().optional(),
   shippingAddress: z.object({
     address: z.string().max(200).optional().default(''),
     city: z.string().max(100).optional().default(''),
@@ -39,56 +40,19 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Invalid request', details: body.error.flatten() }, { status: 400 })
     }
 
-    const { customerName, customerEmail, customerPhone, shippingAmount, discountCode, discountAmount, shippingAddress } = body.data
-    const cartItems = await resolveCartProductIds(body.data.cartItems)
+    const { customerName, customerEmail, customerPhone, shippingAddress } = body.data
 
-    // Always fetch and verify prices server-side — never trust client-supplied amounts
-    const ids = cartItems.map((c) => c.productId)
-    const products = await prisma.product.findMany({
-      where: { id: { in: ids }, active: true },
-      select: { id: true, price: true, salePrice: true, stock: true, title: true, isBundle: true, bundleProductIds: true },
-    })
-
-    if (products.length !== ids.length) {
-      return NextResponse.json({ error: 'One or more products are unavailable' }, { status: 400 })
+    // Prices, stock, shipping and discount from the database — never from the request.
+    const priced = await priceOrder(body.data.cartItems, body.data.discountCode)
+    if (!priced.ok) {
+      return NextResponse.json({ error: priced.error }, { status: priced.status })
     }
-
-    const productMap = Object.fromEntries(products.map((p) => [p.id, p]))
-
-    // Bundles have no stock of their own — availability is the lowest stock among
-    // their included products, so fetch stock for any component not already loaded.
-    const componentIds = [...new Set(products.flatMap((p) => (p.isBundle ? p.bundleProductIds : [])))]
-      .filter((id) => !productMap[id])
-    const componentStock = componentIds.length > 0
-      ? await prisma.product.findMany({ where: { id: { in: componentIds } }, select: { id: true, stock: true } })
-      : []
-    const componentStockMap = Object.fromEntries(componentStock.map((p) => [p.id, p.stock]))
-
-    function effectiveStock(p: (typeof products)[number]): number {
-      if (!p.isBundle || p.bundleProductIds.length === 0) return p.stock
-      return Math.min(...p.bundleProductIds.map((id) => productMap[id]?.stock ?? componentStockMap[id] ?? 0))
+    const { total, shipping: shippingAmount, discountCode, discountAmount } = priced
+    if (total < 0.5) {
+      return NextResponse.json({ error: 'The order total is too low for card payment' }, { status: 400 })
     }
-
-    for (const item of cartItems) {
-      const p = productMap[item.productId]
-      if (effectiveStock(p) < item.quantity) {
-        return NextResponse.json({ error: `Insufficient stock for "${p.title}"` }, { status: 400 })
-      }
-    }
-
-    const itemsTotal = cartItems.reduce((sum, item) => {
-      const p = productMap[item.productId]
-      return sum + (p.salePrice ?? p.price) * item.quantity
-    }, 0)
-
-    const cartItemsForMeta = cartItems
-
-    if (itemsTotal <= 0) {
-      return NextResponse.json({ error: 'Could not determine order total' }, { status: 400 })
-    }
-
-    const total = Math.max(0, itemsTotal + shippingAmount - (discountAmount ?? 0))
     const amountInCents = Math.round(total * 100)
+    const cartItemsForMeta = priced.cartItems
 
     const stripe = getStripe()
     const paymentIntent = await stripe.paymentIntents.create({

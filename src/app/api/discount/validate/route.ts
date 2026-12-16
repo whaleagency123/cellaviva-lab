@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { rateLimit } from '@/lib/rate-limit'
+import { discountAmountFor, discountProblem } from '@/lib/order-pricing'
 
 export async function POST(req: NextRequest) {
   const rl = await rateLimit(req, 'discount-validate', { limit: 20, windowMs: 60 * 1000 })
@@ -15,40 +16,24 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Code is required' }, { status: 400 })
     }
 
+    const base = typeof orderTotal === 'number' && Number.isFinite(orderTotal) && orderTotal > 0 ? orderTotal : 0
     const discount = await prisma.discountCode.findUnique({
       where: { code: code.toUpperCase().trim() },
     })
 
-    if (!discount || !discount.active) {
-      return NextResponse.json({ error: 'Invalid or expired discount code' }, { status: 404 })
+    // Same rules as checkout (src/lib/order-pricing.ts), which recomputes the amount itself.
+    const problem = discountProblem(discount, base)
+    if (problem) {
+      return NextResponse.json({ error: problem }, { status: !discount || !discount.active ? 404 : 400 })
     }
 
-    const now = new Date()
-    if (discount.expiresAt && discount.expiresAt < now) {
-      return NextResponse.json({ error: 'This discount code has expired' }, { status: 400 })
-    }
-
-    if (discount.usageLimit !== null && discount.usedCount >= discount.usageLimit) {
-      return NextResponse.json({ error: 'This discount code has reached its usage limit' }, { status: 400 })
-    }
-
-    if (discount.minOrder !== null && orderTotal < discount.minOrder) {
-      return NextResponse.json(
-        { error: `Minimum order of $${discount.minOrder.toFixed(2)} required` },
-        { status: 400 },
-      )
-    }
-
-    const discountAmount =
-      discount.type === 'PERCENTAGE'
-        ? Math.round((orderTotal * discount.value) / 100 * 100) / 100
-        : Math.min(discount.value, orderTotal)
+    const discountAmount = discountAmountFor(discount!, base)
 
     return NextResponse.json({
       valid: true,
-      code: discount.code,
-      type: discount.type,
-      value: discount.value,
+      code: discount!.code,
+      type: discount!.type,
+      value: discount!.value,
       discountAmount,
     })
   } catch {
