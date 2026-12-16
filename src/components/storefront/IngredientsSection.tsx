@@ -4,6 +4,7 @@ import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import type { IngredientItem } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
+import { AmbientVideo } from '@/components/ui/AmbientVideo'
 import { TiltCard } from '@/components/ui/TiltCard'
 
 const CERTIFICATIONS = [
@@ -26,8 +27,13 @@ export function IngredientsSection({ ingredients = DEFAULT_SETTINGS.ingredients 
   const ar = locale === 'ar'
   const tr = useTr()
   return (
-    <section className="py-28 lux-forest lux-grain text-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative py-28 lux-forest lux-grain text-white overflow-hidden">
+      {/* Grape harvest behind the heading, fading into the forest green */}
+      <div className="inset-x-0 top-0 h-[560px] sm:h-[620px] pointer-events-none" style={{ position: 'absolute', zIndex: 0 }} aria-hidden>
+        <AmbientVideo src="/videos/grape-harvest.mp4" poster="/videos/grape-harvest-poster.webp" className="absolute inset-0 w-full h-full object-cover opacity-45" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,34,25,0.55)_0%,rgba(14,34,25,0.35)_40%,rgb(14,34,25)_100%)]" />
+      </div>
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal direction="up" className="text-center mb-16">
           <p className="lux-eyebrow on-dark mb-6">{ar ? t('ingredients.badge') : 'The science'}</p>
           <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[#F7F4EC]" style={{ fontFamily: 'var(--sf-font-display)' }}>

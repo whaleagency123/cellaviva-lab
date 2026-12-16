@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
+import { AmbientVideo } from '@/components/ui/AmbientVideo'
 import { Star, ArrowRight } from 'lucide-react'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
 import { useT, useLanguage } from '@/lib/i18n'
@@ -20,6 +21,8 @@ interface HeroSectionProps {
 }
 
 const HERO_FALLBACK_IMAGE = '/images/brand/atelier-greenhouse.webp'
+/** Shown when no hero video is set in the admin. */
+const HERO_DEFAULT_VIDEO = { src: '/videos/hero-garden.mp4', poster: '/videos/hero-garden-poster.webp' }
 const HERO_PRODUCT_IMAGE = '/images/brand/stemuvita-duo-marble.webp'
 
 /** "Your Scalp's New Favorite Routine" → ["Your Scalp's New", "Favorite Routine"] */
@@ -105,16 +108,11 @@ export function HeroSection({
       <section ref={heroRef} className="relative overflow-hidden bg-[var(--sf-ink)] text-[#F7F4EC] min-h-[calc(100svh-110px)] lg:min-h-[88vh] flex items-center">
         {/* Media layer */}
         <div className="absolute inset-0 lux-parallax" style={{ zIndex: elemZ?.bg ?? 0, '--depth': 0.3 } as React.CSSProperties}>
-          {video ? (
-            <video
-              key={video}
-              src={video}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              poster={HERO_FALLBACK_IMAGE}
+          {video || HERO_DEFAULT_VIDEO ? (
+            <AmbientVideo
+              eager
+              src={video || HERO_DEFAULT_VIDEO.src}
+              poster={video ? HERO_FALLBACK_IMAGE : HERO_DEFAULT_VIDEO.poster}
               className="absolute inset-0 w-full h-full object-cover"
             />
           ) : (

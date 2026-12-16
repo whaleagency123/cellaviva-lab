@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { AmbientVideo } from '@/components/ui/AmbientVideo'
 import { useParams } from 'next/navigation'
 import {
   Star, ShieldCheck, Truck, RefreshCw, ChevronRight,
@@ -55,6 +56,11 @@ function RatingBar({ label, pct }: { label: string; pct: number }) {
       <span className="w-6 text-gray-400">{pct}%</span>
     </div>
   )
+}
+
+/** Short application clips shown next to the how-to steps. */
+const HOW_TO_VIDEO: Record<string, { src: string; poster: string }> = {
+  'stemuvita-leave-in-mask': { src: '/videos/mask-apply.mp4', poster: '/videos/mask-apply-poster.webp' },
 }
 
 export default function ProductPage() {
@@ -530,16 +536,23 @@ export default function ProductPage() {
           )}
 
           {activeTab === 'how-to' && (
-            <ol className="space-y-4">
-              {details.howToUse.map((step, i) => (
-                <li key={i} className="flex gap-4">
-                  <div className="w-8 h-8 rounded-full bg-[var(--sf-accent-light)] text-[var(--sf-primary-dark)] flex items-center justify-center text-sm font-black flex-shrink-0">
-                    {i + 1}
-                  </div>
-                  <p className="text-sm text-gray-600 pt-1.5">{step}</p>
-                </li>
-              ))}
-            </ol>
+            <div className={HOW_TO_VIDEO[product.slug] ? 'grid gap-8 md:grid-cols-[1fr_260px] items-start' : ''}>
+              <ol className="space-y-4">
+                {details.howToUse.map((step, i) => (
+                  <li key={i} className="flex gap-4">
+                    <div className="w-8 h-8 rounded-full bg-[var(--sf-accent-light)] text-[var(--sf-primary-dark)] flex items-center justify-center text-sm font-black flex-shrink-0">
+                      {i + 1}
+                    </div>
+                    <p className="text-sm text-gray-600 pt-1.5">{step}</p>
+                  </li>
+                ))}
+              </ol>
+              {HOW_TO_VIDEO[product.slug] && (
+                <div className="relative mx-auto w-full max-w-[260px] aspect-[9/16] rounded-[var(--sf-radius-card)] overflow-hidden ring-1 ring-[var(--sf-accent)]/40 shadow-lg">
+                  <AmbientVideo src={HOW_TO_VIDEO[product.slug].src} poster={HOW_TO_VIDEO[product.slug].poster} className="absolute inset-0 w-full h-full object-cover" />
+                </div>
+              )}
+            </div>
           )}
 
           {activeTab === 'faq' && (
