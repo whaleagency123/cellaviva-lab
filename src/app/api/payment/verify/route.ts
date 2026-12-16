@@ -27,7 +27,7 @@ export async function GET(req: NextRequest) {
       customerEmail: pi.metadata?.customerEmail ?? '',
       customerName: pi.metadata?.customerName ?? '',
       total: (pi.amount ?? 0) / 100,
-      currency: pi.currency ?? 'eur',
+      currency: pi.currency ?? 'usd',
     })
   } catch (err) {
     void err

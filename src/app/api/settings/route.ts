@@ -13,12 +13,18 @@ async function isAdmin() {
   return jar.get(SESSION_COOKIE)?.value === SESSION_VALUE
 }
 
+/** Settings that only the admin may read (bank details for payouts). */
+function isPrivateKey(key: string) {
+  return key.startsWith('payout')
+}
+
 export async function GET() {
   // Public endpoint — storefront components read settings without auth
   try {
     const rows = await prisma.storeSettings.findMany()
     const map: Record<string, string> = {}
-    for (const r of rows) map[r.key] = r.value
+    // Public endpoint: never expose payout bank details or other private keys.
+    for (const r of rows) if (!isPrivateKey(r.key)) map[r.key] = r.value
     // Contact details fall back to the defaults until they are saved in the admin.
     for (const k of ['storePhone', 'storeWhatsapp', 'storeEmail', 'storeAddress'] as const) {
       if (!map[k]) map[k] = DEFAULT_SETTINGS[k]

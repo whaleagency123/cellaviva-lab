@@ -15,7 +15,7 @@ export async function createOrderFromPaymentIntent(
   const existing = await prisma.order.findFirst({ where: { stripePaymentId: pi.id } })
   if (existing) return existing
 
-  const { customerName, customerEmail, customerPhone, cartItemsJson, shippingAmount } =
+  const { customerName, customerEmail, customerPhone, cartItemsJson, shippingAmount, shippingJson, discountCode, discountAmount } =
     pi.metadata ?? {}
 
   if (!customerName || !customerEmail || !cartItemsJson) return null
@@ -42,16 +42,22 @@ export async function createOrderFromPaymentIntent(
 
   if (lineItems.length === 0) return null
 
+  // The order total is what the customer was actually charged (discounts included).
   const itemsTotal = lineItems.reduce((s, l) => s + l.price * l.quantity, 0)
   const shipping = parseFloat(shippingAmount ?? '0') || 0
-  const total = itemsTotal + shipping
+  const total = pi.amount_received ? pi.amount_received / 100 : (pi.amount ? pi.amount / 100 : itemsTotal + shipping)
+
+  let shippingAddress: Record<string, string> = {}
+  try { shippingAddress = shippingJson ? JSON.parse(shippingJson) : {} } catch { /* keep empty */ }
 
   const order = await prisma.order.create({
     data: {
       customerName,
       customerEmail,
       customerPhone: customerPhone ?? null,
-      shippingAddress: {},
+      shippingAddress,
+      discountCode: discountCode ?? null,
+      discountAmount: parseFloat(discountAmount ?? '0') || 0,
       status: 'PENDING',
       paymentStatus: 'PAID',
       stripePaymentId: pi.id,

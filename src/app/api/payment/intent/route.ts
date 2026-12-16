@@ -19,6 +19,12 @@ const BodySchema = z.object({
   shippingAmount: z.number().min(0).max(500),
   discountCode: z.string().max(50).optional().nullable(),
   discountAmount: z.number().min(0).max(10000).optional().default(0),
+  shippingAddress: z.object({
+    address: z.string().max(200).optional().default(''),
+    city: z.string().max(100).optional().default(''),
+    country: z.string().max(60).optional().default(''),
+    postalCode: z.string().max(30).optional().default(''),
+  }).optional(),
 })
 
 export async function POST(req: NextRequest) {
@@ -33,7 +39,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Invalid request', details: body.error.flatten() }, { status: 400 })
     }
 
-    const { customerName, customerEmail, customerPhone, shippingAmount, discountCode, discountAmount } = body.data
+    const { customerName, customerEmail, customerPhone, shippingAmount, discountCode, discountAmount, shippingAddress } = body.data
     const cartItems = await resolveCartProductIds(body.data.cartItems)
 
     // Always fetch and verify prices server-side — never trust client-supplied amounts
@@ -87,7 +93,7 @@ export async function POST(req: NextRequest) {
     const stripe = getStripe()
     const paymentIntent = await stripe.paymentIntents.create({
       amount: amountInCents,
-      currency: 'eur',
+      currency: 'usd',
       automatic_payment_methods: { enabled: true },
       metadata: {
         customerName,
@@ -95,6 +101,8 @@ export async function POST(req: NextRequest) {
         customerPhone,
         cartItemsJson: JSON.stringify(cartItemsForMeta),
         shippingAmount: String(shippingAmount),
+        // Stripe metadata values are limited to 500 characters.
+        ...(shippingAddress && { shippingJson: JSON.stringify(shippingAddress).slice(0, 500) }),
         ...(discountCode && { discountCode }),
         ...(discountAmount && { discountAmount: String(discountAmount) }),
       },

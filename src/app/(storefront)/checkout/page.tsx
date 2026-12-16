@@ -6,6 +6,7 @@ import { loadStripe } from '@stripe/stripe-js'
 import {
   Elements,
   PaymentElement,
+  ExpressCheckoutElement,
   useStripe,
   useElements,
 } from '@stripe/react-stripe-js'
@@ -127,6 +128,47 @@ const optionCls = (on: boolean) => `flex items-center gap-4 p-4 rounded-2xl bord
 const radioCls = (on: boolean) => `w-5 h-5 rounded-full border flex items-center justify-center flex-shrink-0 transition-colors ${on ? 'border-[var(--sf-gold)]' : 'border-[var(--sf-border)]'}`
 const ICON_WRAP = 'w-10 h-10 rounded-full bg-[var(--sf-primary)]/10 text-[var(--sf-primary)] flex items-center justify-center flex-shrink-0'
 
+/** Small accepted-payment marks shown on the card option and in the payment step. */
+function PayMarks() {
+  const mark = 'inline-flex items-center h-6 px-2 rounded-md border text-[10px] font-semibold tracking-wide'
+  return (
+    <span className="flex flex-wrap items-center gap-1.5" dir="ltr">
+      <span className={`${mark} border-[var(--sf-border)] bg-white text-[#1A1F71] italic`}>VISA</span>
+      <span className={`${mark} border-[var(--sf-border)] bg-white gap-0`} aria-label="Mastercard">
+        <span className="w-3 h-3 rounded-full bg-[#EB001B]" /><span className="w-3 h-3 rounded-full bg-[#F79E1B] -ms-1.5 mix-blend-multiply" />
+      </span>
+      <span className={`${mark} border-black bg-black text-white`}>Apple&nbsp;Pay</span>
+      <span className={`${mark} border-[var(--sf-border)] bg-white text-[#3C4043]`}>
+        <span className="text-[#4285F4]">G</span>&nbsp;Pay
+      </span>
+    </span>
+  )
+}
+
+/** Stripe Elements styling that follows the storefront palette and light/dark mode. */
+function stripeAppearance(dark: boolean) {
+  return {
+    theme: (dark ? 'night' : 'stripe') as 'night' | 'stripe',
+    variables: {
+      colorPrimary: dark ? '#C5A46D' : '#1F4D3A',
+      colorBackground: dark ? '#0A1812' : '#F7F4EC',
+      colorText: dark ? '#F1ECDF' : '#10231A',
+      colorTextSecondary: dark ? '#AFC0B1' : '#566A5D',
+      colorDanger: '#B4442F',
+      fontFamily: 'DM Sans, system-ui, sans-serif',
+      borderRadius: '12px',
+      spacingUnit: '4px',
+    },
+    rules: {
+      '.Input': { border: `1px solid ${dark ? '#24402F' : '#DDD5C2'}`, boxShadow: 'none' },
+      '.Input:focus': { border: '1px solid #C5A46D', boxShadow: '0 0 0 3px rgba(197,164,109,0.25)' },
+      '.Tab': { border: `1px solid ${dark ? '#24402F' : '#DDD5C2'}`, boxShadow: 'none' },
+      '.Tab--selected': { border: '1px solid #C5A46D', boxShadow: '0 0 0 1px #C5A46D' },
+      '.Label': { textTransform: 'uppercase', letterSpacing: '0.12em', fontSize: '11px' },
+    },
+  }
+}
+
 // ─── Step 2: Payment form (must be inside <Elements>) ────────────────────────
 function PaymentForm({
   total,
@@ -142,9 +184,10 @@ function PaymentForm({
   const elements = useElements()
   const [status, setStatus] = useState<'idle' | 'processing' | 'error'>('idle')
   const [errorMsg, setErrorMsg] = useState('')
+  // Apple Pay / Google Pay buttons only render when the device and browser support them.
+  const [walletsReady, setWalletsReady] = useState(false)
 
-  async function handlePay(e: React.FormEvent) {
-    e.preventDefault()
+  async function confirm() {
     if (!stripe || !elements) return
     setStatus('processing')
     setErrorMsg('')
@@ -164,6 +207,11 @@ function PaymentForm({
     }
   }
 
+  async function handlePay(e: React.FormEvent) {
+    e.preventDefault()
+    await confirm()
+  }
+
   return (
     <form onSubmit={handlePay} className="space-y-5">
       <div className={PANEL}>
@@ -172,29 +220,37 @@ function PaymentForm({
           <h2 className="lux-display text-2xl text-[var(--sf-text)]">{tr("Payment")}</h2>
         </div>
 
-        {/* Accepted card logos */}
-        <div className="flex items-center gap-2 mb-5">
-          <span className="text-xs text-[var(--sf-text-muted)]">{tr("Accepted:")}</span>
-          {/* Visa */}
-          <svg viewBox="0 0 60 20" className="h-5" aria-label="Visa">
-            <text x="0" y="16" fontSize="18" fontWeight="bold" fill="#1A1F71" fontFamily="Arial">VISA</text>
-          </svg>
-          {/* Mastercard */}
-          <svg viewBox="0 0 38 24" className="h-5" aria-label="Mastercard">
-            <circle cx="13" cy="12" r="10" fill="#EB001B"/>
-            <circle cx="25" cy="12" r="10" fill="#F79E1B"/>
-            <path d="M19 5.3a10 10 0 0 1 0 13.4A10 10 0 0 1 19 5.3z" fill="#FF5F00"/>
-          </svg>
-          {/* Amex */}
-          <span className="text-[10px] font-bold text-[#016fd0] border border-[#016fd0] rounded px-1 py-0.5">AMEX</span>
+        {/* Accepted methods */}
+        <div className="flex items-center gap-3 mb-6">
+          <PayMarks />
           <Lock className="w-3.5 h-3.5 text-[var(--sf-gold-dark)] ms-auto" />
           <span className="text-[10px] uppercase tracking-[0.15em] text-[var(--sf-text-muted)]">{tr("SSL Secured")}</span>
         </div>
 
-        {/* Stripe PaymentElement */}
+        {/* Apple Pay / Google Pay — one tap, shown only where available */}
+        <ExpressCheckoutElement
+          options={{
+            buttonType: { applePay: 'buy', googlePay: 'buy' },
+            buttonTheme: { applePay: 'black', googlePay: 'black' },
+            buttonHeight: 48,
+            paymentMethods: { applePay: 'always', googlePay: 'always', link: 'never', paypal: 'never', amazonPay: 'never', klarna: 'never' },
+          }}
+          onReady={({ availablePaymentMethods }) => setWalletsReady(Boolean(availablePaymentMethods))}
+          onConfirm={() => { void confirm() }}
+        />
+        {walletsReady && (
+          <div className="flex items-center gap-4 my-6 text-[10px] uppercase tracking-[0.2em] text-[var(--sf-text-muted)]">
+            <span className="h-px flex-1 bg-[var(--sf-border)]" />
+            {tr('or pay by card')}
+            <span className="h-px flex-1 bg-[var(--sf-border)]" />
+          </div>
+        )}
+
+        {/* Card form */}
         <PaymentElement
           options={{
             layout: 'tabs',
+            wallets: { applePay: 'never', googlePay: 'never' },
             fields: { billingDetails: { name: 'never', email: 'never' } },
           }}
         />
@@ -244,12 +300,13 @@ export default function CheckoutPage() {
   // Card payment enabled check (WhatsApp / COD / Whish are unaffected)
   const [cardEnabled, setCardEnabled] = useState(Boolean(STRIPE_KEY))
   useEffect(() => {
-    fetch('/api/admin/payments')
+    // Public settings; the admin can switch card payments off.
+    fetch('/api/settings')
       .then(r => r.json())
       .then((d: Record<string, string>) => {
         if (d.paymentEnabled === 'false') {
           setCardEnabled(false)
-          setPaymentMethod(m => m === 'card' ? 'cod' : m)
+          setPaymentMethod(m => m === 'card' ? 'whish' : m)
         }
       })
       .catch(() => {})
@@ -414,6 +471,12 @@ export default function CheckoutPage() {
           shippingAmount: shipping,
           discountCode: appliedDiscount?.code ?? null,
           discountAmount: appliedDiscount?.discountAmount ?? 0,
+          shippingAddress: {
+            address: form.address,
+            city: form.city,
+            country: form.country,
+            postalCode: form.postalCode,
+          },
         }),
       })
       const data = await res.json()
@@ -609,9 +672,10 @@ export default function CheckoutPage() {
                           {paymentMethod === 'card' && <div className="w-2.5 h-2.5 rounded-full bg-[var(--sf-gold)]" />}
                         </div>
                         <span className={ICON_WRAP}><CreditCard className="w-5 h-5" /></span>
-                        <div>
-                          <p className="text-[1.05rem] text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)' }}>{tr("Credit / Debit Card")}</p>
-                          <p className="text-xs text-[var(--sf-text-muted)]">{tr("Visa, Mastercard, Amex — Secured by Stripe")}</p>
+                        <div className="min-w-0">
+                          <p className="text-[1.05rem] text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)' }}>{tr("Card, Apple Pay & Google Pay")}</p>
+                          <p className="text-xs text-[var(--sf-text-muted)] mb-2">{tr("Pay instantly and securely — processed by Stripe")}</p>
+                          <PayMarks />
                         </div>
                       </label>
                     )}
@@ -684,15 +748,8 @@ export default function CheckoutPage() {
                 stripe={stripePromise}
                 options={{
                   clientSecret,
-                  appearance: {
-                    theme: 'stripe',
-                    variables: {
-                      colorPrimary: '#1F4D3A',
-                      fontFamily: 'DM Sans, system-ui, sans-serif',
-                      borderRadius: '12px',
-                      spacingUnit: '4px',
-                    },
-                  },
+                  locale: ar ? 'ar' : 'en',
+                  appearance: stripeAppearance(typeof document !== 'undefined' && document.documentElement.dataset.theme === 'dark'),
                 }}
               >
                 <PaymentForm
