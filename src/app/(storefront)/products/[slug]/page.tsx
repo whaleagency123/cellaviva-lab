@@ -249,7 +249,7 @@ export default function ProductPage() {
           <div className="space-y-4">
             <div className="relative aspect-square bg-gradient-to-br from-[var(--sf-accent-light)] to-[#C9D8C9] rounded-[var(--sf-radius-card)] overflow-hidden flex items-center justify-center ring-1 ring-[var(--sf-gold)]/25 shadow-[0_40px_80px_-50px_rgba(8,23,17,0.5)]">
               {preOrder ? (
-                <div className="absolute top-5 start-5 z-10 lux-btn-gold text-[var(--sf-ink)] text-[10px] uppercase tracking-[0.25em] font-semibold rounded-full px-3.5 py-1.5">
+                <div className="absolute top-5 start-5 z-10 lux-btn-gold lux-shimmer text-[var(--sf-ink)] text-[10px] uppercase tracking-[0.25em] font-semibold rounded-full px-3.5 py-1.5">
                   {t('shop.preOrder')}
                 </div>
               ) : product.featured && (

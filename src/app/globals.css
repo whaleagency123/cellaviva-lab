@@ -913,3 +913,111 @@ html:not([dir="rtl"]) .sf-root main h3.font-black { font-family: var(--sf-font-d
 @media (prefers-reduced-motion: reduce) {
   .lux-gallery-img { transition: none; transform: none !important; }
 }
+
+/* ─── Reviews: slow endless band ────────────────────────────────────── */
+.lux-marquee-fade {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.lux-review-track { animation: lux-review-scroll 70s linear infinite; }
+.lux-review-track:hover { animation-play-state: paused; }
+/* The two copies sit side by side (each followed by the 1.5rem gap), so moving by half loops seamlessly. */
+@keyframes lux-review-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(-50% - 0.75rem)); }
+}
+[dir="rtl"] .lux-review-track { animation-name: lux-review-scroll-rtl; }
+@keyframes lux-review-scroll-rtl {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(50% + 0.75rem)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* No movement: the band becomes a normal horizontal scroller. */
+  .lux-review-track { animation: none; }
+  .lux-marquee-fade { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+}
+
+/* ─── Page transition: each storefront page fades in (see (storefront)/template.tsx) ─ */
+.lux-page-in { animation: lux-page-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes lux-page-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lux-page-in { animation: none; }
+}
+
+/* ─── Order confirmed: drawn gold check, soft glow, leaves drifting down once ─ */
+.lux-success-ring {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  animation: lux-stroke-draw 1s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+}
+.lux-success-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: lux-stroke-draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) 1.05s forwards;
+}
+@keyframes lux-stroke-draw { to { stroke-dashoffset: 0; } }
+.lux-success-glow {
+  background: radial-gradient(circle, color-mix(in srgb, var(--sf-gold) 45%, transparent), transparent 70%);
+  opacity: 0;
+  animation: lux-success-glow 2.2s ease-out 1.2s both;
+}
+@keyframes lux-success-glow {
+  0%   { opacity: 0;   transform: scale(0.8); }
+  35%  { opacity: 0.9; transform: scale(1.35); }
+  100% { opacity: 0;   transform: scale(1.6); }
+}
+.lux-leaf {
+  opacity: 0;
+  animation-name: lux-leaf-fall;
+  animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  animation-fill-mode: both;
+}
+@keyframes lux-leaf-fall {
+  0%   { opacity: 0;   transform: translateY(0) rotate(0deg); }
+  10%  { opacity: 1; }
+  85%  { opacity: 0.9; }
+  100% { opacity: 0;   transform: translateY(110vh) rotate(260deg); }
+}
+.lux-leaf-sway { animation: lux-leaf-sway 2.4s ease-in-out 3 alternate; }
+@keyframes lux-leaf-sway {
+  from { transform: translateX(calc(var(--sway, 1) * -22px)); }
+  to   { transform: translateX(calc(var(--sway, 1) * 22px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lux-success-ring, .lux-success-check { animation: none; stroke-dashoffset: 0; }
+  .lux-success-glow { display: none; }
+  .lux-leaves { display: none; }
+}
+
+/* ─── Pre-order label: a band of light passes over it every few seconds ─ */
+/* No position here: the element brings its own (relative or absolute) via Tailwind. */
+.lux-shimmer { overflow: hidden; isolation: isolate; }
+.lux-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.75) 48%, rgba(255, 248, 225, 0.9) 50%, transparent 66%);
+  transform: translateX(-120%);
+  animation: lux-shimmer 4.2s cubic-bezier(0.45, 0, 0.25, 1) 1.2s infinite;
+}
+@keyframes lux-shimmer {
+  0%   { transform: translateX(-120%); }
+  35%  { transform: translateX(120%); }
+  100% { transform: translateX(120%); }
+}
+[dir="rtl"] .lux-shimmer::after { animation-name: lux-shimmer-rtl; }
+@keyframes lux-shimmer-rtl {
+  0%   { transform: translateX(120%); }
+  35%  { transform: translateX(-120%); }
+  100% { transform: translateX(-120%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lux-shimmer::after { animation: none; display: none; }
+}

@@ -21,7 +21,7 @@ export function ProductCard({ product }: { product: Product }) {
         <ProductVisual src={product.images?.[0]} alt={text.title} icon={text.icon} label={text.title} />
         <div className="absolute top-4 start-4 z-10 flex flex-col items-start gap-2">
           {preOrder && (
-            <span className="lux-btn-gold text-[var(--sf-ink)] text-[10px] uppercase tracking-[0.22em] font-semibold rounded-full px-3.5 py-1.5">
+            <span className="relative lux-btn-gold lux-shimmer text-[var(--sf-ink)] text-[10px] uppercase tracking-[0.22em] font-semibold rounded-full px-3.5 py-1.5">
               {t('shop.preOrder')}
             </span>
           )}

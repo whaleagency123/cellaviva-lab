@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { CheckCircle, Package, Mail, ArrowRight, Loader2, XCircle } from 'lucide-react'
 import { formatPrice } from '@/lib/utils'
 import { trackPurchase } from '@/lib/pixels'
+import { SuccessMark } from '@/components/storefront/SuccessMark'
 
 interface VerifyResult {
   ok: boolean
@@ -91,9 +92,7 @@ function SuccessContent() {
         {/* ── Success ── */}
         {status === 'success' && (
           <div className="bg-white rounded-3xl shadow-sm p-8 sm:p-10 text-center">
-            <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-6">
-              <CheckCircle className="w-10 h-10 text-emerald-600" />
-            </div>
+            <SuccessMark />
 
             <h1 className="text-3xl font-black text-gray-900 mb-2">{tr("Order Confirmed!")}</h1>
             <p className="text-gray-500 mb-1 text-sm leading-relaxed">

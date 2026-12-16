@@ -18,6 +18,7 @@ import { useCartStore } from '@/store/cart'
 import { formatPrice } from '@/lib/utils'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
 import { CartItemTitle, CartThumb } from '@/components/storefront/CartItemTitle'
+import { SuccessMark } from '@/components/storefront/SuccessMark'
 
 // Card payment needs a Stripe key; without one the checkout offers Whish and cash on delivery only.
 const STRIPE_KEY = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
@@ -499,9 +500,7 @@ export default function CheckoutPage() {
     return (
       <div className="lux-paper min-h-screen flex items-center justify-center px-4 py-20">
         <div className="lux-panel max-w-md w-full text-center p-8 sm:p-10">
-          <div className="w-20 h-20 rounded-full border border-[var(--sf-gold)]/50 bg-[var(--sf-gold)]/10 flex items-center justify-center mx-auto mb-6">
-            <CheckCircle2 className="w-9 h-9 text-[var(--sf-gold-dark)]" strokeWidth={1.5} />
-          </div>
+          <SuccessMark />
           <p className="lux-eyebrow mb-3">{ar ? 'شكرًا لك' : 'Thank you'}</p>
           <h2 className="lux-display text-4xl text-[var(--sf-text)] mb-3">{tr("Order Placed!")}</h2>
           <p className="text-[var(--sf-text-muted)] mb-1">
