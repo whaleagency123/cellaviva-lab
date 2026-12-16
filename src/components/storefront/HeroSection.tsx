@@ -20,7 +20,7 @@ interface HeroSectionProps {
 }
 
 const HERO_FALLBACK_IMAGE = '/images/brand/atelier-greenhouse.webp'
-const HERO_PRODUCT_IMAGE = '/images/brand/stemuvita-duo.webp'
+const HERO_PRODUCT_IMAGE = '/images/brand/stemuvita-duo-marble.webp'
 
 /** "Your Scalp's New Favorite Routine" → ["Your Scalp's New", "Favorite Routine"] */
 function splitHeading(text: string): [string, string] {
