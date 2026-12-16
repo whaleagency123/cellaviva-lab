@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { prisma } from '@/lib/prisma'
 import { CATALOG, FALLBACK_PRODUCTS, FALLBACK_TEASERS, sortCollection } from '@/lib/catalog'
+import { firstDeal } from '@/lib/bundles'
 import type { Product } from '@/types'
 import { CollectionView } from './CollectionView'
 
@@ -41,7 +42,9 @@ export default async function ProductsPage({
     const haystack = [p.title, p.description, c?.title.en, c?.title.ar, c?.tagline.en, c?.tagline.ar]
     return haystack.some(h => h?.toLowerCase().includes(query))
   }
-  const products = sortCollection(source).filter(p => !query || matches(p))
+  // Bundles get their own "Bundle & Save" card instead of a place in the grid.
+  const products = sortCollection(source).filter(p => !p.isBundle && (!query || matches(p)))
+  const deal = query ? null : firstDeal(source)
 
   // Announced products: from the admin if any are set up, otherwise the built-in ones.
   const teasers: Product[] = comingSoonProducts.length > 0
@@ -52,6 +55,7 @@ export default async function ProductsPage({
     <CollectionView
       products={products}
       teasers={teasers}
+      deal={deal}
       query={q ?? ''}
     />
   )

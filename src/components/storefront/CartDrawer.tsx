@@ -1,18 +1,22 @@
 'use client'
 import { useState, useEffect } from 'react'
-import { X, Plus, Minus, ShoppingBag, Sparkles } from 'lucide-react'
+import { X, Plus, Minus, ShoppingBag, Sparkles, Gift } from 'lucide-react'
 import Link from 'next/link'
 import { useCartStore } from '@/store/cart'
 import { formatPrice } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import type { Product } from '@/types'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
-import { useT } from '@/lib/i18n'
+import { useT, useLanguage } from '@/lib/i18n'
+import { FALLBACK_PRODUCTS, productText } from '@/lib/catalog'
+import { cartUpgrade } from '@/lib/bundles'
 import { CartItemTitle, CartThumb } from '@/components/storefront/CartItemTitle'
 
 export function CartDrawer() {
   const { items, isOpen, closeCart, removeItem, updateQty, addItem, total } = useCartStore()
   const t = useT()
+  const { locale } = useLanguage()
+  const ar = locale === 'ar'
 
   // Fetch live products for upsell suggestions
   const [allProducts, setAllProducts] = useState<Product[]>([])
@@ -24,7 +28,15 @@ export function CartDrawer() {
   }, [])
 
   const cartIds = new Set(items.map((i) => i.product.id))
-  const upsell = allProducts.filter((p) => !cartIds.has(p.id)).slice(0, 2)
+  const upsell = allProducts.filter((p) => !cartIds.has(p.id) && !p.isBundle).slice(0, 2)
+  // Bundle & Save: offer to swap shampoo / mask in the cart for the cheaper Duo set.
+  const upgrade = cartUpgrade(items, allProducts.length > 0 ? allProducts : FALLBACK_PRODUCTS)
+
+  function applyUpgrade() {
+    if (!upgrade) return
+    for (const i of upgrade.present) updateQty(i.product.id, i.quantity - 1)
+    addItem(upgrade.deal.bundle, 1)
+  }
   const cartTotal = total()
   const freeShippingThreshold = 50
   const remainingForFreeShip = Math.max(0, freeShippingThreshold - cartTotal)
@@ -118,6 +130,28 @@ export function CartDrawer() {
                   </div>
                 ))}
               </div>
+
+              {/* Bundle & Save */}
+              {upgrade && (
+                <div className="lux-stagger-in mt-5 rounded-2xl lux-forest text-[#F7F4EC] p-4 flex gap-4 items-center" style={{ animationDelay: `${160 + items.length * 80}ms` }}>
+                  <CartThumb product={upgrade.deal.bundle} className="w-16 h-16 rounded-xl" />
+                  <div className="flex-1 min-w-0">
+                    <p className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.24em] text-[var(--sf-gold-light)] font-semibold mb-1">
+                      <Gift className="w-3.5 h-3.5" /> {ar ? `وفّر ${formatPrice(upgrade.deal.savings)}` : `Save ${formatPrice(upgrade.deal.savings)}`}
+                    </p>
+                    <p className="text-sm leading-snug">
+                      {upgrade.kind === 'complete'
+                        ? (ar ? `حوّل الشامبو والماسك إلى ${productText(upgrade.deal.bundle, locale).title} وادفع أقل.` : `Switch your shampoo and mask to ${productText(upgrade.deal.bundle, locale).title} and pay less.`)
+                        : (ar
+                          ? `أضف ${productText(upgrade.missing[0], locale).title} كمجموعة مقابل ${formatPrice(upgrade.delta)} فقط.`
+                          : `Add the ${productText(upgrade.missing[0], locale).title.replace(/^Stemuvita /, '')} as a set for only ${formatPrice(upgrade.delta)} more.`)}
+                    </p>
+                    <button onClick={applyUpgrade} className="mt-2.5 lux-btn lux-btn-gold text-[var(--sf-ink)] !py-2 !px-4 !text-[10px]">
+                      {upgrade.kind === 'complete' ? (ar ? 'التحويل إلى المجموعة' : 'Switch to the set') : (ar ? 'الترقية إلى المجموعة' : 'Upgrade to the set')}
+                    </button>
+                  </div>
+                </div>
+              )}
 
               {/* Upsell section */}
               {upsell.length > 0 && (

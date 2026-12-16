@@ -214,6 +214,77 @@ export const CATALOG: Record<string, CatalogEntry> = {
       ],
     },
   },
+
+  // ── Duo set: shampoo + leave-in mask, bought together for less ───────────
+  'stemuvita-duo': {
+    icon: '🌿',
+    title: {
+      en: 'The Stemuvita Duo',
+      ar: 'ثنائي ستيموفيتا',
+    },
+    tagline: {
+      en: 'Shampoo + Leave-In Mask · Bundle & Save',
+      ar: 'شامبو + ماسك بدون غسل · وفّر مع المجموعة',
+    },
+    description: {
+      en: 'The complete Stemuvita routine in one set: the Restore & Growth Shampoo cleanses and protects the scalp, the Leave-In Mask repairs, adds shine and controls frizz. Together they cost less than bought separately.',
+      ar: 'روتين ستيموفيتا الكامل في مجموعة واحدة: شامبو الترميم والنمو ينظّف فروة الرأس ويحميها، وماسك الشعر بدون غسل يرمّم الشعر ويمنحه لمعانًا ويتحكّم في التجعّد. ومعًا يكلّفان أقل من شرائهما منفصلين.',
+    },
+    story: {
+      en: 'Shampoo and mask were made to work as one routine: first the scalp, then the lengths. The Duo brings both together — and you pay less than for the two bottles on their own.',
+      ar: 'صُمّم الشامبو والماسك ليعملا كروتين واحد: أولًا فروة الرأس، ثم أطوال الشعر. تجمع مجموعة الثنائي بينهما، وتدفع أقل مما تدفعه لشراء العبوتين منفصلتين.',
+    },
+    benefits: {
+      en: [
+        'The complete routine — shampoo for the scalp, leave-in mask for the lengths',
+        'Hair loss protection with grape stem cells, exosomes and peptides',
+        'Repair, shine and frizz control with the leave-in mask',
+        'Costs less than buying both bottles separately',
+      ],
+      ar: [
+        'الروتين الكامل — شامبو لفروة الرأس وماسك بدون غسل لأطوال الشعر',
+        'حماية من تساقط الشعر بالخلايا الجذعية من العنب والإكسوسومات والببتيدات',
+        'ترميم ولمعان وتحكّم في التجعّد مع الماسك بدون غسل',
+        'تكلفة أقل من شراء العبوتين منفصلتين',
+      ],
+    },
+    ingredients: {
+      en: [
+        { name: 'Grape Stem Cells', benefit: 'Protect the follicle and support a longer growth phase' },
+        { name: 'Exosomes', benefit: 'Deliver growth signals to revitalise the scalp' },
+        { name: 'Peptides', benefit: 'Strengthen follicles and prolong the hair growth phase' },
+      ],
+      ar: [
+        { name: 'الخلايا الجذعية من العنب', benefit: 'تحمي البصيلة وتدعم مرحلة نمو أطول' },
+        { name: 'الإكسوسومات', benefit: 'توصل إشارات النمو لتنشيط فروة الرأس' },
+        { name: 'الببتيدات', benefit: 'تقوّي البصيلات وتطيل مرحلة نمو الشعر' },
+      ],
+    },
+    howToUse: {
+      en: [
+        'Wet hair, massage the shampoo into the scalp for 2–3 minutes and rinse',
+        'Gently towel-dry so the hair is damp, not dripping',
+        'Work a small amount of the leave-in mask through the lengths and ends',
+        'Do not rinse the mask — style as usual. Use 3–4 times a week',
+      ],
+      ar: [
+        'بلّل الشعر، ودلّك الشامبو على فروة الرأس لمدة 2–3 دقائق ثم اشطفه',
+        'جفّف الشعر بلطف بالمنشفة ليصبح رطبًا وليس مبلّلًا',
+        'وزّع كمية صغيرة من الماسك على أطوال الشعر وأطرافه',
+        'لا تغسل الماسك — صفّف شعرك كالمعتاد. استخدمهما 3–4 مرات أسبوعيًا',
+      ],
+    },
+    faqs: {
+      en: [
+        { q: 'What is in the Duo?', a: 'One Stemuvita Restore & Growth Shampoo and one Stemuvita Leave-In Mask — the same products you can buy separately.' },
+        { q: 'How much do I save?', a: 'The Duo costs less than the shampoo and the mask bought separately. The saving is shown next to the price.' },
+      ],
+      ar: [
+        { q: 'ماذا تحتوي مجموعة الثنائي؟', a: 'عبوة واحدة من شامبو ستيموفيتا للترميم والنمو وعبوة واحدة من ماسك ستيموفيتا بدون غسل — المنتجات نفسها التي يمكنك شراؤها منفصلة.' },
+        { q: 'كم أوفّر؟', a: 'تكلفة الثنائي أقل من سعر الشامبو والماسك عند شرائهما منفصلين. يظهر مبلغ التوفير بجانب السعر.' },
+      ],
+    },
+  },
 }
 
 // ── Coming soon (announced, not orderable yet) ───────────────────────────
@@ -259,7 +330,7 @@ export const FALLBACK_TEASERS: Product[] = [
 }))
 
 /** Order in which the collection is shown. */
-export const COLLECTION_ORDER = ['stemuvita', 'stemuvita-leave-in-mask', 'stemuvita-serum']
+export const COLLECTION_ORDER = ['stemuvita', 'stemuvita-leave-in-mask', 'stemuvita-serum', 'stemuvita-duo']
 
 /**
  * Fallback products, used when the database has no products (e.g. a fresh
@@ -311,6 +382,25 @@ export const FALLBACK_PRODUCTS: Product[] = [
     comingSoon: true,
     createdAt: '2024-01-03T00:00:00Z',
     updatedAt: '2024-01-03T00:00:00Z',
+  },
+  {
+    // Bundle: no stock of its own; checkout and stock use the two products inside.
+    // `price` is what both cost separately, `salePrice` the Duo price (placeholder).
+    id: 'prod_stemuvita_duo_01',
+    slug: 'stemuvita-duo',
+    title: CATALOG['stemuvita-duo'].title.en,
+    description: CATALOG['stemuvita-duo'].description.en,
+    price: 104,
+    salePrice: 89,
+    stock: 47,
+    images: ['/images/brand/stemuvita-duo-marble.webp', '/images/brand/stemuvita-duo.webp'],
+    featured: false,
+    active: true,
+    comingSoon: false,
+    isBundle: true,
+    bundleProductIds: ['prod_stemuvita_01', 'prod_stemuvita_mask_01'],
+    createdAt: '2024-01-04T00:00:00Z',
+    updatedAt: '2024-01-04T00:00:00Z',
   },
 ]
 

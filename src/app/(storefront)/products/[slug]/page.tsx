@@ -17,6 +17,9 @@ import { GalleryStage } from '@/components/storefront/GalleryStage'
 import { ProductCard } from '../ProductCard'
 import { useLanguage } from '@/lib/i18n'
 import { CATALOG, FALLBACK_PRODUCTS, isPreOrder, productText, sortCollection } from '@/lib/catalog'
+import { bundleDeal, dealsContaining } from '@/lib/bundles'
+import { BundleOffer } from '@/components/storefront/BundleOffer'
+import { CartThumb } from '@/components/storefront/CartItemTitle'
 
 interface ReviewData {
   id: string
@@ -85,10 +88,11 @@ export default function ProductPage() {
   }
   const related  = sortCollection(dbRelated.length > 0 ? dbRelated : FALLBACK_PRODUCTS.filter((p) => p.slug !== slug))
   const relatedProducts = related.filter((p) => !p.isBundle)
-  const bundleOffers    = dbRelated.filter((p) => p.isBundle && p.slug !== slug)
-  const includedProducts = product?.isBundle
-    ? dbRelated.filter((p) => product.bundleProductIds?.includes(p.id))
-    : []
+  // All products, for working out bundle prices: live ones once loaded, else the built-in ones.
+  const pool: Product[] = dbRelated.length > 0 ? [...(dbProduct ? [dbProduct] : []), ...dbRelated] : FALLBACK_PRODUCTS
+  // On a bundle's own page: what's inside and what it saves. Elsewhere: bundles this product is part of.
+  const ownDeal    = product?.isBundle ? bundleDeal(product, pool) : null
+  const bundleDeals = product && !product.isBundle ? dealsContaining(product, pool) : []
 
   const [activeImage, setActiveImage] = useState(0)
   const [qty, setQty] = useState(1)
@@ -128,14 +132,14 @@ export default function ProductPage() {
     )
   }
 
-  const discount = product.salePrice
-    ? Math.round(((product.price - product.salePrice) / product.price) * 100)
-    : 0
   const activePrice = product.salePrice ?? product.price
+  // A bundle is compared with its products bought separately; other products with their regular price.
+  const compareAt = ownDeal ? ownDeal.separately : product.salePrice ? product.price : null
+  const discount = compareAt && compareAt > activePrice ? Math.round(((compareAt - activePrice) / compareAt) * 100) : 0
   const avgRating = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 4.9
   const displayRating = reviews.length ? avgRating : 4.9
   const reviewCount = reviews.length || 1247
-  const outOfStock = product.stock <= 0
+  const outOfStock = (ownDeal ? ownDeal.stock : product.stock) <= 0
   const preOrder = isPreOrder(product)
   // Rating badges only where there are real reviews, or on the bestseller with its existing figures.
   const showRating = !preOrder && (reviews.length > 0 || product.featured)
@@ -336,15 +340,38 @@ export default function ProductPage() {
             {/* Price */}
             <div className="flex items-baseline gap-4">
               <span className="text-5xl font-light text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)' }}>{formatPrice(activePrice)}</span>
-              {product.salePrice && (
+              {compareAt && compareAt > activePrice && (
                 <>
-                  <span className="text-xl text-gray-400 line-through">{formatPrice(product.price)}</span>
+                  <span className="text-xl text-gray-400 line-through">{formatPrice(compareAt)}</span>
                   <span className="border border-[var(--sf-gold)]/60 text-[var(--sf-gold-dark)] text-[11px] tracking-[0.12em] uppercase font-semibold px-3 py-1 rounded-full">
-                    {t('shop.save', { amount: formatPrice(product.price - product.salePrice) })}
+                    {t('shop.save', { amount: formatPrice(compareAt - activePrice) })}
                   </span>
                 </>
               )}
             </div>
+
+            {/* Bundle: what's inside, each with its own price */}
+            {ownDeal && (
+              <div className="rounded-2xl border border-[var(--sf-gold)]/30 bg-[var(--sf-ivory)] p-4">
+                <p className="text-[10px] uppercase tracking-[0.24em] text-[var(--sf-gold-dark)] font-semibold mb-3">
+                  {locale === 'ar' ? 'تحتوي المجموعة على' : 'In this set'}
+                </p>
+                <div className="space-y-2.5">
+                  {ownDeal.components.map((c) => (
+                    <Link key={c.id} href={`/products/${c.slug}`} className="flex items-center gap-3 group">
+                      <CartThumb product={c} className="w-11 h-11 rounded-xl" />
+                      <span className="flex-1 text-sm text-[var(--sf-text)] group-hover:text-[var(--sf-gold-dark)] transition-colors">{productText(c, locale).title}</span>
+                      <span className="text-sm text-[var(--sf-text-muted)]">{formatPrice(c.salePrice ?? c.price)}</span>
+                    </Link>
+                  ))}
+                </div>
+                <p className="mt-3 pt-3 border-t border-[var(--sf-gold)]/20 text-sm text-[var(--sf-gold-dark)]">
+                  {locale === 'ar'
+                    ? `توفّر ${formatPrice(ownDeal.savings)} مقارنةً بالشراء منفصلًا`
+                    : `You save ${formatPrice(ownDeal.savings)} compared to buying separately`}
+                </p>
+              </div>
+            )}
 
             {/* Key benefits */}
             <ul className="space-y-2">
@@ -413,7 +440,7 @@ export default function ProductPage() {
             </div>
 
             {/* Subscribe & save */}
-            {subscriptionsEnabled && !outOfStock && !preOrder && (
+            {subscriptionsEnabled && !outOfStock && !preOrder && !product.isBundle && (
               <div className="bg-[var(--sf-accent-light)] rounded-2xl p-4 flex items-start gap-3">
                 <RefreshCw className="w-5 h-5 text-[var(--sf-primary)] flex-shrink-0 mt-0.5" />
                 <div>
@@ -661,73 +688,20 @@ export default function ProductPage() {
 
       )}
 
-      {/* What's included (bundle's own page) */}
-      {product?.isBundle && includedProducts.length > 0 && (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
-          <div className="bg-[#f0faf4] border border-[var(--sf-accent-light)] rounded-3xl p-6">
-            <h3 className="font-black text-gray-900 mb-4">This bundle includes</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {includedProducts.map((inc) => (
-                <Link key={inc.id} href={`/products/${inc.slug}`} className="flex items-center gap-3 bg-white rounded-2xl p-4 hover:shadow-sm transition-shadow">
-                  <div className="w-12 h-12 bg-[var(--sf-accent-light)] rounded-xl flex items-center justify-center text-2xl flex-shrink-0"><EmojiIcon emoji="🌿" /></div>
-                  <div>
-                    <p className="font-semibold text-gray-900 text-sm">{inc.title}</p>
-                    <p className="text-xs text-gray-400">{formatPrice(inc.salePrice ?? inc.price)} individually</p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
+      {/* Bundle & Save: sets this product is part of */}
+      {bundleDeals.length > 0 && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+          {bundleDeals.map((deal) => <BundleOffer key={deal.bundle.id} deal={deal} />)}
         </div>
       )}
 
       {/* Related products */}
-      {(relatedProducts.length > 0 || bundleOffers.length > 0) && (
+      {relatedProducts.length > 0 && (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <h2 className="lux-display text-[2.4rem] text-[var(--sf-text)] mb-2">{t('shop.completeRoutine')}</h2>
           <p className="text-[var(--sf-text-muted)] text-sm mb-8">{t('shop.completeRoutineSub')}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {relatedProducts.map((rel) => <ProductCard key={rel.id} product={rel} />)}
-
-            {/* Real admin-created bundle offers */}
-            {bundleOffers.map((bundle) => {
-              const bundleDiscount = bundle.salePrice
-                ? Math.round(((bundle.price - bundle.salePrice) / bundle.price) * 100)
-                : 0
-              const bundleOutOfStock = bundle.stock <= 0
-              return (
-                <div key={bundle.id} className={`bg-[var(--sf-primary-dark)] rounded-3xl p-6 text-white ${bundleOutOfStock ? 'opacity-70' : ''}`}>
-                  <div className="text-4xl mb-4"><EmojiIcon emoji="🌿" /><EmojiIcon emoji="💧" /></div>
-                  <p className="text-[var(--sf-gold-dark)] text-xs font-bold uppercase tracking-widest mb-1">Best Value</p>
-                  <p className="font-black text-lg mb-2">{bundle.title}</p>
-                  <p className="text-white/60 text-xs mb-4 line-clamp-2">{bundle.description}</p>
-                  <div className="flex items-baseline gap-2 mb-2">
-                    <span className="text-2xl font-black">{formatPrice(bundle.salePrice ?? bundle.price)}</span>
-                    {bundle.salePrice && <span className="text-white/40 line-through text-sm">{formatPrice(bundle.price)}</span>}
-                    {bundleDiscount > 0 && <span className="bg-white/20 text-xs font-bold px-2 py-0.5 rounded-full">{bundleDiscount}% OFF</span>}
-                  </div>
-                  <p className={`text-xs font-semibold mb-4 ${bundleOutOfStock ? 'text-red-300' : 'text-white/50'}`}>
-                    {bundleOutOfStock ? 'Out of Stock' : `${bundle.stock} in stock`}
-                  </p>
-                  <button
-                    disabled={bundleOutOfStock}
-                    onClick={() => {
-                      if (bundleOutOfStock) return
-                      addItem(bundle, 1)
-                      setAdded(true)
-                      setTimeout(() => setAdded(false), 2000)
-                    }}
-                    className={`w-full py-3 rounded-2xl text-sm font-bold transition-colors ${
-                      bundleOutOfStock
-                        ? 'bg-white/10 text-white/40 cursor-not-allowed'
-                        : 'bg-[var(--sf-gold)] text-[#0b2819] hover:bg-[#40a070]'
-                    }`}
-                  >
-                    {bundleOutOfStock ? 'Out of Stock' : 'Add Bundle to Cart'}
-                  </button>
-                </div>
-              )
-            })}
           </div>
         </div>
       )}

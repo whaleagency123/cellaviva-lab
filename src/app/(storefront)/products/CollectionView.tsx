@@ -8,9 +8,12 @@ import { ProductVisual } from '@/components/storefront/ProductVisual'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
 import type { Product } from '@/types'
 import { ProductCard } from './ProductCard'
+import { BundleOffer } from '@/components/storefront/BundleOffer'
+import type { BundleDeal } from '@/lib/bundles'
+import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { SearchInput } from './SearchInput'
 
-export function CollectionView({ products, teasers, query }: { products: Product[]; teasers: Product[]; query: string }) {
+export function CollectionView({ products, teasers, deal, query }: { products: Product[]; teasers: Product[]; deal: BundleDeal | null; query: string }) {
   const { locale, t } = useLanguage()
   const badges = ['shop.badgePlant', 'shop.badgeTested', 'shop.badgeVegan', 'shop.badgeSulfate']
 
@@ -48,6 +51,13 @@ export function CollectionView({ products, teasers, query }: { products: Product
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {products.map(product => <ProductCard key={product.id} product={product} />)}
         </div>
+
+        {/* Bundle & Save: shampoo + mask together for less */}
+        {deal && (
+          <ScrollReveal direction="up" className="mt-16">
+            <BundleOffer deal={deal} />
+          </ScrollReveal>
+        )}
 
         {/* Teasers: announced but not yet orderable */}
         {teasers.length > 0 && !query && (

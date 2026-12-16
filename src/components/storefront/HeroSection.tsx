@@ -203,7 +203,7 @@ export function HeroSection({
             <div className="relative w-full max-w-[400px] lux-parallax" style={{ '--depth': -0.12 } as React.CSSProperties}>
               {/* gold outline offset frame */}
               <div className="absolute -inset-3 lux-arch border border-[var(--sf-gold)]/35 pointer-events-none" />
-              <div className="lux-arch relative aspect-[3/4] bg-[var(--sf-dark-section)] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.8)]">
+              <Link href="/products/stemuvita-duo" aria-label={tx('The Stemuvita Duo — shampoo and leave-in mask set', 'ثنائي ستيموفيتا — مجموعة الشامبو والماسك')} className="lux-arch relative block aspect-[3/4] bg-[var(--sf-dark-section)] shadow-[0_40px_100px_-30px_rgba(0,0,0,0.8)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={HERO_PRODUCT_IMAGE} alt={tx('Stemuvita Restore & Growth Shampoo and Leave-In Mask', 'ستيموفيتا شامبو الترميم والنمو وماسك الشعر بدون غسل')} className="absolute inset-0 w-full h-full object-cover object-center" />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(8,23,17,0.92)_100%)]" />
@@ -213,11 +213,11 @@ export function HeroSection({
                     <p className="text-2xl text-[#F7F4EC]" style={{ fontFamily: 'var(--sf-font-display)' }}>{tx('Shampoo & Leave-In Mask', 'شامبو وماسك بدون غسل')}</p>
                   </div>
                   <div className="text-end">
-                    <p className="text-[10px] tracking-[0.2em] uppercase text-[#F7F4EC]/55">{tx('From', 'ابتداءً من')}</p>
-                    <p className="text-2xl text-[var(--sf-gold-light)]" style={{ fontFamily: 'var(--sf-font-display)' }}>$49</p>
+                    <p className="text-[10px] tracking-[0.2em] uppercase text-[#F7F4EC]/55">{tx('Bundle', 'مجموعة')}</p>
+                    <p className="text-2xl text-[var(--sf-gold-light)] whitespace-nowrap" style={{ fontFamily: 'var(--sf-font-display)' }}>{tx('& Save', 'ووفّر')}</p>
                   </div>
                 </div>
-              </div>
+              </Link>
 
               <div className="absolute -left-14 bottom-24" style={{ zIndex: elemZ?.badge2 ?? 20 }}>
                 <RotatingSeal label={tx('Clinically proven · Plant-based', 'مثبت سريريًا · نباتي')} caption={tx('See results', 'لاحظوا نتائج')} />
