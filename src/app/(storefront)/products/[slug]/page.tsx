@@ -83,6 +83,7 @@ const DESCRIPTION_MEDIA: Record<string, SideMediaItem> = {
 const HOW_TO_MEDIA: Record<string, SideMediaItem> = {
   stemuvita: { image: '/images/brand/shampoo-lather.webp', alt: { en: 'Lathering shampoo into the scalp', ar: 'تدليك الشامبو في فروة الرأس' } },
   'stemuvita-leave-in-mask': { video: '/videos/mask-apply.mp4', image: '/videos/mask-apply-poster.webp' },
+  'stemuvita-duo': { video: '/videos/hair-brush.mp4', image: '/videos/hair-brush-poster.webp' },
 }
 
 export default function ProductPage() {
