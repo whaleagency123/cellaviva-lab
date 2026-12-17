@@ -23,6 +23,10 @@ import { BundleOffer } from '@/components/storefront/BundleOffer'
 import { CartThumb } from '@/components/storefront/CartItemTitle'
 import { HygieneNotice } from '@/components/storefront/HygieneNotice'
 
+/** Products with a monthly subscription plan (same list as the /subscribe page). */
+const SUBSCRIBABLE = new Set(['stemuvita', 'stemuvita-leave-in-mask'])
+const SUB_DISCOUNT = 0.15
+
 interface ReviewData {
   id: string
   authorName: string
@@ -136,6 +140,9 @@ export default function ProductPage() {
   const [reviewSubmitting, setReviewSubmitting] = useState(false)
   const [reviewSubmitted, setReviewSubmitted] = useState(false)
   const [subscriptionsEnabled, setSubscriptionsEnabled] = useState(true)
+  const [purchase, setPurchase] = useState<'once' | 'sub'>('once')
+  const [subBusy, setSubBusy] = useState(false)
+  const [subError, setSubError] = useState<string | null>(null)
   useEffect(() => {
     if (!slug) return
     fetch(`/api/reviews/${slug}`)
@@ -174,6 +181,33 @@ export default function ProductPage() {
   // Rating badges only where there are real reviews, or on the bestseller with its existing figures.
   const showRating = !preOrder && (reviews.length > 0 || product.featured)
   const text = productText(product, locale)
+  const ar = locale === 'ar'
+  const canSubscribe = subscriptionsEnabled && !outOfStock && !preOrder && !product.isBundle && SUBSCRIBABLE.has(product.slug)
+  const isSub = canSubscribe && purchase === 'sub'
+  const subPrice = Math.round(activePrice * (1 - SUB_DISCOUNT) * 100) / 100
+
+  async function handleSubscribe() {
+    if (subBusy) return
+    setSubBusy(true)
+    setSubError(null)
+    try {
+      const res = await fetch('/api/subscription/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productSlug: product!.slug }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.url) {
+        setSubError(ar ? 'الاشتراك غير متاح حاليًا. يمكنك الشراء لمرة واحدة أو مراسلتنا عبر واتساب.' : 'Subscriptions are not available right now. You can buy once instead, or message us on WhatsApp.')
+        return
+      }
+      window.location.assign(data.url)
+    } catch {
+      setSubError(ar ? 'خطأ في الاتصال. يرجى المحاولة مرة أخرى.' : 'Network error. Please try again.')
+    } finally {
+      setSubBusy(false)
+    }
+  }
 
   function handleAddToCart(e: React.MouseEvent<HTMLButtonElement>) {
     if (outOfStock) return
@@ -428,9 +462,64 @@ export default function ProductPage() {
               </p>
             )}
 
+            {/* Purchase type: one-time or subscribe & save */}
+            {canSubscribe && (
+              <div role="radiogroup" aria-label={ar ? 'طريقة الشراء' : 'Purchase option'} className="space-y-2.5">
+                {([
+                  {
+                    id: 'once' as const,
+                    title: ar ? 'شراء لمرة واحدة' : 'One-time purchase',
+                    sub: ar ? 'بدون التزام · ادفع عبر Whish أو نقدًا عند الاستلام' : 'No commitment · Pay with Whish or cash on delivery',
+                    price: formatPrice(activePrice),
+                    was: null as string | null,
+                  },
+                  {
+                    id: 'sub' as const,
+                    title: t('shop.subscribe'),
+                    sub: ar ? 'يُوصَل كل 30 يومًا · ألغِ في أي وقت · توصيل مجاني' : 'Delivered every 30 days · Cancel anytime · Free delivery',
+                    price: `${formatPrice(subPrice)}${ar ? ' / شهريًا' : ' / month'}`,
+                    was: formatPrice(activePrice),
+                  },
+                ]).map((o) => {
+                  const on = purchase === o.id
+                  return (
+                    <button
+                      key={o.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={on}
+                      onClick={() => { setPurchase(o.id); setSubError(null) }}
+                      className={`w-full text-start flex items-center gap-3.5 rounded-2xl border px-4 py-3.5 transition-all duration-300 ${
+                        on
+                          ? 'border-[var(--sf-gold)] bg-[var(--sf-accent-light)] shadow-[0_10px_30px_-18px_rgba(16,35,26,0.45)]'
+                          : 'border-[var(--sf-border)] bg-white hover:border-[var(--sf-gold)]/60'
+                      }`}
+                    >
+                      <span className={`flex-shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center ${on ? 'border-[var(--sf-primary)]' : 'border-gray-300'}`}>
+                        <span className={`w-2.5 h-2.5 rounded-full bg-[var(--sf-primary)] transition-transform duration-300 ${on ? 'scale-100' : 'scale-0'}`} />
+                      </span>
+                      <span className="flex-1 min-w-0">
+                        <span className="flex items-center gap-2 flex-wrap">
+                          <span className="text-sm font-bold text-[var(--sf-primary-dark)]">{o.title}</span>
+                          {o.id === 'sub' && (
+                            <span className="text-[10px] font-bold tracking-[0.1em] px-2 py-0.5 rounded-full bg-[var(--sf-gold)] text-[var(--sf-ink)]">{ar ? 'وفّر 15٪' : 'SAVE 15%'}</span>
+                          )}
+                        </span>
+                        <span className="block text-xs text-[var(--sf-text-muted)] mt-0.5">{o.sub}</span>
+                      </span>
+                      <span className="text-end flex-shrink-0">
+                        <span className="block text-sm font-bold text-[var(--sf-text)]">{o.price}</span>
+                        {o.was && <span className="block text-[11px] text-[var(--sf-text-muted)] line-through">{o.was}</span>}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+            )}
+
             {/* Qty + ATC */}
             <div className="flex gap-3">
-              <div className="flex items-center border border-[var(--sf-gold)]/35 rounded-full overflow-hidden">
+              <div className={`flex items-center border border-[var(--sf-gold)]/35 rounded-full overflow-hidden ${isSub ? 'hidden' : ''}`}>
                 <button
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
                   className="px-4 py-3.5 text-gray-500 hover:bg-gray-50 transition-colors"
@@ -447,8 +536,8 @@ export default function ProductPage() {
               </div>
 
               <button
-                onClick={handleAddToCart}
-                disabled={outOfStock}
+                onClick={isSub ? () => void handleSubscribe() : handleAddToCart}
+                disabled={outOfStock || subBusy}
                 className={`lux-btn flex-1 ${
                   outOfStock
                     ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
@@ -459,6 +548,10 @@ export default function ProductPage() {
               >
                 {outOfStock ? (
                   t('shop.outOfStock')
+                ) : isSub ? (
+                  subBusy
+                    ? <Loader2 className="w-4 h-4 animate-spin" />
+                    : <><RefreshCw className="w-4 h-4" /> {ar ? `اشترك · ${formatPrice(subPrice)} شهريًا` : `Subscribe · ${formatPrice(subPrice)}/month`}</>
                 ) : added ? (
                   <><CheckCircle2 className="w-4 h-4 lux-check-draw" /> <span className="lux-added-in">{t('shop.added')}</span></>
                 ) : (
@@ -471,18 +564,7 @@ export default function ProductPage() {
 
             <HygieneNotice variant="product" />
 
-            {/* Subscribe & save */}
-            {subscriptionsEnabled && !outOfStock && !preOrder && !product.isBundle && (
-              <div className="bg-[var(--sf-accent-light)] rounded-2xl p-4 flex items-start gap-3">
-                <RefreshCw className="w-5 h-5 text-[var(--sf-primary)] flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="text-sm font-bold text-[var(--sf-primary-dark)]">{t('shop.subscribe')}</p>
-                  <p className="text-xs text-[var(--sf-primary)] mt-0.5">
-                    {t('shop.subscribeSub', { price: formatPrice(activePrice * 0.85) })}
-                  </p>
-                </div>
-              </div>
-            )}
+            {subError && <p className="text-xs text-red-600 -mt-3" role="alert">{subError}</p>}
 
             {/* Delivery estimate */}
             {!preOrder && <div className="flex items-center gap-2 text-sm text-gray-500 bg-white rounded-2xl border border-gray-100 px-4 py-3">
@@ -504,16 +586,16 @@ export default function ProductPage() {
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-100 px-4 py-3 flex gap-3 shadow-lg">
         <div className="flex-1">
           <p className="text-xs font-semibold text-gray-700 truncate">{text.title}</p>
-          <p className="text-lg font-black text-[var(--sf-primary)]">{formatPrice(activePrice)}</p>
+          <p className="text-lg font-black text-[var(--sf-primary)]">{formatPrice(isSub ? subPrice : activePrice)}{isSub && <span className="text-xs font-semibold">{ar ? ' / شهريًا' : ' / month'}</span>}</p>
         </div>
         <button
-          onClick={handleAddToCart}
-          disabled={outOfStock}
+          onClick={isSub ? () => void handleSubscribe() : handleAddToCart}
+          disabled={outOfStock || subBusy}
           className={`flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold transition-all flex-shrink-0 ${
             outOfStock ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : added || preOrder ? 'bg-[var(--sf-gold)] text-[var(--sf-ink)]' : 'bg-[var(--sf-primary-dark)] text-white'
           }`}
         >
-          {outOfStock ? t('shop.outOfStock') : added ? `${t('shop.addedShort')} ✓` : preOrder ? t('shop.preOrderNow') : t('shop.addToCart')}
+          {outOfStock ? t('shop.outOfStock') : isSub ? (ar ? 'اشترك' : 'Subscribe') : added ? `${t('shop.addedShort')} ✓` : preOrder ? t('shop.preOrderNow') : t('shop.addToCart')}
         </button>
       </div>
 
