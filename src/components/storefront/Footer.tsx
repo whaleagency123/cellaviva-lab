@@ -255,6 +255,13 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
               {locale === 'ar'
                 ? `© ${new Date().getFullYear()} CELLAVIVA LAB. جميع الحقوق محفوظة.`
                 : settings.copyrightText || `© ${new Date().getFullYear()} CELLAVIVA LAB. All rights reserved.`}
+              {settings.storeCommercialRegister && (
+                <span className="block mt-1">
+                  {locale === 'ar'
+                    ? <>السجل التجاري رقم <span dir="ltr">{settings.storeCommercialRegister}</span></>
+                    : `Commercial Register No. ${settings.storeCommercialRegister}`}
+                </span>
+              )}
             </p>
             <div className="flex items-center gap-2 flex-wrap justify-center" aria-label={tx('Payment methods', 'طرق الدفع')}>
               {/* Only methods the shop really offers; card wallets once Stripe is configured. */}

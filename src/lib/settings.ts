@@ -76,6 +76,7 @@ async function fetchStoreSettings(): Promise<StoreSettings> {
       storeTagline:        m.storeTagline        ?? DEFAULT_SETTINGS.storeTagline,
       storeEmail:          m.storeEmail          ?? DEFAULT_SETTINGS.storeEmail,
       storeVat:            m.storeVat            ?? DEFAULT_SETTINGS.storeVat,
+      storeCommercialRegister: m.storeCommercialRegister ?? DEFAULT_SETTINGS.storeCommercialRegister,
       storePhone:          m.storePhone          ?? DEFAULT_SETTINGS.storePhone,
       storeWhatsapp:       m.storeWhatsapp       ?? DEFAULT_SETTINGS.storeWhatsapp,
       storeAddress:        m.storeAddress        ?? DEFAULT_SETTINGS.storeAddress,

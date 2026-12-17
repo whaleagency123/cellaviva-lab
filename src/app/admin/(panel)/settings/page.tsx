@@ -80,6 +80,7 @@ export default function AdminCMSPage() {
         if (data.storeTagline !== undefined) merged.storeTagline = data.storeTagline
         if (data.storeEmail   !== undefined) merged.storeEmail   = data.storeEmail
         if (data.storeVat     !== undefined) merged.storeVat     = data.storeVat
+        if (data.storeCommercialRegister !== undefined) merged.storeCommercialRegister = data.storeCommercialRegister
         if (data.storeAddress !== undefined) merged.storeAddress = data.storeAddress
         if ((data as any).storePhone     !== undefined) (merged as any).storePhone     = (data as any).storePhone
         if ((data as any).storeWhatsapp  !== undefined) (merged as any).storeWhatsapp  = (data as any).storeWhatsapp
@@ -755,6 +756,7 @@ export default function AdminCMSPage() {
                     ['storePhone',   'Phone Number',        '+353 1 234 5678'],
                     ['storeWhatsapp','WhatsApp Number',     '96170000000'],
                     ['storeVat',     'VAT / Company Number',   'IE3456789A'],
+                    ['storeCommercialRegister', 'Commercial Register No.', '5014522'],
                     ['storeAddress', 'Business Address',       'Dublin, Ireland'],
                   ] as const).map(([key, label, placeholder]) => (
                     <div key={key}>

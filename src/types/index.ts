@@ -272,6 +272,8 @@ export interface StoreSettings {
   storePhone: string
   storeWhatsapp: string
   storeVat: string
+  /** Commercial Register number (Lebanese Code of Commerce, Art. 24). */
+  storeCommercialRegister: string
   storeAddress: string
   checkoutShowCountry: string
   socialInstagram: string

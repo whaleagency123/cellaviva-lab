@@ -5,7 +5,7 @@ Texts for the website, the parcel and internal use. They match the rule now on t
 
 > **Before you use these texts**
 > - Section 1 follows EU/German law (§ 312g para. 2 no. 3 BGB, Art. 16(e) Directive 2011/83/EU). It is required when you sell to consumers in the EU. Customers in Lebanon fall under Lebanese Consumer Protection Law No. 659/2005 (10-day withdrawal right for distance sales, Art. 55). Your 14-day rule covers both.
-> - Fill in everything in `[square brackets]`. EU law requires a full postal address, not just "Beirut, Lebanon".
+> - Fill in everything in `[square brackets]`. EU law requires a full postal address, not just "Saida, Lebanon".
 > - These texts are drafts, not legal advice. Have a lawyer check them before launch.
 
 ---

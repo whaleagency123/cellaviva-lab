@@ -152,6 +152,8 @@ export const AR_DICT: Record<string, string> = {
   'Stemuvita Restore & Growth Shampoo': 'ستيموفيتا شامبو الترميم والنمو',
   'Plant-based scalp cleanser powered by botanical stem cell technology.': 'منظّف نباتي لفروة الرأس بتقنية الخلايا الجذعية النباتية.',
 
+  'Saida, Lebanon': 'صيدا، لبنان',
+
   // ── Home: guarantee (pay on delivery, no returns) ───────────────────
   'Cash on delivery': 'الدفع عند الاستلام',
   'Pay in cash when your order is in your hands, or pay with Whish. No card needed.':

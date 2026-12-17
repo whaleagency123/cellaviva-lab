@@ -18,11 +18,12 @@ export type LegalDoc = {
   sections: LegalSection[]
 }
 
-type Contact = { email: string; phone: string; address: string }
+type Contact = { email: string; phone: string; address: string; register?: string }
 
 /** Keep Latin phone numbers and emails left-to-right inside Arabic sentences. */
 const ltr = (v: string) => `\u2066${v}\u2069`
-const arAddress = (a: string) => (a.trim() === 'Beirut, Lebanon' ? 'بيروت، لبنان' : ltr(a))
+const AR_ADDRESSES: Record<string, string> = { 'Saida, Lebanon': 'صيدا، لبنان', 'Beirut, Lebanon': 'بيروت، لبنان' }
+const arAddress = (a: string) => AR_ADDRESSES[a.trim()] ?? ltr(a)
 
 const UPDATED: LText = { en: 'Last updated: 15 December 2026', ar: 'آخر تحديث: ١٥ كانون الأول ٢٠٢٦' }
 const LEGAL: LText = { en: 'Legal', ar: 'معلومات قانونية' }
@@ -136,14 +137,16 @@ export function privacyDoc({ email, phone, address }: Contact): LegalDoc {
   }
 }
 
-export function termsDoc({ email, phone, address }: Contact): LegalDoc {
+export function termsDoc({ email, phone, address, register }: Contact): LegalDoc {
+  const regEn = register ? `, registered in the Commercial Register under No. ${register}` : ''
+  const regAr = register ? `، المسجّلة في السجل التجاري تحت الرقم ${ltr(register)}` : ''
   return {
     eyebrow: LEGAL,
     title: { en: 'Terms of Service', ar: 'شروط الخدمة' },
     updated: UPDATED,
     intro: {
-      en: `These terms apply to every order placed on this website with CELLAVIVA LAB, ${address}. By placing an order you accept them.`,
-      ar: `تسري هذه الشروط على كل طلب يُقدَّم عبر هذا الموقع لدى سيلافيفا لاب، ${arAddress(address)}. بتقديمك الطلب فإنك توافق عليها.`,
+      en: `These terms apply to every order placed on this website with CELLAVIVA LAB, ${address}${regEn}. By placing an order you accept them.`,
+      ar: `تسري هذه الشروط على كل طلب يُقدَّم عبر هذا الموقع لدى سيلافيفا لاب، ${arAddress(address)}${regAr}. بتقديمك الطلب فإنك توافق عليها.`,
     },
     sections: [
       {

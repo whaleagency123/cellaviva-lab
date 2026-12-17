@@ -12,5 +12,5 @@ export const metadata: Metadata = {
 
 export default async function TermsPage() {
   const s = await getStoreSettings()
-  return <LegalDocument doc={termsDoc({ email: s.storeEmail, phone: s.storeWhatsapp || s.storePhone, address: s.storeAddress })} />
+  return <LegalDocument doc={termsDoc({ email: s.storeEmail, phone: s.storeWhatsapp || s.storePhone, address: s.storeAddress, register: s.storeCommercialRegister })} />
 }

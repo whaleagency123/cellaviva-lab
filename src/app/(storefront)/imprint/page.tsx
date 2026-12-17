@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 
 /**
  * Legal notice. Company details come from the store settings (Admin →
- * Settings): address, e-mail, phone and VAT ID. Empty fields are not shown.
+ * Settings): address, e-mail, phone, commercial register number and VAT ID.
+ * Empty fields are not shown.
  */
 export default async function ImprintPage() {
   const s = await getStoreSettings()
@@ -20,9 +21,10 @@ export default async function ImprintPage() {
   const rows: { label: string; ar: string; value: React.ReactNode }[] = [
     { label: 'Company', ar: 'الشركة', value: 'CELLAVIVA LAB' },
     { label: 'Brand', ar: 'العلامة التجارية', value: 'Stemuvita' },
-    ...(s.storeAddress ? [{ label: 'Address', ar: 'العنوان', value: s.storeAddress }] : []),
+    ...(s.storeAddress ? [{ label: 'Address', ar: 'العنوان', value: <T>{s.storeAddress}</T> }] : []),
     ...(s.storeEmail ? [{ label: 'E-mail', ar: 'البريد الإلكتروني', value: <a href={`mailto:${s.storeEmail}`} className="underline decoration-[var(--sf-gold)]/50 underline-offset-4 hover:text-[var(--sf-gold-dark)]">{s.storeEmail}</a> }] : []),
     ...(s.storePhone ? [{ label: 'Phone', ar: 'الهاتف', value: <a href={`tel:${s.storePhone.replace(/\s/g, '')}`} dir="ltr" className="hover:text-[var(--sf-gold-dark)]">{s.storePhone}</a> }] : []),
+    ...(s.storeCommercialRegister ? [{ label: 'Commercial Register', ar: 'السجل التجاري', value: <T ar={`رقم ${s.storeCommercialRegister}`}>{`No. ${s.storeCommercialRegister}`}</T> }] : []),
     ...(s.storeVat ? [{ label: 'VAT ID', ar: 'الرقم الضريبي', value: s.storeVat }] : []),
     { label: 'Website', ar: 'الموقع الإلكتروني', value: <a href="https://www.cellavivalab.com" className="hover:text-[var(--sf-gold-dark)]" dir="ltr">www.cellavivalab.com</a> },
   ]

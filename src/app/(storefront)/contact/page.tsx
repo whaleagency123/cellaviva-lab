@@ -13,7 +13,7 @@ export default function ContactPage() {
   const [contactEmail,    setContactEmail]    = useState('hello@cellaviva.com')
   const [contactPhone,    setContactPhone]    = useState('+353 1 234 5678')
   const [contactWhatsapp, setContactWhatsapp] = useState('')
-  const [contactAddress,  setContactAddress]  = useState('Dublin, Ireland')
+  const [contactAddress,  setContactAddress]  = useState('Saida, Lebanon')
 
   useEffect(() => {
     fetch('/api/settings')
