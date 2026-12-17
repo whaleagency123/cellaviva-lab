@@ -32,7 +32,7 @@ export function CollectionView({ products, teasers, deal, query, whatsapp }: { p
       {/* Header */}
       <div className="relative overflow-hidden text-white py-24 text-center px-4 bg-[var(--sf-ink)]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/brand/stemuvita-flatlay.webp" alt="" className="lux-kenburns absolute inset-0 w-full h-full object-cover opacity-40" />
+        <img src="/images/brand/stemuvita-flatlay-green.webp" alt="" className="lux-kenburns absolute inset-0 w-full h-full object-cover opacity-40" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,23,17,0.55),rgba(8,23,17,0.92))]" />
         <div className="relative">
           <p className="lux-eyebrow on-dark mb-6">{t('shop.collectionEyebrow')}</p>

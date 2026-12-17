@@ -371,7 +371,7 @@ export const FALLBACK_PRODUCTS: Product[] = [
     price: 100,
     salePrice: 49,
     stock: 47,
-    images: ['/images/brand/stemuvita-grapes.webp', '/images/brand/stemuvita-marble.webp', '/images/brand/stemuvita-flatlay.webp', '/images/brand/stemuvita-model.webp'],
+    images: ['/images/brand/stemuvita-grapes.webp', '/images/brand/stemuvita-flatlay-green.webp', '/images/brand/stemuvita-model.webp'],
     featured: true,
     active: true,
     comingSoon: false,

@@ -189,7 +189,7 @@ export default function SubscribePage() {
       {/* Hero */}
       <div className="relative overflow-hidden bg-[var(--sf-ink)] text-white text-center py-24 px-4">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/brand/stemuvita-marble.webp" alt="" className="lux-kenburns absolute inset-0 w-full h-full object-cover opacity-30" />
+        <img src="/images/brand/stemuvita-grapes.webp" alt="" className="lux-kenburns absolute inset-0 w-full h-full object-cover opacity-30" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,23,17,0.55),rgba(8,23,17,0.92))]" />
         <div className="relative">
           <p className="lux-eyebrow on-dark mb-6">{COPY.eyebrow[l]}</p>
