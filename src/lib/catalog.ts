@@ -22,6 +22,8 @@ export interface CatalogEntry {
   ingredients: Text<{ name: string; benefit: string }[]>
   howToUse: Text<string[]>
   faqs: Text<{ q: string; a: string }[]>
+  /** Bottle size, shown under the title on the product page. */
+  size?: Text
   /** Icon shown when the product has no photo yet. */
   icon: string
 }
@@ -38,6 +40,7 @@ export const CATALOG: Record<string, CatalogEntry> = {
       en: 'Grape Stem Cells · Exosomes · Peptides',
       ar: 'خلايا جذعية من العنب · إكسوسومات · ببتيدات',
     },
+    size: { en: '250 ml', ar: '250 مل' },
     description: {
       en: 'Our signature shampoo with grape stem cells, exosomes and peptides. It gently cleanses the scalp while protecting against hair loss, stimulating growth, controlling frizz and delivering weightless hydration.',
       ar: 'شامبو ستيموفيتا المميّز بالخلايا الجذعية من العنب والإكسوسومات والببتيدات. ينظّف فروة الرأس بلطف، ويحمي من تساقط الشعر، ويحفّز نموه، ويقلّل التجعّد، ويمنح ترطيبًا خفيفًا لا يُثقل الشعر.',
@@ -119,6 +122,7 @@ export const CATALOG: Record<string, CatalogEntry> = {
       en: 'Repair · Shine · Anti-Frizz',
       ar: 'ترميم · لمعان · مقاومة للتجعّد',
     },
+    size: { en: '100 ml', ar: '100 مل' },
     description: {
       en: 'An intensive leave-in treatment for damaged and dry hair. Apply it to damp hair after washing and leave it in — it repairs damaged hair, adds a silky shine and keeps frizz under control.',
       ar: 'علاج مكثّف بدون غسل للشعر التالف والجاف. يوضع على الشعر الرطب بعد الغسل ويُترك دون غسل، فيرمّم الشعر التالف ويمنحه لمعانًا حريريًا ويحافظ عليه خاليًا من التجعّد.',
@@ -183,6 +187,7 @@ export const CATALOG: Record<string, CatalogEntry> = {
       en: 'Regrowth · Strength · Length',
       ar: 'إعادة النمو · القوة · الطول',
     },
+    size: { en: '100 ml', ar: '100 مل' },
     description: {
       en: 'Our new growth serum, coming soon. It stimulates new growth in thinning areas, strengthens and protects the hair, reduces shedding of weak hair, nourishes deeply and helps hair grow long and strong.',
       ar: 'سيروم النمو الجديد، قريبًا. يحفّز نمو شعر جديد في المناطق الخفيفة، ويقوّي الشعر ويحميه، ويقلّل تساقط الشعر الضعيف، ويغذّيه بعمق، ويساعده على النمو طويلًا وقويًا.',
@@ -249,6 +254,7 @@ export const CATALOG: Record<string, CatalogEntry> = {
       en: 'Shampoo + Leave-In Mask · Bundle & Save',
       ar: 'شامبو + ماسك بدون غسل · وفّر مع المجموعة',
     },
+    size: { en: 'Shampoo 250 ml + Leave-In Mask 100 ml', ar: 'شامبو 250 مل + ماسك بدون غسل 100 مل' },
     description: {
       en: 'The complete Stemuvita routine in one set: the Restore & Growth Shampoo cleanses and protects the scalp, the Leave-In Mask repairs, adds shine and controls frizz. Together they cost less than bought separately.',
       ar: 'روتين ستيموفيتا الكامل في مجموعة واحدة: شامبو الترميم والنمو ينظّف فروة الرأس ويحميها، وماسك الشعر بدون غسل يرمّم الشعر ويمنحه لمعانًا ويتحكّم في التجعّد. ومعًا يكلّفان أقل من شرائهما منفصلين.',
@@ -441,6 +447,7 @@ export function productText(p: Pick<Product, 'slug' | 'title' | 'description'>, 
     title: c?.title[locale] ?? p.title,
     description: c?.description[locale] ?? p.description,
     tagline: c?.tagline[locale] ?? '',
+    size: c?.size?.[locale] ?? '',
     icon: c?.icon ?? '🌿',
   }
 }

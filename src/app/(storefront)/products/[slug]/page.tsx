@@ -396,7 +396,10 @@ export default function ProductPage() {
               <p className="text-[var(--sf-gold-dark)] font-semibold text-xs uppercase tracking-widest mb-2">
                 {preOrder ? `${t('shop.preOrder')} · ${t('shop.comingSoon')}` : text.tagline || t('shop.clinicallyProven')}
               </p>
-              <h1 className="lux-display text-[2.6rem] sm:text-[3.2rem] text-[var(--sf-text)] mb-4">{text.title}</h1>
+              <h1 className={`lux-display text-[2.6rem] sm:text-[3.2rem] text-[var(--sf-text)] ${text.size ? 'mb-2' : 'mb-4'}`}>{text.title}</h1>
+              {text.size && (
+                <p className="mb-4 text-sm tracking-[0.08em] text-[var(--sf-text-muted)]" dir="auto">{text.size}</p>
+              )}
               {showRating && <div className="flex items-center gap-3">
                 <StarRow rating={Math.round(displayRating)} size="lg" />
                 <span className="text-sm font-bold text-gray-700">{displayRating.toFixed(1)}</span>
