@@ -217,12 +217,12 @@ export const DEFAULT_SETTINGS: StoreSettings = {
     {
       id: '1',
       question: 'What makes Stemuvita different from other hair products?',
-      answer: 'Stemuvita has a 97% plant-based formula built on plant stem cell technology, with zero harsh sulfates, parabens, or silicones. Our formula is clinically tested and proven to show results in as little as 4 weeks.',
+      answer: 'Stemuvita is built on three key actives: Grape Stem Cells protect the follicle and support a longer growth phase, Exosomes deliver growth signals to revitalise the scalp, and Peptides strengthen the follicles. The formula is 97% plant-based, with zero harsh sulfates, parabens or silicones, and is clinically tested and proven to show results in as little as 4 weeks.',
     },
     {
       id: '2',
       question: 'How long before I see results?',
-      answer: 'Most customers report visible improvements within 2–4 weeks of consistent use. For best results, use the full Stemuvita routine — shampoo + leave-in mask.',
+      answer: 'Most customers notice first improvements within 2–4 weeks of consistent use. The best results show after 8–12 weeks, so give your hair at least two to three months. For best results, use the full Stemuvita routine — shampoo + leave-in mask.',
     },
     {
       id: '3',

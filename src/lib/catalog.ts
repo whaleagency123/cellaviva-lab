@@ -94,13 +94,13 @@ export const CATALOG: Record<string, CatalogEntry> = {
     },
     faqs: {
       en: [
-        { q: 'How long before I see results?', a: 'Most customers notice reduced shedding within 2–4 weeks. Visible new growth typically appears at 6–8 weeks. Clinical results were measured at the 8-week mark.' },
+        { q: 'How long before I see results?', a: 'Most customers notice reduced shedding within 2–4 weeks. Visible new growth typically appears at 6–8 weeks, and the best results show after 8–12 weeks of consistent use. Clinical results were measured at the 8-week mark.' },
         { q: 'Is it safe for colour-treated hair?', a: 'Yes. The formula is sulfate-free and pH-balanced, making it safe for all hair types including colour-treated, chemically processed and bleached hair.' },
         { q: 'Can I use it with other hair products?', a: 'Yes. For the best results, follow it with the Stemuvita Leave-In Mask as a complete routine.' },
         { q: 'Can I return it?', a: 'Yes, as long as it is unopened: sealed products can be returned within 14 days of delivery. For hygiene reasons, opened products cannot be returned. Not sure it is right for you? Message us on WhatsApp before you order and our team will help you choose.' },
       ],
       ar: [
-        { q: 'متى سأرى النتائج؟', a: 'يلاحظ معظم العملاء انخفاض التساقط خلال 2–4 أسابيع، ويظهر النمو الجديد عادةً بين الأسبوع 6 و8. تمّ قياس النتائج السريرية عند الأسبوع الثامن.' },
+        { q: 'متى سأرى النتائج؟', a: 'يلاحظ معظم العملاء انخفاض التساقط خلال 2–4 أسابيع، ويظهر النمو الجديد عادةً بين الأسبوع 6 و8، وتظهر أفضل النتائج بعد 8–12 أسبوعًا من الاستخدام المنتظم. تمّ قياس النتائج السريرية عند الأسبوع الثامن.' },
         { q: 'هل هو آمن للشعر المصبوغ؟', a: 'نعم. التركيبة خالية من الكبريتات ومتوازنة الحموضة، لذا فهي آمنة لجميع أنواع الشعر، بما في ذلك الشعر المصبوغ والمعالج كيميائيًا والمُفتّح.' },
         { q: 'هل يمكنني استخدامه مع منتجات شعر أخرى؟', a: 'نعم. وللحصول على أفضل النتائج، استخدم بعده ماسك ستيموفيتا بدون غسل كروتين متكامل.' },
         { q: 'هل يمكنني إرجاعه؟', a: 'نعم، ما دام غير مفتوح: يمكن إرجاع المنتجات المختومة خلال 14 يومًا من الاستلام. لأسباب صحية، لا يمكن إرجاع المنتجات المفتوحة. لست متأكدًا أنه يناسبك؟ راسلنا عبر واتساب قبل أن تطلب وسيساعدك فريقنا في الاختيار.' },

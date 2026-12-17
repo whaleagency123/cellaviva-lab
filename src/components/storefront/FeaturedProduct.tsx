@@ -18,7 +18,7 @@ const FEATURED: Product = {
   price: 100,
   salePrice: 49,
   stock: 47,
-  images: ['/images/brand/stemuvita-flatlay.webp'],
+  images: ['/images/brand/stemuvita-flatlay-green.webp'],
   featured: true,
   active: true,
   createdAt: new Date().toISOString(),

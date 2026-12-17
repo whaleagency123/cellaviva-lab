@@ -183,11 +183,11 @@ export const AR_DICT: Record<string, string> = {
   // ── Home: FAQ ───────────────────────────────────────────────────────────
   'Got Questions?': 'لديك أسئلة؟',
   'What makes Stemuvita different from other hair products?': 'ما الذي يميّز ستيموفيتا عن منتجات الشعر الأخرى؟',
-  'Stemuvita has a 97% plant-based formula built on plant stem cell technology, with zero harsh sulfates, parabens, or silicones. Our formula is clinically tested and proven to show results in as little as 4 weeks.':
-    'تركيبة ستيموفيتا نباتية بنسبة 97٪ وتعتمد على تقنية الخلايا الجذعية النباتية، دون كبريتات قاسية أو بارابين أو سيليكون. تركيبتنا مُختبرة سريريًا وتُظهر نتائج خلال 4 أسابيع فقط.',
+  'Stemuvita is built on three key actives: Grape Stem Cells protect the follicle and support a longer growth phase, Exosomes deliver growth signals to revitalise the scalp, and Peptides strengthen the follicles. The formula is 97% plant-based, with zero harsh sulfates, parabens or silicones, and is clinically tested and proven to show results in as little as 4 weeks.':
+    'تعتمد ستيموفيتا على ثلاثة مكوّنات فعّالة أساسية: الخلايا الجذعية من العنب تحمي البصيلة وتدعم مرحلة نمو أطول، والإكسوسومات توصل إشارات النمو لتنشيط فروة الرأس، والببتيدات تقوّي البصيلات. التركيبة نباتية بنسبة 97٪، خالية من الكبريتات القاسية والبارابين والسيليكون، ومختبرة سريريًا وأثبتت نتائجها خلال 4 أسابيع فقط.',
   'How long before I see results?': 'متى سأرى النتائج؟',
-  'Most customers report visible improvements within 2–4 weeks of consistent use. For best results, use the full Stemuvita routine — shampoo + leave-in mask.':
-    'يلاحظ معظم العملاء تحسّنًا واضحًا خلال 2–4 أسابيع من الاستخدام المنتظم. للحصول على أفضل النتائج، استخدم روتين ستيموفيتا الكامل — الشامبو مع الماسك بدون غسل.',
+  'Most customers notice first improvements within 2–4 weeks of consistent use. The best results show after 8–12 weeks, so give your hair at least two to three months. For best results, use the full Stemuvita routine — shampoo + leave-in mask.':
+    'يلاحظ معظم العملاء أولى التحسّنات خلال 2–4 أسابيع من الاستخدام المنتظم، وتظهر أفضل النتائج بعد 8–12 أسبوعًا، لذا امنح شعرك شهرين إلى ثلاثة أشهر على الأقل. للحصول على أفضل النتائج، استخدم روتين ستيموفيتا الكامل — الشامبو مع الماسك بدون غسل.',
   'Is it suitable for all hair types?': 'هل هو مناسب لجميع أنواع الشعر؟',
   'Yes. Stemuvita is formulated for all hair types including oily, dry, curly, straight, color-treated, and chemically processed hair.':
     'نعم. ستيموفيتا مصمّم لجميع أنواع الشعر، بما في ذلك الدهني والجاف والمجعّد والناعم والمصبوغ والمعالج كيميائيًا.',
