@@ -140,7 +140,7 @@ export default function ProductPage() {
   const [reviewSubmitting, setReviewSubmitting] = useState(false)
   const [reviewSubmitted, setReviewSubmitted] = useState(false)
   const [subscriptionsEnabled, setSubscriptionsEnabled] = useState(true)
-  const [purchase, setPurchase] = useState<'once' | 'sub'>('once')
+  const [purchase, setPurchase] = useState<'once' | 'sub' | 'duo'>('once')
   const [subBusy, setSubBusy] = useState(false)
   const [subError, setSubError] = useState<string | null>(null)
   useEffect(() => {
@@ -184,6 +184,10 @@ export default function ProductPage() {
   const ar = locale === 'ar'
   const canSubscribe = subscriptionsEnabled && !outOfStock && !preOrder && SUBSCRIBABLE.has(product.slug)
   const isSub = canSubscribe && purchase === 'sub'
+  // The set this product belongs to (e.g. the Duo), offered as a third choice.
+  const duoDeal = !preOrder && !outOfStock ? (bundleDeals.find((d) => d.stock > 0) ?? null) : null
+  const isDuo = !!duoDeal && purchase === 'duo'
+  const showPicker = canSubscribe || !!duoDeal
   const subPrice = Math.round(activePrice * (1 - SUB_DISCOUNT) * 100) / 100
 
   async function handleSubscribe() {
@@ -212,10 +216,12 @@ export default function ProductPage() {
   function handleAddToCart(e: React.MouseEvent<HTMLButtonElement>) {
     if (outOfStock) return
     // Button turns into a gold check, the bottle flies to the cart icon, then the drawer opens.
-    addItem(product!, qty, { open: false })
+    const item = isDuo ? duoDeal!.bundle : product!
+    addItem(item, qty, { open: false })
     setAdded(true)
     setTimeout(() => setAdded(false), 2200)
-    void flyToCart(e.currentTarget, product!.images?.[activeImage] ?? product!.images?.[0]).then(() => {
+    const img = isDuo ? item.images?.[0] : product!.images?.[activeImage] ?? product!.images?.[0]
+    void flyToCart(e.currentTarget, img).then(() => {
       setTimeout(() => useCartStore.getState().openCart(), 250)
     })
   }
@@ -471,8 +477,8 @@ export default function ProductPage() {
               </p>
             )}
 
-            {/* Purchase type: one-time or subscribe & save */}
-            {canSubscribe && (
+            {/* Purchase type: one-time, subscribe & save, or the Duo set */}
+            {showPicker && (
               <div role="radiogroup" aria-label={ar ? 'طريقة الشراء' : 'Purchase option'} className="space-y-2.5">
                 {([
                   {
@@ -482,13 +488,22 @@ export default function ProductPage() {
                     price: formatPrice(activePrice),
                     was: null as string | null,
                   },
-                  {
+                  ...(canSubscribe ? [{
                     id: 'sub' as const,
                     title: t('shop.subscribe'),
                     sub: ar ? 'يُوصَل كل 30 يومًا · ألغِ في أي وقت · توصيل مجاني' : 'Delivered every 30 days · Cancel anytime · Free delivery',
                     price: `${formatPrice(subPrice)}${ar ? ' / شهريًا' : ' / month'}`,
-                    was: formatPrice(activePrice),
-                  },
+                    was: formatPrice(activePrice) as string | null,
+                  }] : []),
+                  ...(duoDeal ? [{
+                    id: 'duo' as const,
+                    title: productText(duoDeal.bundle, locale).title,
+                    sub: ar
+                      ? `${duoDeal.components.map((c) => productText(c, locale).title).join(' + ')} · وفّر ${formatPrice(duoDeal.savings)}`
+                      : `${duoDeal.components.map((c) => productText(c, locale).title).join(' + ')} · save ${formatPrice(duoDeal.savings)}`,
+                    price: formatPrice(duoDeal.price),
+                    was: formatPrice(duoDeal.separately) as string | null,
+                  }] : []),
                 ]).map((o) => {
                   const on = purchase === o.id
                   return (
@@ -512,6 +527,9 @@ export default function ProductPage() {
                           <span className="text-sm font-bold text-[var(--sf-primary-dark)]">{o.title}</span>
                           {o.id === 'sub' && (
                             <span className="text-[10px] font-bold tracking-[0.1em] px-2 py-0.5 rounded-full bg-[var(--sf-gold)] text-[var(--sf-ink)]">{ar ? 'وفّر 15٪' : 'SAVE 15%'}</span>
+                          )}
+                          {o.id === 'duo' && (
+                            <span className="text-[10px] font-bold tracking-[0.1em] px-2 py-0.5 rounded-full bg-[var(--sf-primary-dark)] text-[var(--sf-gold-light)]">{ar ? 'أفضل قيمة' : 'BEST VALUE'}</span>
                           )}
                         </span>
                         <span className="block text-xs text-[var(--sf-text-muted)] mt-0.5">{o.sub}</span>
@@ -563,6 +581,8 @@ export default function ProductPage() {
                     : <><RefreshCw className="w-4 h-4" /> {ar ? `اشترك · ${formatPrice(subPrice)} شهريًا` : `Subscribe · ${formatPrice(subPrice)}/month`}</>
                 ) : added ? (
                   <><CheckCircle2 className="w-4 h-4 lux-check-draw" /> <span className="lux-added-in">{t('shop.added')}</span></>
+                ) : isDuo ? (
+                  <>{ar ? 'أضف المجموعة إلى السلة' : 'Add the Set to Cart'} · {formatPrice(duoDeal!.price * qty)}</>
                 ) : (
                   <>{preOrder ? t('shop.preOrderNow') : t('shop.addToCart')} · {formatPrice(activePrice * qty)}</>
                 )}
@@ -594,8 +614,8 @@ export default function ProductPage() {
       {/* Sticky mobile ATC */}
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-100 px-4 py-3 flex gap-3 shadow-lg">
         <div className="flex-1">
-          <p className="text-xs font-semibold text-gray-700 truncate">{text.title}</p>
-          <p className="text-lg font-black text-[var(--sf-primary)]">{formatPrice(isSub ? subPrice : activePrice)}{isSub && <span className="text-xs font-semibold">{ar ? ' / شهريًا' : ' / month'}</span>}</p>
+          <p className="text-xs font-semibold text-gray-700 truncate">{isDuo ? productText(duoDeal!.bundle, locale).title : text.title}</p>
+          <p className="text-lg font-black text-[var(--sf-primary)]">{formatPrice(isSub ? subPrice : isDuo ? duoDeal!.price : activePrice)}{isSub && <span className="text-xs font-semibold">{ar ? ' / شهريًا' : ' / month'}</span>}</p>
         </div>
         <button
           onClick={isSub ? () => void handleSubscribe() : handleAddToCart}
