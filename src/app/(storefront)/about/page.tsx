@@ -207,7 +207,7 @@ export default function AboutPage() {
             ))}
           </div>
           <p className="text-[var(--sf-text-muted)] text-sm max-w-xl mx-auto">
-            <T>{"Independent double-blind clinical trial conducted at University College Dublin (2023–2024), n=148 participants, 8-week protocol."}</T>
+            <T>{"Independent double-blind clinical trial conducted at University College Dublin (2023–2024), n=200 participants, 8-week protocol."}</T>
           </p>
         </div>
       </section>

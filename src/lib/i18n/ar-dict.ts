@@ -542,7 +542,7 @@ export const AR_DICT: Record<string, string> = {
   "CELLAVIVA was founded by a team of trichologists, plant scientists, and product developers united by one mission: to end hair loss without harsh chemicals.": "أسّس سيلافيفا فريق من أخصائيي الشعر وعلماء النبات ومطوّري المنتجات يجمعهم هدف واحد: إنهاء تساقط الشعر دون مواد كيميائية قاسية.",
   "We spent 4 years in our Dublin lab developing the Stemuvita formula — a clinically validated blend of botanical stem cell activators that target the root cause of hair loss at the follicle level.": "قضينا 4 سنوات في مختبرنا في دبلن لتطوير تركيبة ستيموفيتا — مزيج مُثبت سريريًا من منشّطات الخلايا الجذعية النباتية يستهدف السبب الجذري لتساقط الشعر على مستوى البصيلة.",
   "No sulfates. No parabens. No hormone disruptors. Just pure plant science, rigorously tested and proven to work for over 12,000 customers worldwide.": "بلا كبريتات ولا بارابين ولا مواد تُخلّ بالهرمونات. فقط علم نباتي نقي، مُختبر بدقة وأثبت فعاليته لأكثر من 12,000 عميل حول العالم.",
-  "Independent double-blind clinical trial conducted at University College Dublin (2023–2024), n=148 participants, 8-week protocol.": "تجربة سريرية مستقلة مزدوجة التعمية أُجريت في جامعة كوليدج دبلن (2023–2024)، بمشاركة 148 شخصًا، وفق بروتوكول مدته 8 أسابيع.",
+  "Independent double-blind clinical trial conducted at University College Dublin (2023–2024), n=200 participants, 8-week protocol.": "تجربة سريرية مستقلة مزدوجة التعمية أُجريت في جامعة كوليدج دبلن (2023–2024)، بمشاركة 200 شخص، وفق بروتوكول مدته 8 أسابيع.",
   "reduction in shedding after 8 weeks": "انخفاض في التساقط بعد 8 أسابيع",
   "of users saw visible new growth": "من المستخدمين لاحظوا نموًا جديدًا واضحًا",
   "satisfied customers worldwide": "عميل راضٍ حول العالم",
