@@ -7,7 +7,7 @@ import {
   ArrowUpRight, AlertTriangle, Activity, Eye, RefreshCw,
   DollarSign, Bell, Settings, Download,
   Landmark, Pencil, Save, X, Check, Copy, Package,
-  CheckCircle2,
+  CheckCircle2, Wallet,
 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
@@ -34,6 +34,8 @@ interface Stats {
   revChange: number
   ordChange: number
   openOrders: number
+  awaitingPayment: number
+  awaitingAmount: number
   customers: number
   chart: { label: string; revenue: number; orders: number; prev: number }[]
   topProducts: { name: string; units: number; revenue: number; pct: number }[]
@@ -170,6 +172,10 @@ export default function AdminDashboard() {
     { label: 'Open Orders', value: show(String(stats?.openOrders ?? 0)),  change: 0,                     icon: Package,      accent: '#a78bfa' },
     { label: 'Customers',   value: show(String(stats?.customers ?? 0)),   change: 0,                     icon: Eye,          accent: '#f59e0b' },
     { label: 'Avg. Order',  value: show(money(stats?.aov ?? 0)),          change: 0,                     icon: TrendingUp,   accent: '#f87171' },
+    {
+      label: stats?.awaitingPayment ? `Awaiting Payment · ${stats.awaitingPayment} ${stats.awaitingPayment === 1 ? 'order' : 'orders'}` : 'Awaiting Payment',
+      value: show(money(stats?.awaitingAmount ?? 0)), change: 0, icon: Wallet, accent: '#d4af37',
+    },
   ]
 
   return (
@@ -274,7 +280,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* KPI cards */}
-      <div className="grid grid-cols-2 xl:grid-cols-5 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 2xl:grid-cols-6 gap-4">
         {kpis.map(k => (
           <div key={k.label} className={`${CARD} p-5`}>
             <div className="flex items-start justify-between mb-4">

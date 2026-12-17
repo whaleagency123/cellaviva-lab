@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { isAdminSession as isAdmin } from '@/lib/permissions'
+import { adjustStock } from '@/lib/stock'
 import type { FulfillmentStatus, PaymentStatus, Prisma } from '@prisma/client'
 
 const FULFILLMENT: FulfillmentStatus[] = ['PENDING', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED']
@@ -100,7 +101,20 @@ export async function PATCH(req: NextRequest) {
     }
     if (Object.keys(data).length === 0) return NextResponse.json({ error: 'Nothing to update' }, { status: 400 })
 
+    const before = status
+      ? await prisma.order.findUnique({ where: { id }, select: { status: true, stripePaymentId: true } })
+      : null
+    if (status && !before) return NextResponse.json({ error: 'Order not found' }, { status: 404 })
+
     const order = await prisma.order.update({ where: { id }, data, include: orderInclude })
+
+    // Cash on delivery, Whish and admin orders: cancelling puts the items back in
+    // stock, un-cancelling takes them out again. Card orders get their stock back
+    // from the Stripe refund webhook instead.
+    const isCard = /^(pi|cs)_/.test(before?.stripePaymentId ?? '')
+    if (before && !isCard && before.status !== status && (before.status === 'CANCELLED' || status === 'CANCELLED')) {
+      await adjustStock(order.lineItems, status === 'CANCELLED' ? 'increment' : 'decrement')
+    }
     return NextResponse.json(toDetail(order))
   } catch {
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
@@ -154,6 +168,8 @@ export async function POST(req: NextRequest) {
       },
       include: { lineItems: { include: { product: true } } },
     })
+
+    await adjustStock(order.lineItems, 'decrement')
 
     return NextResponse.json({
       ok: true,

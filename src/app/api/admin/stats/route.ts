@@ -45,7 +45,7 @@ export async function GET(req: NextRequest) {
     // Cancelled orders never count as sales.
     const counted = { status: { not: 'CANCELLED' as const } }
 
-    const [periodOrders, prevOrders, items, recentOrders, products, openOrders, customerEmails, inquiries, reviews] =
+    const [periodOrders, prevOrders, items, recentOrders, products, openOrders, customerEmails, inquiries, reviews, unpaid] =
       await Promise.all([
         prisma.order.findMany({
           where: { ...counted, createdAt: { gte: start } },
@@ -73,6 +73,12 @@ export async function GET(req: NextRequest) {
         prisma.order.findMany({ distinct: ['customerEmail'], select: { customerEmail: true } }),
         prisma.contactInquiry.findMany({ orderBy: { createdAt: 'desc' }, take: 5, select: { name: true, createdAt: true } }),
         prisma.review.findMany({ orderBy: { createdAt: 'desc' }, take: 5, select: { authorName: true, rating: true, createdAt: true } }),
+        // Cash on delivery / Whish orders whose money has not come in yet.
+        prisma.order.aggregate({
+          where: { ...counted, paymentStatus: { in: ['PENDING', 'AUTHORIZED'] } },
+          _count: true,
+          _sum: { total: true },
+        }),
       ])
 
     const revenue = periodOrders.reduce((s, o) => s + o.total, 0)
@@ -131,6 +137,8 @@ export async function GET(req: NextRequest) {
       revChange: pctChange(revenue, prevRevenue),
       ordChange: pctChange(periodOrders.length, prevOrders.length),
       openOrders,
+      awaitingPayment: unpaid._count,
+      awaitingAmount: Math.round((unpaid._sum.total ?? 0) * 100) / 100,
       customers: customerEmails.length,
       chart,
       topProducts,

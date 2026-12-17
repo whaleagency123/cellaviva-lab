@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { rateLimit } from '@/lib/rate-limit'
 import { priceOrder, type CartLineInput } from '@/lib/order-pricing'
+import { adjustStock } from '@/lib/stock'
 
 const PAYMENT_METHODS = new Set(['whish', 'cod'])
 const text = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
@@ -55,6 +56,8 @@ export async function POST(req: NextRequest) {
       },
       include: { lineItems: { include: { product: true } } },
     })
+
+    await adjustStock(lineItems, 'decrement')
 
     if (discountCode) {
       await prisma.discountCode.updateMany({
