@@ -99,8 +99,8 @@ const COPY = {
   redirecting: { en: 'Redirecting…', ar: 'جارٍ التحويل…' },
   serumTitle: { en: 'Growth Hair Serum — coming soon', ar: 'سيروم نمو الشعر — قريبًا' },
   serumText: {
-    en: 'The new serum is not available as a subscription yet. Pre-order it now and it ships as soon as it launches.',
-    ar: 'السيروم الجديد غير متاح للاشتراك بعد. اطلبه مسبقًا الآن وسيُشحن فور إطلاقه.',
+    en: 'The new serum is not available as a subscription yet. Pre-order it now at a lower price than after launch, and get it first — pre-orders ship before regular sale, and the first batch may sell out quickly.',
+    ar: 'السيروم الجديد غير متاح للاشتراك بعد. اطلبه مسبقًا الآن بسعر أقل من السعر بعد الإطلاق، واحصل عليه أولًا — فالطلبات المسبقة تُشحن قبل البيع العادي، وقد تنفد الدفعة الأولى بسرعة.',
   },
   serumCta: { en: 'Pre-order the Serum', ar: 'اطلب السيروم مسبقًا' },
   oneTime: { en: 'Prefer a one-time purchase?', ar: 'تفضّل الشراء لمرة واحدة؟' },

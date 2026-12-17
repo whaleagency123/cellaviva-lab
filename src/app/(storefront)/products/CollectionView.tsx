@@ -6,6 +6,7 @@ import { formatPrice } from '@/lib/utils'
 import { productText } from '@/lib/catalog'
 import { ProductVisual } from '@/components/storefront/ProductVisual'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
+import { MessageCircle } from 'lucide-react'
 import type { Product } from '@/types'
 import { ProductCard } from './ProductCard'
 import { BundleOffer } from '@/components/storefront/BundleOffer'
@@ -13,8 +14,17 @@ import type { BundleDeal } from '@/lib/bundles'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { SearchInput } from './SearchInput'
 
-export function CollectionView({ products, teasers, deal, query }: { products: Product[]; teasers: Product[]; deal: BundleDeal | null; query: string }) {
+export function CollectionView({ products, teasers, deal, query, whatsapp }: { products: Product[]; teasers: Product[]; deal: BundleDeal | null; query: string; whatsapp?: string }) {
   const { locale, t } = useLanguage()
+  const ar = locale === 'ar'
+  const waDigits = (whatsapp ?? '').replace(/\D/g, '')
+  /** WhatsApp link with a ready-made reservation message for an announced product. */
+  const reserveHref = (title: string) => {
+    const msg = ar
+      ? `مرحبًا CELLAVIVA، أودّ حجز ${title}. يُرجى إعلامي عندما يصبح متوفرًا.`
+      : `Hello CELLAVIVA, I would like to reserve the ${title}. Please let me know as soon as it is available.`
+    return `https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}`
+  }
   const badges = ['shop.badgePlant', 'shop.badgeTested', 'shop.badgeVegan', 'shop.badgeSulfate']
 
   return (
@@ -77,7 +87,13 @@ export function CollectionView({ products, teasers, deal, query }: { products: P
                       {product.images?.[0] ? (
                         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,#FBF8F1,#EDE4D2)]">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={product.images[0]} alt={text.title} className="absolute inset-0 w-full h-full object-contain p-10 pb-16 drop-shadow-[0_18px_22px_rgba(20,39,24,0.22)]" />
+                          <img
+                            src={product.images[0]}
+                            alt={text.title}
+                            className={/cutout/.test(product.images[0])
+                              ? 'absolute inset-0 w-full h-full object-contain p-10 pb-16 drop-shadow-[0_18px_22px_rgba(20,39,24,0.22)]'
+                              : 'absolute inset-0 w-full h-full object-cover'}
+                          />
                         </div>
                       ) : (
                         <ProductVisual alt={text.title} icon={text.icon} label={text.title} className="grayscale-[40%] opacity-90" />
@@ -94,7 +110,24 @@ export function CollectionView({ products, teasers, deal, query }: { products: P
                       {(product.salePrice ?? product.price) > 0 && (
                         <p className="text-xl text-[var(--sf-text-muted)]" style={{ fontFamily: 'var(--sf-font-display)' }}>{formatPrice(product.salePrice ?? product.price)}</p>
                       )}
-                      <button disabled className="mt-5 w-full lux-btn lux-btn-ghost opacity-60 cursor-not-allowed">{t('shop.notifyMe')}</button>
+                      {waDigits ? (
+                        <>
+                          <a
+                            href={reserveHref(text.title)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-5 w-full lux-btn lux-btn-emerald"
+                          >
+                            <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                            {ar ? 'احجز عبر واتساب' : 'Reserve on WhatsApp'}
+                          </a>
+                          <p className="mt-2.5 text-[11px] text-center text-[var(--sf-text-muted)]">
+                            {ar ? 'بدون دفع الآن — نتواصل معك فور إطلاقه.' : 'No payment now — we will contact you as soon as it launches.'}
+                          </p>
+                        </>
+                      ) : (
+                        <button disabled className="mt-5 w-full lux-btn lux-btn-ghost opacity-60 cursor-not-allowed">{t('shop.notifyMe')}</button>
+                      )}
                     </div>
                   </div>
                 )

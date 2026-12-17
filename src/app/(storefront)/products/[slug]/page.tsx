@@ -449,9 +449,18 @@ export default function ProductPage() {
 
             {/* Stock warning */}
             {preOrder && !outOfStock ? (
-              <p className="text-sm text-[var(--sf-gold-dark)] border border-[var(--sf-gold)]/40 rounded-2xl px-4 py-3 bg-[var(--sf-ivory)]">
-                <Clock className="inline w-4 h-4 -mt-0.5 me-1" /> {t('shop.preOrderNote')}
-              </p>
+              <div className="text-sm border border-[var(--sf-gold)]/40 rounded-2xl px-4 py-3.5 bg-[var(--sf-ivory)]">
+                <p className="font-semibold text-[var(--sf-gold-dark)] mb-2">
+                  <Clock className="inline w-4 h-4 -mt-0.5 me-1" /> {t('shop.preOrderTitle')}
+                </p>
+                <ul className="space-y-1.5 text-[var(--sf-text-muted)]">
+                  {(['shop.preOrderPerk1', 'shop.preOrderPerk2', 'shop.preOrderPerk3'] as const).map((k) => (
+                    <li key={k} className="flex items-start gap-2">
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0 text-[var(--sf-gold-dark)]" /> {t(k)}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ) : outOfStock ? (
               <p className="text-sm font-semibold text-gray-400">
                 {t('shop.outOfStock')}

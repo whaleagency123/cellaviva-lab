@@ -216,7 +216,7 @@
     "emailSent": "✓ Check your inbox for your guide + discount code!",
     "progress": "{pct}% complete",
     "back": "Back",
-    "preOrderNote": "Coming soon — pre-order now and it ships as soon as it launches."
+    "preOrderNote": "Coming soon — pre-order now at a lower price and be the first to get it at launch."
   },
   "blog": {
     "title": "Hair Care Science, Simplified",
@@ -351,8 +351,12 @@
     "bestseller": "Bestseller",
     "preOrder": "Pre-order",
     "preOrderNow": "Pre-order Now",
-    "preOrderNote": "Ships as soon as it launches — pre-orders ship first.",
+    "preOrderNote": "Lower pre-order price · ships first at launch.",
     "preOrderCart": "Pre-order · ships at launch",
+    "preOrderTitle": "Why pre-order?",
+    "preOrderPerk1": "Pre-order price — lower than the regular price after launch",
+    "preOrderPerk2": "You get it first — pre-orders ship before regular sale",
+    "preOrderPerk3": "High demand expected — the first batch may sell out quickly",
     "comingSoon": "Coming Soon",
     "comingSoonDesc": "New additions to the CELLAVIVA routine are on the way. Stay tuned.",
     "notAvailable": "Not available yet",

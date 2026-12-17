@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { prisma } from '@/lib/prisma'
 import { CATALOG, FALLBACK_PRODUCTS, FALLBACK_TEASERS, sortCollection } from '@/lib/catalog'
 import { firstDeal } from '@/lib/bundles'
+import { getStoreSettings } from '@/lib/settings'
 import type { Product } from '@/types'
 import { CollectionView } from './CollectionView'
 
@@ -20,7 +21,7 @@ export default async function ProductsPage({
   const { q } = await searchParams
   const query = (q ?? '').toLowerCase().trim()
 
-  const [dbProducts, comingSoonProducts] = await Promise.all([
+  const [dbProducts, comingSoonProducts, settings] = await Promise.all([
     prisma.product.findMany({
       where: { active: true },
       orderBy: [{ featured: 'desc' }, { createdAt: 'asc' }],
@@ -29,6 +30,7 @@ export default async function ProductsPage({
       where: { active: false, comingSoon: true },
       orderBy: { createdAt: 'desc' },
     }).catch(() => []),
+    getStoreSettings(),
   ])
 
   // Without any products in the database (fresh setup), show the built-in collection.
@@ -57,6 +59,7 @@ export default async function ProductsPage({
       teasers={teasers}
       deal={deal}
       query={q ?? ''}
+      whatsapp={settings.storeWhatsapp || settings.storePhone}
     />
   )
 }

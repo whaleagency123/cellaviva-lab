@@ -226,10 +226,12 @@ export const CATALOG: Record<string, CatalogEntry> = {
     },
     faqs: {
       en: [
+        { q: 'Why should I pre-order?', a: 'Two advantages: you pay less — the pre-order price is lower than the regular price after launch — and you get the serum first, because pre-orders ship before it goes on regular sale. We expect high demand, so the first batch may sell out quickly. Pre-ordering secures your bottle.' },
         { q: 'When will my pre-order ship?', a: 'As soon as the serum launches. Pre-orders are shipped first, before the serum goes on regular sale.' },
         { q: 'Do I pay now?', a: 'Yes. Your pre-order is paid at checkout, which reserves your bottle.' },
       ],
       ar: [
+        { q: 'لماذا أطلبه مسبقًا؟', a: 'لميزتين: تدفع أقل — فسعر الطلب المسبق أقل من السعر العادي بعد الإطلاق — وتحصل على السيروم أولًا، لأن الطلبات المسبقة تُشحن قبل طرحه للبيع العادي. نتوقّع طلبًا كبيرًا، لذا قد تنفد الدفعة الأولى بسرعة. الطلب المسبق يضمن لك عبوتك.' },
         { q: 'متى سيُشحن طلبي المسبق؟', a: 'فور إطلاق السيروم. تُشحن الطلبات المسبقة أولًا، قبل طرح السيروم للبيع العادي.' },
         { q: 'هل أدفع الآن؟', a: 'نعم. يُدفع الطلب المسبق عند إتمام الشراء، وبذلك تُحجز عبوتك.' },
       ],
@@ -335,7 +337,7 @@ function teaser(e: Pick<CatalogEntry, 'icon' | 'title' | 'tagline' | 'descriptio
  * database has none. Inactive, so they cannot be bought; no price is shown.
  */
 export const FALLBACK_TEASERS: Product[] = [
-  ['stemuvita-conditioner', '/images/company/stemuvita-conditioner-cutout.png'],
+  ['stemuvita-conditioner', '/images/brand/stemuvita-conditioner-grapes.webp'],
 ].map(([slug, image], i) => ({
   id: `teaser_${slug}`,
   slug,
