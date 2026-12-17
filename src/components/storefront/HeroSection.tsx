@@ -94,7 +94,7 @@ export function HeroSection({
   const { locale } = useLanguage()
   const ar = locale === 'ar'
   const tx = (en: string, arText: string) => (ar ? arText : en)
-  const AR_MARQUEE = ['تركيبة نباتية 100٪', 'نتائج مثبتة سريريًا', 'خالٍ من الكبريتات والبارابين', 'شحن مجاني للطلبات فوق 50$', 'ضمان استرداد المبلغ خلال 30 يومًا', 'نباتي وخالٍ من القسوة', 'أكثر من 12,000 عميل سعيد', 'متوسط التقييم 4.9★']
+  const AR_MARQUEE = ['تركيبة نباتية بنسبة 97٪', 'نتائج مثبتة سريريًا', 'خالٍ من الكبريتات والبارابين', 'شحن مجاني للطلبات فوق 50$', 'الدفع عند الاستلام', 'نباتي وخالٍ من القسوة', 'أكثر من 12,000 عميل سعيد', 'متوسط التقييم 4.9★']
   const marquee = ar ? AR_MARQUEE : marqueeItems
 
   const headingText = ar ? t('hero.heading') : (heading || t('hero.heading'))
@@ -190,7 +190,7 @@ export function HeroSection({
               </div>
               <span className="hidden sm:block h-9 w-px bg-[var(--sf-gold)]/25" />
               <div>
-                <p className="text-2xl leading-none text-[#F7F4EC]" style={{ fontFamily: 'var(--sf-font-display)' }}>100%</p>
+                <p className="text-2xl leading-none text-[#F7F4EC]" style={{ fontFamily: 'var(--sf-font-display)' }}>97%</p>
                 <p className="text-[10px] mt-1.5 text-[#F7F4EC]/55 tracking-[0.2em] uppercase">{tx('Plant-based', 'نباتي')}</p>
               </div>
             </div>

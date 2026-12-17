@@ -2,7 +2,7 @@
 import { useLanguage, useTr } from '@/lib/i18n'
 import Link from 'next/link'
 import { useState } from 'react'
-import { Star, Calendar, Shield, Truck, RotateCcw, Zap, CheckCircle2 } from 'lucide-react'
+import { Star, Calendar, Shield, Truck, Banknote, Zap, CheckCircle2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useCartStore } from '@/store/cart'
 import { flyToCart } from '@/lib/fly-to-cart'
@@ -127,7 +127,7 @@ export function FeaturedProduct() {
                 {[
                   { icon: Truck, label: 'Free Shipping' },
                   { icon: Shield, label: 'Safe & Natural' },
-                  { icon: RotateCcw, label: '30-Day Returns' },
+                  { icon: Banknote, label: 'Cash on Delivery' },
                 ].map(({ icon: Icon, label }) => (
                   <div key={label} className="flex items-center gap-1.5 text-xs text-[var(--sf-text-muted)]">
                     <Icon className="w-3.5 h-3.5 text-[var(--sf-primary)]" />

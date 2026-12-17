@@ -4,6 +4,7 @@ import {
   Leaf, Droplets, Sun, Moon, Sparkles, FlameKindling,
   Package, Lock, ThumbsUp, Smile, Globe, Phone, Mail,
   Clock, ArrowRight, ChevronRight, Info, AlertCircle,
+  Banknote, MessageCircle,
 } from 'lucide-react'
 
 export const ICON_REGISTRY: Record<string, React.ElementType> = {
@@ -12,9 +13,12 @@ export const ICON_REGISTRY: Record<string, React.ElementType> = {
   Leaf, Droplets, Sun, Moon, Sparkles, FlameKindling,
   Package, Lock, ThumbsUp, Smile, Globe, Phone, Mail,
   Clock, ArrowRight, ChevronRight, Info, AlertCircle,
+  Banknote, MessageCircle,
 }
 
 export const ICON_OPTIONS: { name: string; label: string }[] = [
+  { name: 'Banknote',     label: 'Cash' },
+  { name: 'MessageCircle',label: 'Chat' },
   { name: 'Shield',       label: 'Shield' },
   { name: 'RefreshCw',    label: 'Refresh' },
   { name: 'Headphones',   label: 'Headphones' },

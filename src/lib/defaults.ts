@@ -21,22 +21,22 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   sfRadiusBtn:      'pill',
   sfRadiusCard:     'xl',
   sfSpacing:        'default',
-  sfIconGuarantee1: 'Shield',
-  sfIconGuarantee2: 'RefreshCw',
-  sfIconGuarantee3: 'Headphones',
+  sfIconGuarantee1: 'Banknote',
+  sfIconGuarantee2: 'MessageCircle',
+  sfIconGuarantee3: 'Package',
   sfIconFaq:        'HelpCircle',
   sfIconCart:       'ShoppingBag',
 
   // ── Announcement bar ────────────────────────────────────────────────────
-  announcementText: '100% Nature • Free Worldwide Shipping on Orders Over $50 • 30-Day Hassle-Free Returns',
+  announcementText: '97% Plant-Based • Free Worldwide Shipping on Orders Over $50 • Cash on Delivery',
 
   // ── Marquee strip ───────────────────────────────────────────────────────
   marqueeItems: [
-    '100% Plant-Based Formula',
+    '97% Plant-Based Formula',
     'Clinically Proven Results',
     'Sulfate & Paraben Free',
     'Free Shipping on $50+',
-    '30-Day Money-Back Guarantee',
+    'Cash on Delivery',
     'Vegan & Cruelty-Free',
     '12,000+ Happy Customers',
     '4.9★ Average Rating',
@@ -217,7 +217,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
     {
       id: '1',
       question: 'What makes Stemuvita different from other hair products?',
-      answer: 'Stemuvita uses 100% plant-derived stem cell technology with zero harsh sulfates, parabens, or silicones. Our formula is clinically tested and proven to show results in as little as 4 weeks.',
+      answer: 'Stemuvita has a 97% plant-based formula built on plant stem cell technology, with zero harsh sulfates, parabens, or silicones. Our formula is clinically tested and proven to show results in as little as 4 weeks.',
     },
     {
       id: '2',
@@ -237,7 +237,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
     {
       id: '5',
       question: 'What is your return policy?',
-      answer: "We offer a 30-day hassle-free return policy. If you're not completely satisfied, simply contact our support team and we'll arrange a full refund.",
+      answer: 'You can return any product with its hygiene seal intact within 14 days of delivery. For hygiene reasons, products whose seal has been broken cannot be returned. If your order arrives damaged or you receive the wrong item, tell us within 7 days with a photo and we will replace it free of charge. If a product does not agree with your scalp, stop using it and message us on WhatsApp so we can find a solution together.',
     },
   ],
 
@@ -290,7 +290,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
 
   // ── Comparison table ─────────────────────────────────────────────────────
   comparisonRows: [
-    { id: '1', feature: '100% Plant-Based Ingredients', us: true, them: false },
+    { id: '1', feature: '97% Plant-Based Ingredients', us: true, them: false },
     { id: '2', feature: 'Sulfate-Free Formula', us: true, them: false },
     { id: '3', feature: 'Paraben-Free', us: true, them: false },
     { id: '4', feature: 'Clinically Tested', us: true, them: false },
@@ -304,18 +304,18 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   guaranteeCards: [
     {
       id: '1',
-      title: '30-Day Money-Back Guarantee',
-      body: "Try Stemuvita completely risk-free for 30 days. If you don't see a meaningful reduction in shedding, we'll refund you in full — no questions, no hoops, no return shipping required.",
+      title: 'Cash on Delivery',
+      body: 'Pay in cash when your order is in your hands, or pay with Whish. No card needed.',
     },
     {
       id: '2',
-      title: 'Easy Returns',
-      body: 'Changed your mind? Return any unopened product within 90 days of purchase for a full refund. Products at least 50% unused qualify for a partial refund under our satisfaction guarantee.',
+      title: 'Free Advice Before You Buy',
+      body: "Not sure where to start? Message us on WhatsApp and we'll help you choose the right routine for your hair.",
     },
     {
       id: '3',
-      title: '7-Day Customer Support',
-      body: 'Our hair care specialists are available 7 days a week via live chat, email, and phone. Average response time under 2 hours. Real humans — no bots, no scripts.',
+      title: 'Returns on Sealed Products',
+      body: 'Changed your mind? Return any unopened, sealed product within 14 days of delivery. Damaged or wrong item? We replace it free of charge.',
     },
   ],
 

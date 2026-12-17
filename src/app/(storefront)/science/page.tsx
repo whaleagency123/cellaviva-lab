@@ -197,7 +197,7 @@ export default function SciencePage() {
               </div>
             ))}
           </div>
-          <Link href="/products/stemuvita" className="lux-btn lux-btn-gold"><T>Try Stemuvita Risk-Free →</T></Link>
+          <Link href="/products/stemuvita" className="lux-btn lux-btn-gold"><T>Discover Stemuvita →</T></Link>
         </div>
       </section>
 

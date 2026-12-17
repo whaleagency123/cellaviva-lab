@@ -21,6 +21,7 @@ import { CATALOG, FALLBACK_PRODUCTS, isPreOrder, productText, sortCollection } f
 import { bundleDeal, dealsContaining } from '@/lib/bundles'
 import { BundleOffer } from '@/components/storefront/BundleOffer'
 import { CartThumb } from '@/components/storefront/CartItemTitle'
+import { HygieneNotice } from '@/components/storefront/HygieneNotice'
 
 interface ReviewData {
   id: string
@@ -467,6 +468,8 @@ export default function ProductPage() {
 
               <WishlistButton slug={slug} className="p-3.5 rounded-2xl" />
             </div>
+
+            <HygieneNotice variant="product" />
 
             {/* Subscribe & save */}
             {subscriptionsEnabled && !outOfStock && !preOrder && !product.isBundle && (

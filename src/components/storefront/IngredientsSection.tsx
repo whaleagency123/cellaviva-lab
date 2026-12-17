@@ -8,7 +8,7 @@ import { AmbientVideo } from '@/components/ui/AmbientVideo'
 import { TiltCard } from '@/components/ui/TiltCard'
 
 const CERTIFICATIONS = [
-  { label: '100% Vegan', icon: '🌱' },
+  { label: '97% Plant-Based', icon: '🌱' },
   { label: 'Cruelty-Free', icon: '🐰' },
   { label: 'Sulfate-Free', icon: '✅' },
   { label: 'Paraben-Free', icon: '✅' },

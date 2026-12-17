@@ -95,7 +95,7 @@ export const AR_DICT: Record<string, string> = {
   'Synthetic Dyes': 'الأصباغ الصناعية',
   'Polyethylene Glycol': 'البولي إيثيلين جلايكول',
   Triclosan: 'التريكلوسان',
-  '100% Vegan': 'نباتي 100٪',
+  '97% Plant-Based': 'نباتي بنسبة 97٪',
   'Cruelty-Free': 'خالٍ من القسوة',
   'Sulfate-Free': 'خالٍ من الكبريتات',
   'Paraben-Free': 'خالٍ من البارابين',
@@ -113,7 +113,6 @@ export const AR_DICT: Record<string, string> = {
   'if ordered now': 'إذا طلبت الآن',
   'Free Shipping': 'شحن مجاني',
   'Safe & Natural': 'آمن وطبيعي',
-  '30-Day Returns': 'إرجاع خلال 30 يومًا',
   'Add to Cart —': 'أضف إلى السلة —',
   'View Full Details': 'عرض التفاصيل الكاملة',
   'Also available at checkout: Apple Pay & Google Pay': 'متاح أيضًا عند الدفع: Apple Pay وGoogle Pay',
@@ -132,7 +131,6 @@ export const AR_DICT: Record<string, string> = {
   'Use discount code': 'استخدم كود الخصم',
   'at checkout for 15% off every order.': 'عند الدفع لتحصل على خصم 15٪ على كل طلب.',
   'Standard shipping': 'شحن عادي',
-  '30-day guarantee': 'ضمان 30 يومًا',
   'Free priority shipping': 'شحن مجاني ذو أولوية',
   'Cancel anytime': 'ألغِ في أي وقت',
   'Loyalty points': 'نقاط ولاء',
@@ -142,26 +140,29 @@ export const AR_DICT: Record<string, string> = {
   'Best results': 'أفضل النتائج',
   'Bundle Subscription': 'اشتراك المجموعة',
   'Leave-In Mask Subscription': 'اشتراك الماسك بدون غسل',
+  'Shampoo + Leave-In Mask, one set': 'شامبو + ماسك بدون غسل، مجموعة واحدة',
+  'BEST VALUE': 'القيمة الأفضل',
+  'One-Time Purchase': 'شراء لمرة واحدة',
+  'No commitment': 'بدون التزام',
+  'per bottle': 'للعبوة',
+  'Subscribe & Save': 'اشترك ووفّر',
+  'MOST POPULAR': 'الأكثر شعبية',
   'Delivered every 30 days': 'يُوصَل كل 30 يومًا',
   'Save 15%': 'وفّر 15٪',
   'Stemuvita Restore & Growth Shampoo': 'ستيموفيتا شامبو الترميم والنمو',
   'Plant-based scalp cleanser powered by botanical stem cell technology.': 'منظّف نباتي لفروة الرأس بتقنية الخلايا الجذعية النباتية.',
 
-  // ── Home: guarantee ─────────────────────────────────────────────────────
-  '30-DAY': '30 يومًا',
-  Money: 'استرداد',
-  back: 'المبلغ',
-  "We're so confident in Stemuvita that we put our money where our formula is. No results in 30 days = full refund. Simple as that.":
-    'نحن واثقون جدًا من ستيموفيتا لدرجة أننا نضمنه بأموالنا. لا نتائج خلال 30 يومًا = استرداد كامل. بهذه البساطة.',
-  '30-Day Money-Back Guarantee': 'ضمان استرداد المبلغ خلال 30 يومًا',
-  'Easy Returns': 'إرجاع سهل',
-  '7-Day Customer Support': 'دعم العملاء 7 أيام في الأسبوع',
-  "Try Stemuvita completely risk-free for 30 days. If you don't see a meaningful reduction in shedding, we'll refund you in full — no questions, no hoops, no return shipping required.":
-    'جرّب ستيموفيتا دون أي مخاطرة لمدة 30 يومًا. إذا لم تلاحظ انخفاضًا ملموسًا في التساقط، نعيد لك المبلغ كاملًا — دون أسئلة أو تعقيدات أو شحن للإرجاع.',
-  'Changed your mind? Return any unopened product within 90 days of purchase for a full refund. Products at least 50% unused qualify for a partial refund under our satisfaction guarantee.':
-    'غيّرت رأيك؟ أعد أي منتج غير مفتوح خلال 90 يومًا من الشراء لاسترداد كامل المبلغ. المنتجات غير المستخدمة بنسبة 50٪ على الأقل يحق لها استرداد جزئي ضمن ضمان الرضا.',
-  'Our hair care specialists are available 7 days a week via live chat, email, and phone. Average response time under 2 hours. Real humans — no bots, no scripts.':
-    'خبراء العناية بالشعر لدينا متاحون 7 أيام في الأسبوع عبر الدردشة المباشرة والبريد الإلكتروني والهاتف. متوسط وقت الرد أقل من ساعتين. أشخاص حقيقيون — لا روبوتات ولا ردود جاهزة.',
+  // ── Home: guarantee (pay on delivery, no returns) ───────────────────
+  'Cash on delivery': 'الدفع عند الاستلام',
+  'Pay in cash when your order is in your hands, or pay with Whish. No card needed.':
+    'ادفع نقدًا عندما يصبح طلبك بين يديك، أو ادفع عبر Whish. لا حاجة إلى بطاقة.',
+  'Free Advice Before You Buy': 'استشارة مجانية قبل الشراء',
+  "Not sure where to start? Message us on WhatsApp and we'll help you choose the right routine for your hair.":
+    'لست متأكدًا من أين تبدأ؟ راسلنا عبر واتساب وسنساعدك في اختيار الروتين المناسب لشعرك.',
+  'Returns on Sealed Products': 'إرجاع المنتجات المختومة',
+  'Changed your mind? Return any unopened, sealed product within 14 days of delivery. Damaged or wrong item? We replace it free of charge.':
+    'غيّرت رأيك؟ أعد أي منتج غير مفتوح ومختوم خلال 14 يومًا من الاستلام. منتج تالف أو خاطئ؟ نستبدله مجانًا.',
+  '97% Plant-Based Formula': 'تركيبة نباتية بنسبة 97٪',
 
   // ── Home: comparison ────────────────────────────────────────────────────
   'Why Choose Cellaviva': 'لماذا سيلافيفا',
@@ -169,7 +170,7 @@ export const AR_DICT: Record<string, string> = {
   Feature: 'الميزة',
   'CELLAVIVA ✓': 'سيلافيفا ✓',
   COMPETITORS: 'المنافسون',
-  '100% Plant-Based Ingredients': 'مكوّنات نباتية 100٪',
+  '97% Plant-Based Ingredients': 'مكوّنات نباتية بنسبة 97٪',
   'Sulfate-Free Formula': 'تركيبة خالية من الكبريتات',
   'Clinically Tested': 'مُختبر سريريًا',
   'Suitable for Color-Treated Hair': 'مناسب للشعر المصبوغ',
@@ -180,8 +181,8 @@ export const AR_DICT: Record<string, string> = {
   // ── Home: FAQ ───────────────────────────────────────────────────────────
   'Got Questions?': 'لديك أسئلة؟',
   'What makes Stemuvita different from other hair products?': 'ما الذي يميّز ستيموفيتا عن منتجات الشعر الأخرى؟',
-  'Stemuvita uses 100% plant-derived stem cell technology with zero harsh sulfates, parabens, or silicones. Our formula is clinically tested and proven to show results in as little as 4 weeks.':
-    'يعتمد ستيموفيتا على تقنية خلايا جذعية نباتية 100٪، دون كبريتات قاسية أو بارابين أو سيليكون. تركيبتنا مُختبرة سريريًا وتُظهر نتائج خلال 4 أسابيع فقط.',
+  'Stemuvita has a 97% plant-based formula built on plant stem cell technology, with zero harsh sulfates, parabens, or silicones. Our formula is clinically tested and proven to show results in as little as 4 weeks.':
+    'تركيبة ستيموفيتا نباتية بنسبة 97٪ وتعتمد على تقنية الخلايا الجذعية النباتية، دون كبريتات قاسية أو بارابين أو سيليكون. تركيبتنا مُختبرة سريريًا وتُظهر نتائج خلال 4 أسابيع فقط.',
   'How long before I see results?': 'متى سأرى النتائج؟',
   'Most customers report visible improvements within 2–4 weeks of consistent use. For best results, use the full Stemuvita routine — shampoo + leave-in mask.':
     'يلاحظ معظم العملاء تحسّنًا واضحًا خلال 2–4 أسابيع من الاستخدام المنتظم. للحصول على أفضل النتائج، استخدم روتين ستيموفيتا الكامل — الشامبو مع الماسك بدون غسل.',
@@ -192,8 +193,8 @@ export const AR_DICT: Record<string, string> = {
   'We offer free worldwide shipping on all orders over $50. Standard delivery takes 3–7 business days depending on your location.':
     'نقدّم شحنًا مجانيًا إلى جميع أنحاء العالم للطلبات فوق 50$. يستغرق التوصيل العادي 3–7 أيام عمل حسب موقعك.',
   'What is your return policy?': 'ما هي سياسة الإرجاع لديكم؟',
-  "We offer a 30-day hassle-free return policy. If you're not completely satisfied, simply contact our support team and we'll arrange a full refund.":
-    'نقدّم سياسة إرجاع سهلة لمدة 30 يومًا. إذا لم تكن راضيًا تمامًا، تواصل مع فريق الدعم وسنرتّب لك استرداد المبلغ كاملًا.',
+  'You can return any product with its hygiene seal intact within 14 days of delivery. For hygiene reasons, products whose seal has been broken cannot be returned. If your order arrives damaged or you receive the wrong item, tell us within 7 days with a photo and we will replace it free of charge. If a product does not agree with your scalp, stop using it and message us on WhatsApp so we can find a solution together.':
+    'يمكنك إرجاع أي منتج بقي ختمه الصحي سليمًا خلال 14 يومًا من الاستلام. لأسباب صحية، لا يمكن إرجاع المنتجات التي كُسر ختمها. إذا وصل طلبك تالفًا أو استلمت منتجًا خاطئًا، أبلغنا خلال 7 أيام مع صورة وسنستبدله مجانًا. وإذا لم يناسب المنتج فروة رأسك، توقّف عن استخدامه وراسلنا عبر واتساب لنجد حلًا معًا.',
   'Still have questions?': 'هل ما زالت لديك أسئلة؟',
   'Our team is happy to help — we typically respond in under 2 hours.': 'فريقنا سعيد بمساعدتك — نرد عادةً خلال أقل من ساعتين.',
   'Contact Support': 'تواصل مع الدعم',
@@ -213,7 +214,6 @@ export const AR_DICT: Record<string, string> = {
   'Proceed to Checkout': 'المتابعة إلى الدفع',
   'Free ship $50+': 'شحن مجاني فوق 50$',
   'Secure checkout': 'دفع آمن',
-  '30-day returns': 'إرجاع خلال 30 يومًا',
   'Promo code': 'كود الخصم',
   Remove: 'إزالة',
   'Continue Shopping': 'متابعة التسوّق',
@@ -515,7 +515,7 @@ export const AR_DICT: Record<string, string> = {
   "Reported less scalp irritation after 4 weeks": "أفادوا بتهيّج أقل في فروة الرأس بعد 4 أسابيع",
   "Noticed visibly reduced hair shedding": "لاحظوا انخفاضًا واضحًا في تساقط الشعر",
   "Said hair felt stronger and thicker": "قالوا إن شعرهم أصبح أقوى وأكثف",
-  "Try Stemuvita Risk-Free →": "جرّب ستيموفيتا دون مخاطرة ←",
+  "Discover Stemuvita →": "اكتشف ستيموفيتا ←",
   "Questions": "أسئلة",
   "Science FAQs": "أسئلة شائعة عن العلم",
   "Is Stemuvita clinically tested?": "هل ستيموفيتا مُختبر سريريًا؟",

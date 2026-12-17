@@ -84,6 +84,7 @@ export default async function HomePage() {
         sfIconGuarantee2={s.sfIconGuarantee2}
         sfIconGuarantee3={s.sfIconGuarantee3}
         guaranteeCards={s.guaranteeCards}
+        whatsapp={s.storeWhatsapp}
       />
     ),
     comparison: <ComparisonTable rows={s.comparisonRows} />,

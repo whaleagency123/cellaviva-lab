@@ -1,5 +1,5 @@
 'use client'
-import { useT, useLanguage, useTr } from '@/lib/i18n'
+import { useLanguage, useTr } from '@/lib/i18n'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { StorefrontIcon } from './StorefrontIcon'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
@@ -16,6 +16,7 @@ interface GuaranteeSectionProps {
   sfIconGuarantee2?: string
   sfIconGuarantee3?: string
   guaranteeCards?: GuaranteeCard[]
+  whatsapp?: string
 }
 
 export function GuaranteeSection({
@@ -23,37 +24,45 @@ export function GuaranteeSection({
   sfIconGuarantee2 = DEFAULT_SETTINGS.sfIconGuarantee2,
   sfIconGuarantee3 = DEFAULT_SETTINGS.sfIconGuarantee3,
   guaranteeCards = DEFAULT_SETTINGS.guaranteeCards,
+  whatsapp = DEFAULT_SETTINGS.storeWhatsapp,
 }: GuaranteeSectionProps) {
-  const t = useT()
   const { locale } = useLanguage()
   const ar = locale === 'ar'
   const tr = useTr()
 
   const icons = [sfIconGuarantee1, sfIconGuarantee2, sfIconGuarantee3]
+  const waText = ar ? 'مرحبًا سيلافيفا، أحتاج نصيحة لاختيار المنتج المناسب لشعري.' : 'Hello CELLAVIVA, I would like advice on which product suits my hair.'
+  const waHref = `https://wa.me/${(whatsapp || '').replace(/\D/g, '')}?text=${encodeURIComponent(waText)}`
 
   return (
     <section className="py-24 lux-paper">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Guarantee badge */}
+        {/* Pay-on-delivery promise (no returns: confidence comes from paying on arrival and advice before buying) */}
         <ScrollReveal direction="up" className="flex justify-center mb-14">
-          <div className="relative flex items-center gap-8 lux-card px-10 py-9 max-w-3xl w-full">
+          <div className="relative flex flex-col sm:flex-row items-center gap-8 lux-card px-8 sm:px-10 py-9 max-w-3xl w-full text-center sm:text-start">
             <div className="relative flex-shrink-0">
               <div className="w-28 h-28 rounded-full lux-forest ring-1 ring-[var(--sf-gold)]/60 ring-offset-4 ring-offset-[var(--sf-ivory)] flex items-center justify-center text-center">
                 <div>
-                  <p className="text-[var(--sf-gold-light)] text-[9px] tracking-[0.3em] leading-tight">{tr('30-DAY')}</p>
-                  <p className="text-[#F7F4EC] text-xl leading-none mt-1" style={{ fontFamily: 'var(--sf-font-display)' }}>{tr('Money')}</p>
-                  <p className="text-[#F7F4EC] text-xl leading-none italic" style={{ fontFamily: 'var(--sf-font-display)' }}>{tr('back')}</p>
+                  <p className="text-[var(--sf-gold-light)] text-[9px] tracking-[0.3em] leading-tight">{ar ? 'الدفع' : 'PAY ON'}</p>
+                  <p className="text-[#F7F4EC] text-xl leading-none mt-1 italic" style={{ fontFamily: 'var(--sf-font-display)' }}>{ar ? 'عند الاستلام' : 'Delivery'}</p>
                 </div>
               </div>
               <div className="absolute inset-0 rounded-full border border-[var(--sf-gold)] animate-ping opacity-20" />
             </div>
             <div>
-              <h3 className="lux-display text-3xl text-[var(--sf-text)]">{ar ? t('guarantee.heading') : 'Zero Risk. Try It Free.'}</h3>
+              <h3 className="lux-display text-3xl text-[var(--sf-text)]">{ar ? 'ادفع عندما يصلك طلبك.' : 'Pay When It Arrives.'}</h3>
               <p className="text-[var(--sf-text-muted)] mt-1.5 text-sm leading-relaxed">
-                {tr("We're so confident in Stemuvita that we put our money where our formula is. No results in 30 days = full refund. Simple as that.")}
+                {ar
+                  ? 'لا حاجة إلى بطاقة: ادفع نقدًا عند استلام طلبك، أو ادفع عبر Whish. لست متأكدًا أي منتج يناسب شعرك؟ اسأل فريقنا عبر واتساب قبل أن تطلب، ويسعدنا مساعدتك.'
+                  : 'No card needed: pay in cash when your order is delivered, or pay with Whish. Not sure which product suits your hair? Ask our team on WhatsApp before you order — we are happy to help.'}
               </p>
-              <a href="/products/stemuvita" className="inline-block mt-4 text-[11px] uppercase tracking-[0.22em] font-semibold text-[var(--sf-gold-dark)] link-underline">
-                {ar ? t('guarantee.tryRiskFree') : 'Try risk-free →'}
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block mt-4 text-[11px] uppercase tracking-[0.22em] font-semibold text-[var(--sf-gold-dark)] link-underline"
+              >
+                {ar ? 'اسألنا عبر واتساب ←' : 'Ask us on WhatsApp →'}
               </a>
             </div>
           </div>

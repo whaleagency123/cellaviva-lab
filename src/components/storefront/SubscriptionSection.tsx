@@ -1,9 +1,16 @@
 'use client'
+import { useEffect, useState } from 'react'
 import { useT, useLanguage, useTr } from '@/lib/i18n'
 import Link from 'next/link'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
-import { Check } from 'lucide-react'
+import { Check, Loader2, RefreshCw, ShoppingBag } from 'lucide-react'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
+import { FALLBACK_PRODUCTS, productText } from '@/lib/catalog'
+import { firstDeal } from '@/lib/bundles'
+import { formatPrice } from '@/lib/utils'
+import { flyToCart } from '@/lib/fly-to-cart'
+import { useCartStore } from '@/store/cart'
+import type { Product } from '@/types'
 
 interface SubscriptionSectionProps {
   perks?: string[]
@@ -50,51 +57,192 @@ export function SubscriptionSection({ perks = DEFAULT_SETTINGS.subscriptionPerks
               </ScrollReveal>
             </div>
 
-            <div className="bg-white/8 p-10 sm:p-14 flex items-center">
+            <div className="bg-white/8 p-8 sm:p-14 flex items-center">
               <ScrollReveal direction="right" className="w-full">
-                <div className="space-y-4">
-                  <div className="bg-white/8 rounded-2xl p-6 border border-white/15">
-                    <div className="flex items-start justify-between mb-2">
-                      <div><p className="text-white font-semibold">{ar ? t('subscription.oneTime') : 'One-Time Purchase'}</p><p className="text-white/45 text-xs mt-0.5">{ar ? t('subscription.noCommitment') : 'No commitment'}</p></div>
-                      <div className="text-end"><p className="text-2xl font-bold text-white">$49</p><p className="text-white/45 text-xs">{ar ? t('subscription.perBottle') : 'per bottle'}</p></div>
-                    </div>
-                    <div className="flex gap-2 mt-3 flex-wrap">
-                      {['Standard shipping', '30-day guarantee'].map((f) => (
-                        <span key={f} className="text-xs text-white/55 bg-white/8 rounded-full px-2.5 py-1">{tr(f)}</span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="bg-[var(--sf-primary)] rounded-2xl p-6 relative overflow-hidden">
-                    <div className="absolute top-0 end-0 bg-white text-[var(--sf-text)] text-xs font-bold px-3 py-1.5 rounded-bl-2xl">{ar ? t('subscription.mostPopular') : 'MOST POPULAR'}</div>
-                    <div className="flex items-start justify-between mb-2">
-                      <div><p className="text-white font-semibold">{ar ? t('subscription.badge') : 'Subscribe & Save'}</p><p className="text-white/70 text-xs mt-0.5">{ar ? t('subscription.autoDelivery') : 'Delivered every 30 days'}</p></div>
-                      <div className="text-end"><p className="text-2xl font-bold text-white">$41.65</p><p className="text-white/60 text-xs line-through">$49.00</p></div>
-                    </div>
-                    <div className="flex gap-2 mt-3 flex-wrap">
-                      {['Free priority shipping', '30-day guarantee', 'Cancel anytime', 'Loyalty points'].map((f) => (
-                        <span key={f} className="text-xs text-white bg-white/20 rounded-full px-2.5 py-1">{tr(f)}</span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="bg-white/8 rounded-2xl p-6 border border-white/15">
-                    <div className="flex items-start justify-between mb-2">
-                      <div><p className="text-white font-semibold">{tr('Leave-In Mask Subscription')}</p><p className="text-white/45 text-xs mt-0.5">{tr('Delivered every 30 days')}</p></div>
-                      <div className="text-end"><p className="text-2xl font-bold text-white">$46.75</p><p className="text-white/45 text-xs line-through">$55.00</p></div>
-                    </div>
-                    <div className="flex gap-2 mt-3 flex-wrap">
-                      {['Save 15%', 'Free shipping', 'Cancel anytime'].map((f) => (
-                        <span key={f} className="text-xs text-white/55 bg-white/8 rounded-full px-2.5 py-1">{tr(f)}</span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                <PlanPicker />
               </ScrollReveal>
             </div>
           </div>
         </div>
       </div>
     </section>
+  )
+}
+
+type PlanId = 'once' | 'sub-shampoo' | 'sub-mask' | 'duo'
+
+interface PlanOption {
+  id: PlanId
+  title: string
+  sub: string
+  price: number
+  was?: number
+  unit?: string
+  badge?: string
+  tags: string[]
+}
+
+/**
+ * The plans on the right of the section, as a choice: pick one and the button
+ * below does the matching thing (add to cart, add the Duo set, or start a
+ * Stripe subscription). Prices come from the live products.
+ */
+function PlanPicker() {
+  const { locale } = useLanguage()
+  const ar = locale === 'ar'
+  const tr = useTr()
+  const addItem = useCartStore((s) => s.addItem)
+  const [products, setProducts] = useState<Product[]>(FALLBACK_PRODUCTS)
+  const [subsOn, setSubsOn] = useState(true)
+  const [choice, setChoice] = useState<PlanId>('sub-shampoo')
+  const [busy, setBusy] = useState(false)
+  const [added, setAdded] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    fetch('/api/products')
+      .then((r) => r.json())
+      .then((d: Product[]) => { if (Array.isArray(d) && d.length) setProducts(d) })
+      .catch(() => {})
+    fetch('/api/settings')
+      .then((r) => r.json())
+      .then((d: Record<string, string>) => setSubsOn(d.subscriptionsEnabled !== 'false'))
+      .catch(() => {})
+  }, [])
+
+  const shampoo = products.find((p) => p.slug === 'stemuvita')
+  const mask = products.find((p) => p.slug === 'stemuvita-leave-in-mask')
+  const duo = firstDeal(products)
+  const priceOf = (p?: Product) => (p ? p.salePrice ?? p.price : 0)
+  const subPrice = (p?: Product) => Math.round(priceOf(p) * 0.85 * 100) / 100
+
+  const options: PlanOption[] = []
+  if (shampoo) {
+    options.push({
+      id: 'once', title: tr('One-Time Purchase'), sub: tr('No commitment'),
+      price: priceOf(shampoo), unit: tr('per bottle'), tags: ['Standard shipping', 'Cash on delivery'],
+    })
+    if (subsOn) options.push({
+      id: 'sub-shampoo', title: tr('Subscribe & Save'), sub: tr('Delivered every 30 days'),
+      price: subPrice(shampoo), was: priceOf(shampoo), badge: tr('MOST POPULAR'),
+      tags: ['Free priority shipping', 'Cancel anytime', 'Loyalty points'],
+    })
+  }
+  if (mask && subsOn) options.push({
+    id: 'sub-mask', title: tr('Leave-In Mask Subscription'), sub: tr('Delivered every 30 days'),
+    price: subPrice(mask), was: priceOf(mask), tags: ['Save 15%', 'Free shipping', 'Cancel anytime'],
+  })
+  if (duo && duo.stock > 0) options.push({
+    id: 'duo', title: productText(duo.bundle, locale).title, sub: tr('Shampoo + Leave-In Mask, one set'),
+    price: duo.price, was: duo.separately, badge: tr('BEST VALUE'),
+    tags: [ar ? `وفّر ${formatPrice(duo.savings)}` : `Save ${formatPrice(duo.savings)}`, 'Free shipping', 'Cash on delivery'],
+  })
+
+  const selected = options.find((o) => o.id === choice) ?? options[0]
+
+  async function go(e: React.MouseEvent<HTMLButtonElement>) {
+    if (!selected || busy) return
+    setError(null)
+    if (selected.id === 'once' || selected.id === 'duo') {
+      const product = selected.id === 'duo' ? duo!.bundle : shampoo!
+      addItem(product, 1, { open: false })
+      setAdded(true)
+      setTimeout(() => setAdded(false), 2200)
+      void flyToCart(e.currentTarget, product.images?.[0]).then(() => {
+        setTimeout(() => useCartStore.getState().openCart(), 250)
+      })
+      return
+    }
+    setBusy(true)
+    try {
+      const res = await fetch('/api/subscription/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productSlug: selected.id === 'sub-mask' ? 'stemuvita-leave-in-mask' : 'stemuvita' }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.url) {
+        setError(ar ? 'الاشتراك غير متاح حاليًا. يرجى المحاولة لاحقًا أو التواصل معنا عبر واتساب.' : 'Subscriptions are not available right now. Please try again later or message us on WhatsApp.')
+        return
+      }
+      window.location.assign(data.url)
+    } catch {
+      setError(ar ? 'خطأ في الاتصال. يرجى المحاولة مرة أخرى.' : 'Network error. Please try again.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  if (!selected) return null
+  const isSub = selected.id === 'sub-shampoo' || selected.id === 'sub-mask'
+  const cta = isSub
+    ? (ar ? `اشترك — ${formatPrice(selected.price)} شهريًا` : `Subscribe — ${formatPrice(selected.price)}/month`)
+    : selected.id === 'duo'
+      ? (ar ? `أضف المجموعة إلى السلة — ${formatPrice(selected.price)}` : `Add the Set to Cart — ${formatPrice(selected.price)}`)
+      : (ar ? `أضف إلى السلة — ${formatPrice(selected.price)}` : `Add to Cart — ${formatPrice(selected.price)}`)
+
+  return (
+    <div>
+      <div role="radiogroup" aria-label={ar ? 'اختر خطتك' : 'Choose your plan'} className="space-y-3">
+        {options.map((o) => {
+          const on = o.id === selected.id
+          return (
+            <button
+              key={o.id}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              onClick={() => { setChoice(o.id); setError(null) }}
+              className={`relative w-full text-start rounded-2xl p-5 sm:p-6 border transition-all duration-300 overflow-hidden ${
+                on
+                  ? 'bg-[var(--sf-primary)] border-[var(--sf-gold)] shadow-[0_18px_40px_-20px_rgba(0,0,0,0.6)]'
+                  : 'bg-white/[0.06] border-white/15 hover:border-white/35 hover:bg-white/[0.09]'
+              }`}
+            >
+              {o.badge && (
+                <span className={`absolute top-0 end-0 text-[10px] font-bold tracking-[0.12em] px-3 py-1.5 rounded-es-2xl ${
+                  o.id === 'duo' ? 'lux-btn-gold text-[var(--sf-ink)]' : 'bg-white text-[var(--sf-text)]'
+                }`}>{o.badge}</span>
+              )}
+              <div className="flex items-start gap-3.5">
+                <span className={`mt-1 flex-shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
+                  on ? 'border-[var(--sf-gold-light)]' : 'border-white/40'
+                }`}>
+                  <span className={`w-2.5 h-2.5 rounded-full bg-[var(--sf-gold-light)] transition-transform duration-300 ${on ? 'scale-100' : 'scale-0'}`} />
+                </span>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-white font-semibold">{o.title}</p>
+                      <p className={`text-xs mt-0.5 ${on ? 'text-white/70' : 'text-white/45'}`}>{o.sub}</p>
+                    </div>
+                    <div className={`text-end flex-shrink-0 ${o.badge ? 'pt-5' : ''}`}>
+                      <p className="text-2xl font-bold text-white">{formatPrice(o.price)}</p>
+                      {o.was ? <p className="text-white/50 text-xs line-through">{formatPrice(o.was)}</p> : o.unit ? <p className="text-white/45 text-xs">{o.unit}</p> : null}
+                    </div>
+                  </div>
+                  <div className="flex gap-2 mt-3 flex-wrap">
+                    {o.tags.map((f) => (
+                      <span key={f} className={`text-xs rounded-full px-2.5 py-1 ${on ? 'text-white bg-white/20' : 'text-white/55 bg-white/8'}`}>{tr(f)}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </button>
+          )
+        })}
+      </div>
+
+      <button
+        type="button"
+        onClick={go}
+        disabled={busy}
+        className="lux-btn lux-btn-gold w-full mt-6 disabled:opacity-60"
+      >
+        {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : added ? <Check className="w-4 h-4" /> : isSub ? <RefreshCw className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
+        {added ? (ar ? 'تمت الإضافة' : 'Added') : cta}
+      </button>
+      {error && <p className="mt-3 text-xs text-[#F3D9A4] text-center" role="alert">{error}</p>}
+    </div>
   )
 }

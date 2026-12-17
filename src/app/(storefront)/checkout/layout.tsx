@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Checkout',
-  description: 'Complete your CELLAVIVA order securely. 30-day money-back guarantee.',
+  description: 'Complete your CELLAVIVA order securely. Pay with Whish or cash on delivery.',
   robots: { index: false, follow: false },
 }
 

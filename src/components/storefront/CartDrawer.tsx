@@ -10,6 +10,7 @@ import { EmojiIcon } from '@/components/ui/EmojiIcon'
 import { useT, useLanguage } from '@/lib/i18n'
 import { FALLBACK_PRODUCTS, productText } from '@/lib/catalog'
 import { cartUpgrade } from '@/lib/bundles'
+import { HygieneNotice } from '@/components/storefront/HygieneNotice'
 import { CartItemTitle, CartThumb } from '@/components/storefront/CartItemTitle'
 
 export function CartDrawer() {
@@ -195,6 +196,7 @@ export function CartDrawer() {
             <p className="text-xs text-gray-400 text-center">{t('cart.taxesNote')}</p>
             <Link href="/checkout" onClick={closeCart} className="lux-btn lux-btn-emerald w-full">{t('cart.proceedCheckout')}</Link>
             <Link href="/cart" onClick={closeCart} className="lux-btn lux-btn-ghost w-full text-[var(--sf-text)] border-[var(--sf-gold)]/50">{t('cart.viewCart')}</Link>
+            <HygieneNotice variant="line" onNavigate={closeCart} className="pt-1" />
           </div>
         )}
       </div>

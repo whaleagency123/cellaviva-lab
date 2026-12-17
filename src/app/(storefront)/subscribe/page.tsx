@@ -87,7 +87,7 @@ const COPY = {
 }
 
 const PERKS: { icon: typeof Shield; text: Text }[] = [
-  { icon: Shield, text: { en: '30-Day Money-Back Guarantee', ar: 'ضمان استرداد المبلغ خلال 30 يومًا' } },
+  { icon: Shield, text: { en: 'Personal Advice on WhatsApp', ar: 'نصيحة شخصية عبر واتساب' } },
   { icon: Truck, text: { en: 'Free Priority Shipping', ar: 'شحن مجاني سريع' } },
   { icon: RefreshCw, text: { en: 'Pause or Cancel Anytime', ar: 'أوقف أو ألغِ في أي وقت' } },
   { icon: Leaf, text: { en: 'Early Access to New Formulas', ar: 'وصول مبكر إلى التركيبات الجديدة' } },
@@ -107,8 +107,8 @@ const FAQS: { q: Text; a: Text }[] = [
     a: { en: "You can pause your subscription from your account page. We'll hold your next shipment.", ar: 'يمكنك إيقاف اشتراكك مؤقتًا من صفحة حسابك، وسنؤجّل شحنتك التالية.' },
   },
   {
-    q: { en: "What if I'm not satisfied?", ar: 'ماذا لو لم أكن راضيًا؟' },
-    a: { en: 'We offer a 30-day money-back guarantee on your first subscription delivery.', ar: 'نقدّم ضمان استرداد المبلغ خلال 30 يومًا على أول شحنة من اشتراكك.' },
+    q: { en: 'Can I return a delivery?', ar: 'هل يمكنني إرجاع شحنة؟' },
+    a: { en: 'Unopened, sealed deliveries can be returned within 14 days of delivery; opened products cannot be returned for hygiene reasons. You can also pause or cancel before your next delivery at any time.', ar: 'يمكن إرجاع الشحنات غير المفتوحة والمختومة خلال 14 يومًا من الاستلام، ولا يمكن إرجاع المنتجات المفتوحة لأسباب صحية. ويمكنك أيضًا إيقاف اشتراكك مؤقتًا أو إلغاؤه قبل الشحنة التالية في أي وقت.' },
   },
 ]
 

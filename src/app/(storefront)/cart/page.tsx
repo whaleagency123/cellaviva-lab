@@ -3,7 +3,7 @@ import { useTr, useLanguage } from '@/lib/i18n'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import {
-  ShoppingBag, Minus, Plus, X, Tag, Loader2, ArrowRight, Sparkles, Truck, Shield, RefreshCw,
+  ShoppingBag, Minus, Plus, X, Tag, Loader2, ArrowRight, Sparkles, Truck, Shield, Banknote,
 } from 'lucide-react'
 import { useCartStore } from '@/store/cart'
 import { formatPrice } from '@/lib/utils'
@@ -11,6 +11,7 @@ import type { Product } from '@/types'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
 import { CartItemTitle, CartThumb } from '@/components/storefront/CartItemTitle'
 import { FALLBACK_PRODUCTS, productText } from '@/lib/catalog'
+import { HygieneNotice } from '@/components/storefront/HygieneNotice'
 
 const UPSELL_PRODUCTS: Product[] = FALLBACK_PRODUCTS
 
@@ -265,12 +266,14 @@ export default function CartPage() {
                 {tr("Proceed to Checkout")} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </Link>
 
+              <HygieneNotice variant="line" className="!justify-start text-start" />
+
               {/* Trust badges */}
               <div className="grid grid-cols-3 gap-2 pt-2">
                 {[
                   { icon: Truck, label: 'Free ship $50+' },
                   { icon: Shield, label: 'Secure checkout' },
-                  { icon: RefreshCw, label: '30-day returns' },
+                  { icon: Banknote, label: 'Cash on delivery' },
                 ].map(({ icon: Icon, label }) => (
                   <div key={label} className="flex flex-col items-center gap-1 text-center">
                     <Icon className="w-4 h-4 text-gray-400" />

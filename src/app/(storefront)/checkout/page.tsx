@@ -19,6 +19,7 @@ import { formatPrice } from '@/lib/utils'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
 import { CartItemTitle, CartThumb } from '@/components/storefront/CartItemTitle'
 import { SuccessMark } from '@/components/storefront/SuccessMark'
+import { HygieneNotice } from '@/components/storefront/HygieneNotice'
 
 // Card payment needs a Stripe key; without one the checkout offers Whish and cash on delivery only.
 const STRIPE_KEY = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
@@ -717,6 +718,8 @@ export default function CheckoutPage() {
                   </div>
                 )}
 
+                <HygieneNotice variant="checkout" />
+
                 <button
                   type="submit"
                   disabled={loadingIntent}
@@ -844,7 +847,8 @@ export default function CheckoutPage() {
               </div>
               <p className="text-center text-xs text-[var(--sf-text-muted)] leading-relaxed mt-6">
                 {tr('By continuing, you agree to our')}{' '}
-                <Link href="/terms" className="underline underline-offset-2 hover:text-[var(--sf-gold-dark)]">{tr("Terms")}</Link> {tr('and')}{' '}
+                <Link href="/terms" className="underline underline-offset-2 hover:text-[var(--sf-gold-dark)]">{tr("Terms")}</Link>,{' '}
+                <Link href="/returns" className="underline underline-offset-2 hover:text-[var(--sf-gold-dark)]">{ar ? 'سياسة الإرجاع' : 'Returns Policy'}</Link> {tr('and')}{' '}
                 <Link href="/privacy" className="underline underline-offset-2 hover:text-[var(--sf-gold-dark)]">{tr("Privacy Policy")}</Link>.
               </p>
             </div>

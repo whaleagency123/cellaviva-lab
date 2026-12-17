@@ -49,8 +49,8 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
           {[
             { icon: '🔒', text: tx('Secure Checkout', 'دفع آمن'), sub: tx('SSL encrypted', 'مشفّر بتقنية SSL') },
             { icon: '🚚', text: tx('Free Shipping', 'شحن مجاني'), sub: tx('On orders $50+', 'للطلبات فوق 50$') },
-            { icon: '↩️', text: tx('30-Day Guarantee', 'ضمان 30 يومًا'), sub: tx('No questions asked', 'دون أي أسئلة') },
-            { icon: '🌿', text: tx('100% Plant-Based', 'نباتي 100٪'), sub: tx('No nasty chemicals', 'بلا مواد كيميائية ضارة') },
+            { icon: '💵', text: tx('Cash on Delivery', 'الدفع عند الاستلام'), sub: tx('Pay when it arrives', 'ادفع عندما يصلك طلبك') },
+            { icon: '🌿', text: tx('97% Plant-Based', 'نباتي بنسبة 97٪'), sub: tx('No nasty chemicals', 'بلا مواد كيميائية ضارة') },
           ].map((t) => (
             <div key={t.text} className="flex items-center gap-3">
               <span className="lux-medallion lux-medallion-dark !w-11 !h-11 text-lg"><EmojiIcon emoji={t.icon} /></span>
@@ -234,6 +234,7 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
               [tx('Privacy Policy', 'سياسة الخصوصية'), '/privacy'],
               [tx('Imprint', 'بيانات الناشر'), '/imprint'],
               [tx('Terms of Service', 'شروط الخدمة'), '/terms'],
+              [tx('Returns & Withdrawal', 'الإرجاع وحق العدول'), '/returns'],
               [tx('Contact', 'اتصل بنا'), '/contact'],
             ].map(([label, href]) => (
               <Link key={href} href={href} className="text-[11px] uppercase tracking-[0.18em] text-[#F1ECDF]/60 hover:text-[var(--sf-gold-light)] transition-colors">

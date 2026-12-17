@@ -13,7 +13,7 @@
     "cart": "Cart"
   },
   "announcement": {
-    "text": "100% Nature • Free Worldwide Shipping on Orders Over €50 • 30-Day Hassle-Free Returns"
+    "text": "97% Plant-Based • Free Worldwide Shipping on Orders Over €50 • Cash on Delivery"
   },
   "hero": {
     "badge": "Clinically Proven · Plant-Based",
@@ -341,7 +341,7 @@
     "collectionTitle": "The Stemuvita",
     "collectionTitleAccent": "Collection",
     "collectionSubtitle": "Shampoo, leave-in mask and growth serum — one complete routine for stronger, fuller hair.",
-    "badgePlant": "100% Plant-Based",
+    "badgePlant": "97% Plant-Based",
     "badgeTested": "Clinically Tested",
     "badgeVegan": "Cruelty-Free & Vegan",
     "badgeSulfate": "Sulfate-Free",
@@ -369,9 +369,9 @@
     "viewProduct": "View Product",
     "freeShipping": "Free shipping",
     "freeShippingSub": "on orders $50+",
-    "returns": "30-day returns",
-    "returnsSub": "no questions asked",
-    "plantBased": "100% plant-based",
+    "returns": "Cash on delivery",
+    "returnsSub": "pay when it arrives",
+    "plantBased": "97% plant-based",
     "plantBasedSub": "vegan & cruelty-free",
     "subscribe": "Subscribe & Save 15%",
     "subscribeSub": "{price}/month · Cancel anytime · Free delivery",

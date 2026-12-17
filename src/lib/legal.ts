@@ -62,7 +62,7 @@ export function privacyDoc({ email, phone, address }: Contact): LegalDoc {
         list: [
           { en: 'To process, confirm and deliver your order, including confirmation via WhatsApp.', ar: 'لمعالجة طلبك وتأكيده وتوصيله، بما في ذلك التأكيد عبر واتساب.' },
           { en: 'To handle payment by Whish Money, cash on delivery or card.', ar: 'لإتمام الدفع عبر Whish Money أو نقدًا عند الاستلام أو بالبطاقة.' },
-          { en: 'To answer your questions and handle returns.', ar: 'للرد على استفساراتك ومعالجة طلبات الإرجاع.' },
+          { en: 'To answer your questions and handle returns or any problem with your order.', ar: 'للرد على استفساراتك ومعالجة طلبات الإرجاع وأي مشكلة تتعلق بطلبك.' },
           { en: 'To send you news and offers, only with your consent. You can unsubscribe at any time.', ar: 'لإرسال الأخبار والعروض، فقط بموافقتك. يمكنك إلغاء الاشتراك في أي وقت.' },
           { en: 'To keep the website secure, improve it, and meet our legal accounting obligations.', ar: 'للحفاظ على أمان الموقع وتحسينه والوفاء بالتزاماتنا المحاسبية القانونية.' },
         ],
@@ -205,15 +205,11 @@ export function termsDoc({ email, phone, address }: Contact): LegalDoc {
         }],
       },
       {
-        title: { en: 'Returns and 30-day guarantee', ar: 'الإرجاع وضمان 30 يومًا' },
+        title: { en: 'Returns', ar: 'الإرجاع' },
         paras: [
           {
-            en: `If you are not satisfied, contact us within 30 days of delivery on WhatsApp at ${phone} or at ${email}, and we will explain how to return the product. Refunds are made within 5–10 business days to your original payment method; for cash-on-delivery orders via Whish Money or another method we agree with you.`,
-            ar: `إذا لم تكن راضيًا، تواصل معنا خلال 30 يومًا من الاستلام عبر واتساب على ${ltr(phone)} أو على ${ltr(email)}، وسنشرح لك كيفية إرجاع المنتج. نردّ المبلغ خلال 5 إلى 10 أيام عمل بطريقة الدفع الأصلية، وللطلبات المدفوعة عند الاستلام عبر Whish Money أو طريقة أخرى نتفق عليها معك.`,
-          },
-          {
-            en: 'If a product arrives damaged or you received the wrong item, tell us within 7 days with a photo and we will replace it free of charge.',
-            ar: 'إذا وصل المنتج تالفًا أو استلمت منتجًا خاطئًا، أبلغنا خلال 7 أيام مع صورة وسنستبدله مجانًا.',
+            en: 'You can return products with their hygiene seal intact within 14 days of delivery. For hygiene reasons, opened products cannot be returned unless they are faulty. Damaged or wrong items are replaced free of charge. The full rules — refunds, return costs, damaged items and the model withdrawal form — are on our Returns & Right of Withdrawal page (/returns), which forms part of these terms.',
+            ar: 'يمكنك إرجاع المنتجات التي بقي ختمها الصحي سليمًا خلال 14 يومًا من الاستلام. لأسباب صحية، لا يمكن إرجاع المنتجات المفتوحة إلا إذا كانت معيبة. نستبدل المنتجات التالفة أو الخاطئة مجانًا. تجد القواعد الكاملة — ردّ المبالغ وتكاليف الإرجاع والمنتجات التالفة ونموذج العدول — في صفحة «الإرجاع وحق العدول» (/returns)، وهي جزء من هذه الشروط.',
           },
         ],
       },
@@ -251,6 +247,123 @@ export function termsDoc({ email, phone, address }: Contact): LegalDoc {
           en: `Questions about these terms? Write to ${email} or message us on WhatsApp at ${phone}.`,
           ar: `لديك سؤال حول هذه الشروط؟ راسلنا على ${ltr(email)} أو عبر واتساب على ${ltr(phone)}.`,
         }],
+      },
+    ],
+  }
+}
+
+/**
+ * Returns & right of withdrawal: 14 days for products with their hygiene seal
+ * intact; opened products are excluded (EU: Art. 16(e) Directive 2011/83/EU,
+ * § 312g (2) no. 3 BGB; Lebanon: Law 659/2005, Art. 55). Follows the EU model
+ * withdrawal instructions and form. Not legal advice: have it reviewed.
+ */
+export function returnsDoc({ email, phone, address }: Contact): LegalDoc {
+  const ph = ltr(phone)
+  const em = ltr(email)
+  return {
+    eyebrow: LEGAL,
+    title: { en: 'Returns & Right of Withdrawal', ar: 'الإرجاع وحق العدول' },
+    updated: { en: 'Last updated: 17 December 2026', ar: 'آخر تحديث: ١٧ كانون الأول ٢٠٢٦' },
+    intro: {
+      en: 'Every Stemuvita product (Hair Shampoo, Leave-In Mask and Growth Hair Serum) leaves our lab with a hygiene seal on its closure, so you are the first person to open it. Products with their seal intact can be returned within 14 days. Here is exactly how it works.',
+      ar: 'يغادر كل منتج من ستيموفيتا (الشامبو، والماسك بدون غسل، وسيروم نمو الشعر) مختبرنا بختم صحي على غطائه، لتكون أول من يفتحه. يمكن إرجاع المنتجات التي بقي ختمها سليمًا خلال 14 يومًا. إليك كيف يتم ذلك بالتفصيل.',
+    },
+    sections: [
+      {
+        title: { en: 'Right of withdrawal', ar: 'حق العدول' },
+        paras: [
+          {
+            en: 'You have the right to withdraw from this contract within 14 days without giving any reason. The withdrawal period expires 14 days after the day on which you, or a third party named by you who is not the carrier, take physical possession of the goods. If the products of one order are delivered separately, the period starts on the day you receive the last product.',
+            ar: 'يحق لك العدول عن هذا العقد خلال 14 يومًا دون إبداء أي سبب. تنتهي مهلة العدول بعد 14 يومًا من اليوم الذي تستلم فيه البضاعة فعليًا، أنت أو شخص تحدّده غير شركة الشحن. إذا وصلت منتجات الطلب الواحد على دفعات، تبدأ المهلة من يوم استلام آخر منتج.',
+          },
+          {
+            en: `To exercise this right, inform us — CELLAVIVA LAB, ${address}, email ${email}, phone and WhatsApp ${phone} — of your decision with a clear statement, for example by letter, email or WhatsApp message. You may use the model withdrawal form below, but you do not have to. To meet the deadline, it is enough to send your notice before the 14 days have expired.`,
+            ar: `لممارسة هذا الحق، أبلغنا بقرارك بإعلان واضح — CELLAVIVA LAB، ${arAddress(address)}، البريد الإلكتروني ${em}، الهاتف وواتساب ${ph} — مثلًا برسالة بريدية أو بريد إلكتروني أو رسالة واتساب. يمكنك استخدام نموذج العدول أدناه، لكنه غير إلزامي. يكفي لاحترام المهلة أن ترسل إبلاغك قبل انقضاء الأيام الـ14.`,
+          },
+        ],
+      },
+      {
+        title: { en: 'Effects of withdrawal', ar: 'آثار العدول' },
+        paras: [
+          {
+            en: 'If you withdraw, we refund all payments received from you, including the standard delivery costs (but not extra costs for a delivery type other than our cheapest standard delivery), without undue delay and no later than 14 days from the day we receive your notice. We use the same means of payment you used, unless we agree otherwise with you; for cash-on-delivery orders we refund via Whish or in cash, as agreed with you. You will not be charged any fees for the refund.',
+            ar: 'إذا عدلت عن العقد، نردّ إليك جميع المبالغ التي دفعتها، بما فيها تكاليف التوصيل العادي (دون التكاليف الإضافية لطريقة توصيل غير التوصيل العادي الأرخص لدينا)، دون تأخير وفي موعد أقصاه 14 يومًا من يوم استلامنا لإبلاغك. نستخدم وسيلة الدفع نفسها التي استخدمتها، ما لم نتّفق معك على غير ذلك؛ وفي طلبات الدفع عند الاستلام نردّ المبلغ عبر Whish أو نقدًا حسب ما نتّفق عليه. لا تُفرض عليك أي رسوم مقابل ردّ المبلغ.',
+          },
+          {
+            en: 'We may withhold the refund until we have received the goods back, or until you have shown proof that you sent them, whichever is earlier. Please send the goods back without undue delay and no later than 14 days after you inform us of your withdrawal; contact us first and we will give you the return address. You bear the direct cost of returning the goods.',
+            ar: 'يجوز لنا تأجيل ردّ المبلغ إلى أن نستلم البضاعة، أو إلى أن تقدّم ما يثبت إرسالها، أيّهما أسبق. يُرجى إعادة البضاعة دون تأخير وفي موعد أقصاه 14 يومًا من إبلاغنا بالعدول؛ تواصل معنا أولًا وسنزوّدك بعنوان الإرجاع. تتحمّل تكلفة إعادة البضاعة المباشرة.',
+          },
+        ],
+      },
+      {
+        title: { en: 'Opened products: the hygiene seal', ar: 'المنتجات المفتوحة: الختم الصحي' },
+        paras: [
+          {
+            en: 'The right of withdrawal expires early for contracts for the supply of sealed goods which are not suitable for return for reasons of health protection or hygiene, if their seal has been removed after delivery.',
+            ar: 'ينقضي حق العدول قبل أوانه في عقود توريد البضائع المختومة التي لا تصلح للإرجاع لأسباب تتعلّق بحماية الصحة أو النظافة، إذا أُزيل ختمها بعد التسليم.',
+          },
+          {
+            en: 'All Stemuvita products are delivered with a hygiene seal on the closure (tamper-evident seal or shrink film). Once you remove or break this seal after delivery, that product can no longer be returned. Products whose seal is still intact can be returned as described above. Your statutory rights for faulty products are not affected.',
+            ar: 'تُسلَّم جميع منتجات ستيموفيتا بختم صحي على الغطاء (ختم أمان أو غلاف بلاستيكي حراري). بعد إزالة هذا الختم أو كسره بعد التسليم، لا يعود بالإمكان إرجاع ذلك المنتج. أما المنتجات التي بقي ختمها سليمًا فيمكن إرجاعها كما هو موضّح أعلاه. لا يمسّ ذلك حقوقك القانونية في حال كان المنتج معيبًا.',
+          },
+        ],
+      },
+      {
+        title: { en: 'Damaged, faulty or wrong items', ar: 'المنتجات التالفة أو المعيبة أو الخاطئة' },
+        paras: [
+          {
+            en: 'If your parcel arrives damaged, a bottle is leaking or broken, a seal was already damaged on arrival, or you received the wrong item, please do not use the product. Take a photo and contact us within 7 days of delivery. We will replace it free of charge; you do not need to send anything back unless we ask you to.',
+            ar: 'إذا وصل طردك تالفًا، أو كانت عبوة مكسورة أو يتسرّب منها المنتج، أو كان الختم تالفًا عند الوصول، أو استلمت منتجًا خاطئًا، فلا تستخدم المنتج. التقط صورة وتواصل معنا خلال 7 أيام من الاستلام، وسنستبدله مجانًا؛ ولا حاجة لإعادة أي شيء ما لم نطلب ذلك.',
+          },
+          {
+            en: 'If a product is defective — for example a broken pump, or an unusual change in smell or texture before its expiry date — your statutory rights apply even if it has been opened. Contact us and we will put it right.',
+            ar: 'إذا كان المنتج معيبًا — مثل مضخة لا تعمل، أو تغيّر غير طبيعي في الرائحة أو القوام قبل تاريخ انتهاء الصلاحية — فإن حقوقك القانونية تبقى قائمة حتى لو كان مفتوحًا. تواصل معنا وسنعالج الأمر.',
+          },
+        ],
+      },
+      {
+        title: { en: 'Can I return a product if I don’t like the scent or the results?', ar: 'هل يمكنني إرجاع المنتج إذا لم تعجبني رائحته أو نتيجته؟' },
+        paras: [{
+          en: 'Yes, as long as it is still unopened: with its hygiene seal intact, you can return it within 14 days of delivery without giving a reason. Once the seal has been broken, we can no longer take it back, because an opened hair care product cannot be resold for hygiene reasons. Not sure which product suits your hair? Message us on WhatsApp before you order and we will gladly advise you.',
+          ar: 'نعم، ما دام غير مفتوح: إذا بقي الختم الصحي سليمًا، يمكنك إرجاعه خلال 14 يومًا من الاستلام دون إبداء سبب. أما بعد كسر الختم، فلا يمكننا استرجاعه، لأن منتج العناية بالشعر المفتوح لا يمكن إعادة بيعه لأسباب صحية. لست متأكدًا أي منتج يناسب شعرك؟ راسلنا عبر واتساب قبل أن تطلب ويسعدنا نصحك.',
+        }],
+      },
+      {
+        title: { en: 'Can I open or test a product and still return it?', ar: 'هل يمكنني فتح المنتج أو تجربته ثم إرجاعه؟' },
+        paras: [{
+          en: 'No. Testing a product means breaking its seal, and after that it can no longer be returned. If you want to keep the option to return, leave the seal intact until you are sure. If you order several products, you can open one and still return the others while they are sealed.',
+          ar: 'لا. تجربة المنتج تعني كسر ختمه، وبعدها لا يمكن إرجاعه. إذا أردت الاحتفاظ بإمكانية الإرجاع، فاترك الختم سليمًا إلى أن تتأكّد. وإذا طلبت عدة منتجات، يمكنك فتح أحدها وإرجاع الباقي ما دامت مختومة.',
+        }],
+      },
+      {
+        title: { en: 'What happens if the seal is damaged or has been removed?', ar: 'ماذا يحدث إذا كان الختم تالفًا أو أُزيل؟' },
+        paras: [{
+          en: 'If you removed or broke the seal after delivery, the product cannot be returned. If the seal was already damaged when your parcel arrived, please do not use the product: take a photo and contact us within 7 days. We treat this as a delivery problem and send you a replacement free of charge.',
+          ar: 'إذا أزلت الختم أو كسرته بعد التسليم، فلا يمكن إرجاع المنتج. أما إذا كان الختم تالفًا عند وصول الطرد، فلا تستخدم المنتج: التقط صورة وتواصل معنا خلال 7 أيام، وسنعتبر ذلك مشكلة في التوصيل ونرسل لك بديلًا مجانًا.',
+        }],
+      },
+      {
+        title: { en: 'What if a product doesn’t agree with me?', ar: 'ماذا لو لم يناسبني المنتج؟' },
+        paras: [{
+          en: `Stop using it straight away and rinse with lukewarm water. If the irritation continues, please see a doctor. Then message us on WhatsApp at ${phone} or email ${email} with your order number and a short description. We look at every case individually and personally.`,
+          ar: `توقّف عن استخدامه فورًا واشطفه بماء فاتر. إذا استمرّ التهيّج، فيُرجى مراجعة الطبيب. ثم راسلنا عبر واتساب على ${ph} أو على البريد ${em} مع رقم الطلب ووصف قصير، وسننظر في كل حالة بشكل فردي وشخصي.`,
+        }],
+      },
+      {
+        title: { en: 'Model withdrawal form', ar: 'نموذج العدول' },
+        paras: [{
+          en: `Complete and return this form only if you wish to withdraw from the contract. Send it to CELLAVIVA LAB, ${address}, ${email}, or as a WhatsApp message to ${phone}.`,
+          ar: `املأ هذا النموذج وأرسله فقط إذا كنت ترغب في العدول عن العقد. أرسله إلى CELLAVIVA LAB، ${arAddress(address)}، ${em}، أو كرسالة واتساب إلى ${ph}.`,
+        }],
+        list: [
+          { en: 'I/We hereby give notice that I/we withdraw from my/our contract for the purchase of the following goods: …', ar: 'أُبلغكم/نُبلغكم بموجب هذا بعدولي/عدولنا عن عقد شراء البضائع التالية: …' },
+          { en: 'Ordered on / received on: …', ar: 'تاريخ الطلب / تاريخ الاستلام: …' },
+          { en: 'Order number: …', ar: 'رقم الطلب: …' },
+          { en: 'Name of consumer(s): …', ar: 'اسم المستهلك/المستهلكين: …' },
+          { en: 'Address of consumer(s): …', ar: 'عنوان المستهلك/المستهلكين: …' },
+          { en: 'Signature (only if this form is sent on paper) and date: …', ar: 'التوقيع (فقط إذا أُرسل النموذج ورقيًا) والتاريخ: …' },
+        ],
       },
     ],
   }
