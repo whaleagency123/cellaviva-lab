@@ -111,6 +111,7 @@ const RESULTS: Record<ResultKey, Result> = {
       { icon: '🛠️', label: { en: 'Repairs damage', ar: 'يرمّم التلف' } },
       { icon: '✨', label: { en: 'Silky shine', ar: 'لمعان حريري' } },
       { icon: '🌊', label: { en: 'Anti-frizz', ar: 'مضاد للتجعّد' } },
+      { icon: '🌿', label: { en: 'Sulfate-free', ar: 'خالٍ من الكبريتات' } },
     ],
   },
   serum: {
@@ -127,6 +128,7 @@ const RESULTS: Record<ResultKey, Result> = {
       { icon: '🌱', label: { en: 'Stimulates growth', ar: 'يحفّز النمو' } },
       { icon: '🛡️', label: { en: 'Strengthens', ar: 'يقوّي' } },
       { icon: '💧', label: { en: 'Nourishes', ar: 'يغذّي' } },
+      { icon: '🌿', label: { en: 'Sulfate-free', ar: 'خالٍ من الكبريتات' } },
     ],
   },
   routine: {
@@ -220,7 +222,7 @@ export default function QuizPage() {
 
           <div className="lux-card p-8 mb-8 text-start">
             <p className="text-[var(--sf-text-muted)] text-sm leading-relaxed mb-6">{result.description[l]}</p>
-            <div className="grid grid-cols-3 gap-3 mb-6">
+            <div className={`grid gap-3 mb-6 ${result.benefits.length > 3 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'}`}>
               {result.benefits.map((b) => (
                 <div key={b.label.en} className="text-center bg-[var(--sf-ivory)] border border-[var(--sf-gold)]/20 rounded-2xl py-3 px-2">
                   <p className="text-xl mb-1 text-[var(--sf-gold-dark)]"><EmojiIcon emoji={b.icon} /></p>

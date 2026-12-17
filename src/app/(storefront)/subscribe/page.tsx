@@ -13,6 +13,8 @@ type Text = Record<L, string>
  * Subscription plans. Each one is charged with the Stripe price saved in the
  * store settings under `stripePriceId_<slug>`. Prices shown here are display
  * values and must match those Stripe prices.
+ * The Duo is Shampoo + Leave-In Mask in one monthly delivery: 15% off the
+ * Duo price ($89), 27% below buying both separately ($104).
  * The Growth Hair Serum is pre-order only and is not offered as a subscription.
  */
 const PLANS: {
@@ -22,6 +24,7 @@ const PLANS: {
   regularPrice: string
   savings: string
   popular: boolean
+  bestValue?: boolean
   features: Text[]
 }[] = [
   {
@@ -54,6 +57,26 @@ const PLANS: {
     features: [
       { en: 'Repair & silky shine', ar: 'ترميم ولمعان حريري' },
       { en: 'Anti-frizz', ar: 'مضاد للتجعّد' },
+      { en: 'Sulfate-free formula', ar: 'تركيبة خالية من الكبريتات' },
+      { en: 'Free priority shipping', ar: 'شحن مجاني سريع' },
+      { en: 'Cancel anytime', ar: 'إلغاء في أي وقت' },
+    ],
+  },
+  {
+    slug: 'stemuvita-duo',
+    desc: {
+      en: 'Shampoo + Leave-In Mask together — the full routine, delivered every month.',
+      ar: 'الشامبو + ماسك بدون غسل معًا — الروتين الكامل يصلك كل شهر.',
+    },
+    monthlyPrice: '$75.65',
+    regularPrice: '$104.00',
+    savings: '27%',
+    popular: false,
+    bestValue: true,
+    features: [
+      { en: 'Shampoo and Leave-In Mask in one box', ar: 'الشامبو والماسك في علبة واحدة' },
+      { en: '$28.35 less than buying both separately', ar: 'أقل بـ 28.35$ من شراء المنتجين منفصلين' },
+      { en: 'Both sulfate-free', ar: 'كلاهما خالٍ من الكبريتات' },
       { en: 'Free priority shipping', ar: 'شحن مجاني سريع' },
       { en: 'Cancel anytime', ar: 'إلغاء في أي وقت' },
     ],
@@ -69,6 +92,7 @@ const COPY = {
     ar: 'احصل على منتجات ستيموفيتا المفضّلة لديك تلقائيًا كل 30 يومًا ووفّر 15٪. أوقف أو ألغِ في أي وقت — بلا التزام.',
   },
   popular: { en: 'Most Popular', ar: 'الأكثر طلبًا' },
+  bestValue: { en: 'Best Value', ar: 'أفضل قيمة' },
   perMonth: { en: '/ month', ar: '/ شهريًا' },
   save: { en: 'Save', ar: 'وفّر' },
   subscribe: { en: 'Subscribe Now', ar: 'اشترك الآن' },
@@ -185,14 +209,14 @@ export default function SubscribePage() {
       </div>
 
       {/* Plans */}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         {error && (
           <div className="mb-8 bg-red-50 border border-red-200 text-red-700 rounded-2xl px-5 py-4 text-sm text-center">
             {error}
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
           {PLANS.map(plan => (
             <div
               key={plan.slug}
@@ -200,9 +224,9 @@ export default function SubscribePage() {
                 plan.popular ? 'lux-forest text-[#F7F4EC] shadow-2xl' : 'lux-card'
               }`}
             >
-              {plan.popular && (
+              {(plan.popular || plan.bestValue) && (
                 <div className="absolute -top-3.5 inset-x-0 mx-auto w-max lux-btn-gold text-[var(--sf-ink)] text-[10px] font-semibold uppercase tracking-[0.22em] px-4 py-1.5 rounded-full">
-                  {COPY.popular[l]}
+                  {plan.popular ? COPY.popular[l] : COPY.bestValue[l]}
                 </div>
               )}
 

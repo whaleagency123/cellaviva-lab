@@ -1,6 +1,6 @@
 {
   "nav": {
-    "shopAll": "Shop All",
+    "shopAll": "Collection",
     "theScience": "The Science",
     "subscribeSave": "Subscribe & Save",
     "takeTheQuiz": "Take the Quiz",
@@ -225,7 +225,7 @@
     "readMore": "Read more →",
     "ctaBadge": "Ready to start?",
     "ctaHeading": "See the products behind the science",
-    "shopAll": "Shop All Products →"
+    "shopAll": "Explore the Collection →"
   },
   "contact": {
     "title": "We'd Love to Hear From You",
@@ -372,7 +372,7 @@
     "returns": "Cash on delivery",
     "returnsSub": "pay when it arrives",
     "plantBased": "97% plant-based",
-    "plantBasedSub": "vegan & cruelty-free",
+    "plantBasedSub": "sulfate-free & vegan",
     "subscribe": "Subscribe & Save 15%",
     "subscribeSub": "{price}/month · Cancel anytime · Free delivery",
     "delivery": "Order now — estimated delivery",

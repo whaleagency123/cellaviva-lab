@@ -45,7 +45,7 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       {
-        name: 'Shop All',
+        name: 'Collection',
         url: '/products',
         description: 'Browse all CELLAVIVA products',
       },

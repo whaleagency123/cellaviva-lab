@@ -24,7 +24,7 @@ import { CartThumb } from '@/components/storefront/CartItemTitle'
 import { HygieneNotice } from '@/components/storefront/HygieneNotice'
 
 /** Products with a monthly subscription plan (same list as the /subscribe page). */
-const SUBSCRIBABLE = new Set(['stemuvita', 'stemuvita-leave-in-mask'])
+const SUBSCRIBABLE = new Set(['stemuvita', 'stemuvita-leave-in-mask', 'stemuvita-duo'])
 const SUB_DISCOUNT = 0.15
 
 interface ReviewData {
@@ -182,7 +182,7 @@ export default function ProductPage() {
   const showRating = !preOrder && (reviews.length > 0 || product.featured)
   const text = productText(product, locale)
   const ar = locale === 'ar'
-  const canSubscribe = subscriptionsEnabled && !outOfStock && !preOrder && !product.isBundle && SUBSCRIBABLE.has(product.slug)
+  const canSubscribe = subscriptionsEnabled && !outOfStock && !preOrder && SUBSCRIBABLE.has(product.slug)
   const isSub = canSubscribe && purchase === 'sub'
   const subPrice = Math.round(activePrice * (1 - SUB_DISCOUNT) * 100) / 100
 

@@ -117,7 +117,7 @@ export default async function BlogPage() {
           <p className="text-[var(--sf-gold-dark)] font-semibold text-sm uppercase tracking-widest mb-3"><T>{"Ready to start?"}</T></p>
           <h3 className="text-2xl font-black mb-3"><T>{"See the products behind the science"}</T></h3>
           <Link href="/products" className="inline-flex items-center gap-2 bg-[var(--sf-gold)] hover:bg-[var(--sf-primary)] text-white font-bold px-7 py-3.5 rounded-2xl text-sm transition-colors">
-            <T>{"Shop All Products →"}</T>
+            <T>{"Explore the Collection →"}</T>
           </Link>
         </div>
       </div>

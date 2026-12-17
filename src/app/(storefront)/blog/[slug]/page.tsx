@@ -264,7 +264,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <h3 className="text-2xl font-black mb-3"><T>{"Put the science to work for your hair"}</T></h3>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link href="/products" className="inline-flex items-center justify-center gap-2 bg-[var(--sf-gold)] hover:bg-[var(--sf-primary)] text-white font-bold px-6 py-3 rounded-2xl text-sm transition-colors">
-              <T>{"Shop All Products →"}</T>
+              <T>{"Explore the Collection →"}</T>
             </Link>
             <Link href="/quiz" className="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/20 hover:bg-white/20 text-white font-semibold px-6 py-3 rounded-2xl text-sm transition-colors">
               <T>{"Take the Hair Quiz"}</T>

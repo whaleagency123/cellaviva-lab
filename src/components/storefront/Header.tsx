@@ -102,6 +102,7 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
                 // Translate nav labels when in Arabic
                 const arLabel: Record<string, string> = {
                   'Shop All': t('nav.shopAll'),
+                  'Collection': t('nav.shopAll'),
                   'The Science': t('nav.theScience'),
                   'Subscribe & Save': t('nav.subscribeSave'),
                   'Take the Quiz': t('nav.takeTheQuiz'),
@@ -165,7 +166,7 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
         <div className={`lg:hidden border-t border-[var(--sf-gold)]/20 bg-[var(--sf-bg)] px-4 space-y-1 overflow-hidden transition-all duration-500 ease-in-out ${mobileOpen ? 'max-h-[34rem] py-5 opacity-100' : 'max-h-0 opacity-0'}`}>
           {navLinks.map((l) => {
             const arLabel: Record<string, string> = {
-              'Shop All': t('nav.shopAll'), 'The Science': t('nav.theScience'),
+              'Shop All': t('nav.shopAll'), 'Collection': t('nav.shopAll'), 'The Science': t('nav.theScience'),
               'Subscribe & Save': t('nav.subscribeSave'),
               'Take the Quiz': t('nav.takeTheQuiz'), 'Blog': t('nav.blog'),
               'About': t('nav.about'), 'Contact': t('nav.contact'),

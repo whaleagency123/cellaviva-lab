@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { Star } from 'lucide-react'
+import { Star, Leaf } from 'lucide-react'
 import { formatPrice } from '@/lib/utils'
 import { WishlistButton } from '@/components/storefront/WishlistButton'
 import { ProductVisual } from '@/components/storefront/ProductVisual'
@@ -55,7 +55,10 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
         )}
 
-        <p className="text-[var(--sf-text-muted)] text-sm leading-relaxed mb-5 line-clamp-3">{text.description}</p>
+        <p className="text-[var(--sf-text-muted)] text-sm leading-relaxed mb-4 line-clamp-3">{text.description}</p>
+        <p className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] font-semibold text-[var(--sf-primary)] mb-5">
+          <Leaf className="w-3.5 h-3.5 text-[var(--sf-gold-dark)]" aria-hidden="true" /> {t('shop.badgeSulfate')}
+        </p>
 
         <div className="mt-auto">
           <div className="flex items-baseline gap-3 mb-2">

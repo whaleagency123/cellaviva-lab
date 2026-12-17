@@ -61,7 +61,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
 
   // ── Navigation ──────────────────────────────────────────────────────────
   navLinks: [
-    { href: '/products', label: 'Shop All' },
+    { href: '/products', label: 'Collection' },
     { href: '/science', label: 'The Science' },
     { href: '/subscribe', label: 'Subscribe & Save' },
     { href: '/quiz', label: 'Take the Quiz' },

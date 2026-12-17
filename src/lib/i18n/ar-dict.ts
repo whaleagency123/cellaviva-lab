@@ -318,7 +318,7 @@ export const AR_DICT: Record<string, string> = {
   'Hair Care': 'العناية بالشعر',
   'Ready to start?': 'مستعد للبدء؟',
   'See the products behind the science': 'اكتشف المنتجات التي يقف خلفها العلم',
-  'Shop All Products →': 'تسوّق جميع المنتجات ←',
+  'Explore the Collection →': 'اكتشف المجموعة ←',
   Home: 'الرئيسية',
   Blog: 'المدونة',
   'Ready to try it?': 'مستعد للتجربة؟',
