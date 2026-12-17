@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { isAdminSession as isAdmin } from '@/lib/permissions'
 import { adjustStock } from '@/lib/stock'
+import { syncOrderToWhale } from '@/lib/whale-sync'
 import type { FulfillmentStatus, PaymentStatus, Prisma } from '@prisma/client'
 
 const FULFILLMENT: FulfillmentStatus[] = ['PENDING', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED']
@@ -115,6 +116,8 @@ export async function PATCH(req: NextRequest) {
     if (before && !isCard && before.status !== status && (before.status === 'CANCELLED' || status === 'CANCELLED')) {
       await adjustStock(order.lineItems, status === 'CANCELLED' ? 'increment' : 'decrement')
     }
+    // Whale OS books only the difference, so reporting every status change is safe.
+    if (status || paymentStatus) await syncOrderToWhale(order.id)
     return NextResponse.json(toDetail(order))
   } catch {
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
@@ -170,6 +173,7 @@ export async function POST(req: NextRequest) {
     })
 
     await adjustStock(order.lineItems, 'decrement')
+    await syncOrderToWhale(order.id)
 
     return NextResponse.json({
       ok: true,

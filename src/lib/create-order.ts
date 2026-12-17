@@ -1,6 +1,7 @@
 import 'server-only'
 import Stripe from 'stripe'
 import { prisma } from './prisma'
+import { syncOrderToWhale } from '@/lib/whale-sync'
 
 interface CartItem {
   productId: string
@@ -86,6 +87,8 @@ export async function createOrderFromPaymentIntent(
       }),
     ),
   )
+
+  await syncOrderToWhale(order.id)
 
   return order
 }

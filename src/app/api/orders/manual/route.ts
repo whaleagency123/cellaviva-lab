@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma'
 import { rateLimit } from '@/lib/rate-limit'
 import { priceOrder, type CartLineInput } from '@/lib/order-pricing'
 import { adjustStock } from '@/lib/stock'
+import { syncOrderToWhale } from '@/lib/whale-sync'
 
 const PAYMENT_METHODS = new Set(['whish', 'cod'])
 const text = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
@@ -58,6 +59,7 @@ export async function POST(req: NextRequest) {
     })
 
     await adjustStock(lineItems, 'decrement')
+    await syncOrderToWhale(order.id)
 
     if (discountCode) {
       await prisma.discountCode.updateMany({

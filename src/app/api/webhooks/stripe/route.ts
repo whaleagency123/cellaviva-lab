@@ -3,6 +3,7 @@ import Stripe from 'stripe'
 import { getStripe } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
 import { createOrderFromPaymentIntent } from '@/lib/create-order'
+import { syncOrderToWhale } from '@/lib/whale-sync'
 import { sendOrderConfirmationEmail } from '@/lib/email'
 
 export async function POST(req: NextRequest) {
@@ -95,6 +96,7 @@ export async function POST(req: NextRequest) {
                 }).catch(() => {}),
               ),
             )
+            await syncOrderToWhale(order.id)
           }
         }
         break
