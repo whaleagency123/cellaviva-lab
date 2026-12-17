@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Bell, Package, ShoppingCart, AlertTriangle, Users, X, CheckCheck } from 'lucide-react'
 
 type NotifType = 'order' | 'stock' | 'customer' | 'payment' | 'system'
@@ -13,18 +13,65 @@ interface Notification {
   read: boolean
 }
 
-const INITIAL: Notification[] = [
-  { id: 'n1',  type: 'order',    title: 'New Order #ORD-4822',              body: 'Nina Park placed a new order for $49.00.',                        time: '2 min ago',  read: false },
-  { id: 'n2',  type: 'payment',  title: 'Payment Confirmed #ORD-4821',      body: 'Stripe payment of $98.00 confirmed for Sarah Miller.',            time: '14 min ago', read: false },
-  { id: 'n3',  type: 'stock',    title: 'Low Stock: Hair Cleanse',          body: 'Stemuvita Hair Cleanse is below threshold — 47 units remaining.', time: '1 hr ago',  read: false },
-  { id: 'n4',  type: 'order',    title: 'Order #ORD-4820 Shipped',          body: 'James Thompson\'s order was shipped via DHL (PN9876543210).',      time: '2 hr ago',  read: true  },
-  { id: 'n5',  type: 'customer', title: 'New Customer Signup',              body: 'elena@example.com created a new account.',                        time: '3 hr ago',  read: true  },
-  { id: 'n6',  type: 'order',    title: 'Return Request #RET-002',          body: 'Lucas Becker submitted a return request for Scalp Serum.',        time: '5 hr ago',  read: true  },
-  { id: 'n7',  type: 'payment',  title: 'Subscription Renewed SUB-1007',   body: 'Yuki Tanaka\'s quarterly subscription renewed — $105.00 charged.', time: '6 hr ago',  read: true  },
-  { id: 'n8',  type: 'system',   title: 'Appearance Settings Updated',     body: 'Primary colour changed to #3a79a9 by Admin.',                     time: '1 day ago',  read: true  },
-  { id: 'n9',  type: 'stock',    title: 'Scalp Serum Restocked',           body: 'Stemuvita Scalp Serum stock updated to 63 units.',               time: '1 day ago',  read: true  },
-  { id: 'n10', type: 'customer', title: '5-Star Review Pending Approval',  body: 'Sarah Miller left a 5-star review — awaiting moderation.',        time: '2 days ago', read: true  },
-]
+const READ_KEY = 'cv-admin-notifs-read'
+const HIDDEN_KEY = 'cv-admin-notifs-hidden'
+
+function loadSet(key: string) {
+  try { return new Set<string>(JSON.parse(localStorage.getItem(key) ?? '[]')) } catch { return new Set<string>() }
+}
+function saveSet(key: string, set: Set<string>) {
+  try { localStorage.setItem(key, JSON.stringify([...set].slice(-500))) } catch { /* storage full or blocked */ }
+}
+
+function timeAgo(iso: string) {
+  const mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000))
+  if (mins < 1) return 'just now'
+  if (mins < 60) return `${mins} min ago`
+  const hrs = Math.round(mins / 60)
+  if (hrs < 24) return `${hrs} hr ago`
+  const days = Math.round(hrs / 24)
+  return `${days} day${days === 1 ? '' : 's'} ago`
+}
+
+interface AdminOrder { id: string; shortId: string; customer: string; date: string; total: number; status: string; payment: string }
+interface StatsResponse {
+  lowStock: { name: string; stock: number }[]
+  activity: { at: string; type: string; text: string }[]
+}
+
+/** Build the feed from real orders, stock levels, messages and reviews. */
+async function loadNotifications(): Promise<(Omit<Notification, 'read' | 'time'> & { at: string })[]> {
+  const [ordersRes, statsRes] = await Promise.all([
+    fetch('/api/admin/orders', { cache: 'no-store' }),
+    fetch('/api/admin/stats?range=90d', { cache: 'no-store' }),
+  ])
+  const orders: AdminOrder[] = ordersRes.ok ? await ordersRes.json() : []
+  const stats: StatsResponse | null = statsRes.ok ? await statsRes.json() : null
+  const now = new Date().toISOString()
+  return [
+    ...orders.slice(0, 50).map(o => ({
+      id: `order-${o.id}`,
+      type: 'order' as NotifType,
+      title: `New Order #${o.shortId}`,
+      body: `${o.customer} placed an order for $${o.total.toFixed(2)} · ${o.status.toLowerCase()} · payment ${o.payment.toLowerCase()}.`,
+      at: o.date,
+    })),
+    ...(stats?.lowStock ?? []).map(p => ({
+      id: `stock-${p.name}-${p.stock}`,
+      type: 'stock' as NotifType,
+      title: `Low Stock: ${p.name}`,
+      body: `Only ${p.stock} units left. Update the stock in Products after restocking.`,
+      at: now,
+    })),
+    ...(stats?.activity ?? []).filter(a => a.type === 'customer' || a.type === 'payment').map(a => ({
+      id: `${a.type}-${a.at}`,
+      type: (a.type === 'customer' ? 'customer' : 'payment') as NotifType,
+      title: a.type === 'customer' ? 'New Contact Message' : 'New Review',
+      body: a.text,
+      at: a.at,
+    })),
+  ].sort((x, y) => y.at.localeCompare(x.at))
+}
 
 const TYPE_ICON: Record<NotifType, typeof Bell> = {
   order:    ShoppingCart,
@@ -45,20 +92,35 @@ const TYPE_COLOR: Record<NotifType, string> = {
 const CARD = 'bg-[#13161f] border border-white/5 rounded-2xl'
 
 export default function NotificationsPage() {
-  const [notifs, setNotifs] = useState<Notification[]>(INITIAL)
+  const [notifs, setNotifs] = useState<Notification[]>([])
   const [filter, setFilter] = useState<'all' | 'unread'>('all')
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    loadNotifications()
+      .then(list => {
+        const read = loadSet(READ_KEY)
+        const hidden = loadSet(HIDDEN_KEY)
+        setNotifs(list.filter(n => !hidden.has(n.id)).map(n => ({ ...n, time: timeAgo(n.at), read: read.has(n.id) })))
+      })
+      .catch(() => {})
+      .finally(() => setLoading(false))
+  }, [])
 
   const unreadCount = notifs.filter(n => !n.read).length
 
   function markAllRead() {
+    const read = loadSet(READ_KEY); notifs.forEach(n => read.add(n.id)); saveSet(READ_KEY, read)
     setNotifs(prev => prev.map(n => ({ ...n, read: true })))
   }
 
   function dismiss(id: string) {
+    const hidden = loadSet(HIDDEN_KEY); hidden.add(id); saveSet(HIDDEN_KEY, hidden)
     setNotifs(prev => prev.filter(n => n.id !== id))
   }
 
   function markRead(id: string) {
+    const read = loadSet(READ_KEY); read.add(id); saveSet(READ_KEY, read)
     setNotifs(prev => prev.map(n => n.id === id ? { ...n, read: true } : n))
   }
 
@@ -104,7 +166,7 @@ export default function NotificationsPage() {
         {visible.length === 0 && (
           <div className="py-16 text-center text-white/30 text-sm">
             <Bell className="w-10 h-10 mx-auto mb-3 text-white/10" />
-            No notifications
+            {loading ? 'Loading…' : 'No notifications yet. New orders, low stock, messages and reviews will show up here.'}
           </div>
         )}
         {visible.map(n => {

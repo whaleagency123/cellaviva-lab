@@ -1,87 +1,35 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import dynamic from 'next/dynamic'
-import { TrendingUp, TrendingDown, DollarSign, ShoppingBag, MousePointer, CreditCard, Globe } from 'lucide-react'
+import { DollarSign, ShoppingBag, Users, CreditCard, Globe, Package } from 'lucide-react'
+import type { DataPoint, Share } from './AnalyticsCharts'
 
 const AnalyticsCharts = dynamic(() => import('./AnalyticsCharts'), {
   ssr: false,
   loading: () => (
     <div className="space-y-6">
       <div className="bg-[#13161f] border border-white/5 rounded-2xl p-6 h-[320px] animate-pulse" />
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-[#13161f] border border-white/5 rounded-2xl p-6 h-[260px] animate-pulse" />
-        <div className="bg-[#13161f] border border-white/5 rounded-2xl p-6 h-[260px] animate-pulse" />
-      </div>
+      <div className="bg-[#13161f] border border-white/5 rounded-2xl p-6 h-[260px] animate-pulse" />
     </div>
   ),
 })
 
-const RANGE_LABELS = ['7d', '30d', '90d', '12m']
+const RANGES = { '7d': 7, '30d': 30, '90d': 90, '12m': 365 } as const
+type RangeKey = keyof typeof RANGES
+const DAY = 24 * 60 * 60 * 1000
 
-const REVENUE_DATA: Record<string, { date: string; revenue: number; orders: number; sessions: number }[]> = {
-  '7d': [
-    { date: 'Mon 19', revenue: 196, orders: 4, sessions: 310 },
-    { date: 'Tue 20', revenue: 245, orders: 5, sessions: 380 },
-    { date: 'Wed 21', revenue: 147, orders: 3, sessions: 290 },
-    { date: 'Thu 22', revenue: 392, orders: 8, sessions: 520 },
-    { date: 'Fri 23', revenue: 294, orders: 6, sessions: 460 },
-    { date: 'Sat 24', revenue: 441, orders: 9, sessions: 610 },
-    { date: 'Sun 25', revenue: 196, orders: 4, sessions: 330 },
-  ],
-  '30d': Array.from({ length: 30 }, (_, i) => ({
-    date: `May ${i + 1}`,
-    revenue: Math.floor((i * 37 + 211) % 400 + 100),
-    orders: Math.floor((i * 7 + 3) % 10 + 1),
-    sessions: Math.floor((i * 83 + 201) % 500 + 200),
-  })),
-  '90d': Array.from({ length: 13 }, (_, i) => ({
-    date: `Wk ${i + 1}`,
-    revenue: Math.floor((i * 317 + 811) % 2000 + 800),
-    orders: Math.floor((i * 13 + 11) % 50 + 10),
-    sessions: Math.floor((i * 281 + 1001) % 2500 + 1000),
-  })),
-  '12m': ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May'].map((m, i) => ({
-    date: m,
-    revenue: Math.floor((i * 1237 + 2011) % 8000 + 2000),
-    orders: Math.floor((i * 37 + 41) % 180 + 40),
-    sessions: Math.floor((i * 1811 + 4001) % 10000 + 4000),
-  })),
+interface AdminOrder {
+  id: string; shortId: string; customer: string; email: string; date: string
+  status: string; payment: string; total: number; paymentMethod: string; source?: string
+  shippingAddress: { city: string; country: string }
+  items: { name: string; qty: number; price: number }[]
 }
 
-
-const FUNNEL = [
-  { stage: 'Sessions', value: 12480, pct: 100 },
-  { stage: 'Product Views', value: 7920, pct: 63.5 },
-  { stage: 'Add to Cart', value: 2890, pct: 23.2 },
-  { stage: 'Checkout', value: 1104, pct: 8.8 },
-  { stage: 'Purchased', value: 720, pct: 5.8 },
-]
-
-const TOP_PRODUCTS = [
-  { name: 'Stemuvita Hair Cleanse', units: 512, revenue: 25088, pct: 100 },
-  { name: 'Stemuvita Scalp Serum', units: 208, revenue: 8736, pct: 35 },
-]
-
-const GEO = [
-  { country: '🇬🇧 United Kingdom', orders: 182, revenue: 9282 },
-  { country: '🇩🇪 Germany', orders: 134, revenue: 6566 },
-  { country: '🇫🇷 France', orders: 97, revenue: 4753 },
-  { country: '🇮🇪 Ireland', orders: 88, revenue: 4312 },
-  { country: '🇳🇬 Nigeria', orders: 74, revenue: 3626 },
-  { country: '🇪🇸 Spain', orders: 63, revenue: 3087 },
-  { country: '🇮🇳 India', orders: 51, revenue: 2499 },
-  { country: '🇸🇬 Singapore', orders: 31, revenue: 1519 },
-]
-
-const PAYMENT_LEDGER = [
-  { id: 'pi_3NxJKI2eZvKYlo2C1abc', customer: 'Sarah Miller', amount: 98, status: 'PAID', date: '2026-05-24', method: 'Visa •••• 4242' },
-  { id: 'pi_3NxJKI2eZvKYlo2C1bcd', customer: 'James Thompson', amount: 49, status: 'PAID', date: '2026-05-24', method: 'Mastercard •••• 5555' },
-  { id: 'pi_3NxJKI2eZvKYlo2C1cde', customer: 'Amara Lawal', amount: 91, status: 'AUTHORIZED', date: '2026-05-23', method: 'Visa •••• 9999' },
-  { id: 'pi_3NxJKI2eZvKYlo2C1def', customer: 'Priya Kumar', amount: 49, status: 'PAID', date: '2026-05-23', method: 'Apple Pay' },
-  { id: 'pi_3NxJKI2eZvKYlo2C1efg', customer: 'David Reyes', amount: 140, status: 'PAID', date: '2026-05-22', method: 'PayPal' },
-  { id: 'pi_3NxJKI2eZvKYlo2C1ghi', customer: 'Marcus Chen', amount: 49, status: 'REFUNDED', date: '2026-05-21', method: 'Visa •••• 1234' },
-  { id: 'pi_3NxJKI2eZvKYlo2C1hij', customer: 'Tom Andrews', amount: 49, status: 'FAILED', date: '2026-05-20', method: 'Visa •••• 0000' },
-]
+const COLORS = ['#4ade80', '#60a5fa', '#a78bfa', '#f59e0b', '#f87171', '#94a3b8']
+const CHANNEL_LABEL: Record<string, string> = {
+  STOREFRONT: 'Website', WHATSAPP: 'WhatsApp', FACEBOOK: 'Facebook', INSTAGRAM: 'Instagram', TIKTOK: 'TikTok', DIRECT: 'Direct',
+}
+const COUNTRY_LABEL: Record<string, string> = { LB: 'Lebanon' }
 
 const PAYMENT_BADGE: Record<string, string> = {
   AUTHORIZED: 'bg-blue-500/15 text-blue-400',
@@ -90,29 +38,84 @@ const PAYMENT_BADGE: Record<string, string> = {
   FAILED: 'bg-red-500/15 text-red-400',
   PENDING: 'bg-white/8 text-white/50',
 }
-
-const TOOLTIP_STYLE = { background: '#1a1e2b', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12, fontSize: 12, color: '#fff' }
 const CARD = 'bg-[#13161f] border border-white/5 rounded-2xl'
+const money = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 
-function sum(data: typeof REVENUE_DATA['7d'], key: 'revenue' | 'orders' | 'sessions') {
-  return data.reduce((s, d) => s + d[key], 0)
+function shares(counts: Map<string, number>): Share[] {
+  return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([name, value], i) => ({ name, value, color: COLORS[i % COLORS.length] }))
 }
 
 export default function AnalyticsPage() {
-  const [range, setRange] = useState<string>('30d')
-  const data = REVENUE_DATA[range]
-  const totalRevenue = sum(data, 'revenue')
-  const totalOrders = sum(data, 'orders')
-  const totalSessions = sum(data, 'sessions')
-  const convRate = ((totalOrders / totalSessions) * 100).toFixed(1)
-  const avgOrder = (totalRevenue / totalOrders).toFixed(0)
+  const [range, setRange] = useState<RangeKey>('30d')
+  const [orders, setOrders] = useState<AdminOrder[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    fetch('/api/admin/orders', { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : []))
+      .then(setOrders)
+      .catch(() => {})
+      .finally(() => setLoading(false))
+  }, [])
+
+  // Orders in the selected period; cancelled orders never count as sales.
+  const days = RANGES[range]
+  const start = new Date(); start.setHours(0, 0, 0, 0); start.setTime(start.getTime() - (days - 1) * DAY)
+  const inRange = orders.filter(o => new Date(o.date) >= start && o.status !== 'CANCELLED')
+
+  const revenue = inRange.reduce((s, o) => s + o.total, 0)
+  const paid = inRange.filter(o => o.payment === 'PAID').reduce((s, o) => s + o.total, 0)
+  const customers = new Set(inRange.map(o => o.email.toLowerCase())).size
+  const units = inRange.reduce((s, o) => s + o.items.reduce((u, i) => u + i.qty, 0), 0)
+
+  // Chart buckets: days, or months for the 12-month view.
+  const monthly = range === '12m'
+  const buckets = monthly ? 12 : days
+  const chart: DataPoint[] = Array.from({ length: buckets }, (_, i) => {
+    let from: Date, to: Date
+    if (monthly) {
+      from = new Date(); from.setDate(1); from.setHours(0, 0, 0, 0); from.setMonth(from.getMonth() - (11 - i))
+      to = new Date(from); to.setMonth(to.getMonth() + 1)
+    } else {
+      from = new Date(start.getTime() + i * DAY); to = new Date(from.getTime() + DAY)
+    }
+    const hits = inRange.filter(o => { const d = new Date(o.date); return d >= from && d < to })
+    return {
+      date: monthly ? from.toLocaleDateString('en-GB', { month: 'short' }) : from.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
+      revenue: Math.round(hits.reduce((s, o) => s + o.total, 0) * 100) / 100,
+      orders: hits.length,
+    }
+  })
+
+  const channelCounts = new Map<string, number>()
+  const methodCounts = new Map<string, number>()
+  const productTotals = new Map<string, { units: number; revenue: number }>()
+  const placeTotals = new Map<string, { orders: number; revenue: number }>()
+  for (const o of inRange) {
+    const ch = CHANNEL_LABEL[o.source ?? 'STOREFRONT'] ?? o.source ?? 'Website'
+    channelCounts.set(ch, (channelCounts.get(ch) ?? 0) + 1)
+    methodCounts.set(o.paymentMethod, (methodCounts.get(o.paymentMethod) ?? 0) + 1)
+    for (const it of o.items) {
+      const p = productTotals.get(it.name) ?? { units: 0, revenue: 0 }
+      p.units += it.qty; p.revenue += it.qty * it.price
+      productTotals.set(it.name, p)
+    }
+    const country = COUNTRY_LABEL[o.shippingAddress.country] ?? o.shippingAddress.country
+    const place = [o.shippingAddress.city, country].filter(Boolean).join(', ') || 'Unknown'
+    const pl = placeTotals.get(place) ?? { orders: 0, revenue: 0 }
+    pl.orders += 1; pl.revenue += o.total
+    placeTotals.set(place, pl)
+  }
+  const topProducts = [...productTotals.entries()].sort((a, b) => b[1].revenue - a[1].revenue).slice(0, 5)
+  const maxProduct = topProducts[0]?.[1].revenue || 1
+  const places = [...placeTotals.entries()].sort((a, b) => b[1].revenue - a[1].revenue).slice(0, 8)
 
   const kpis = [
-    { label: 'Revenue', value: `$${totalRevenue.toLocaleString()}`, trend: '+14.2%', up: true, icon: DollarSign, accent: '#4ade80', bg: 'bg-emerald-500/10' },
-    { label: 'Orders', value: totalOrders, trend: '+11.8%', up: true, icon: ShoppingBag, accent: '#60a5fa', bg: 'bg-blue-500/10' },
-    { label: 'Sessions', value: totalSessions.toLocaleString(), trend: '+8.3%', up: true, icon: MousePointer, accent: '#a78bfa', bg: 'bg-purple-500/10' },
-    { label: 'Conv. Rate', value: `${convRate}%`, trend: '+0.4%', up: true, icon: TrendingUp, accent: '#f59e0b', bg: 'bg-amber-500/10' },
-    { label: 'Avg. Order', value: `$${avgOrder}`, trend: '-2.1%', up: false, icon: CreditCard, accent: '#f87171', bg: 'bg-red-500/10' },
+    { label: 'Revenue', value: money(revenue), icon: DollarSign, accent: '#4ade80', bg: 'bg-emerald-500/10' },
+    { label: 'Paid', value: money(paid), icon: CreditCard, accent: '#60a5fa', bg: 'bg-blue-500/10' },
+    { label: 'Orders', value: inRange.length, icon: ShoppingBag, accent: '#a78bfa', bg: 'bg-purple-500/10' },
+    { label: 'Customers', value: customers, icon: Users, accent: '#f59e0b', bg: 'bg-amber-500/10' },
+    { label: 'Units Sold', value: units, icon: Package, accent: '#f87171', bg: 'bg-red-500/10' },
   ]
 
   return (
@@ -120,10 +123,12 @@ export default function AnalyticsPage() {
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
           <h1 className="text-2xl font-black text-white">Analytics</h1>
-          <p className="text-white/40 mt-0.5 text-sm">Store performance, traffic and revenue insights.</p>
+          <p className="text-white/40 mt-0.5 text-sm">
+            {loading ? 'Loading…' : 'Sales from your orders. Cancelled orders are not counted.'}
+          </p>
         </div>
         <div className="flex rounded-xl border border-white/10 overflow-hidden text-sm">
-          {RANGE_LABELS.map((r) => (
+          {(Object.keys(RANGES) as RangeKey[]).map(r => (
             <button key={r} onClick={() => setRange(r)}
               className={`px-4 py-2 font-semibold transition-colors ${range === r ? 'bg-[#4ade80] text-[#0b0d13]' : 'text-white/40 hover:bg-white/5 hover:text-white/70'}`}>
               {r}
@@ -132,18 +137,11 @@ export default function AnalyticsPage() {
         </div>
       </div>
 
-      {/* KPI cards */}
       <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-4">
-        {kpis.map((k) => (
+        {kpis.map(k => (
           <div key={k.label} className={`${CARD} p-5`}>
-            <div className="flex items-start justify-between mb-4">
-              <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${k.bg} flex-shrink-0`}>
-                <k.icon className="w-5 h-5" style={{ color: k.accent }} />
-              </div>
-              <span className={`flex items-center gap-0.5 text-xs font-bold ${k.up ? 'text-emerald-400' : 'text-red-400'}`}>
-                {k.up ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
-                {k.trend}
-              </span>
+            <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${k.bg} mb-4`}>
+              <k.icon className="w-5 h-5" style={{ color: k.accent }} />
             </div>
             <p className="text-2xl font-black text-white">{k.value}</p>
             <p className="text-xs text-white/30 mt-1">{k.label}</p>
@@ -151,45 +149,23 @@ export default function AnalyticsPage() {
         ))}
       </div>
 
-      {/* Charts */}
-      <AnalyticsCharts data={data} />
+      <AnalyticsCharts data={chart} channels={shares(channelCounts)} methods={shares(methodCounts)} />
 
-      {/* Conversion funnel */}
-      <div className={`${CARD} p-6`}>
-        <h2 className="text-lg font-bold text-white mb-6">Conversion Funnel</h2>
-        <div className="space-y-3">
-          {FUNNEL.map((f, i) => (
-            <div key={f.stage} className="flex items-center gap-4">
-              <div className="w-32 text-sm text-white/50 font-medium flex-shrink-0">{f.stage}</div>
-              <div className="flex-1 h-9 bg-white/5 rounded-xl overflow-hidden relative">
-                <div
-                  className="h-full rounded-xl flex items-center px-3 transition-all duration-700"
-                  style={{ width: `${f.pct}%`, background: `rgba(74,222,128,${1 - i * 0.15})` }}
-                >
-                  <span className="text-xs font-bold text-[#0b0d13] whitespace-nowrap">{f.value.toLocaleString()}</span>
-                </div>
-              </div>
-              <div className="w-14 text-right text-sm font-semibold text-white/40">{f.pct}%</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Top products + Geo */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className={`${CARD} p-6`}>
           <h2 className="text-lg font-bold text-white mb-5">Top Products</h2>
+          {topProducts.length === 0 && <p className="text-sm text-white/30">No sales in this period yet.</p>}
           <div className="space-y-5">
-            {TOP_PRODUCTS.map((p) => (
-              <div key={p.name}>
+            {topProducts.map(([name, p]) => (
+              <div key={name}>
                 <div className="flex justify-between mb-2 text-sm">
-                  <span className="font-semibold text-white/80 line-clamp-1">{p.name}</span>
-                  <span className="font-bold text-white ml-4 flex-shrink-0">${p.revenue.toLocaleString()}</span>
+                  <span className="font-semibold text-white/80 line-clamp-1">{name}</span>
+                  <span className="font-bold text-white ml-4 flex-shrink-0">{money(p.revenue)}</span>
                 </div>
                 <div className="h-2.5 bg-white/8 rounded-full overflow-hidden">
-                  <div className="h-full bg-gradient-to-r from-[#4ade80] to-[#22c55e] rounded-full" style={{ width: `${p.pct}%` }} />
+                  <div className="h-full bg-gradient-to-r from-[#4ade80] to-[#22c55e] rounded-full" style={{ width: `${(p.revenue / maxProduct) * 100}%` }} />
                 </div>
-                <p className="text-xs text-white/30 mt-1">{p.units} units sold</p>
+                <p className="text-xs text-white/30 mt-1">{p.units} {p.units === 1 ? 'unit' : 'units'} sold</p>
               </div>
             ))}
           </div>
@@ -197,15 +173,16 @@ export default function AnalyticsPage() {
 
         <div className={`${CARD} p-6`}>
           <h2 className="text-lg font-bold text-white mb-5 flex items-center gap-2">
-            <Globe className="w-5 h-5 text-white/30" /> Sales by Country
+            <Globe className="w-5 h-5 text-white/30" /> Sales by Location
           </h2>
+          {places.length === 0 && <p className="text-sm text-white/30">No sales in this period yet.</p>}
           <div className="space-y-2.5">
-            {GEO.map((g) => (
-              <div key={g.country} className="flex items-center justify-between text-sm">
-                <span className="text-white/60">{g.country}</span>
+            {places.map(([place, g]) => (
+              <div key={place} className="flex items-center justify-between text-sm">
+                <span className="text-white/60">{place}</span>
                 <div className="flex items-center gap-4">
-                  <span className="text-white/30 text-xs">{g.orders} orders</span>
-                  <span className="font-bold text-white w-20 text-right">${g.revenue.toLocaleString()}</span>
+                  <span className="text-white/30 text-xs">{g.orders} order{g.orders === 1 ? '' : 's'}</span>
+                  <span className="font-bold text-white w-24 text-right">{money(g.revenue)}</span>
                 </div>
               </div>
             ))}
@@ -213,32 +190,34 @@ export default function AnalyticsPage() {
         </div>
       </div>
 
-      {/* Payment ledger */}
       <div className={`${CARD} overflow-hidden`}>
         <div className="px-6 py-5 border-b border-white/5">
           <h2 className="text-lg font-bold text-white">Payment Ledger</h2>
-          <p className="text-sm text-white/30 mt-0.5">Stripe payment processing log</p>
+          <p className="text-sm text-white/30 mt-0.5">Every order in this period with how it was paid</p>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-white/5 bg-white/3">
-                {['Payment ID', 'Customer', 'Method', 'Date', 'Status', 'Amount'].map((h) => (
+                {['Order', 'Customer', 'Method', 'Date', 'Status', 'Amount'].map(h => (
                   <th key={h} className="px-5 py-3.5 text-left text-xs font-semibold text-white/30 uppercase tracking-wider">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
-              {PAYMENT_LEDGER.map((p) => (
-                <tr key={p.id} className="hover:bg-white/3 transition-colors">
-                  <td className="px-5 py-4 font-mono text-xs text-white/25 max-w-[160px] truncate">{p.id}</td>
-                  <td className="px-5 py-4 font-semibold text-white">{p.customer}</td>
-                  <td className="px-5 py-4 text-white/40 text-xs">{p.method}</td>
-                  <td className="px-5 py-4 text-white/30 text-xs">{p.date}</td>
+              {inRange.length === 0 && (
+                <tr><td colSpan={6} className="px-5 py-10 text-center text-white/30 text-sm">{loading ? 'Loading…' : 'No orders in this period yet.'}</td></tr>
+              )}
+              {inRange.slice(0, 50).map(o => (
+                <tr key={o.id} className="hover:bg-white/3 transition-colors">
+                  <td className="px-5 py-4 font-mono text-xs text-[#4ade80]">{o.shortId}</td>
+                  <td className="px-5 py-4 font-semibold text-white">{o.customer}</td>
+                  <td className="px-5 py-4 text-white/40 text-xs">{o.paymentMethod}</td>
+                  <td className="px-5 py-4 text-white/30 text-xs">{new Date(o.date).toLocaleDateString('en-GB')}</td>
                   <td className="px-5 py-4">
-                    <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${PAYMENT_BADGE[p.status]}`}>{p.status}</span>
+                    <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${PAYMENT_BADGE[o.payment] ?? PAYMENT_BADGE.PENDING}`}>{o.payment}</span>
                   </td>
-                  <td className="px-5 py-4 font-bold text-white">${p.amount.toFixed(2)}</td>
+                  <td className="px-5 py-4 font-bold text-white">{money(o.total)}</td>
                 </tr>
               ))}
             </tbody>

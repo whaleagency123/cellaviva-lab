@@ -23,53 +23,6 @@ interface ProductFull {
   variants: Variant[]; createdAt: string; updatedAt: string
 }
 
-const MOCK_PRODUCTS: ProductFull[] = [
-  {
-    id: 'prod_stemuvita_01', slug: 'stemuvita',
-    title: 'Stemuvita Hair Cleanse',
-    description: 'Our flagship plant-based scalp cleanser powered by botanical stem cell technology. Gently removes buildup while delivering targeted nourishment deep into hair follicles. Clinically proven to reduce shedding by 91% in 8 weeks.',
-    vendor: 'CELLAVIVA Labs', productType: 'Shampoo',
-    tags: ['bestseller', 'hair-loss', 'plant-based', 'stem-cell'],
-    status: 'ACTIVE', featured: true, price: 100, salePrice: 49, stock: 47,
-    sku: 'CV-HCL-001', barcode: '5901234123457', weight: 0.35, weightUnit: 'kg', trackInventory: true,
-    seoTitle: 'Stemuvita Hair Cleanse – Plant-Based Scalp Cleanser | CELLAVIVA',
-    seoDescription: 'Clinically proven plant-based shampoo that reduces hair shedding by 91% in 8 weeks.',
-    images: [],
-    isBundle: false, bundleProductIds: [],
-    variants: [{ id: 'var_01', title: '250ml', sku: 'CV-HCL-001-250', barcode: '5901234123457', price: 49, comparePrice: 100, stock: 47, weight: 0.35 }],
-    createdAt: '2024-01-01T00:00:00Z', updatedAt: '2026-05-20T10:00:00Z',
-  },
-  {
-    id: 'prod_stemuvita_serum_01', slug: 'stemuvita-serum',
-    title: 'Stemuvita Scalp Serum',
-    description: 'The perfect complement to the Hair Cleanse. This concentrated leave-in serum delivers a powerful dose of plant stem cell actives directly to the scalp.',
-    vendor: 'CELLAVIVA Labs', productType: 'Serum',
-    tags: ['serum', 'leave-in', 'overnight', 'stem-cell'],
-    status: 'ACTIVE', featured: false, price: 80, salePrice: 42, stock: 63,
-    sku: 'CV-SER-001', barcode: '5901234123464', weight: 0.15, weightUnit: 'kg', trackInventory: true,
-    seoTitle: 'Stemuvita Scalp Serum – Overnight Follicle Repair | CELLAVIVA',
-    seoDescription: 'Leave-in scalp serum with concentrated plant stem cell actives. Stimulates follicle health overnight.',
-    images: [],
-    isBundle: false, bundleProductIds: [],
-    variants: [{ id: 'var_02', title: '50ml', sku: 'CV-SER-001-50', barcode: '5901234123464', price: 42, comparePrice: 80, stock: 63, weight: 0.15 }],
-    createdAt: '2024-01-01T00:00:00Z', updatedAt: '2026-05-18T14:30:00Z',
-  },
-  {
-    id: 'prod_bundle_01', slug: 'complete-routine-bundle',
-    title: 'Complete Routine Bundle',
-    description: 'Get both the Stemuvita Hair Cleanse and Scalp Serum at a bundled price. The complete system for maximum follicle regeneration.',
-    vendor: 'CELLAVIVA Labs', productType: 'Bundle',
-    tags: ['bundle', 'bestseller', 'value', 'complete-routine'],
-    status: 'DRAFT', featured: false, price: 180, salePrice: 79, stock: 0,
-    sku: 'CV-BDL-001', barcode: '5901234123471', weight: 0.5, weightUnit: 'kg', trackInventory: false,
-    seoTitle: 'Complete Routine Bundle – Hair Cleanse + Scalp Serum | CELLAVIVA',
-    seoDescription: 'The complete CELLAVIVA system. Get both products bundled together at the best price.',
-    images: [], variants: [],
-    isBundle: true, bundleProductIds: ['prod_stemuvita_01', 'prod_stemuvita_serum_01'],
-    createdAt: '2026-05-01T00:00:00Z', updatedAt: '2026-05-22T09:15:00Z',
-  },
-]
-
 const STATUS_BADGE: Record<string, string> = {
   ACTIVE: 'bg-emerald-500/15 text-emerald-400',
   PREORDER: 'bg-sky-500/15 text-sky-400',

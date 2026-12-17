@@ -3,7 +3,6 @@ import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, BarChart, Bar,
 } from 'recharts'
-import { RefreshCw } from 'lucide-react'
 
 const CARD = 'bg-[#13161f] border border-white/5 rounded-2xl'
 
@@ -20,9 +19,6 @@ export default function DashboardCharts({ chartData }: { chartData: DataPoint[] 
       <div className={`${CARD} lg:col-span-2 p-6`}>
         <div className="flex items-center justify-between mb-1">
           <h2 className="text-sm font-bold text-white">Revenue vs Previous Period</h2>
-          <button className="flex items-center gap-1.5 text-xs text-white/30 hover:text-white/60 transition-colors">
-            <RefreshCw className="w-3 h-3" /> Refresh
-          </button>
         </div>
         <div className="flex items-center gap-5 mb-5">
           <span className="flex items-center gap-1.5 text-[10px] text-white/40"><span className="w-3 h-0.5 bg-[#4ade80] rounded inline-block" />Current</span>
@@ -42,7 +38,7 @@ export default function DashboardCharts({ chartData }: { chartData: DataPoint[] 
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" vertical={false} />
             <XAxis dataKey="label" tick={{ fontSize: 10, fill: 'rgba(255,255,255,0.3)' }} tickLine={false} axisLine={false} />
-            <YAxis tick={{ fontSize: 10, fill: 'rgba(255,255,255,0.3)' }} tickLine={false} axisLine={false} tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`} />
+            <YAxis tick={{ fontSize: 10, fill: 'rgba(255,255,255,0.3)' }} tickLine={false} axisLine={false} tickFormatter={(v: number) => (v >= 1000 ? `$${(v / 1000).toFixed(1)}k` : `$${v}`)} allowDecimals={false} />
             <Tooltip
               contentStyle={{ background: '#1a1e2b', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12, fontSize: 12, color: '#fff' }}
               formatter={(v: unknown, name: unknown) => [`$${Number(v).toLocaleString()}`, name === 'revenue' ? 'Current' : 'Previous']}

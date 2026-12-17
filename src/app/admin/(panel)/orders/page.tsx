@@ -13,15 +13,16 @@ import { EmojiIcon } from '@/components/ui/EmojiIcon'
 interface OrderNote { text: string; date: string }
 interface TimelineEvent { status: string; date: string; note?: string }
 interface OrderDetail {
-  id: string; customer: string; email: string; phone: string; date: string
+  id: string; shortId: string; customer: string; email: string; phone: string; date: string
   status: FulfillmentStatus; payment: string; total: number; subtotal: number
-  shipping: number; tax: number
+  shipping: number; discount: number; discountCode?: string | null; tax: number
   shippingAddress: { line1: string; city: string; country: string; zip: string }
   items: { name: string; qty: number; price: number; sku: string }[]
   timeline: TimelineEvent[]; notes: OrderNote[]; tags: string[]
-  trackingNumber?: string; paymentMethod: string; riskLevel: 'Low' | 'Medium' | 'High'
+  trackingNumber?: string; paymentMethod: string
   source?: string
 }
+const PAYMENT_STATUSES = ['PENDING', 'PAID', 'REFUNDED', 'FAILED'] as const
 
 interface Product {
   id: string; title: string; price: number; salePrice?: number | null
@@ -48,91 +49,6 @@ function channelBadge(source?: string) {
   )
 }
 
-// ─── Mock data ────────────────────────────────────────────────────────────────
-const MOCK_ORDERS: OrderDetail[] = [
-  {
-    id: 'ORD-4822', customer: 'Nina Park', email: 'nina@example.com', phone: '+1 555-0192',
-    date: '2026-05-25T11:04:00Z', status: 'PENDING', payment: 'PAID', total: 49, subtotal: 49, shipping: 0, tax: 3.92,
-    shippingAddress: { line1: '14 Rosewood Ave', city: 'Amsterdam', country: 'Netherlands', zip: '1012 AB' },
-    items: [{ name: 'Stemuvita Hair Cleanse', qty: 1, price: 49, sku: 'STV-HC-001' }],
-    timeline: [
-      { status: 'Order placed', date: '2026-05-25 11:04' },
-      { status: 'Payment confirmed', date: '2026-05-25 11:04', note: 'Stripe charge ID: ch_3Nxk...' },
-    ],
-    notes: [], tags: ['new-customer'], paymentMethod: 'Visa •••• 4242', riskLevel: 'Low', source: 'STOREFRONT',
-  },
-  {
-    id: 'ORD-4821', customer: 'Sarah Miller', email: 'sarah@example.com', phone: '+1 555-0101',
-    date: '2026-05-24T10:32:00Z', status: 'DELIVERED', payment: 'PAID', total: 98, subtotal: 98, shipping: 0, tax: 7.84,
-    shippingAddress: { line1: '88 King St', city: 'London', country: 'UK', zip: 'EC1A 1BB' },
-    items: [
-      { name: 'Stemuvita Hair Cleanse', qty: 1, price: 49, sku: 'STV-HC-001' },
-      { name: 'Stemuvita Scalp Serum', qty: 1, price: 49, sku: 'STV-SS-001' },
-    ],
-    timeline: [
-      { status: 'Order placed', date: '2026-05-24 10:32' },
-      { status: 'Payment confirmed', date: '2026-05-24 10:32' },
-      { status: 'Shipped via DHL', date: '2026-05-24 16:45', note: 'Tracking: DHL1234567890' },
-      { status: 'Delivered', date: '2026-05-25 12:30' },
-    ],
-    notes: [{ text: 'Customer requested gift wrapping.', date: '2026-05-24 10:35' }],
-    tags: ['returning', 'vip'], paymentMethod: 'Mastercard •••• 5555', riskLevel: 'Low',
-    trackingNumber: 'DHL1234567890', source: 'INSTAGRAM',
-  },
-  {
-    id: 'ORD-4820', customer: 'James Thompson', email: 'james@example.com', phone: '+1 555-0123',
-    date: '2026-05-24T09:14:00Z', status: 'SHIPPED', payment: 'PAID', total: 49, subtotal: 49, shipping: 0, tax: 3.92,
-    shippingAddress: { line1: '5 Oak Lane', city: 'Berlin', country: 'Germany', zip: '10115' },
-    items: [{ name: 'Stemuvita Hair Cleanse', qty: 1, price: 49, sku: 'STV-HC-001' }],
-    timeline: [
-      { status: 'Order placed', date: '2026-05-24 09:14' },
-      { status: 'Shipped via PostNL', date: '2026-05-24 15:00', note: 'Tracking: PN9876543210' },
-    ],
-    notes: [], tags: [], paymentMethod: 'Apple Pay', riskLevel: 'Low', trackingNumber: 'PN9876543210', source: 'FACEBOOK',
-  },
-  {
-    id: 'ORD-4819', customer: 'Amara Lawal', email: 'amara@example.com', phone: '+1 555-0145',
-    date: '2026-05-23T18:55:00Z', status: 'PROCESSING', payment: 'PAID', total: 91, subtotal: 91, shipping: 0, tax: 7.28,
-    shippingAddress: { line1: '22 Maple Dr', city: 'Paris', country: 'France', zip: '75001' },
-    items: [
-      { name: 'Stemuvita Scalp Serum', qty: 1, price: 42, sku: 'STV-SS-001' },
-      { name: 'Stemuvita Hair Cleanse', qty: 1, price: 49, sku: 'STV-HC-001' },
-    ],
-    timeline: [
-      { status: 'Order placed', date: '2026-05-23 18:55' },
-      { status: 'Processing started', date: '2026-05-23 20:00' },
-    ],
-    notes: [], tags: ['bundle'], paymentMethod: 'Visa •••• 9999', riskLevel: 'Low', source: 'WHATSAPP',
-  },
-  {
-    id: 'ORD-4818', customer: 'Priya Kumar', email: 'priya@example.com', phone: '+1 555-0167',
-    date: '2026-05-23T14:22:00Z', status: 'PENDING', payment: 'AUTHORIZED', total: 49, subtotal: 49, shipping: 0, tax: 3.92,
-    shippingAddress: { line1: '3 Birch St', city: 'Milan', country: 'Italy', zip: '20121' },
-    items: [{ name: 'Stemuvita Hair Cleanse', qty: 1, price: 49, sku: 'STV-HC-001' }],
-    timeline: [
-      { status: 'Order placed', date: '2026-05-23 14:22' },
-      { status: 'Payment authorized', date: '2026-05-23 14:22' },
-    ],
-    notes: [], tags: [], paymentMethod: 'PayPal', riskLevel: 'Medium', source: 'TIKTOK',
-  },
-  {
-    id: 'ORD-4817', customer: 'David Reyes', email: 'david@example.com', phone: '+1 555-0189',
-    date: '2026-05-22T20:40:00Z', status: 'DELIVERED', payment: 'PAID', total: 140, subtotal: 140, shipping: 0, tax: 11.2,
-    shippingAddress: { line1: '17 Cedar Blvd', city: 'Madrid', country: 'Spain', zip: '28001' },
-    items: [
-      { name: 'Stemuvita Hair Cleanse', qty: 2, price: 49, sku: 'STV-HC-001' },
-      { name: 'Stemuvita Scalp Serum', qty: 1, price: 42, sku: 'STV-SS-001' },
-    ],
-    timeline: [
-      { status: 'Order placed', date: '2026-05-22 20:40' },
-      { status: 'Delivered', date: '2026-05-24 14:00' },
-    ],
-    notes: [{ text: 'VIP customer — expedited.', date: '2026-05-22 21:00' }],
-    tags: ['vip', 'bulk'], paymentMethod: 'Amex •••• 3714', riskLevel: 'Low', trackingNumber: 'DHL9900112233', source: 'DIRECT',
-  },
-]
-
-// ─── Style constants ──────────────────────────────────────────────────────────
 const statusBadge: Record<string, string> = {
   PENDING: 'bg-white/8 text-white/50', PROCESSING: 'bg-blue-500/15 text-blue-400',
   SHIPPED: 'bg-amber-500/15 text-amber-400', DELIVERED: 'bg-emerald-500/15 text-emerald-400',
@@ -143,7 +59,6 @@ const paymentBadge: Record<string, string> = {
   PAID: 'bg-emerald-500/15 text-emerald-400', REFUNDED: 'bg-purple-500/15 text-purple-400',
   FAILED: 'bg-red-500/15 text-red-400',
 }
-const riskColor: Record<string, string> = { Low: 'text-emerald-400', Medium: 'text-amber-400', High: 'text-red-400' }
 const FULFILLMENT_STATUSES: FulfillmentStatus[] = ['PENDING', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED']
 const CARD = 'bg-[#13161f] border border-white/5 rounded-2xl'
 const INPUT = 'bg-white/5 border border-white/10 rounded-xl text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#4ade80] transition-colors'
@@ -153,7 +68,7 @@ function NewOrderDrawer({
   onClose, onCreated,
 }: {
   onClose: () => void
-  onCreated: (order: OrderDetail) => void
+  onCreated: () => void
 }) {
   const [products, setProducts] = useState<Product[]>([])
   const [loadingProducts, setLoadingProducts] = useState(true)
@@ -229,38 +144,7 @@ function NewOrderDrawer({
       const data = await res.json()
       if (!res.ok) throw new Error(data.error ?? 'Failed to create order')
 
-      const newOrder: OrderDetail = {
-        id: data.orderId.slice(0, 10).toUpperCase(),
-        customer: data.customerName,
-        email: data.customerEmail,
-        phone: data.customerPhone ?? '',
-        date: new Date().toISOString(),
-        status: 'PENDING',
-        payment: 'PENDING',
-        total: data.total,
-        subtotal,
-        shipping: shippingAmount,
-        tax: 0,
-        shippingAddress: {
-          line1: address,
-          city,
-          country,
-          zip: postalCode,
-        },
-        items: data.items.map((i: any) => ({
-          name: i.title,
-          qty: i.quantity,
-          price: i.price,
-          sku: '',
-        })),
-        timeline: [{ status: 'Order created by admin', date: new Date().toLocaleString() }],
-        notes: notes ? [{ text: notes, date: new Date().toLocaleString() }] : [],
-        tags: ['admin-created'],
-        paymentMethod,
-        riskLevel: 'Low',
-        source,
-      }
-      onCreated(newOrder)
+      onCreated()
       onClose()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong')
@@ -523,7 +407,10 @@ function NewOrderDrawer({
 
 // ─── Main page ────────────────────────────────────────────────────────────────
 export default function OrdersPage() {
-  const [orders, setOrders] = useState(MOCK_ORDERS)
+  const [orders, setOrders] = useState<OrderDetail[]>([])
+  const [loadingOrders, setLoadingOrders] = useState(true)
+  const [loadError, setLoadError] = useState('')
+  const [saveError, setSaveError] = useState('')
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState('ALL')
   const [sourceFilter, setSourceFilter] = useState('ALL')
@@ -545,17 +432,52 @@ export default function OrdersPage() {
   const paginated = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE)
   const totalPages = Math.ceil(filtered.length / PER_PAGE)
 
-  function updateStatus(id: string, newStatus: FulfillmentStatus) {
-    setOrders((prev) => prev.map((o) => o.id === id ? { ...o, status: newStatus } : o))
-    if (detail?.id === id) setDetail((d) => d ? { ...d, status: newStatus } : d)
+  async function loadOrders() {
+    try {
+      const res = await fetch('/api/admin/orders', { cache: 'no-store' })
+      if (!res.ok) throw new Error()
+      setOrders(await res.json())
+      setLoadError('')
+    } catch {
+      setLoadError('Could not load orders. Reload the page to try again.')
+    } finally {
+      setLoadingOrders(false)
+    }
+  }
+  useEffect(() => { loadOrders() }, [])
+
+  /** Save a change on the server and show the order as the server returns it. */
+  async function patchOrder(id: string, body: { status?: FulfillmentStatus; paymentStatus?: string; note?: string }) {
+    setSaveError('')
+    try {
+      const res = await fetch('/api/admin/orders', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, ...body }),
+      })
+      if (!res.ok) throw new Error()
+      const updated: OrderDetail = await res.json()
+      setOrders(prev => prev.map(o => (o.id === id ? updated : o)))
+      setDetail(d => (d?.id === id ? updated : d))
+      return true
+    } catch {
+      setSaveError('Could not save the change. Please try again.')
+      return false
+    }
   }
 
-  function addNote() {
+  function updateStatus(id: string, newStatus: FulfillmentStatus) {
+    void patchOrder(id, { status: newStatus })
+  }
+
+  function updatePayment(id: string, paymentStatus: string) {
+    if (paymentStatus === 'REFUNDED' && !window.confirm('Mark this order as refunded? Send the money back to the customer yourself first.')) return
+    void patchOrder(id, { paymentStatus })
+  }
+
+  async function addNote() {
     if (!noteText.trim() || !detail) return
-    const note: OrderNote = { text: noteText.trim(), date: new Date().toLocaleString() }
-    setOrders((prev) => prev.map((o) => o.id === detail.id ? { ...o, notes: [...o.notes, note] } : o))
-    setDetail((d) => d ? { ...d, notes: [...d.notes, note] } : d)
-    setNoteText('')
+    if (await patchOrder(detail.id, { note: noteText.trim() })) setNoteText('')
   }
 
   function toggleSelect(id: string) {
@@ -564,8 +486,8 @@ export default function OrdersPage() {
   function toggleAll() {
     setSelected(selected.size === paginated.length ? new Set() : new Set(paginated.map((o) => o.id)))
   }
-  function bulkFulfill() {
-    setOrders((prev) => prev.map((o) => selected.has(o.id) ? { ...o, status: 'SHIPPED' as FulfillmentStatus } : o))
+  async function bulkFulfill() {
+    await Promise.all([...selected].map(id => patchOrder(id, { status: 'SHIPPED' })))
     setSelected(new Set())
   }
 
@@ -573,7 +495,7 @@ export default function OrdersPage() {
     const rows = [
       ['Order ID', 'Customer', 'Email', 'Date', 'Status', 'Payment', 'Channel', 'Total'],
       ...filtered.map(o => [
-        o.id, o.customer, o.email,
+        o.shortId, o.customer, o.email,
         new Date(o.date).toLocaleDateString(),
         o.status, o.payment, o.source ?? 'STOREFRONT', `$${o.total}`,
       ])
@@ -589,10 +511,10 @@ export default function OrdersPage() {
   function printOrder(o: OrderDetail) {
     const win = window.open('', '_blank')
     if (!win) return
-    win.document.write(`<html><head><title>Order ${o.id}</title>
+    win.document.write(`<html><head><title>Order ${o.shortId}</title>
       <style>body{font-family:sans-serif;padding:24px}h2{margin-bottom:8px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:8px;text-align:left}</style>
       </head><body>
-      <h2>CELLAVIVA — Order ${o.id}</h2>
+      <h2>CELLAVIVA — Order ${o.shortId}</h2>
       <p><b>Customer:</b> ${o.customer} | <b>Email:</b> ${o.email}</p>
       <p><b>Status:</b> ${o.status} | <b>Payment:</b> ${o.payment} | <b>Channel:</b> ${o.source ?? 'Storefront'} | <b>Total:</b> $${o.total}</p>
       <p><b>Ship to:</b> ${o.shippingAddress.line1}, ${o.shippingAddress.city}, ${o.shippingAddress.country}</p>
@@ -608,7 +530,8 @@ export default function OrdersPage() {
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
           <h1 className="text-2xl font-black text-white">Orders</h1>
-          <p className="text-white/40 mt-0.5 text-sm">{filtered.length} orders found</p>
+          <p className="text-white/40 mt-0.5 text-sm">{loadingOrders ? 'Loading…' : `${filtered.length} orders found`}</p>
+          {(loadError || saveError) && <p className="text-red-400 mt-1 text-xs">{loadError || saveError}</p>}
         </div>
         <div className="flex gap-2 flex-wrap">
           {selected.size > 0 && (
@@ -675,7 +598,7 @@ export default function OrdersPage() {
                     <input type="checkbox" checked={selected.has(o.id)} onChange={() => toggleSelect(o.id)} className="rounded border-white/20 accent-[#4ade80]" />
                   </td>
                   <td className="px-4 py-4 font-mono text-xs text-[#4ade80] font-semibold">
-                    <button onClick={() => setDetail(o)} className="hover:underline">{o.id}</button>
+                    <button onClick={() => setDetail(o)} className="hover:underline">{o.shortId}</button>
                   </td>
                   <td className="px-4 py-4">
                     <p className="font-semibold text-white">{o.customer}</p>
@@ -707,7 +630,9 @@ export default function OrdersPage() {
                 </tr>
               ))}
               {paginated.length === 0 && (
-                <tr><td colSpan={10} className="px-5 py-12 text-center text-white/30">No orders found.</td></tr>
+                <tr><td colSpan={10} className="px-5 py-12 text-center text-white/30">
+                  {loadingOrders ? 'Loading orders…' : orders.length === 0 ? 'No orders yet. New orders from the shop, WhatsApp and the admin will appear here.' : 'No orders match your search.'}
+                </td></tr>
               )}
             </tbody>
           </table>
@@ -733,7 +658,7 @@ export default function OrdersPage() {
           <div className="fixed top-0 right-0 h-full w-full max-w-2xl bg-[#0f1117] border-l border-white/5 z-50 shadow-2xl flex flex-col overflow-hidden">
             <div className="px-6 py-4 border-b border-white/5 flex items-center justify-between flex-shrink-0">
               <div>
-                <h2 className="text-lg font-black text-white">{detail.id}</h2>
+                <h2 className="text-lg font-black text-white">{detail.shortId}</h2>
                 <p className="text-xs text-white/30 mt-0.5">
                   {new Date(detail.date).toLocaleDateString('en-US', { dateStyle: 'long' })}
                 </p>
@@ -753,7 +678,6 @@ export default function OrdersPage() {
                 <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${statusBadge[detail.status]}`}>{detail.status}</span>
                 <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${paymentBadge[detail.payment]}`}>{detail.payment}</span>
                 {channelBadge(detail.source)}
-                <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold bg-white/8 text-white/50`}>Risk: {detail.riskLevel}</span>
                 {detail.tags.map((t) => (
                   <span key={t} className="inline-flex items-center gap-1 bg-[#4ade80]/10 text-[#4ade80] rounded-full px-3 py-1 text-xs font-semibold">
                     <Tag className="w-2.5 h-2.5" />{t}
@@ -777,6 +701,7 @@ export default function OrdersPage() {
                 </div>
                 <div className="border-t border-white/8 mt-4 pt-4 space-y-1.5 text-sm">
                   <div className="flex justify-between text-white/50"><span>Subtotal</span><span>${detail.subtotal.toFixed(2)}</span></div>
+                  {detail.discount > 0 && <div className="flex justify-between text-white/50"><span>Discount{detail.discountCode ? ` (${detail.discountCode})` : ''}</span><span>−${detail.discount.toFixed(2)}</span></div>}
                   <div className="flex justify-between text-white/50"><span>Shipping</span><span>{detail.shipping === 0 ? 'Free' : `$${detail.shipping.toFixed(2)}`}</span></div>
                   {detail.tax > 0 && <div className="flex justify-between text-white/50"><span>Tax</span><span>${detail.tax.toFixed(2)}</span></div>}
                   <div className="flex justify-between font-black text-white text-base border-t border-white/8 pt-2 mt-1"><span>Total</span><span>${detail.total.toFixed(2)}</span></div>
@@ -788,7 +713,7 @@ export default function OrdersPage() {
                   <h3 className="text-sm font-bold text-white mb-3">Customer</h3>
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2 text-white/60"><Mail className="w-3.5 h-3.5 text-white/25" />{detail.email}</div>
-                    <div className="flex items-center gap-2 text-white/60"><Phone className="w-3.5 h-3.5 text-white/25" />{detail.phone}</div>
+                    {detail.phone && <div className="flex items-center gap-2 text-white/60"><Phone className="w-3.5 h-3.5 text-white/25" />{detail.phone}</div>}
                     <div className="flex items-center gap-2 text-white/60"><CreditCard className="w-3.5 h-3.5 text-white/25" />{detail.paymentMethod}</div>
                   </div>
                 </div>
@@ -798,8 +723,8 @@ export default function OrdersPage() {
                     <MapPin className="w-3.5 h-3.5 text-white/25 mt-0.5 flex-shrink-0" />
                     <div>
                       <p>{detail.shippingAddress.line1}</p>
-                      <p>{detail.shippingAddress.city}, {detail.shippingAddress.zip}</p>
-                      <p>{detail.shippingAddress.country}</p>
+                      <p>{[detail.shippingAddress.city, detail.shippingAddress.zip].filter(Boolean).join(', ')}</p>
+                      <p>{detail.shippingAddress.country === 'LB' ? 'Lebanon' : detail.shippingAddress.country}</p>
                     </div>
                   </div>
                   {detail.trackingNumber && (
@@ -821,11 +746,19 @@ export default function OrdersPage() {
                     </button>
                   ))}
                 </div>
-                {detail.status === 'DELIVERED' && (
-                  <button className="mt-3 flex items-center gap-2 text-sm text-red-400 hover:text-red-300 font-semibold">
-                    <RotateCcw className="w-3.5 h-3.5" /> Issue Refund
-                  </button>
-                )}
+              </div>
+
+              <div className="bg-white/4 rounded-2xl p-4 border border-white/5">
+                <h3 className="text-sm font-bold text-white mb-1">Payment</h3>
+                <p className="text-xs text-white/35 mb-3">Mark cash on delivery and Whish orders as paid once the money has arrived.</p>
+                <div className="flex gap-2 flex-wrap">
+                  {PAYMENT_STATUSES.map((s) => (
+                    <button key={s} onClick={() => updatePayment(detail.id, s)}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all ${detail.payment === s ? 'bg-[#4ade80] text-[#0b0d13] border-[#4ade80]' : 'border-white/10 text-white/50 hover:border-[#4ade80] hover:text-[#4ade80]'}`}>
+                      {s === 'REFUNDED' ? <span className="inline-flex items-center gap-1"><RotateCcw className="w-3 h-3" />{s}</span> : s}
+                    </button>
+                  ))}
+                </div>
               </div>
 
               <div>
@@ -878,7 +811,7 @@ export default function OrdersPage() {
       {showNewOrder && (
         <NewOrderDrawer
           onClose={() => setShowNewOrder(false)}
-          onCreated={(order) => setOrders(prev => [order, ...prev])}
+          onCreated={() => { void loadOrders() }}
         />
       )}
     </div>

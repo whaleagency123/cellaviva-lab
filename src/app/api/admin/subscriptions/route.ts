@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
       where:   status ? { status: status as any } : undefined,
       orderBy: { createdAt: 'desc' },
       include: {
-        customer: { select: { name: true, email: true, image: true } },
+        customer: { select: { name: true, email: true, image: true, phone: true, totalOrders: true, totalSpent: true } },
         product:  { select: { title: true, slug: true } },
       },
     })

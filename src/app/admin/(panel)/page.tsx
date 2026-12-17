@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic'
 import {
   TrendingUp, TrendingDown, ShoppingCart,
   ArrowUpRight, AlertTriangle, Activity, Eye, RefreshCw,
-  DollarSign, BarChart2, Bell, Settings, Download,
+  DollarSign, Bell, Settings, Download,
   Landmark, Pencil, Save, X, Check, Copy, Package,
   CheckCircle2,
 } from 'lucide-react'
@@ -24,69 +24,36 @@ const DashboardCharts = dynamic(() => import('./DashboardCharts'), {
 
 const RANGES = ['Today', '7 days', '30 days', '90 days'] as const
 type Range = typeof RANGES[number]
+const RANGE_PARAM: Record<Range, string> = { 'Today': 'today', '7 days': '7d', '30 days': '30d', '90 days': '90d' }
 
-const REVENUE_DATA: Record<Range, { label: string; revenue: number; orders: number; prev: number }[]> = {
-  'Today': [
-    { label: '00:00', revenue: 0,    orders: 0,  prev: 180  },
-    { label: '04:00', revenue: 49,   orders: 1,  prev: 220  },
-    { label: '08:00', revenue: 147,  orders: 3,  prev: 490  },
-    { label: '12:00', revenue: 490,  orders: 10, prev: 740  },
-    { label: '16:00', revenue: 784,  orders: 16, prev: 860  },
-    { label: '20:00', revenue: 931,  orders: 19, prev: 920  },
-    { label: '23:59', revenue: 1029, orders: 21, prev: 980  },
-  ],
-  '7 days': [
-    { label: 'Mon', revenue: 1274, orders: 26, prev: 1050 },
-    { label: 'Tue', revenue: 980,  orders: 20, prev: 1200 },
-    { label: 'Wed', revenue: 1519, orders: 31, prev: 1380 },
-    { label: 'Thu', revenue: 2107, orders: 43, prev: 1750 },
-    { label: 'Fri', revenue: 2891, orders: 59, prev: 2100 },
-    { label: 'Sat', revenue: 3430, orders: 70, prev: 2800 },
-    { label: 'Sun', revenue: 2156, orders: 44, prev: 1900 },
-  ],
-  '30 days': Array.from({ length: 30 }, (_, i) => ({
-    label: `${i + 1}`,
-    revenue: 800  + ((i * 137 + 42)  % 3200),
-    orders:  16   + ((i * 73  + 11)  % 65),
-    prev:    600  + ((i * 113 + 31)  % 2800),
-  })),
-  '90 days': Array.from({ length: 12 }, (_, i) => ({
-    label:   `Wk ${i + 1}`,
-    revenue: 5000  + ((i * 1337 + 420)  % 15000),
-    orders:  100   + ((i * 73   + 50)   % 300),
-    prev:    4000  + ((i * 1113 + 310)  % 12000),
-  })),
+type OrderStatus = 'PENDING' | 'PROCESSING' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED'
+interface Stats {
+  revenue: number
+  orders: number
+  aov: number
+  revChange: number
+  ordChange: number
+  openOrders: number
+  customers: number
+  chart: { label: string; revenue: number; orders: number; prev: number }[]
+  topProducts: { name: string; units: number; revenue: number; pct: number }[]
+  recentOrders: { id: string; customer: string; date: string; status: OrderStatus; total: number }[]
+  lowStock: { name: string; stock: number; threshold: number }[]
+  activity: { at: string; type: 'order' | 'payment' | 'ship' | 'customer' | 'alert'; text: string }[]
+}
+const TOP_COLORS = ['#4ade80', '#f59e0b', '#60a5fa', '#a78bfa']
+const money = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`
+
+function timeAgo(iso: string) {
+  const mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000))
+  if (mins < 1) return 'just now'
+  if (mins < 60) return `${mins} min ago`
+  const hrs = Math.round(mins / 60)
+  if (hrs < 24) return `${hrs} hr ago`
+  const days = Math.round(hrs / 24)
+  return `${days} day${days === 1 ? '' : 's'} ago`
 }
 
-const SUMMARY: Record<Range, { revenue: string; orders: string; sessions: string; conversion: string; aov: string; revChange: number; ordChange: number }> = {
-  'Today':   { revenue: '$1,029',   orders: '21',    sessions: '312',    conversion: '6.7%', aov: '$49.0', revChange: +14.2, ordChange: +11.1 },
-  '7 days':  { revenue: '$14,357',  orders: '293',   sessions: '4,218',  conversion: '6.9%', aov: '$49.0', revChange: +8.4,  ordChange: +6.2  },
-  '30 days': { revenue: '$54,891',  orders: '1,120', sessions: '16,340', conversion: '6.9%', aov: '$49.0', revChange: +12.5, ordChange: +8.2  },
-  '90 days': { revenue: '$142,310', orders: '2,904', sessions: '43,200', conversion: '6.7%', aov: '$49.0', revChange: +22.3, ordChange: +18.6 },
-}
-
-const LOW_STOCK = [
-  { name: 'Stemuvita Hair Cleanse', stock: 47, threshold: 50 },
-  { name: 'Stemuvita Scalp Serum',  stock: 63, threshold: 50 },
-]
-const TOP_PRODUCTS = [
-  { name: 'Stemuvita Hair Cleanse', units: 847, revenue: 41503, pct: 71, color: '#4ade80' },
-  { name: 'Stemuvita Scalp Serum',  units: 400, revenue: 16800, pct: 29, color: '#f59e0b' },
-]
-const ACTIVITY = [
-  { time: '2 min ago',  text: 'New order #ORD-4822 from Nina Park',        type: 'order'    },
-  { time: '14 min ago', text: 'Payment confirmed for #ORD-4821 ($98)',     type: 'payment'  },
-  { time: '1 hr ago',   text: '#ORD-4820 shipped via DHL',                 type: 'ship'     },
-  { time: '2 hr ago',   text: 'New customer: elena@example.com',           type: 'customer' },
-  { time: '3 hr ago',   text: 'Low stock alert: Hair Cleanse at 47 units', type: 'alert'    },
-]
-const RECENT_ORDERS = [
-  { id: 'ORD-4822', customer: 'Nina Park',      date: '2026-05-25T11:04:00Z', status: 'PENDING',    total: 49  },
-  { id: 'ORD-4821', customer: 'Sarah Miller',   date: '2026-05-24T10:32:00Z', status: 'DELIVERED',  total: 98  },
-  { id: 'ORD-4820', customer: 'James Thompson', date: '2026-05-24T09:14:00Z', status: 'SHIPPED',    total: 49  },
-  { id: 'ORD-4819', customer: 'Amara Lawal',    date: '2026-05-23T18:55:00Z', status: 'PROCESSING', total: 91  },
-  { id: 'ORD-4818', customer: 'Priya Kumar',    date: '2026-05-23T14:22:00Z', status: 'PENDING',    total: 49  },
-]
 const STATUS_STYLE: Record<string, string> = {
   PENDING:    'bg-white/8 text-white/50',
   PROCESSING: 'bg-blue-500/15 text-blue-400',
@@ -119,20 +86,19 @@ export default function AdminDashboard() {
   const router = useRouter()
   const [range, setRange] = useState<Range>('7 days')
   const [showNotifications, setShowNotifications] = useState(false)
-  const summary   = SUMMARY[range]
-  const chartData = REVENUE_DATA[range]
 
   // ── Real stats from DB ─────────────────────────────────────────────────────
-  const [realStats, setRealStats] = useState<{
-    totalRevenue: number; totalOrders: number; recentOrders: typeof RECENT_ORDERS; lowStock: typeof LOW_STOCK
-  } | null>(null)
+  const [stats, setStats] = useState<Stats | null>(null)
+  const [statsError, setStatsError] = useState(false)
 
   useEffect(() => {
-    fetch('/api/admin/stats')
-      .then(r => r.ok ? r.json() : null)
-      .then(d => d && setRealStats(d))
-      .catch(() => {})
-  }, [])
+    let alive = true
+    fetch(`/api/admin/stats?range=${RANGE_PARAM[range]}`, { cache: 'no-store' })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then((d: Stats) => { if (alive) { setStats(d); setStatsError(false) } })
+      .catch(() => { if (alive) setStatsError(true) })
+    return () => { alive = false }
+  }, [range])
 
   const [bank,        setBank]        = useState<BankAccount>({ ...BANK_DEFAULTS })
   const [bankEdit,    setBankEdit]    = useState<BankAccount>({ ...BANK_DEFAULTS })
@@ -176,7 +142,7 @@ export default function AdminDashboard() {
   }
 
   function exportDashboard() {
-    const data = realStats?.recentOrders ?? RECENT_ORDERS
+    const data = stats?.recentOrders ?? []
     const rows = [
       ['Order ID', 'Customer', 'Date', 'Status', 'Total'],
       ...data.map(o => [o.id, o.customer, o.date, o.status, `$${o.total}`])
@@ -191,26 +157,19 @@ export default function AdminDashboard() {
 
   const hasBank = bank.payoutIBAN || bank.payoutAccountNumber
 
-  // Use real stats if available, fall back to mock data
-  const realRevenue = realStats ? `$${realStats.totalRevenue.toLocaleString('en-IE', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}` : summary.revenue
-  const realOrders  = realStats ? String(realStats.totalOrders) : summary.orders
-  const recentOrdersData = realStats?.recentOrders?.length
-    ? realStats.recentOrders.map(o => ({
-        id: o.id.slice(0, 8).toUpperCase(),
-        customer: o.customer,
-        date: o.date,
-        status: o.status as 'PENDING' | 'PROCESSING' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED',
-        total: o.total,
-      }))
-    : RECENT_ORDERS
-  const lowStockData = realStats?.lowStock ?? LOW_STOCK
+  const recentOrdersData = (stats?.recentOrders ?? []).map(o => ({ ...o, id: o.id.slice(0, 8).toUpperCase() }))
+  const lowStockData = stats?.lowStock ?? []
+  const topProducts = stats?.topProducts ?? []
+  const activity = stats?.activity ?? []
+  const loading = !stats && !statsError
+  const show = (v: string) => (loading ? '…' : statsError ? '—' : v)
 
   const kpis = [
-    { label: 'Revenue',    value: realRevenue,        change: summary.revChange, icon: DollarSign,  accent: '#4ade80' },
-    { label: 'Orders',     value: realOrders,         change: summary.ordChange, icon: ShoppingCart, accent: '#60a5fa' },
-    { label: 'Sessions',   value: summary.sessions,   change: +3.1,              icon: Eye,          accent: '#a78bfa' },
-    { label: 'Conversion', value: summary.conversion, change: +0.4,              icon: BarChart2,    accent: '#f59e0b' },
-    { label: 'Avg. Order', value: summary.aov,        change: 0,                 icon: TrendingUp,   accent: '#f87171' },
+    { label: 'Revenue',     value: show(money(stats?.revenue ?? 0)),      change: stats?.revChange ?? 0, icon: DollarSign,   accent: '#4ade80' },
+    { label: 'Orders',      value: show(String(stats?.orders ?? 0)),      change: stats?.ordChange ?? 0, icon: ShoppingCart, accent: '#60a5fa' },
+    { label: 'Open Orders', value: show(String(stats?.openOrders ?? 0)),  change: 0,                     icon: Package,      accent: '#a78bfa' },
+    { label: 'Customers',   value: show(String(stats?.customers ?? 0)),   change: 0,                     icon: Eye,          accent: '#f59e0b' },
+    { label: 'Avg. Order',  value: show(money(stats?.aov ?? 0)),          change: 0,                     icon: TrendingUp,   accent: '#f87171' },
   ]
 
   return (
@@ -242,9 +201,9 @@ export default function AdminDashboard() {
             >
               <Bell className="w-4 h-4" />
               {/* Badge */}
-              {(realStats?.lowStock?.length ?? LOW_STOCK.length) > 0 && (
+              {lowStockData.length > 0 && (
                 <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-[9px] font-bold text-white flex items-center justify-center">
-                  {realStats?.lowStock?.length ?? LOW_STOCK.length}
+                  {lowStockData.length}
                 </span>
               )}
             </button>
@@ -262,7 +221,7 @@ export default function AdminDashboard() {
                   </div>
                   <div className="max-h-80 overflow-y-auto">
                     {/* Low stock alerts */}
-                    {(realStats?.lowStock ?? LOW_STOCK).map((item: any) => (
+                    {lowStockData.map(item => (
                       <div key={item.name} className="flex items-start gap-3 px-4 py-3 hover:bg-white/4 transition-colors border-b border-white/4">
                         <div className="w-8 h-8 bg-amber-500/15 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
                           <AlertTriangle className="w-4 h-4 text-amber-400" />
@@ -274,18 +233,18 @@ export default function AdminDashboard() {
                       </div>
                     ))}
                     {/* Recent orders */}
-                    {(realStats?.recentOrders ?? RECENT_ORDERS).slice(0, 3).map((o: any) => (
+                    {recentOrdersData.slice(0, 3).map(o => (
                       <div key={o.id} className="flex items-start gap-3 px-4 py-3 hover:bg-white/4 transition-colors border-b border-white/4">
                         <div className="w-8 h-8 bg-[#4ade80]/15 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
                           <Package className="w-4 h-4 text-[#4ade80]" />
                         </div>
                         <div>
                           <p className="text-xs font-semibold text-white/80">New order {o.id}</p>
-                          <p className="text-xs text-white/40 mt-0.5">{o.customer} — ${o.total}</p>
+                          <p className="text-xs text-white/40 mt-0.5">{o.customer} — {money(o.total)}</p>
                         </div>
                       </div>
                     ))}
-                    {(realStats?.lowStock ?? LOW_STOCK).length === 0 && (realStats?.recentOrders ?? RECENT_ORDERS).length === 0 && (
+                    {lowStockData.length === 0 && recentOrdersData.length === 0 && (
                       <div className="flex flex-col items-center justify-center py-8 text-white/25">
                         <CheckCircle2 className="w-8 h-8 mb-2" />
                         <p className="text-xs">All clear — no alerts</p>
@@ -336,23 +295,26 @@ export default function AdminDashboard() {
       </div>
 
       {/* Charts */}
-      <DashboardCharts chartData={chartData} />
+      <DashboardCharts chartData={stats?.chart ?? []} />
 
       {/* Bottom row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div className={`${CARD} p-6`}>
           <h2 className="text-sm font-bold text-white mb-5">Top Products</h2>
           <div className="space-y-5 mb-6">
-            {TOP_PRODUCTS.map(p => (
+            {topProducts.length === 0 && (
+              <p className="text-xs text-white/30">No sales in this period yet.</p>
+            )}
+            {topProducts.map((p, i) => (
               <div key={p.name}>
                 <div className="flex justify-between text-sm mb-2">
                   <span className="font-medium text-white/70 truncate pr-2 text-xs">{p.name}</span>
-                  <span className="font-bold text-white flex-shrink-0 text-xs">${p.revenue.toLocaleString()}</span>
+                  <span className="font-bold text-white flex-shrink-0 text-xs">{money(p.revenue)}</span>
                 </div>
                 <div className="h-1.5 bg-white/8 rounded-full overflow-hidden">
-                  <div className="h-full rounded-full transition-all duration-700" style={{ width: `${p.pct}%`, background: p.color }} />
+                  <div className="h-full rounded-full transition-all duration-700" style={{ width: `${p.pct}%`, background: TOP_COLORS[i % TOP_COLORS.length] }} />
                 </div>
-                <p className="text-[10px] text-white/30 mt-1">{p.units} units sold · {p.pct}%</p>
+                <p className="text-[10px] text-white/30 mt-1">{p.units} {p.units === 1 ? 'unit' : 'units'} sold · {p.pct}%</p>
               </div>
             ))}
           </div>
@@ -361,6 +323,9 @@ export default function AdminDashboard() {
               <AlertTriangle className="w-3.5 h-3.5 text-[#f59e0b]" />
               <h3 className="text-xs font-bold text-white/60 uppercase tracking-wider">Low Stock Alert</h3>
             </div>
+            {lowStockData.length === 0 && (
+              <p className="text-xs text-white/30">All products are well stocked.</p>
+            )}
             {lowStockData.map(item => (
               <div key={item.name} className="flex justify-between items-center text-xs py-2 border-b border-white/5 last:border-0">
                 <span className="text-white/50 truncate pr-2">{item.name}</span>
@@ -387,6 +352,9 @@ export default function AdminDashboard() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/4">
+                {recentOrdersData.length === 0 && (
+                  <tr><td colSpan={5} className="px-5 py-10 text-center text-xs text-white/30">No orders yet. New orders will appear here.</td></tr>
+                )}
                 {recentOrdersData.map(o => (
                   <tr key={o.id} className="hover:bg-white/3 transition-colors">
                     <td className="px-5 py-3.5">
@@ -411,11 +379,14 @@ export default function AdminDashboard() {
               <h3 className="text-[10px] font-bold text-white/25 uppercase tracking-wider">Live Activity</h3>
             </div>
             <div className="space-y-2.5">
-              {ACTIVITY.map((a, i) => (
+              {activity.length === 0 && (
+                <p className="text-xs text-white/30">Nothing yet. Orders, messages and reviews will show up here.</p>
+              )}
+              {activity.map((a, i) => (
                 <div key={i} className="flex items-start gap-2.5 text-xs">
                   <span className="flex-shrink-0 mt-0.5 text-sm"><EmojiIcon emoji={ACTIVITY_ICON[a.type]} /></span>
                   <span className="text-white/50 flex-1">{a.text}</span>
-                  <span className="text-white/20 flex-shrink-0 text-[10px]">{a.time}</span>
+                  <span className="text-white/20 flex-shrink-0 text-[10px]">{timeAgo(a.at)}</span>
                 </div>
               ))}
             </div>

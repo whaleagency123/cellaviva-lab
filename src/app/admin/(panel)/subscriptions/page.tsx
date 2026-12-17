@@ -38,16 +38,42 @@ interface Subscription {
   cancelledReason?: string
 }
 
-const MOCK_SUBS: Subscription[] = [
-  { id: 'SUB-1001', customer: 'Sarah Miller', email: 'sarah.miller@email.com', phone: '+44 7911 123456', plan: 'Monthly', status: 'ACTIVE', product: 'Stemuvita Hair Cleanse', price: 39, nextBilling: '2026-06-25', startDate: '2025-06-25', totalRevenue: 468, totalOrders: 12 },
-  { id: 'SUB-1002', customer: 'Nina Park', email: 'nina@example.com', phone: '+1 555-0192', plan: 'Quarterly', status: 'ACTIVE', product: 'Stemuvita Hair Cleanse', price: 105, nextBilling: '2026-07-10', startDate: '2025-10-10', totalRevenue: 315, totalOrders: 3 },
-  { id: 'SUB-1003', customer: 'Amara Lawal', email: 'amara@example.com', phone: '+234 800 0001', plan: 'Monthly', status: 'PAUSED', product: 'Stemuvita Scalp Serum', price: 39, nextBilling: '—', startDate: '2025-09-01', totalRevenue: 273, totalOrders: 7, pausedReason: 'Travelling abroad' },
-  { id: 'SUB-1004', customer: 'Priya Kumar', email: 'priya@example.com', phone: '+91 9800 000001', plan: 'Annual', status: 'ACTIVE', product: 'Stemuvita Hair Cleanse', price: 372, nextBilling: '2027-01-14', startDate: '2026-01-14', totalRevenue: 372, totalOrders: 1 },
-  { id: 'SUB-1005', customer: 'James Thompson', email: 'james@example.com', phone: '+1 555-0200', plan: 'Monthly', status: 'CANCELLED', product: 'Stemuvita Hair Cleanse', price: 39, nextBilling: '—', startDate: '2025-03-01', totalRevenue: 195, totalOrders: 5, cancelledReason: 'Too expensive' },
-  { id: 'SUB-1006', customer: 'Maria Gonzalez', email: 'maria@example.com', phone: '+34 600 000001', plan: 'Monthly', status: 'ACTIVE', product: 'Stemuvita Scalp Serum', price: 39, nextBilling: '2026-06-18', startDate: '2026-01-18', totalRevenue: 195, totalOrders: 5 },
-  { id: 'SUB-1007', customer: 'Yuki Tanaka', email: 'yuki@example.com', phone: '+81 90 0000 0001', plan: 'Quarterly', status: 'ACTIVE', product: 'Stemuvita Hair Cleanse', price: 105, nextBilling: '2026-08-02', startDate: '2025-11-02', totalRevenue: 420, totalOrders: 4 },
-  { id: 'SUB-1008', customer: 'Fatima Al-Hassan', email: 'fatima@example.com', phone: '+971 50 000 0001', plan: 'Monthly', status: 'PAUSED', product: 'Stemuvita Hair Cleanse', price: 39, nextBilling: '—', startDate: '2025-07-20', totalRevenue: 351, totalOrders: 9, pausedReason: 'On break' },
-]
+interface ApiSub {
+  id: string; status: string; pricePerCycle: number; intervalDays: number
+  nextBillingAt: string | null; cancelledAt: string | null; createdAt: string
+  customer: { name: string | null; email: string; phone: string | null; totalOrders: number; totalSpent: number }
+  product: { title: string }
+}
+
+function planOf(days: number): SubPlan {
+  if (days >= 300) return 'Annual'
+  if (days >= 80) return 'Quarterly'
+  return 'Monthly'
+}
+const fmtDate = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—')
+
+function fromApi(s: ApiSub): Subscription & { createdAtIso: string; cancelledAtIso: string | null } {
+  const status: SubStatus = s.status === 'PAUSED' ? 'PAUSED' : s.status === 'CANCELLED' ? 'CANCELLED' : 'ACTIVE'
+  return {
+    id: s.id,
+    customer: s.customer.name || s.customer.email,
+    email: s.customer.email,
+    phone: s.customer.phone ?? '',
+    plan: planOf(s.intervalDays),
+    status,
+    product: s.product.title,
+    price: s.pricePerCycle,
+    nextBilling: status === 'ACTIVE' ? fmtDate(s.nextBillingAt) : '—',
+    startDate: fmtDate(s.createdAt),
+    totalRevenue: Math.round(s.customer.totalSpent * 100) / 100,
+    totalOrders: s.customer.totalOrders,
+    createdAtIso: s.createdAt,
+    cancelledAtIso: s.cancelledAt,
+  }
+}
+
+/** Monthly value of one subscription, whatever its billing interval. */
+const monthlyValue = (s: Subscription) => (s.plan === 'Monthly' ? s.price : s.plan === 'Quarterly' ? s.price / 3 : s.price / 12)
 
 
 const STATUS_STYLE: Record<SubStatus, string> = {
@@ -65,13 +91,28 @@ const PLAN_COLOR: Record<SubPlan, string> = {
 const CARD = 'bg-[#13161f] border border-white/5 rounded-2xl'
 
 export default function SubscriptionsPage() {
-  const [subs, setSubs] = useState<Subscription[]>(MOCK_SUBS)
+  const [syncing, setSyncing] = useState(false)
+  const [syncMsg, setSyncMsg] = useState('')
+  const [subs, setSubs] = useState<ReturnType<typeof fromApi>[]>([])
+  const [loadingSubs, setLoadingSubs] = useState(true)
+
+  async function loadSubs() {
+    try {
+      const res = await fetch('/api/admin/subscriptions', { cache: 'no-store' })
+      if (!res.ok) throw new Error()
+      const data: ApiSub[] = await res.json()
+      setSubs(data.map(fromApi))
+    } catch {
+      setSyncMsg('Could not load subscriptions')
+    } finally {
+      setLoadingSubs(false)
+    }
+  }
+  useEffect(() => { loadSubs() }, [])
   const [filter, setFilter] = useState<'ALL' | SubStatus>('ALL')
   const [search, setSearch] = useState('')
   const [selected, setSelected] = useState<Subscription | null>(null)
 
-  const [syncing, setSyncing] = useState(false)
-  const [syncMsg, setSyncMsg] = useState('')
 
   const [subsEnabled, setSubsEnabled] = useState(true)
   useEffect(() => {
@@ -113,9 +154,8 @@ export default function SubscriptionsPage() {
   async function syncFromStore() {
     setSyncing(true); setSyncMsg('')
     try {
-      const res = await fetch('/api/admin/subscriptions?action=sync')
-      const data = await res.json()
-      setSyncMsg(data.synced !== undefined ? `Synced ${data.synced} subscriptions` : 'Sync complete')
+      await loadSubs()
+      setSyncMsg('Up to date')
     } catch {
       setSyncMsg('Sync failed — check connection')
     } finally {
@@ -138,13 +178,29 @@ export default function SubscriptionsPage() {
   const active    = subs.filter(s => s.status === 'ACTIVE').length
   const paused    = subs.filter(s => s.status === 'PAUSED').length
   const cancelled = subs.filter(s => s.status === 'CANCELLED').length
-  const mrr       = subs.filter(s => s.status === 'ACTIVE').reduce((sum, s) => sum + (s.plan === 'Monthly' ? s.price : s.plan === 'Quarterly' ? s.price / 3 : s.price / 12), 0)
+  const mrr       = subs.filter(s => s.status === 'ACTIVE').reduce((sum, s) => sum + monthlyValue(s), 0)
+  const churnRate = subs.length ? Math.round((cancelled / subs.length) * 1000) / 10 : 0
+  const avgRevenue = subs.length ? subs.reduce((sum, s) => sum + s.totalRevenue, 0) / subs.length : 0
+
+  // Last six months: recurring revenue at month end and share of subscriptions cancelled that month.
+  const chartData = Array.from({ length: 6 }, (_, i) => {
+    const start = new Date(); start.setDate(1); start.setHours(0, 0, 0, 0); start.setMonth(start.getMonth() - (5 - i))
+    const end = new Date(start); end.setMonth(end.getMonth() + 1)
+    const liveAt = (t: Date) => subs.filter(s => new Date(s.createdAtIso) < t && (!s.cancelledAtIso || new Date(s.cancelledAtIso) >= t))
+    const startCount = liveAt(start).length
+    const cancelledIn = subs.filter(s => s.cancelledAtIso && new Date(s.cancelledAtIso) >= start && new Date(s.cancelledAtIso) < end).length
+    return {
+      month: start.toLocaleDateString('en-GB', { month: 'short' }),
+      mrr: Math.round(liveAt(end).filter(s => s.status !== 'PAUSED').reduce((sum, s) => sum + monthlyValue(s), 0)),
+      churn: startCount ? Math.round((cancelledIn / startCount) * 1000) / 10 : 0,
+    }
+  })
 
   const kpis = [
-    { label: 'Active Subscribers', value: active, icon: Users, accent: '#4ade80', change: +14 },
-    { label: 'MRR', value: `$${Math.round(mrr).toLocaleString()}`, icon: DollarSign, accent: '#60a5fa', change: +10.2 },
-    { label: 'Churn Rate', value: '1.7%', icon: TrendingDown, accent: '#f87171', change: -0.2 },
-    { label: 'Avg. LTV', value: '$347', icon: BarChart2, accent: '#a78bfa', change: +5.8 },
+    { label: 'Active Subscribers', value: active, icon: Users, accent: '#4ade80', change: 0 },
+    { label: 'MRR', value: `$${Math.round(mrr).toLocaleString()}`, icon: DollarSign, accent: '#60a5fa', change: 0 },
+    { label: 'Churn Rate', value: `${churnRate}%`, icon: TrendingDown, accent: '#f87171', change: 0 },
+    { label: 'Avg. Customer Spend', value: `$${Math.round(avgRevenue).toLocaleString()}`, icon: BarChart2, accent: '#a78bfa', change: 0 },
   ]
 
   const FILTER_TABS = [
@@ -207,7 +263,7 @@ export default function SubscriptionsPage() {
         <button onClick={syncFromStore} disabled={syncing}
           className="flex items-center gap-2 bg-[#4ade80] hover:bg-[#22c55e] disabled:opacity-60 text-[#0b0d13] font-bold px-4 py-2.5 rounded-xl text-sm transition-colors">
           <RefreshCw className={`w-4 h-4 ${syncing ? 'animate-spin' : ''}`} />
-          {syncing ? 'Syncing…' : syncMsg || 'Sync from Store'}
+          {syncing ? 'Refreshing…' : syncMsg || 'Refresh'}
         </button>
       </div>
 
@@ -219,10 +275,12 @@ export default function SubscriptionsPage() {
               <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: `${k.accent}18` }}>
                 <k.icon className="w-4 h-4" style={{ color: k.accent }} />
               </div>
-              <span className={`flex items-center gap-0.5 text-xs font-semibold ${k.change > 0 ? 'text-[#4ade80]' : 'text-[#f87171]'}`}>
-                {k.change > 0 ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
-                {Math.abs(k.change)}%
-              </span>
+              {k.change !== 0 && (
+                <span className={`flex items-center gap-0.5 text-xs font-semibold ${k.change > 0 ? 'text-[#4ade80]' : 'text-[#f87171]'}`}>
+                  {k.change > 0 ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
+                  {Math.abs(k.change)}%
+                </span>
+              )}
             </div>
             <p className="text-2xl font-black text-white">{k.value}</p>
             <p className="text-xs text-white/35 mt-0.5">{k.label}</p>
@@ -231,7 +289,7 @@ export default function SubscriptionsPage() {
       </div>
 
       {/* Charts */}
-      <SubCharts />
+      <SubCharts data={chartData} />
 
       {/* Filter + Search */}
       <div className="flex items-center justify-between flex-wrap gap-3">
@@ -288,7 +346,7 @@ export default function SubscriptionsPage() {
           </table>
         </div>
         {filtered.length === 0 && (
-          <div className="py-16 text-center text-white/30 text-sm">No subscriptions found.</div>
+          <div className="py-16 text-center text-white/30 text-sm">{loadingSubs ? 'Loading subscriptions…' : subs.length === 0 ? 'No subscriptions yet. Customers who choose Subscribe & Save will appear here.' : 'No subscriptions match your search.'}</div>
         )}
       </div>
 

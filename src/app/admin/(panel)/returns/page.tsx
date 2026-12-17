@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import {
   RotateCcw, Search, X, ChevronRight,
   CheckCircle, XCircle, Package, DollarSign,
@@ -16,6 +16,7 @@ type ReturnReason =
   | 'Changed mind'
   | 'No results'
   | 'Allergic reaction'
+  | 'Refunded order'
 
 interface ReturnRequest {
   id: string
@@ -33,68 +34,33 @@ interface ReturnRequest {
   timeline: { label: string; date: string; done: boolean }[]
 }
 
-const MOCK_RETURNS: ReturnRequest[] = [
-  {
-    id: 'RET-001', orderId: 'ORD-4810', customer: 'Emma Wilson', email: 'emma@example.com',
-    product: 'Stemuvita Hair Cleanse', qty: 1, reason: 'Damaged / Defective',
-    details: 'The bottle arrived cracked and product was leaking. Package was damaged in transit.',
-    status: 'APPROVED', requestedAt: '2026-05-22', refundAmount: 49, refundMethod: 'Original Payment',
+interface AdminOrder {
+  shortId: string; customer: string; email: string; date: string; payment: string; total: number
+  items: { name: string; qty: number }[]; notes: { text: string }[]
+}
+
+/** Refunded orders, shown as completed returns. */
+function refundedToReturn(o: AdminOrder): ReturnRequest {
+  const date = new Date(o.date).toISOString().split('T')[0]
+  return {
+    id: `RET-${o.shortId}`,
+    orderId: o.shortId,
+    customer: o.customer,
+    email: o.email,
+    product: o.items.map(i => (i.qty > 1 ? `${i.name} ×${i.qty}` : i.name)).join(', '),
+    qty: 1,
+    reason: 'Refunded order',
+    details: o.notes.map(n => n.text).join(' · ') || 'Marked as refunded in Orders.',
+    status: 'REFUNDED',
+    requestedAt: date,
+    refundAmount: o.total,
+    refundMethod: 'Original Payment',
     timeline: [
-      { label: 'Return Requested', date: '2026-05-22', done: true },
-      { label: 'Return Approved', date: '2026-05-23', done: true },
-      { label: 'Item Received', date: '', done: false },
-      { label: 'Refund Processed', date: '', done: false },
+      { label: 'Order placed', date, done: true },
+      { label: 'Refund processed', date: '', done: true },
     ],
-  },
-  {
-    id: 'RET-002', orderId: 'ORD-4805', customer: 'Lucas Becker', email: 'lucas@example.com',
-    product: 'Stemuvita Scalp Serum', qty: 1, reason: 'No results',
-    details: 'Used for 3 weeks, did not see any improvement. Product did not work for me.',
-    status: 'REQUESTED', requestedAt: '2026-05-24', refundAmount: 42, refundMethod: 'Store Credit',
-    timeline: [
-      { label: 'Return Requested', date: '2026-05-24', done: true },
-      { label: 'Return Approved', date: '', done: false },
-      { label: 'Item Received', date: '', done: false },
-      { label: 'Refund Processed', date: '', done: false },
-    ],
-  },
-  {
-    id: 'RET-003', orderId: 'ORD-4799', customer: 'Isabelle Morel', email: 'isabelle@example.com',
-    product: 'Stemuvita Hair Cleanse', qty: 2, reason: 'Allergic reaction',
-    details: 'Developed redness on scalp after first use. Had to stop using immediately.',
-    status: 'REFUNDED', requestedAt: '2026-05-15', refundAmount: 98, refundMethod: 'Original Payment',
-    timeline: [
-      { label: 'Return Requested', date: '2026-05-15', done: true },
-      { label: 'Return Approved', date: '2026-05-16', done: true },
-      { label: 'Item Received', date: '2026-05-19', done: true },
-      { label: 'Refund Processed', date: '2026-05-20', done: true },
-    ],
-  },
-  {
-    id: 'RET-004', orderId: 'ORD-4791', customer: 'Marco Ricci', email: 'marco@example.com',
-    product: 'Stemuvita Hair Cleanse', qty: 1, reason: 'Changed mind',
-    details: 'Decided I want to try a different product. Unopened bottle.',
-    status: 'REJECTED', requestedAt: '2026-05-10', refundAmount: 49, refundMethod: 'Store Credit',
-    timeline: [
-      { label: 'Return Requested', date: '2026-05-10', done: true },
-      { label: 'Return Rejected', date: '2026-05-11', done: true },
-      { label: 'Item Received', date: '', done: false },
-      { label: 'Refund Processed', date: '', done: false },
-    ],
-  },
-  {
-    id: 'RET-005', orderId: 'ORD-4783', customer: 'Chloe Bernard', email: 'chloe@example.com',
-    product: 'Stemuvita Scalp Serum', qty: 1, reason: 'Wrong item sent',
-    details: 'I ordered the Hair Cleanse but received the Scalp Serum instead.',
-    status: 'ITEM_RECEIVED', requestedAt: '2026-05-18', refundAmount: 42, refundMethod: 'Original Payment',
-    timeline: [
-      { label: 'Return Requested', date: '2026-05-18', done: true },
-      { label: 'Return Approved', date: '2026-05-19', done: true },
-      { label: 'Item Received', date: '2026-05-23', done: true },
-      { label: 'Refund Processed', date: '', done: false },
-    ],
-  },
-]
+  }
+}
 
 const STATUS_STYLE: Record<ReturnStatus, string> = {
   REQUESTED:     'bg-amber-500/15 text-amber-400',
@@ -115,7 +81,20 @@ const STATUS_LABEL: Record<ReturnStatus, string> = {
 const CARD = 'bg-[#13161f] border border-white/5 rounded-2xl'
 
 export default function ReturnsPage() {
-  const [returns, setReturns] = useState<ReturnRequest[]>(MOCK_RETURNS)
+  const [returns, setReturns] = useState<ReturnRequest[]>([])
+  const [orderCount, setOrderCount] = useState(0)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    fetch('/api/admin/orders', { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : []))
+      .then((orders: AdminOrder[]) => {
+        setOrderCount(orders.length)
+        setReturns(orders.filter(o => o.payment === 'REFUNDED').map(refundedToReturn))
+      })
+      .catch(() => {})
+      .finally(() => setLoading(false))
+  }, [])
   const [filter, setFilter] = useState<'ALL' | ReturnStatus>('ALL')
   const [search, setSearch] = useState('')
   const [selected, setSelected] = useState<ReturnRequest | null>(null)
@@ -159,7 +138,7 @@ export default function ReturnsPage() {
 
   const totalRefunded = returns.filter(r => r.status === 'REFUNDED').reduce((s, r) => s + r.refundAmount, 0)
   const openReturns   = returns.filter(r => ['REQUESTED', 'APPROVED', 'ITEM_RECEIVED'].includes(r.status)).length
-  const returnRate    = '4.2%'
+  const returnRate    = orderCount ? `${Math.round((counts.REFUNDED / orderCount) * 1000) / 10}%` : '0%'
 
   const filtered = returns.filter(r => {
     const matchFilter = filter === 'ALL' || r.status === filter
@@ -179,7 +158,7 @@ export default function ReturnsPage() {
 
   const kpis = [
     { label: 'Open Returns',    value: openReturns,           icon: Clock,         accent: '#f59e0b' },
-    { label: 'Refunded (Month)',value: `$${totalRefunded}`,   icon: DollarSign,    accent: '#f87171' },
+    { label: 'Refunded (Total)',value: `$${totalRefunded.toFixed(2)}`, icon: DollarSign, accent: '#f87171' },
     { label: 'Return Rate',     value: returnRate,             icon: TrendingDown,  accent: '#a78bfa' },
     { label: 'Pending Review',  value: counts.REQUESTED,       icon: AlertTriangle, accent: '#60a5fa' },
   ]
@@ -193,7 +172,9 @@ export default function ReturnsPage() {
           <h1 className="text-2xl font-black text-white flex items-center gap-2.5">
             <RotateCcw className="w-6 h-6 text-purple-400" /> Returns &amp; Refunds
           </h1>
-          <p className="text-white/40 text-sm mt-0.5">Manage return requests and process refunds.</p>
+          <p className="text-white/40 text-sm mt-0.5">
+            Refunded orders appear here. To refund an order, open it in Orders and set Payment to REFUNDED.
+          </p>
         </div>
       </div>
 
@@ -250,7 +231,7 @@ export default function ReturnsPage() {
                     <div className="font-semibold text-white/80 text-xs">{r.customer}</div>
                     <div className="text-white/30 text-[10px]">{r.email}</div>
                   </td>
-                  <td className="px-5 py-3.5 text-white/50 text-xs max-w-[140px] truncate">{r.product} ×{r.qty}</td>
+                  <td className="px-5 py-3.5 text-white/50 text-xs max-w-[140px] truncate">{r.product}{r.qty > 1 ? ` ×${r.qty}` : ''}</td>
                   <td className="px-5 py-3.5 text-white/50 text-xs max-w-[120px] truncate">{r.reason}</td>
                   <td className="px-5 py-3.5">
                     <span className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${STATUS_STYLE[r.status]}`}>
@@ -265,7 +246,7 @@ export default function ReturnsPage() {
           </table>
         </div>
         {filtered.length === 0 && (
-          <div className="py-16 text-center text-white/30 text-sm">No return requests found.</div>
+          <div className="py-16 text-center text-white/30 text-sm">{loading ? 'Loading…' : returns.length === 0 ? 'No refunds yet.' : 'No returns match your search.'}</div>
         )}
       </div>
 
@@ -293,7 +274,7 @@ export default function ReturnsPage() {
               <div className="space-y-3">
                 <div className="flex justify-between text-sm">
                   <span className="text-white/40">Product</span>
-                  <span className="text-white/80 font-semibold text-right max-w-[200px]">{selected.product} ×{selected.qty}</span>
+                  <span className="text-white/80 font-semibold text-right max-w-[200px]">{selected.product}{selected.qty > 1 ? ` ×${selected.qty}` : ''}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-white/40">Reason</span>
