@@ -419,7 +419,21 @@ export default function OrdersPage() {
   const [detail, setDetail] = useState<OrderDetail | null>(null)
   const [noteText, setNoteText] = useState('')
   const [showNewOrder, setShowNewOrder] = useState(false)
+  const [whaleSync, setWhaleSync] = useState<'idle' | 'busy' | string>('idle')
   const PER_PAGE = 6
+
+  /** Sends all orders to Whale OS once more (e.g. right after connecting it). */
+  async function syncWhale() {
+    if (!confirm('Send all orders to Whale OS now? Existing orders are only updated there, nothing is booked twice.')) return
+    setWhaleSync('busy')
+    try {
+      const res = await fetch('/api/admin/whale-sync', { method: 'POST' })
+      const data = await res.json().catch(() => ({}))
+      setWhaleSync(res.ok ? `${data.count ?? 0} orders sent to Whale OS` : (data.error || 'Sending to Whale OS failed'))
+    } catch {
+      setWhaleSync('Sending to Whale OS failed')
+    }
+  }
 
   const filtered = orders.filter((o) => {
     const q = search.toLowerCase()
@@ -532,6 +546,7 @@ export default function OrdersPage() {
           <h1 className="text-2xl font-black text-white">Orders</h1>
           <p className="text-white/40 mt-0.5 text-sm">{loadingOrders ? 'Loading…' : `${filtered.length} orders found`}</p>
           {(loadError || saveError) && <p className="text-red-400 mt-1 text-xs">{loadError || saveError}</p>}
+          {whaleSync !== 'idle' && whaleSync !== 'busy' && <p className="text-white/50 mt-1 text-xs">{whaleSync}</p>}
         </div>
         <div className="flex gap-2 flex-wrap">
           {selected.size > 0 && (
@@ -540,6 +555,10 @@ export default function OrdersPage() {
               <Truck className="w-3.5 h-3.5" /> Mark {selected.size} as Shipped
             </button>
           )}
+          <button onClick={syncWhale} disabled={whaleSync === 'busy'}
+            className="flex items-center gap-2 text-sm font-semibold text-white/50 bg-white/5 border border-white/8 rounded-xl px-4 py-2.5 hover:bg-white/10 hover:text-white/80 transition disabled:opacity-50">
+            {whaleSync === 'busy' ? 'Sending…' : 'Send to Whale OS'}
+          </button>
           <button onClick={exportCSV}
             className="flex items-center gap-2 text-sm font-semibold text-white/50 bg-white/5 border border-white/8 rounded-xl px-4 py-2.5 hover:bg-white/10 hover:text-white/80 transition">
             <Download className="w-4 h-4" /> Export CSV

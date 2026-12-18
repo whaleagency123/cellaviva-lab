@@ -1,7 +1,10 @@
 import { prisma } from '@/lib/prisma'
 
 /**
- * Reports an order to the Whale OS inventory (Supabase RPC `shop_sync_order`).
+ * Reports an order to Whale OS:
+ *  1. inventory (Supabase RPC `shop_sync_order`) and
+ *  2. the order itself — customer, items, total, payment, status — for the
+ *     E-Commerce area and the CRM (RPC `shop_upsert_order`).
  *
  * Whale OS books only the difference to what it has already booked for this
  * order, so calling this again is safe: a new order is booked as a sale, a
@@ -30,10 +33,21 @@ export async function syncOrderToWhale(orderId: string): Promise<void> {
         id: true,
         status: true,
         paymentStatus: true,
+        customerName: true,
+        customerEmail: true,
+        customerPhone: true,
+        shippingAddress: true,
+        stripePaymentId: true,
+        discountCode: true,
+        discountAmount: true,
+        total: true,
+        source: true,
+        createdAt: true,
         lineItems: {
           select: {
             quantity: true,
-            product: { select: { slug: true, isBundle: true, bundleProductIds: true } },
+            price: true,
+            product: { select: { slug: true, title: true, isBundle: true, bundleProductIds: true } },
           },
         },
       },
@@ -65,13 +79,62 @@ export async function syncOrderToWhale(orderId: string): Promise<void> {
     const cancelled = order.status === 'CANCELLED' || order.paymentStatus === 'REFUNDED'
     const shortId = order.id.slice(0, 8).toUpperCase()
 
-    const res = await fetch(`${url.replace(/\/$/, '')}/rest/v1/rpc/shop_sync_order`, {
+    const base = url.replace(/\/$/, '')
+    const headers = {
+      'Content-Type': 'application/json',
+      apikey: anonKey,
+      Authorization: `Bearer ${anonKey}`,
+    }
+
+    // The order for the E-Commerce area (failures here never touch the stock booking)
+    const address = (order.shippingAddress ?? {}) as Record<string, unknown>
+    const orderRes = await fetch(`${base}/rest/v1/rpc/shop_upsert_order`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        apikey: anonKey,
-        Authorization: `Bearer ${anonKey}`,
-      },
+      headers,
+      body: JSON.stringify({
+        p_token: token,
+        p_order: {
+          ref: order.id,
+          label: `#${shortId}`,
+          customer_name: order.customerName,
+          customer_email: order.customerEmail,
+          customer_phone: order.customerPhone,
+          address: {
+            address: String(address.address ?? address.line1 ?? ''),
+            city: String(address.city ?? ''),
+            country: String(address.country ?? ''),
+            postalCode: String(address.postalCode ?? address.postal_code ?? ''),
+          },
+          items: order.lineItems.map((li) => ({
+            name: li.product.title,
+            slug: li.product.slug,
+            qty: li.quantity,
+            price: li.price,
+          })),
+          discount_code: order.discountCode,
+          discount_amount: order.discountAmount ?? 0,
+          total: order.total,
+          currency: 'USD',
+          status: order.status.toLowerCase(),
+          payment_status: order.paymentStatus.toLowerCase(),
+          payment_method: paymentMethodOf(order.stripePaymentId),
+          source: order.source.toLowerCase(),
+          ordered_at: order.createdAt.toISOString(),
+        },
+      }),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+      cache: 'no-store',
+    }).catch((e: unknown) => e as Error)
+    if (orderRes instanceof Error || !orderRes.ok) {
+      const detail = orderRes instanceof Error
+        ? orderRes.message
+        : ((await orderRes.json().catch(() => null)) as { message?: string } | null)?.message ?? `HTTP ${orderRes.status}`
+      await noteOnOrder(order.id, `Bestellung nicht an Whale OS gemeldet: ${detail}`)
+    }
+
+    const res = await fetch(`${base}/rest/v1/rpc/shop_sync_order`, {
+      method: 'POST',
+      headers,
       body: JSON.stringify({
         p_token: token,
         p_order_ref: order.id,
@@ -105,6 +168,23 @@ export async function syncOrderToWhale(orderId: string): Promise<void> {
     console.warn('[whale-sync]', orderId, err instanceof Error ? err.message : err)
     await noteOnOrder(orderId, 'Lager (Whale OS) nicht erreichbar – Bestellung bitte später erneut speichern').catch(() => {})
   }
+}
+
+/** How the customer paid, read from the reference the checkout stored. */
+function paymentMethodOf(ref: string | null): 'card' | 'whish' | 'cod' | 'admin' | 'other' {
+  if (!ref) return 'other'
+  if (ref.startsWith('COD-')) return 'cod'
+  if (ref.startsWith('WHISH-')) return 'whish'
+  if (ref.startsWith('ADMIN-')) return 'admin'
+  if (ref.startsWith('pi_') || ref.startsWith('cs_')) return 'card'
+  return 'other'
+}
+
+/** Reports every order once more — e.g. after connecting the shop to Whale OS. */
+export async function syncAllOrdersToWhale(): Promise<number> {
+  const orders = await prisma.order.findMany({ select: { id: true }, orderBy: { createdAt: 'asc' } })
+  for (const o of orders) await syncOrderToWhale(o.id)
+  return orders.length
 }
 
 async function noteOnOrder(orderId: string, text: string) {
