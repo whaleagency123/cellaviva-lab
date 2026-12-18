@@ -13,7 +13,6 @@ const CERTIFICATIONS = [
   { label: 'Sulfate-Free', icon: '✅' },
   { label: 'Paraben-Free', icon: '✅' },
   { label: 'Silicone-Free', icon: '✅' },
-  { label: 'Dermatologist Tested', icon: '👨‍⚕️' },
   { label: 'pH Balanced 4.5–5.5', icon: '⚗️' },
   { label: 'Recyclable Packaging', icon: '♻️' },
 ]

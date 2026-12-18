@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 
-const BASE = process.env.NEXTAUTH_URL ?? 'https://cellaviva.com'
+const BASE = process.env.NEXTAUTH_URL ?? 'https://www.cellavivalab.com'
 
 export default function robots(): MetadataRoute.Robots {
   return {

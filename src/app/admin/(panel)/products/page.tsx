@@ -675,7 +675,7 @@ export default function ProductsAdminPage() {
                   <div className="bg-white/4 border border-white/8 rounded-xl p-4 mb-2">
                     <p className="text-xs font-semibold text-blue-400 uppercase tracking-wider mb-2 flex items-center gap-1.5"><Globe className="w-3.5 h-3.5" /> Search engine preview</p>
                     <p className="text-blue-400 font-medium text-sm truncate">{ep.seoTitle || ep.title || 'Product title'} | CELLAVIVA</p>
-                    <p className="text-emerald-500 text-xs mt-0.5">cellaviva.com/products/{ep.slug || 'product-slug'}</p>
+                    <p className="text-emerald-500 text-xs mt-0.5">cellavivalab.com/products/{ep.slug || 'product-slug'}</p>
                     <p className="text-white/40 text-xs mt-1 line-clamp-2">{ep.seoDescription || ep.description || 'Product description will appear here.'}</p>
                   </div>
                   <div>

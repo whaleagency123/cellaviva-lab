@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
     await prisma.contactInquiry.create({ data })
 
     // Auto-reply to user
-    const from = process.env.SMTP_FROM || 'CELLAVIVA <hello@cellaviva.com>'
+    const from = process.env.SMTP_FROM || 'CELLAVIVA <info@cellavivalab.com>'
     const transport = createTransport()
 
     const autoReplyHtml = `<!DOCTYPE html><html><body style="margin:0;padding:0;background:#f5f5f0;font-family:system-ui,sans-serif">
@@ -56,13 +56,13 @@ export async function POST(req: NextRequest) {
   </div>
   <p style="color:#142718;font-size:14px;margin-bottom:8px">In the meantime, you might find answers in our:</p>
   <ul style="color:#52796F;font-size:14px;padding-left:20px;margin-bottom:24px">
-    <li><a href="https://cellaviva.com/products" style="color:${BRAND_GREEN}">Product pages</a></li>
-    <li><a href="https://cellaviva.com/blog" style="color:${BRAND_GREEN}">Hair Care Blog</a></li>
-    <li><a href="https://cellaviva.com/track-order" style="color:${BRAND_GREEN}">Track your order</a></li>
+    <li><a href="https://www.cellavivalab.com/products" style="color:${BRAND_GREEN}">Product pages</a></li>
+    <li><a href="https://www.cellavivalab.com/blog" style="color:${BRAND_GREEN}">Hair Care Blog</a></li>
+    <li><a href="https://www.cellavivalab.com/track-order" style="color:${BRAND_GREEN}">Track your order</a></li>
   </ul>
 </td></tr>
 <tr><td style="background:#E7EFE4;border-radius:0 0 16px 16px;padding:16px 32px;border:1px solid #d4e6d0;border-top:none">
-  <p style="margin:0;font-size:11px;color:#52796F;text-align:center">CELLAVIVA &middot; Dublin, Ireland &middot; hello@cellaviva.com</p>
+  <p style="margin:0;font-size:11px;color:#52796F;text-align:center">CELLAVIVA LAB &middot; Saida, Lebanon &middot; info@cellavivalab.com</p>
 </td></tr>
 </table></td></tr></table></body></html>`
 

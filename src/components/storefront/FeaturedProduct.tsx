@@ -2,7 +2,7 @@
 import { useLanguage, useTr } from '@/lib/i18n'
 import Link from 'next/link'
 import { useState } from 'react'
-import { Star, Calendar, Shield, Truck, Banknote, Zap, CheckCircle2 } from 'lucide-react'
+import { Calendar, Shield, Truck, Banknote, Zap, CheckCircle2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useCartStore } from '@/store/cart'
 import { flyToCart } from '@/lib/fly-to-cart'
@@ -86,15 +86,6 @@ export function FeaturedProduct({ cardPayments = false }: { cardPayments?: boole
 
               <h3 className="lux-display text-[2.2rem] text-[var(--sf-text)] mb-2">{tr(FEATURED.title)}</h3>
 
-              {/* Rating */}
-              <div className="flex items-center gap-2 mb-4">
-                <div className="flex gap-0.5">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="w-4 h-4 text-amber-400 fill-amber-400" />
-                  ))}
-                </div>
-                <span className="text-sm text-gray-500">{tr('(1,247 reviews)')}</span>
-              </div>
 
               <p className="text-[var(--sf-text-muted)] text-sm leading-relaxed mb-6">
                 {tr(FEATURED.description)} {tr('Zero harsh sulfates, no parabens — just pure plant science.')}

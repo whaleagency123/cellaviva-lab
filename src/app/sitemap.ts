@@ -3,7 +3,7 @@ import { prisma } from '@/lib/prisma'
 import { COLLECTION_ORDER } from '@/lib/catalog'
 import { BLOG_BODY_AR } from '@/lib/blog-ar'
 
-const BASE = process.env.NEXTAUTH_URL ?? 'https://cellaviva.com'
+const BASE = process.env.NEXTAUTH_URL ?? 'https://www.cellavivalab.com'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [

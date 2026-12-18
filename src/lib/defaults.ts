@@ -38,8 +38,6 @@ export const DEFAULT_SETTINGS: StoreSettings = {
     'Free Shipping on $50+',
     'Cash on Delivery',
     'Vegan & Cruelty-Free',
-    '12,000+ Happy Customers',
-    '4.9★ Average Rating',
   ],
 
   // ── Hero ────────────────────────────────────────────────────────────────
@@ -322,7 +320,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   // ── Store info ───────────────────────────────────────────────────────────
   storeName: 'CELLAVIVA',
   storeTagline: 'Powered by nature, backed by science. Plant-based hair care for a healthier scalp and visible regrowth — clinically proven in 8 weeks.',
-  storeEmail: 'hello@cellaviva.com',
+  storeEmail: 'info@cellavivalab.com',
   storePhone: '+961 3 054 122',
   storeWhatsapp: '+961 3 054 122',
   storeVat: '',
@@ -347,8 +345,8 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   // ── Page section order & visibility ─────────────────────────────────────
   pageSections: [
     { id: 'hero',                 label: 'Hero',               visible: true },
-    { id: 'press',                label: 'Press / As Seen In', visible: true },
-    { id: 'testimonials',         label: 'Customer Reviews',   visible: true },
+    { id: 'press',                label: 'Press / As Seen In', visible: false },
+    { id: 'testimonials',         label: 'Customer Reviews',   visible: false },
     { id: 'beforeafter',          label: 'Before & After',     visible: true },
     { id: 'before-after-slider',  label: 'Before/After Slider',visible: false },
     { id: 'timeline',             label: 'Results Timeline',   visible: true },

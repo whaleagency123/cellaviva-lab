@@ -13,7 +13,7 @@
     "cart": "Cart"
   },
   "announcement": {
-    "text": "97% Plant-Based • Free Worldwide Shipping on Orders Over €50 • Cash on Delivery"
+    "text": "97% Plant-Based • Free Shipping on Orders Over $50 • Cash on Delivery"
   },
   "hero": {
     "badge": "Clinically Proven · Plant-Based",
@@ -105,7 +105,7 @@
     "shopTitle": "SHOP",
     "companyTitle": "COMPANY",
     "subscribeTitle": "GET 10% OFF YOUR FIRST ORDER",
-    "subscribeDesc": "Join 12,000+ subscribers for exclusive deals, hair care tips, and early access to new products.",
+    "subscribeDesc": "Get exclusive offers, hair care tips and early access to new products.",
     "emailPlaceholder": "your@email.com",
     "subscribeBtn": "Get My 10% Discount",
     "subscribeLegal": "Unsubscribe anytime. No spam, ever.",
@@ -155,7 +155,7 @@
     "orderSummary": "Order Summary",
     "securePayment": "Secure Payment",
     "moneyBack": "30-Day Money Back",
-    "freeShipping": "Free Shipping €50+"
+    "freeShipping": "Free Shipping $50+"
   },
   "products": {
     "title": "All Products",

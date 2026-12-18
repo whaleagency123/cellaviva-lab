@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { Star, Leaf } from 'lucide-react'
+import { Leaf } from 'lucide-react'
 import { formatPrice } from '@/lib/utils'
 import { WishlistButton } from '@/components/storefront/WishlistButton'
 import { ProductVisual } from '@/components/storefront/ProductVisual'
@@ -44,16 +44,6 @@ export function ProductCard({ product }: { product: Product }) {
         {text.tagline && <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--sf-gold-dark)] mb-3">{text.tagline}</p>}
         <h2 className="text-2xl text-[var(--sf-text)] mb-2 leading-snug" style={{ fontFamily: 'var(--sf-font-display)' }}>{text.title}</h2>
 
-        {product.featured && !preOrder && (
-          <div className="flex items-center gap-2 mb-3">
-            <div className="flex gap-0.5">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-              ))}
-            </div>
-            <span className="text-xs text-[var(--sf-text-muted)]">4.9 · {t('shop.reviews', { count: '1,247' })}</span>
-          </div>
-        )}
 
         <p className="text-[var(--sf-text-muted)] text-sm leading-relaxed mb-4 line-clamp-3">{text.description}</p>
         <p className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.2em] font-semibold text-[var(--sf-primary)] mb-5">

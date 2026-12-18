@@ -17,9 +17,9 @@ function emailWrapper(body: string): string {
 </td></tr>
 <tr><td style="background:${BG_LIGHT};border-radius:0 0 16px 16px;padding:20px 32px;border:1px solid #d4e6d0;border-top:none">
   <p style="margin:0;font-size:11px;color:#52796F;text-align:center">
-    CELLAVIVA &middot; Dublin, Ireland &middot; hello@cellaviva.com<br>
-    <a href="https://cellaviva.com/privacy" style="color:${BRAND_GREEN}">Privacy Policy</a> &nbsp;&middot;&nbsp;
-    <a href="https://cellaviva.com/terms" style="color:${BRAND_GREEN}">Terms</a>
+    CELLAVIVA LAB &middot; Saida, Lebanon &middot; info@cellavivalab.com<br>
+    <a href="https://www.cellavivalab.com/privacy" style="color:${BRAND_GREEN}">Privacy Policy</a> &nbsp;&middot;&nbsp;
+    <a href="https://www.cellavivalab.com/terms" style="color:${BRAND_GREEN}">Terms</a>
   </p>
 </td></tr>
 </table></td></tr></table></body></html>`
@@ -36,7 +36,7 @@ export async function sendOrderConfirmationEmail(opts: {
 }) {
   const { to, customerName, orderId, total, items, shippingCity, shippingCountry } = opts
   const transport = createTransport()
-  const from = process.env.SMTP_FROM || 'CELLAVIVA <orders@cellaviva.com>'
+  const from = process.env.SMTP_FROM || 'CELLAVIVA <orders@cellavivalab.com>'
   const shortId = orderId.slice(0, 10).toUpperCase()
 
   const rows = items.map(i => `
@@ -74,7 +74,7 @@ ${shippingCity ? `<p style="font-size:14px;color:#52796F;margin-bottom:24px">Shi
     3. Delivery in 3-7 business days
   </p>
 </div>
-<p style="font-size:13px;color:#52796F;margin:0">Questions? <a href="mailto:hello@cellaviva.com" style="color:#2E5B41;font-weight:600">Contact us</a> anytime.</p>`
+<p style="font-size:13px;color:#52796F;margin:0">Questions? <a href="mailto:info@cellavivalab.com" style="color:#2E5B41;font-weight:600">Contact us</a> anytime.</p>`
 
   const info = await transport.sendMail({
     from, to,
@@ -108,7 +108,7 @@ function createTransport() {
 }
 
 export async function sendVerificationEmail(to: string, code: string, username: string) {
-  const from = process.env.SMTP_FROM || 'CELLAVIVA Admin <noreply@cellaviva.com>'
+  const from = process.env.SMTP_FROM || 'CELLAVIVA Admin <noreply@cellavivalab.com>'
   const transport = createTransport()
 
   const info = await transport.sendMail({
@@ -137,7 +137,7 @@ export async function sendVerificationEmail(to: string, code: string, username: 
 }
 
 export async function sendCustomerPasswordResetEmail(to: string, resetUrl: string) {
-  const from = process.env.SMTP_FROM || 'CELLAVIVA <noreply@cellaviva.com>'
+  const from = process.env.SMTP_FROM || 'CELLAVIVA <noreply@cellavivalab.com>'
   const transport = createTransport()
 
   const body = `
@@ -163,7 +163,7 @@ export async function sendCustomerPasswordResetEmail(to: string, resetUrl: strin
 }
 
 export async function sendPasswordResetEmail(to: string, code: string, username: string) {
-  const from = process.env.SMTP_FROM || 'CELLAVIVA Admin <noreply@cellaviva.com>'
+  const from = process.env.SMTP_FROM || 'CELLAVIVA Admin <noreply@cellavivalab.com>'
   const transport = createTransport()
 
   const info = await transport.sendMail({

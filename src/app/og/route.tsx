@@ -72,7 +72,7 @@ export async function GET(req: NextRequest) {
           padding: '8px 20px',
         }}>
           <span style={{ fontSize: 14, fontWeight: 700, color: '#E7EFE4', letterSpacing: '0.05em' }}>
-            cellaviva.com
+            cellavivalab.com
           </span>
         </div>
       </div>

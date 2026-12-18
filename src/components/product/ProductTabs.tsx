@@ -295,7 +295,7 @@ const content: Record<string, React.ReactNode> = {
           Once your order ships you'll receive a confirmation email with a tracking link. You can
           also track your order anytime at{' '}
           <a href="/track-order" className="text-[var(--sf-primary)] underline">
-            cellaviva.com/track-order
+            cellavivalab.com/track-order
           </a>
           .
         </p>

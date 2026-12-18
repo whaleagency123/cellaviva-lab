@@ -546,6 +546,7 @@ export const AR_DICT: Record<string, string> = {
   "reduction in shedding after 8 weeks": "انخفاض في التساقط بعد 8 أسابيع",
   "of users saw visible new growth": "من المستخدمين لاحظوا نموًا جديدًا واضحًا",
   "satisfied customers worldwide": "عميل راضٍ حول العالم",
+  'participants in our 8-week clinical study': 'مشارك في دراستنا السريرية لمدة 8 أسابيع',
 
   // ── Blog ──────────────────────────────────────────────────────────────
   "Expert-backed guides on hair loss, scalp health, and the plant science behind healthy hair.": "أدلة مدعومة بالخبراء عن تساقط الشعر وصحة فروة الرأس والعلم النباتي وراء الشعر الصحي.",

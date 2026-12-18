@@ -10,7 +10,7 @@ export default function ContactPage() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
 
   // Contact info from admin settings
-  const [contactEmail,    setContactEmail]    = useState('hello@cellaviva.com')
+  const [contactEmail,    setContactEmail]    = useState('info@cellavivalab.com')
   const [contactPhone,    setContactPhone]    = useState('+353 1 234 5678')
   const [contactWhatsapp, setContactWhatsapp] = useState('')
   const [contactAddress,  setContactAddress]  = useState('Saida, Lebanon')

@@ -65,8 +65,8 @@ export function MetricsSection({ metrics = DEFAULT_SETTINGS.metrics }: MetricsSe
                 )}
               </div>
               <div className="absolute -bottom-5 -right-5 bg-[var(--sf-ivory)] text-[var(--sf-text)] border border-[var(--sf-gold)]/40 rounded-2xl px-6 py-4 shadow-xl" style={{ animation: 'float-badge 3s ease-in-out infinite' }}>
-                <p className="text-3xl font-light" style={{ fontFamily: 'var(--sf-font-display)' }}>4.9 <span className="text-[var(--sf-gold)]">★</span></p>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--sf-text-muted)] mt-1">{ar ? t('metrics.ratingLabel') : 'Average Rating'}</p>
+                <p className="text-3xl font-light" style={{ fontFamily: 'var(--sf-font-display)' }}>97<span className="text-[var(--sf-gold)]">%</span></p>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--sf-text-muted)] mt-1">{ar ? 'نباتي' : 'Plant-Based'}</p>
               </div>
             </div>
           </ScrollReveal>

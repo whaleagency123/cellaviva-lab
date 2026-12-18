@@ -752,7 +752,7 @@ export default function AdminCMSPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   {([
                     ['storeName',    'Store Name',            'CELLAVIVA'],
-                    ['storeEmail',   'Contact Email',          'hello@cellaviva.com'],
+                    ['storeEmail',   'Contact Email',          'info@cellavivalab.com'],
                     ['storePhone',   'Phone Number',        '+353 1 234 5678'],
                     ['storeWhatsapp','WhatsApp Number',     '96170000000'],
                     ['storeVat',     'VAT / Company Number',   'IE3456789A'],

@@ -38,7 +38,7 @@ const PILLARS = [
 const STATS = [
   { stat: '91%', label: 'reduction in shedding after 8 weeks' },
   { stat: '94%', label: 'of users saw visible new growth' },
-  { stat: '12K+', label: 'satisfied customers worldwide' },
+  { stat: '200', label: 'participants in our 8-week clinical study' },
 ]
 
 export default function AboutPage() {

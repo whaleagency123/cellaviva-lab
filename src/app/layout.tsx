@@ -16,7 +16,7 @@ const dmSans = DM_Sans({
   display: 'swap',
 })
 
-const BASE_URL = process.env.NEXTAUTH_URL ?? 'https://cellaviva.com'
+const BASE_URL = process.env.NEXTAUTH_URL ?? 'https://www.cellavivalab.com'
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),

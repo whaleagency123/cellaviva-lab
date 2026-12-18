@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { AmbientVideo } from '@/components/ui/AmbientVideo'
-import { Star, ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
 import { useT, useLanguage } from '@/lib/i18n'
 
@@ -94,7 +94,7 @@ export function HeroSection({
   const { locale } = useLanguage()
   const ar = locale === 'ar'
   const tx = (en: string, arText: string) => (ar ? arText : en)
-  const AR_MARQUEE = ['تركيبة نباتية بنسبة 97٪', 'نتائج مثبتة سريريًا', 'خالٍ من الكبريتات والبارابين', 'شحن مجاني للطلبات فوق 50$', 'الدفع عند الاستلام', 'نباتي وخالٍ من القسوة', 'أكثر من 12,000 عميل سعيد', 'متوسط التقييم 4.9★']
+  const AR_MARQUEE = ['تركيبة نباتية بنسبة 97٪', 'نتائج مثبتة سريريًا', 'خالٍ من الكبريتات والبارابين', 'شحن مجاني للطلبات فوق 50$', 'الدفع عند الاستلام', 'نباتي وخالٍ من القسوة']
   const marquee = ar ? AR_MARQUEE : marqueeItems
 
   const headingText = ar ? t('hero.heading') : (heading || t('hero.heading'))
@@ -176,20 +176,6 @@ export function HeroSection({
 
             <div className="animate-hero-stats flex flex-wrap items-center gap-x-8 gap-y-4 pt-8 border-t border-[var(--sf-gold)]/20 max-w-xl">
               <div>
-                <div className="flex gap-0.5 mb-1.5">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
-                <p className="text-xs text-[#F7F4EC]/60 tracking-wide"><span className="text-[#F7F4EC] font-semibold">4.9/5</span> · {tx('1,247 reviews', '1,247 تقييم')}</p>
-              </div>
-              <span className="hidden sm:block h-9 w-px bg-[var(--sf-gold)]/25" />
-              <div>
-                <p className="text-2xl leading-none text-[#F7F4EC]" style={{ fontFamily: 'var(--sf-font-display)' }}>12,000+</p>
-                <p className="text-[10px] mt-1.5 text-[#F7F4EC]/55 tracking-[0.2em] uppercase">{tx('Customers', 'عميل')}</p>
-              </div>
-              <span className="hidden sm:block h-9 w-px bg-[var(--sf-gold)]/25" />
-              <div>
                 <p className="text-2xl leading-none text-[#F7F4EC]" style={{ fontFamily: 'var(--sf-font-display)' }}>97%</p>
                 <p className="text-[10px] mt-1.5 text-[#F7F4EC]/55 tracking-[0.2em] uppercase">{tx('Plant-based', 'نباتي')}</p>
               </div>
@@ -221,13 +207,6 @@ export function HeroSection({
                 <RotatingSeal label={tx('Clinically proven · Plant-based', 'مثبت سريريًا · نباتي')} caption={tx('See results', 'لاحظوا نتائج')} />
               </div>
 
-              <div
-                className="absolute -top-5 right-6 rounded-full bg-[var(--sf-ink)]/70 backdrop-blur-md border border-[var(--sf-gold)]/35 px-4 py-2 flex items-center gap-2"
-                style={{ animation: 'float-badge 5s ease-in-out infinite', zIndex: elemZ?.badge1 ?? 20 }}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[var(--sf-gold)]" />
-                <span className="text-[10px] tracking-[0.25em] uppercase text-[#F7F4EC]/85">{tx('Dermatologist tested', 'مُختبر من أطباء الجلد')}</span>
-              </div>
             </div>
           </div>
         </div>

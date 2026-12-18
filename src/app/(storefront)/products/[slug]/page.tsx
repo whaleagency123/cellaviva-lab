@@ -173,13 +173,13 @@ export default function ProductPage() {
   // A bundle is compared with its products bought separately; other products with their regular price.
   const compareAt = ownDeal ? ownDeal.separately : product.salePrice ? product.price : null
   const discount = compareAt && compareAt > activePrice ? Math.round(((compareAt - activePrice) / compareAt) * 100) : 0
-  const avgRating = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 4.9
-  const displayRating = reviews.length ? avgRating : 4.9
-  const reviewCount = reviews.length || 1247
+  const avgRating = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0
+  const displayRating = avgRating
+  const reviewCount = reviews.length
   const outOfStock = (ownDeal ? ownDeal.stock : product.stock) <= 0
   const preOrder = isPreOrder(product)
-  // Rating badges only where there are real reviews, or on the bestseller with its existing figures.
-  const showRating = !preOrder && (reviews.length > 0 || product.featured)
+  // Rating badges only where there are real customer reviews.
+  const showRating = !preOrder && reviews.length > 0
   const text = productText(product, locale)
   const ar = locale === 'ar'
   const canSubscribe = subscriptionsEnabled && !outOfStock && !preOrder && SUBSCRIBABLE.has(product.slug)
@@ -241,17 +241,15 @@ export default function ProductPage() {
     finally { setReviewSubmitting(false) }
   }
 
-  const ratingDist = [
-    { label: '5 ★', pct: 78 },
-    { label: '4 ★', pct: 14 },
-    { label: '3 ★', pct: 5 },
-    { label: '2 ★', pct: 2 },
-    { label: '1 ★', pct: 1 },
-  ]
+  // Share of each star rating, from real reviews only.
+  const ratingDist = [5, 4, 3, 2, 1].map((n) => ({
+    label: `${n} ★`,
+    pct: reviews.length ? Math.round((reviews.filter((r) => r.rating === n).length / reviews.length) * 100) : 0,
+  }))
 
   const displayReviews = reviews
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://cellaviva.com'
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://www.cellavivalab.com'
   const productUrl = `${appUrl}/products/${slug}`
 
   const productSchema = {
@@ -264,7 +262,7 @@ export default function ProductPage() {
     offers: {
       '@type': 'Offer',
       price: activePrice,
-      priceCurrency: 'EUR',
+      priceCurrency: 'USD',
       availability: preOrder ? 'https://schema.org/PreOrder' : product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       url: productUrl,
     },
@@ -739,14 +737,16 @@ export default function ProductPage() {
           </div>
 
           {/* Rating breakdown */}
-          <div className="max-w-xs mb-10 space-y-2">
+          {reviews.length > 0 && <div className="max-w-xs mb-10 space-y-2">
             {ratingDist.map((r) => <RatingBar key={r.label} {...r} />)}
-          </div>
+          </div>}
 
           {reviewsLoading ? (
             <div className="flex items-center gap-2 text-gray-400">
               <Loader2 className="w-4 h-4 animate-spin" /> Loading reviews…
             </div>
+          ) : displayReviews.length === 0 ? (
+            <p className="text-sm text-[var(--sf-text-muted)]">{t('product.noReviews')}</p>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {displayReviews.map((r) => (
