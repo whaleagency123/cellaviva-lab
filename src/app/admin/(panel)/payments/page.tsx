@@ -29,7 +29,7 @@ interface Settings {
 const DEFAULTS: Settings = {
   paymentCurrency: 'usd',
   paymentShippingThreshold: '50',
-  paymentShippingFee: '9.99',
+  paymentShippingFee: '5',
   paymentTaxRate: '0',
   paymentEnableWallets: 'true',
   paymentEnabled: 'true',
@@ -323,7 +323,7 @@ export default function PaymentsPage() {
                 value={settings.paymentShippingFee}
                 onChange={(e) => set('paymentShippingFee', e.target.value)}
                 className={INPUT + ' pl-12'}
-                placeholder="9.99"
+                placeholder="5"
               />
             </div>
           </div>
