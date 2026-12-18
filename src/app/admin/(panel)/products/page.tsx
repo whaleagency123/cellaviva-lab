@@ -3,7 +3,7 @@ import { useState, useRef, useEffect } from 'react'
 import {
   Plus, Search, Edit2, Trash2, X,
   Globe, AlertTriangle, Star, Archive, Eye,
-  Upload, ImageIcon, Loader2, Clock } from 'lucide-react'
+  Upload, ImageIcon, Loader2, Clock, RefreshCw } from 'lucide-react'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
 
 interface Variant {
@@ -71,15 +71,33 @@ export default function ProductsAdminPage() {
   const [uploadingImg, setUploadingImg] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
 
-  useEffect(() => {
-    fetch('/api/admin/products')
+  function loadProducts() {
+    return fetch('/api/admin/products')
       .then(r => r.json())
       .then((data: any[]) => {
         if (Array.isArray(data)) setProducts(data.map(dbToAdmin))
       })
       .catch(() => {})
       .finally(() => setLoadingProducts(false))
-  }, [])
+  }
+  useEffect(() => { loadProducts() }, [])
+
+  // One-time switch to the Stemuvita collection from the code (see /api/admin/catalog-sync)
+  const [syncing, setSyncing] = useState(false)
+  const [syncMsg, setSyncMsg] = useState('')
+  async function applyCollection() {
+    if (!confirm('Apply the Stemuvita collection?\n\n• Shampoo, Leave-In Mask, Growth Hair Serum (pre-order) and the Duo set get the new titles, texts, prices and photos\n• Stock is set to the packing list: Shampoo 977, Mask 1,048, Serum 100\n• All other products are hidden (not deleted)')) return
+    setSyncing(true); setSyncMsg('')
+    try {
+      const res = await fetch('/api/admin/catalog-sync', { method: 'POST' })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error || 'Failed')
+      setSyncMsg(`Collection applied: ${data.changed.length} products updated, ${data.hidden} hidden.`)
+      await loadProducts()
+    } catch (e) {
+      setSyncMsg('Not applied: ' + (e instanceof Error ? e.message : 'error'))
+    } finally { setSyncing(false) }
+  }
 
   async function handleImageUpload(files: FileList | null) {
     if (!files || !editProduct) return
@@ -213,11 +231,18 @@ export default function ProductsAdminPage() {
           <h1 className="text-2xl font-black text-white">Products</h1>
           <p className="text-white/40 mt-0.5 text-sm">{products.length} products · {products.filter((p) => p.status === 'ACTIVE').length} active</p>
         </div>
-        <button onClick={openNew}
-          className="flex items-center gap-2 bg-[#4ade80] hover:bg-[#22c55e] text-[#0b0d13] px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors">
-          <Plus className="w-4 h-4" /> Add Product
-        </button>
+        <div className="flex items-center gap-2">
+          <button onClick={applyCollection} disabled={syncing}
+            className="flex items-center gap-2 border border-white/10 hover:border-[#4ade80]/40 text-white/70 hover:text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50">
+            {syncing ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />} Apply Stemuvita collection
+          </button>
+          <button onClick={openNew}
+            className="flex items-center gap-2 bg-[#4ade80] hover:bg-[#22c55e] text-[#0b0d13] px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors">
+            <Plus className="w-4 h-4" /> Add Product
+          </button>
+        </div>
       </div>
+      {syncMsg && <p className="text-sm text-white/60 -mt-3">{syncMsg}</p>}
 
       {/* Toolbar */}
       <div className="flex flex-wrap gap-3 items-center justify-between">
