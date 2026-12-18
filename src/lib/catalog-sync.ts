@@ -1,6 +1,7 @@
 import 'server-only'
 import { prisma } from '@/lib/prisma'
 import { FALLBACK_PRODUCTS } from '@/lib/catalog'
+import { DEFAULT_SETTINGS } from '@/lib/defaults'
 
 /**
  * Brings the store's products in line with the Stemuvita collection in the
@@ -13,7 +14,20 @@ import { FALLBACK_PRODUCTS } from '@/lib/catalog'
  * Meant to be run once after switching to the new collection: it resets
  * the stock of the four products to the packing-list numbers.
  */
-export async function applyStemuvitaCollection(): Promise<{ changed: string[]; hidden: number }> {
+/**
+ * Saved store settings that are kept: real account data and integrations.
+ * Everything else that the website's texts and design read (hero, menu,
+ * banner, sections, colours, fonts, shipping threshold, footer …) is removed,
+ * so the storefront shows the version built in the code again.
+ */
+const KEEP_SETTINGS = new Set([
+  'storeEmail', 'storeVat', 'storeCommercialRegister',
+  'socialInstagram', 'socialFacebook', 'socialTikTok', 'socialTwitter',
+  'subscriptionsEnabled', 'checkoutShowCountry',
+])
+const EXTRA_RESET_KEYS = ['sfFontDisplay', 'sfFontBody', 'paymentShippingThreshold', 'paymentShippingFee', 'elementOverrides']
+
+export async function applyStemuvitaCollection(): Promise<{ changed: string[]; hidden: number; settingsReset: number }> {
   const base = FALLBACK_PRODUCTS.filter((p) => !p.isBundle)
   const bundles = FALLBACK_PRODUCTS.filter((p) => p.isBundle)
   const slugs = FALLBACK_PRODUCTS.map((p) => p.slug)
@@ -50,7 +64,9 @@ export async function applyStemuvitaCollection(): Promise<{ changed: string[]; h
       where: { slug: { notIn: slugs }, OR: [{ active: true }, { featured: true }, { comingSoon: true }] },
       data: { active: false, featured: false, comingSoon: false },
     })
-    return { changed, hidden: hidden.count }
+    const resetKeys = [...Object.keys(DEFAULT_SETTINGS).filter((k) => !KEEP_SETTINGS.has(k)), ...EXTRA_RESET_KEYS]
+    const reset = await tx.storeSettings.deleteMany({ where: { key: { in: resetKeys } } })
+    return { changed, hidden: hidden.count, settingsReset: reset.count }
   })
 
   return result

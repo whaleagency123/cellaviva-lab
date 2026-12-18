@@ -86,13 +86,13 @@ export default function ProductsAdminPage() {
   const [syncing, setSyncing] = useState(false)
   const [syncMsg, setSyncMsg] = useState('')
   async function applyCollection() {
-    if (!confirm('Apply the Stemuvita collection?\n\n• Shampoo, Leave-In Mask, Growth Hair Serum (pre-order) and the Duo set get the new titles, texts, prices and photos\n• Stock is set to the packing list: Shampoo 977, Mask 1,048, Serum 100\n• All other products are hidden (not deleted)')) return
+    if (!confirm('Apply the Stemuvita collection?\n\n• Shampoo, Leave-In Mask, Growth Hair Serum (pre-order) and the Duo set get the new titles, texts, prices and photos\n• Stock is set to the packing list: Shampoo 977, Mask 1,048, Serum 100\n• All other products are hidden (not deleted)\n• Old saved texts and design settings are removed, so the website shows the new version (social links, e-mail, pixels and Stripe stay)')) return
     setSyncing(true); setSyncMsg('')
     try {
       const res = await fetch('/api/admin/catalog-sync', { method: 'POST' })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(data.error || 'Failed')
-      setSyncMsg(`Collection applied: ${data.changed.length} products updated, ${data.hidden} hidden.`)
+      setSyncMsg(`Collection applied: ${data.changed.length} products updated, ${data.hidden} hidden, ${data.settingsReset} old settings reset.`)
       await loadProducts()
     } catch (e) {
       setSyncMsg('Not applied: ' + (e instanceof Error ? e.message : 'error'))
