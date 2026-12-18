@@ -16,9 +16,10 @@ const CERTIFICATIONS = [
 
 interface FooterProps {
   settings?: StoreSettings
+  cardPayments?: boolean
 }
 
-export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
+export function Footer({ settings = DEFAULT_SETTINGS, cardPayments = false }: FooterProps) {
   const [email, setEmail] = useState('')
   const { locale, t } = useLanguage()
   const tx = useTx()
@@ -266,7 +267,7 @@ export function Footer({ settings = DEFAULT_SETTINGS }: FooterProps) {
             <div className="flex items-center gap-2 flex-wrap justify-center" aria-label={tx('Payment methods', 'طرق الدفع')}>
               {/* Only methods the shop really offers; card wallets once Stripe is configured. */}
               {[
-                ...(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ? ['Visa', 'Mastercard', 'Apple Pay', 'Google Pay'] : []),
+                ...(cardPayments ? ['Visa', 'Mastercard', 'Apple Pay', 'Google Pay'] : []),
                 'Whish',
                 tx('Cash on Delivery', 'الدفع عند الاستلام'),
               ].map((p) => (

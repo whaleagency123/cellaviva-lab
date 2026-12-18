@@ -66,7 +66,19 @@ export async function applyStemuvitaCollection(): Promise<{ changed: string[]; h
     })
     const resetKeys = [...Object.keys(DEFAULT_SETTINGS).filter((k) => !KEEP_SETTINGS.has(k)), ...EXTRA_RESET_KEYS]
     const reset = await tx.storeSettings.deleteMany({ where: { key: { in: resetKeys } } })
-    return { changed, hidden: hidden.count, settingsReset: reset.count }
+    // Hide (not delete) sections built in the old page builder: they still carry the old texts.
+    const cs = await tx.storeSettings.findUnique({ where: { key: 'customSections' } })
+    let sectionsHidden = 0
+    if (cs) {
+      try {
+        const list = JSON.parse(cs.value) as { visible?: boolean }[]
+        if (Array.isArray(list)) {
+          sectionsHidden = list.filter((x) => x.visible).length
+          await tx.storeSettings.update({ where: { key: 'customSections' }, data: { value: JSON.stringify(list.map((x) => ({ ...x, visible: false }))) } })
+        }
+      } catch { /* leave unreadable data untouched */ }
+    }
+    return { changed, hidden: hidden.count, settingsReset: reset.count + sectionsHidden }
   })
 
   return result

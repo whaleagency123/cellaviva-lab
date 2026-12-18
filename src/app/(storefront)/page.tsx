@@ -12,7 +12,7 @@ import { GuaranteeSection } from '@/components/storefront/GuaranteeSection'
 import { ComparisonTable } from '@/components/storefront/ComparisonTable'
 import { FAQAccordion } from '@/components/storefront/FAQAccordion'
 import { BeforeAfterSlider } from '@/components/storefront/BeforeAfterSlider'
-import { getStoreSettings } from '@/lib/settings'
+import { getStoreSettings, getCardPaymentsEnabled } from '@/lib/settings'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
 import { prisma } from '@/lib/prisma'
 import { unstable_cache } from 'next/cache'
@@ -37,9 +37,10 @@ export const metadata: Metadata = {
 }
 
 export default async function HomePage() {
-  const [s, csRow] = await Promise.all([
+  const [s, csRow, cardPayments] = await Promise.all([
     getStoreSettings(),
     getCustomSections(),
+    getCardPaymentsEnabled(),
   ])
   const sections = s.pageSections ?? DEFAULT_SETTINGS.pageSections
   const customSections: CustomSection[] = csRow ? (() => { try { return JSON.parse(csRow.value) } catch { return [] } })() : []
@@ -76,7 +77,7 @@ export default async function HomePage() {
     timeline: <ResultsTimeline timeline={s.timeline} />,
     metrics: <MetricsSection metrics={s.metrics} />,
     ingredients: <IngredientsSection ingredients={s.ingredients} />,
-    'featured-product': <FeaturedProduct />,
+    'featured-product': <FeaturedProduct cardPayments={cardPayments} />,
     subscription: <SubscriptionSection perks={s.subscriptionPerks} />,
     guarantee: (
       <GuaranteeSection

@@ -25,9 +25,8 @@ const FEATURED: Product = {
   updatedAt: new Date().toISOString(),
 }
 
-const CARD_PAYMENTS = Boolean(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)
 
-export function FeaturedProduct() {
+export function FeaturedProduct({ cardPayments = false }: { cardPayments?: boolean }) {
   const { addItem, openCart } = useCartStore()
   const [added, setAdded] = useState(false)
 
@@ -158,7 +157,7 @@ export function FeaturedProduct() {
 
               {/* Only methods the shop really offers: wallets appear once Stripe is configured. */}
               <div className="mt-4 text-center text-xs text-[var(--sf-text-muted)]">
-                {CARD_PAYMENTS
+                {cardPayments
                   ? tr('Also available at checkout: Apple Pay & Google Pay')
                   : tr('Pay at checkout with Whish or cash on delivery')}
               </div>

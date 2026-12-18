@@ -13,7 +13,7 @@ import { FloatingWhatsApp } from '@/components/storefront/FloatingWhatsApp'
 import { CurrencyLoader } from '@/components/storefront/CurrencyLoader'
 import { LanguageProvider } from '@/lib/i18n'
 import { ThemeProvider } from '@/lib/theme'
-import { getStoreSettings } from '@/lib/settings'
+import { getStoreSettings, getCardPaymentsEnabled } from '@/lib/settings'
 import { getStorefrontTheme, buildCssVars } from '@/lib/storefront-theme'
 import { prisma } from '@/lib/prisma'
 import type { Plugin } from '@/types'
@@ -40,10 +40,11 @@ async function loadPlugins(): Promise<Plugin[]> {
 }
 
 export default async function StorefrontLayout({ children }: { children: React.ReactNode }) {
-  const [s, theme, plugins] = await Promise.all([
+  const [s, theme, plugins, cardPayments] = await Promise.all([
     getStoreSettings(),
     getStorefrontTheme(),
     loadPlugins(),
+    getCardPaymentsEnabled(),
   ])
   const cssVars = buildCssVars(theme)
   const navLinks = s.subscriptionsEnabled === 'false'
@@ -77,7 +78,7 @@ export default async function StorefrontLayout({ children }: { children: React.R
         <AnnouncementBar text={s.announcementText} />
         <Header navLinks={navLinks} sfIconCart={theme.sfIconCart} />
         <main>{children}</main>
-        <Footer settings={s} />
+        <Footer settings={s} cardPayments={cardPayments} />
         </div>
         <PluginRenderer plugins={plugins} />
         <ElementOverrides />

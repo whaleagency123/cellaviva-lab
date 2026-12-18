@@ -106,3 +106,21 @@ export const getStoreSettings = unstable_cache(
   ['store-settings'],
   { revalidate: 10 }
 )
+
+/**
+ * Card payments (Visa, Mastercard, Apple Pay, Google Pay) are offered only when
+ * Stripe is configured AND not switched off in Admin → Payments.
+ */
+export const getCardPaymentsEnabled = unstable_cache(
+  async (): Promise<boolean> => {
+    if (!process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY) return false
+    try {
+      const row = await prisma.storeSettings.findUnique({ where: { key: 'paymentEnabled' } })
+      return row?.value !== 'false'
+    } catch {
+      return true
+    }
+  },
+  ['card-payments-enabled'],
+  { revalidate: 10 }
+)
