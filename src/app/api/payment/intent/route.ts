@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
     const { customerName, customerEmail, customerPhone, shippingAddress } = body.data
 
     // Prices, stock, shipping and discount from the database — never from the request.
-    const priced = await priceOrder(body.data.cartItems, body.data.discountCode)
+    const priced = await priceOrder(body.data.cartItems, body.data.discountCode, shippingAddress?.country || 'LB')
     if (!priced.ok) {
       return NextResponse.json({ error: priced.error }, { status: priced.status })
     }

@@ -1,3 +1,4 @@
+import { zoneFor } from '@/lib/shipping-zones'
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { rateLimit } from '@/lib/rate-limit'
@@ -34,7 +35,11 @@ export async function POST(req: NextRequest) {
 
     // Prices, stock, shipping and discount from the database — the request's
     // shippingAmount and discountAmount are ignored.
-    const priced = await priceOrder(body.cartItems as CartLineInput[], body.discountCode)
+    // Cash on delivery only where the shipping zone allows it (Lebanon).
+    if (paymentMethod === 'cod' && !zoneFor(country || 'LB')?.cod) {
+      return NextResponse.json({ error: 'Cash on delivery is not available for this country' }, { status: 400 })
+    }
+    const priced = await priceOrder(body.cartItems as CartLineInput[], body.discountCode, country || 'LB')
     if (!priced.ok) {
       return NextResponse.json({ error: priced.error }, { status: priced.status })
     }

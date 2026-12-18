@@ -28,7 +28,7 @@ export default function CartPage() {
   } | null>(null)
 
   const [shippingThreshold, setShippingThreshold] = useState(50)
-  const [shippingFee, setShippingFee] = useState(9.99)
+  const [shippingFee, setShippingFee] = useState(5)
   useEffect(() => {
     fetch('/api/shipping-config')
       .then(r => r.json())

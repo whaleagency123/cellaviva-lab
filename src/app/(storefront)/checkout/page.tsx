@@ -1,4 +1,5 @@
 'use client'
+import { zoneFor, shippingCost, SHIPPING_COUNTRIES } from '@/lib/shipping-zones'
 import { useTr, useLanguage } from '@/lib/i18n'
 import { useState, useCallback, useEffect } from 'react'
 import Link from 'next/link'
@@ -316,7 +317,7 @@ export default function CheckoutPage() {
 
   // Shipping config (fetched from DB via settings API)
   const [shippingThreshold, setShippingThreshold] = useState(50)
-  const [shippingFee, setShippingFee] = useState(9.99)
+  const [shippingFee, setShippingFee] = useState(5)
   useEffect(() => {
     fetch('/api/shipping-config')
       .then(r => r.json())
@@ -353,7 +354,14 @@ export default function CheckoutPage() {
   } | null>(null)
 
   const cartTotal = total()
-  const shipping = cartTotal >= shippingThreshold ? 0 : shippingFee
+  // Shipping by delivery zone (lib/shipping-zones); Lebanon's fee comes from the admin settings.
+  const zone = zoneFor(form.country)
+  const freeFrom = zone && zone.id !== 'lb' ? zone.freeFrom : shippingThreshold
+  const shipping = zone ? shippingCost(zone, cartTotal, { threshold: shippingThreshold, fee: shippingFee }) : 0
+  const codAvailable = !!zone?.cod
+  useEffect(() => {
+    if (!codAvailable && paymentMethod === 'cod') setPaymentMethod('whish')
+  }, [codAvailable, paymentMethod])
   const discountAmount = appliedDiscount?.discountAmount ?? 0
   const orderTotal = cartTotal + shipping - discountAmount
 
@@ -651,7 +659,7 @@ export default function CheckoutPage() {
                       <div>
                         <label className={LABEL}>{tr("Country")} <span className={REQ}>*</span></label>
                         <select required value={form.country} onChange={(e) => setField('country', e.target.value)} className={INPUT}>
-                          {COUNTRIES.map((c) => (
+                          {COUNTRIES.filter((c) => SHIPPING_COUNTRIES.includes(c.code)).map((c) => (
                             <option key={c.code} value={c.code}>{ar ? `${c.name.split(' ')[0]} ${regionName(c.code)}` : c.name}</option>
                           ))}
                         </select>
@@ -697,8 +705,8 @@ export default function CheckoutPage() {
                       </div>
                     </label>
 
-                    {/* Cash on Delivery */}
-                    <label className={optionCls(paymentMethod === 'cod')}>
+                    {/* Cash on Delivery (only where the delivery zone allows it) */}
+                    {codAvailable && <label className={optionCls(paymentMethod === 'cod')}>
                       <input type="radio" name="paymentMethod" value="cod" checked={paymentMethod === 'cod'} onChange={() => setPaymentMethod('cod')} className="sr-only" />
                       <div className={radioCls(paymentMethod === 'cod')}>
                         {paymentMethod === 'cod' && <div className="w-2.5 h-2.5 rounded-full bg-[var(--sf-gold)]" />}
@@ -708,7 +716,7 @@ export default function CheckoutPage() {
                         <p className="text-[1.05rem] text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)' }}>{tr("Cash on Delivery")}</p>
                         <p className="text-xs text-[var(--sf-text-muted)]">{tr("Pay when your order arrives")}</p>
                       </div>
-                    </label>
+                    </label>}
                   </div>
                 </div>
 
@@ -832,7 +840,7 @@ export default function CheckoutPage() {
                   </span>
                 </div>
                 {shipping > 0 && (
-                  <p className="text-xs text-[var(--sf-text-muted)]">{tr('Add')} {formatPrice(50 - cartTotal)} {tr('more for free shipping')}</p>
+                  <p className="text-xs text-[var(--sf-text-muted)]">{tr('Add')} {formatPrice(freeFrom - cartTotal)} {tr('more for free shipping')}</p>
                 )}
                 {discountAmount > 0 && (
                   <div className="flex justify-between text-sm text-[var(--sf-primary)]">

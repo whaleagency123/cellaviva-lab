@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { getStripe } from '@/lib/stripe'
+import type Stripe from 'stripe'
+import { SHIPPING_COUNTRIES } from '@/lib/shipping-zones'
 
 const schema = z.object({
   productId: z.string(),
@@ -43,7 +45,7 @@ export async function POST(req: NextRequest) {
         quantity: String(data.quantity),
       },
       shipping_address_collection: {
-        allowed_countries: ['US', 'CA', 'GB', 'DE', 'FR', 'NL', 'BE', 'ES', 'IT', 'AU'],
+        allowed_countries: SHIPPING_COUNTRIES as Parameters<Stripe['checkout']['sessions']['create']>[0] extends infer P ? P extends { shipping_address_collection?: { allowed_countries: infer C } } ? C : never : never,
       },
       success_url: `${appUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${appUrl}/products/${data.productSlug}`,

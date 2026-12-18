@@ -5,7 +5,8 @@ export interface ShippingConfig {
   fee: number       // shipping cost below threshold
 }
 
-const DEFAULT: ShippingConfig = { threshold: 50, fee: 9.99 }
+// Lebanon: $5 delivery, free from $50 (both can be changed in Admin → Payments).
+const DEFAULT: ShippingConfig = { threshold: 50, fee: 5 }
 
 export async function getShippingConfig(): Promise<ShippingConfig> {
   try {

@@ -28,7 +28,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   sfIconCart:       'ShoppingBag',
 
   // ── Announcement bar ────────────────────────────────────────────────────
-  announcementText: '97% Plant-Based • Free Worldwide Shipping on Orders Over $50 • Cash on Delivery',
+  announcementText: '97% Plant-Based • Free Shipping in Lebanon on Orders Over $50 • Cash on Delivery',
 
   // ── Marquee strip ───────────────────────────────────────────────────────
   marqueeItems: [
@@ -230,7 +230,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
     {
       id: '4',
       question: 'Do you offer free shipping?',
-      answer: 'We offer free worldwide shipping on all orders over $50. Standard delivery takes 3–7 business days depending on your location.',
+      answer: 'Shipping within Lebanon is free on orders over $50; below that, delivery costs $5. We currently deliver only within Lebanon. Standard delivery takes 3–7 business days.',
     },
     {
       id: '5',

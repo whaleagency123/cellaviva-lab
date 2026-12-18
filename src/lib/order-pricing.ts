@@ -2,7 +2,8 @@ import 'server-only'
 import type { DiscountCode } from '@prisma/client'
 import { prisma } from './prisma'
 import { resolveCartProductIds } from './cart-products'
-import { calcShipping, getShippingConfig } from './shipping'
+import { getShippingConfig } from './shipping'
+import { zoneFor, shippingCost, NOT_DELIVERED_ERROR } from './shipping-zones'
 
 /**
  * The one place where an order's money is worked out on the server.
@@ -57,7 +58,10 @@ export function discountAmountFor(d: DiscountCode, base: number): number {
   return round2(Math.min(Math.max(amount, 0), base))
 }
 
-export async function priceOrder(items: CartLineInput[], code?: string | null): Promise<PricingResult> {
+export async function priceOrder(items: CartLineInput[], code?: string | null, country = 'LB'): Promise<PricingResult> {
+  // Only countries the shop delivers to (see lib/shipping-zones).
+  const zone = zoneFor(country)
+  if (!zone) return { ok: false, error: NOT_DELIVERED_ERROR, status: 400 }
   if (!Array.isArray(items) || items.length === 0 || items.length > 20) {
     return { ok: false, error: 'Your cart is empty', status: 400 }
   }
@@ -112,7 +116,7 @@ export async function priceOrder(items: CartLineInput[], code?: string | null): 
   const itemsTotal = round2(lines.reduce((s, l) => s + l.price * l.quantity, 0))
   if (itemsTotal <= 0) return { ok: false, error: 'Could not determine order total', status: 400 }
 
-  const shipping = round2(calcShipping(itemsTotal, await getShippingConfig()))
+  const shipping = round2(shippingCost(zone, itemsTotal, await getShippingConfig()))
 
   let discountCode: string | null = null
   let discountAmount = 0
