@@ -39,6 +39,9 @@ interface ContactForm {
   postalCode: string
 }
 
+/** Id of the saved (possibly abandoned) checkout, kept until the order is placed. */
+const CART_KEY = 'cellaviva_cart_draft'
+
 const INITIAL_FORM: ContactForm = {
   firstName: '', lastName: '', email: '', phone: '',
   address: '', city: '', country: 'LB', postalCode: '',
@@ -293,7 +296,7 @@ export default function CheckoutPage() {
   const tr = useTr()
   const { locale } = useLanguage()
   const ar = locale === 'ar'
-  const { items, total, clearCart } = useCartStore()
+  const { items, total, clearCart, restoreItems } = useCartStore()
   const [form, setForm] = useState<ContactForm>(INITIAL_FORM)
   const [waUpdates, setWaUpdates] = useState(true)
   // Honeypot against order bots: hidden from people, left empty by them.
@@ -395,6 +398,47 @@ export default function CheckoutPage() {
     }
   }
 
+  // Abandoned checkout: once an e-mail or phone is typed, the cart is saved, so we
+  // can send one reminder if the order is not finished. The reminder link
+  // (?restore=…) puts the same items back.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('restore')
+    if (!id) return
+    fetch(`/api/cart/draft?id=${encodeURIComponent(id)}`)
+      .then(r => (r.ok ? r.json() : null))
+      .then((d: { items?: Parameters<typeof restoreItems>[0] } | null) => {
+        if (d?.items?.length) {
+          restoreItems(d.items)
+          try { localStorage.setItem(CART_KEY, id) } catch {}
+        }
+      })
+      .catch(() => {})
+      .finally(() => window.history.replaceState(null, '', window.location.pathname))
+  }, [restoreItems])
+
+  useEffect(() => {
+    const email = form.email.trim()
+    const phoneDigits = form.phone.replace(/\D/g, '')
+    if (manualOrderDone || !items.length || (!/^\S+@\S+\.\S+$/.test(email) && phoneDigits.length < 7)) return
+    const t = setTimeout(() => {
+      let id: string | null = null
+      try { id = localStorage.getItem(CART_KEY) } catch {}
+      fetch('/api/cart/draft', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id, email, phone: form.phone, name: `${form.firstName} ${form.lastName}`.trim(), lang: ar ? 'ar' : 'en',
+          items: items.map(i => ({ productId: i.product.id, quantity: i.quantity })),
+        }),
+        keepalive: true,
+      })
+        .then(r => (r.ok ? r.json() : null))
+        .then((d: { id?: string | null } | null) => { if (d?.id) try { localStorage.setItem(CART_KEY, d.id) } catch {} })
+        .catch(() => {})
+    }, 1500)
+    return () => clearTimeout(t)
+  }, [form.email, form.phone, form.firstName, form.lastName, items, ar, manualOrderDone])
+
   const setField = useCallback(
     (k: keyof ContactForm, v: string) => setForm((f) => ({ ...f, [k]: v })),
     [],
@@ -449,12 +493,14 @@ export default function CheckoutPage() {
           paymentMethod,
           lang: ar ? 'ar' : 'en',
           whatsappUpdates: waUpdates,
+          cartToken: (() => { try { return localStorage.getItem(CART_KEY) } catch { return null } })(),
           website: honeypotRef.current?.value ?? '',
         }),
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error ? tr(data.error) : tr('Could not place order'))
       clearCart()
+      try { localStorage.removeItem(CART_KEY) } catch {}
       setManualOrderData(data)
       setManualOrderDone(true)
       trackPurchase({ orderId: data.orderId, value: Number(data.total) || 0 })
@@ -634,6 +680,9 @@ export default function CheckoutPage() {
                     <div>
                       <label className={LABEL}>{tr("Email Address")} <span className={REQ}>*</span></label>
                       <input required type="email" value={form.email} onChange={(e) => setField('email', e.target.value)} className={INPUT} placeholder="jane@example.com" />
+                      <p className="mt-2 text-xs text-[var(--sf-text-muted)]">
+                        {ar ? 'إذا لم تكمل طلبك، قد نرسل لك تذكيراً واحداً بسلتك عبر البريد الإلكتروني. يمكنك إيقافه في أي وقت.' : "If you don't finish your order, we may send you one e-mail reminder about your cart. You can stop it anytime."}
+                      </p>
                     </div>
                     <div>
                       <label className={LABEL}>{tr("Phone")} {paymentMethod === 'card'

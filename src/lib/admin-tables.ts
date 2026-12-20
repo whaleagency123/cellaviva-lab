@@ -3,7 +3,7 @@ import { prisma } from './prisma'
 
 /**
  * Creates the admin tables (activity log, visitor analytics, delivery details,
- * customer messages)
+ * customer messages, abandoned carts)
  * when they are missing, so a deploy needs no manual database migration.
  * Matches the models in prisma/schema.prisma exactly (same DDL Prisma generates).
  * Runs once per server process.
@@ -65,6 +65,23 @@ const DDL = [
   )`,
   `CREATE UNIQUE INDEX IF NOT EXISTS "customer_messages_order_id_event_key" ON "customer_messages"("order_id", "event")`,
   `CREATE INDEX IF NOT EXISTS "customer_messages_created_at_idx" ON "customer_messages"("created_at")`,
+  `CREATE TABLE IF NOT EXISTS "abandoned_carts" (
+    "id" TEXT NOT NULL,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "email" TEXT,
+    "phone" TEXT,
+    "name" TEXT,
+    "lang" TEXT NOT NULL DEFAULT 'en',
+    "items" JSONB NOT NULL,
+    "value" DOUBLE PRECISION NOT NULL DEFAULT 0,
+    "status" TEXT NOT NULL DEFAULT 'open',
+    "reminder_sent_at" TIMESTAMP(3),
+    "recovered_order_id" TEXT,
+    "recovered_at" TIMESTAMP(3),
+    CONSTRAINT "abandoned_carts_pkey" PRIMARY KEY ("id")
+  )`,
+  `CREATE INDEX IF NOT EXISTS "abandoned_carts_updated_at_idx" ON "abandoned_carts"("updated_at")`,
 ]
 
 let ready: Promise<boolean> | null = null

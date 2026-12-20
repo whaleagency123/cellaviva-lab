@@ -276,3 +276,72 @@ export async function sendLowStockEmail(
   }
   return info
 }
+
+/** One friendly reminder for a checkout that was not finished. English or Arabic. */
+export async function sendCartReminderEmail(to: string, opts: {
+  name: string
+  lang: 'en' | 'ar'
+  lines: { title: string; quantity: number; price: number; image: string | null }[]
+  total: number
+  restoreUrl: string
+  unsubscribeUrl: string
+  discountCode: string | null
+}) {
+  const ar = opts.lang === 'ar'
+  const from = process.env.SMTP_FROM || 'CELLAVIVA LAB <noreply@cellavivalab.com>'
+  const site = 'https://www.cellavivalab.com'
+  const t = ar
+    ? {
+        subject: 'سلتك بانتظارك في CELLAVIVA LAB',
+        hi: opts.name ? `مرحباً ${escapeHtml(opts.name)}،` : 'مرحباً،',
+        intro: 'لاحظنا أنك لم تكمل طلبك. حفظنا لك المنتجات التي اخترتها:',
+        total: 'المجموع',
+        cta: 'إكمال الطلب',
+        code: (c: string) => `استخدم الرمز <b>${escapeHtml(c)}</b> عند الدفع للحصول على خصم.`,
+        help: 'لديك سؤال؟ رد على هذه الرسالة أو راسلنا على واتساب.',
+        unsub: 'لا أريد تذكيرات بعد الآن',
+      }
+    : {
+        subject: 'Your cart is waiting at CELLAVIVA LAB',
+        hi: opts.name ? `Hi ${escapeHtml(opts.name)},` : 'Hi,',
+        intro: "We noticed you didn't finish your order. We saved the products you picked:",
+        total: 'Total',
+        cta: 'Complete my order',
+        code: (c: string) => `Use the code <b>${escapeHtml(c)}</b> at checkout for a discount.`,
+        help: 'Questions? Just reply to this e-mail or message us on WhatsApp.',
+        unsub: "I don't want reminders",
+      }
+  const dir = ar ? 'rtl' : 'ltr'
+  const align = ar ? 'right' : 'left'
+  const money = (n: number) => `$${n.toFixed(2)}`
+  const img = (src: string | null) => !src ? '' : `<img src="${escapeHtml(src.startsWith('http') ? src : site + src)}" width="56" height="56" alt="" style="border-radius:10px;object-fit:cover;display:block">`
+  const rows = opts.lines.map((l) => `
+    <tr>
+      <td style="padding:10px 0;width:64px">${img(l.image)}</td>
+      <td style="padding:10px 8px;text-align:${align}">${escapeHtml(l.title)} <span style="color:#888">× ${l.quantity}</span></td>
+      <td style="padding:10px 0;text-align:${ar ? 'left' : 'right'};white-space:nowrap" dir="ltr">${money(l.price * l.quantity)}</td>
+    </tr>`).join('')
+
+  const info = await createTransport().sendMail({
+    from,
+    to,
+    subject: t.subject,
+    headers: { 'List-Unsubscribe': `<${opts.unsubscribeUrl}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
+    html: emailWrapper(`
+      <div dir="${dir}" style="text-align:${align}">
+        <p style="margin:0 0 8px;font-size:16px;color:#10231A">${t.hi}</p>
+        <p style="margin:0 0 16px;color:#555">${t.intro}</p>
+        <table width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;color:#10231A;border-top:1px solid #eee;border-bottom:1px solid #eee">${rows}</table>
+        <p style="margin:12px 0 20px;font-size:16px;font-weight:700;color:#10231A">${t.total}: <span dir="ltr">${money(opts.total)}</span></p>
+        ${opts.discountCode ? `<p style="margin:0 0 20px;padding:12px 14px;background:#F4ECD8;border-radius:10px;color:#6b5428">${t.code(opts.discountCode)}</p>` : ''}
+        <p style="margin:0 0 24px"><a href="${escapeHtml(opts.restoreUrl)}" style="display:inline-block;background:${BRAND_GREEN};color:#fff;text-decoration:none;padding:13px 22px;border-radius:10px;font-weight:600">${t.cta}</a></p>
+        <p style="margin:0 0 6px;color:#777;font-size:13px">${t.help}</p>
+        <p style="margin:0;font-size:12px"><a href="${escapeHtml(opts.unsubscribeUrl)}" style="color:#999">${t.unsub}</a></p>
+      </div>
+    `),
+  })
+  if (!emailConfigured() && process.env.NODE_ENV !== 'production') {
+    console.log(`[DEV] Cart reminder (${opts.lang}) to ${to}: ${opts.lines.map((l) => `${l.title}×${l.quantity}`).join(', ')} = ${money(opts.total)}${opts.discountCode ? ` code ${opts.discountCode}` : ''} · ${opts.restoreUrl}`)
+  }
+  return info
+}

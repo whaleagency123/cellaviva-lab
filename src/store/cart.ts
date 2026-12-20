@@ -12,6 +12,8 @@ interface CartState {
   removeItem: (productId: string) => void
   updateQty: (productId: string, qty: number) => void
   clearCart: () => void
+  /** Replace the cart (link from the cart reminder e-mail). */
+  restoreItems: (items: CartItem[]) => void
   openCart: () => void
   closeCart: () => void
   total: () => number
@@ -59,6 +61,7 @@ export const useCartStore = create<CartState>()(
         })),
 
       clearCart: () => set({ items: [] }),
+      restoreItems: (items) => set({ items }),
       openCart: () => set({ isOpen: true }),
       closeCart: () => set({ isOpen: false }),
 

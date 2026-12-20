@@ -3,6 +3,7 @@ import { createHash } from 'crypto'
 import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
 import { ensureAdminTables } from '@/lib/admin-tables'
+import { runCartJobLater } from '@/lib/abandoned-carts'
 
 /**
  * Visit events from the shop (see src/lib/visit-tracking.ts). The browser only
@@ -98,5 +99,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     console.error('[track] could not store event', err)
   }
+  // Shop traffic also sends due cart reminders (throttled to every 10 minutes).
+  await runCartJobLater()
   return new NextResponse(null, { status: 204 })
 }

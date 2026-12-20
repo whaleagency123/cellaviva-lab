@@ -13,6 +13,7 @@ import {
 import { adjustStock } from '@/lib/stock'
 import { syncOrderToWhale } from '@/lib/whale-sync'
 import { notifyLater, saveOrderContactPrefs } from '@/lib/whatsapp'
+import { markRecovered } from '@/lib/abandoned-carts'
 
 const str = (max: number) => z.string().trim().max(max)
 
@@ -37,6 +38,7 @@ const BodySchema = z.object({
   discountAmount: z.number().optional(),
   lang:           z.enum(['en', 'ar']).optional(),
   whatsappUpdates: z.boolean().optional(),
+  cartToken:      z.string().uuid().nullish(),
   // Honeypot: a hidden field people never see. Bots that fill every field fill it.
   website:        z.string().max(200).optional(),
 })
@@ -118,6 +120,13 @@ export async function POST(req: NextRequest) {
 
     await adjustStock(lineItems, 'decrement')
     await syncOrderToWhale(order.id)
+
+    // The checkout is finished: it no longer counts as an abandoned cart.
+    try {
+      await markRecovered(order.id, { cartId: body.cartToken, email: customerEmail, phone: customerPhone })
+    } catch (err) {
+      console.error('[manual-order] cart recovered', err instanceof Error ? err.message : 'error')
+    }
 
     // Order updates on WhatsApp: the customer's language and choice go with the order.
     const waOptIn = body.whatsappUpdates !== false

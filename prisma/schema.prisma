@@ -338,3 +338,23 @@ model CustomerMessage {
   @@index([createdAt])
   @@map("customer_messages")
 }
+
+/// Checkouts that were started (e-mail or phone entered) but not finished.
+model AbandonedCart {
+  id               String    @id
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @default(now()) @map("updated_at")
+  email            String?
+  phone            String?
+  name             String?
+  lang             String    @default("en")
+  items            Json
+  value            Float     @default(0)
+  status           String    @default("open")
+  reminderSentAt   DateTime? @map("reminder_sent_at")
+  recoveredOrderId String?   @map("recovered_order_id")
+  recoveredAt      DateTime? @map("recovered_at")
+
+  @@index([updatedAt])
+  @@map("abandoned_carts")
+}
