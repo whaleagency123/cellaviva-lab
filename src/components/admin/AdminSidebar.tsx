@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import {
   LayoutDashboard, ShoppingCart, BarChart3, Settings, Package, ExternalLink, Users, Tag, Bell,
   LogOut, Shield, Palette, Repeat2, Star, RotateCcw, Megaphone, Type, CreditCard, Newspaper,
-  Puzzle, Layers, BookOpen, ShieldCheck, Radio, Truck, ScrollText, MessageCircle, Boxes, ShoppingBasket, Menu, X, ShieldAlert,
+  Puzzle, Layers, BookOpen, ShieldCheck, Radio, Truck, ScrollText, MessageCircle, Boxes, ShoppingBasket, Crown, Menu, X, ShieldAlert,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Permission } from '@/lib/permissions-shared'
@@ -36,6 +36,7 @@ const GROUPS: { title: string; items: NavItem[] }[] = [
       { href: '/admin/carts',         icon: ShoppingBasket, label: 'Abandoned carts', need: ['orders', 'customers'] },
       { href: '/admin/payments',      icon: CreditCard,   label: 'Payments',      need: 'payments' },
       { href: '/admin/customers',     icon: Users,        label: 'Customers',     need: 'customers' },
+      { href: '/admin/loyalty',       icon: Crown,        label: 'Customer value', need: 'customers' },
       { href: '/admin/subscriptions', icon: Repeat2,      label: 'Subscriptions', need: 'subscriptions' },
       { href: '/admin/returns',       icon: RotateCcw,    label: 'Returns',       need: 'returns' },
       { href: '/admin/discounts',     icon: Tag,          label: 'Discounts',     need: 'discounts' },

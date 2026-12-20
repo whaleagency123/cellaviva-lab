@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
         orderBy: { createdAt: 'desc' },
         select: {
           id: true, customerName: true, customerEmail: true,
-          customerPhone: true, total: true, status: true, createdAt: true,
+          customerPhone: true, total: true, status: true, paymentStatus: true, createdAt: true,
         },
       }),
     ])
@@ -41,7 +41,10 @@ export async function GET(req: NextRequest) {
         orderStats.set(key, { totalOrders: 0, totalSpent: 0, firstOrder: d, lastOrder: d, orders: [] })
       }
       const s = orderStats.get(key)!
-      s.totalOrders++; s.totalSpent += o.total
+      // Cancelled, refunded and failed orders are listed but are not sales.
+      if (o.status !== 'CANCELLED' && o.paymentStatus !== 'REFUNDED' && o.paymentStatus !== 'FAILED') {
+        s.totalOrders++; s.totalSpent += o.total
+      }
       if (d < s.firstOrder) s.firstOrder = d
       if (d > s.lastOrder)  s.lastOrder  = d
       s.orders.push({ id: o.id, date: d, total: o.total, status: o.status })
@@ -103,7 +106,7 @@ export async function GET(req: NextRequest) {
         smsSubscribed:    false,
         totalOrders:      stats.totalOrders,
         totalSpent:       stats.totalSpent,
-        avgOrderValue:    Math.round(stats.totalSpent / stats.totalOrders * 100) / 100,
+        avgOrderValue:    stats.totalOrders > 0 ? Math.round(stats.totalSpent / stats.totalOrders * 100) / 100 : 0,
         ltv:              stats.totalSpent,
         lastOrder:        stats.lastOrder,
         firstOrder:       stats.firstOrder,
