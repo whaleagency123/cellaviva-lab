@@ -4,6 +4,7 @@ import { prisma } from './prisma'
 import { adjustStock } from './stock'
 import { syncOrderToWhale } from './whale-sync'
 import { ensureAdminTables } from './admin-tables'
+import { eventForStatus, notifyLater } from './whatsapp'
 
 export const FULFILLMENT: FulfillmentStatus[] = ['PENDING', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED']
 export const PAYMENT: PaymentStatus[] = ['PENDING', 'AUTHORIZED', 'PAID', 'REFUNDED', 'FAILED']
@@ -52,6 +53,12 @@ export async function setOrderStatus(
     } catch (err) {
       console.error('[order-status] delivery stamp failed', err)
     }
+  }
+
+  // Tell the customer on WhatsApp (sent after the response, at most once per event).
+  if (change.status && before.status !== change.status) {
+    const event = eventForStatus(change.status)
+    if (event) await notifyLater(id, event)
   }
 
   // Whale OS books only the difference, so reporting every status change is safe.

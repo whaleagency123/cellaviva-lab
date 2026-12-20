@@ -295,6 +295,7 @@ export default function CheckoutPage() {
   const ar = locale === 'ar'
   const { items, total, clearCart } = useCartStore()
   const [form, setForm] = useState<ContactForm>(INITIAL_FORM)
+  const [waUpdates, setWaUpdates] = useState(true)
   // Honeypot against order bots: hidden from people, left empty by them.
   const honeypotRef = useRef<HTMLInputElement>(null)
   const [step, setStep] = useState<1 | 2>(1)
@@ -446,6 +447,8 @@ export default function CheckoutPage() {
           discountCode:   appliedDiscount?.code ?? null,
           discountAmount: appliedDiscount?.discountAmount ?? 0,
           paymentMethod,
+          lang: ar ? 'ar' : 'en',
+          whatsappUpdates: waUpdates,
           website: honeypotRef.current?.value ?? '',
         }),
       })
@@ -641,6 +644,12 @@ export default function CheckoutPage() {
                         <p className="mt-2 text-xs text-[var(--sf-text-muted)]">
                           {ar ? 'نتواصل معك على هذا الرقم عبر واتساب لتأكيد الطلب والتوصيل.' : 'We contact you on this number via WhatsApp to confirm your order and delivery.'}
                         </p>
+                      )}
+                      {paymentMethod !== 'card' && (
+                        <label className="mt-3 flex items-start gap-2.5 text-sm text-[var(--sf-text-muted)] cursor-pointer">
+                          <input type="checkbox" checked={waUpdates} onChange={(e) => setWaUpdates(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#1F4D3A]" />
+                          <span>{ar ? 'أرسلوا لي تحديثات الطلب والتوصيل على واتساب.' : 'Send me order and delivery updates on WhatsApp.'}</span>
+                        </label>
                       )}
                     </div>
                   </div>

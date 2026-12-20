@@ -12,6 +12,7 @@ import {
 } from '@/lib/order-pricing'
 import { adjustStock } from '@/lib/stock'
 import { syncOrderToWhale } from '@/lib/whale-sync'
+import { notifyLater, saveOrderContactPrefs } from '@/lib/whatsapp'
 
 const str = (max: number) => z.string().trim().max(max)
 
@@ -34,6 +35,8 @@ const BodySchema = z.object({
   discountCode:   z.string().max(50).optional().nullable(),
   shippingAmount: z.number().optional(),
   discountAmount: z.number().optional(),
+  lang:           z.enum(['en', 'ar']).optional(),
+  whatsappUpdates: z.boolean().optional(),
   // Honeypot: a hidden field people never see. Bots that fill every field fill it.
   website:        z.string().max(200).optional(),
 })
@@ -115,6 +118,15 @@ export async function POST(req: NextRequest) {
 
     await adjustStock(lineItems, 'decrement')
     await syncOrderToWhale(order.id)
+
+    // Order updates on WhatsApp: the customer's language and choice go with the order.
+    const waOptIn = body.whatsappUpdates !== false
+    try {
+      await saveOrderContactPrefs(order.id, body.lang ?? 'en', waOptIn)
+      if (waOptIn) await notifyLater(order.id, 'received')
+    } catch (err) {
+      console.error('[manual-order] whatsapp prefs', err instanceof Error ? err.message : 'error')
+    }
 
     return NextResponse.json({
       ok: true,

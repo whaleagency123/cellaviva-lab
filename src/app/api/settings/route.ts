@@ -11,7 +11,7 @@ import { requireAdmin } from '@/lib/admin-guard'
  * change only under Admin → Payments, login security only under Admin → Login Security.
  */
 function isPrivateKey(key: string) {
-  return key.startsWith('payout') || key.startsWith('adminMfa:') || key.startsWith('adminSess:')
+  return key.startsWith('payout') || key.startsWith('adminMfa:') || key.startsWith('adminSess:') || key.startsWith('whatsapp:')
 }
 
 export async function GET() {

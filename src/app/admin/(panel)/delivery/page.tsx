@@ -14,6 +14,7 @@ interface Row {
   total: number; status: Status; payment: string; method: 'cod' | 'whish' | 'card' | 'admin' | 'other'
   createdAt: string; items: string; courier: string; tracking: string; driverPhone: string; note: string
   cashCollected: boolean; paymentRef: string; shippedAt: string | null; deliveredAt: string | null; late: boolean
+  waOptIn: boolean; lang: 'en' | 'ar'; wa: { event: string; status: string; error: string | null }[]
 }
 interface Data {
   orders: Row[]
@@ -69,6 +70,20 @@ export default function DeliveryPage() {
       setError(e instanceof Error ? e.message : 'Could not save')
     } finally {
       if (!quiet) setBusy(null)
+    }
+  }
+
+  async function resend(id: string, event: string) {
+    setBusy(id)
+    try {
+      const r = await fetch('/api/admin/whatsapp', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'resend', orderId: id, event }) })
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error ?? 'Could not send')
+      setError('')
+    } catch (e) {
+      setError(e instanceof Error ? `WhatsApp: ${e.message}` : 'Could not send')
+    } finally {
+      setBusy(null)
+      load()
     }
   }
 
@@ -163,14 +178,37 @@ export default function DeliveryPage() {
         <Card><p className="py-10 text-center text-sm text-[#8e9a90]">Nothing here. 🎉</p></Card>
       ) : (
         <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
-          {rows.map(r => <OrderCard key={r.id} r={r} busy={busy === r.id} onPatch={(b, quiet) => patch(r.id, b, quiet)} />)}
+          {rows.map(r => <OrderCard key={r.id} r={r} busy={busy === r.id} onPatch={(b, quiet) => patch(r.id, b, quiet)} onResend={ev => resend(r.id, ev)} />)}
         </div>
       )}
     </Page>
   )
 }
 
-function OrderCard({ r, busy, onPatch }: { r: Row; busy: boolean; onPatch: (b: Record<string, unknown>, quiet?: boolean) => void }) {
+const WA_LABEL: Record<string, string> = { received: 'Order received', confirmed: 'Confirmed', shipped: 'On the way', delivered: 'Delivered' }
+
+function WaLine({ r, busy, onResend }: { r: Row; busy: boolean; onResend: (event: string) => void }) {
+  if (!r.waOptIn) return <p className="mt-2 text-[12px] text-[#8e9a90]">Customer did not want WhatsApp updates.</p>
+  if (!r.wa.length) return null
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[12px]">
+      <MessageCircle className="h-3.5 w-3.5 text-[#1F8F5A]" />
+      <span className="text-[#566A5D]">WhatsApp{r.lang === 'ar' ? ' (Arabic)' : ''}:</span>
+      {r.wa.map(m => (
+        <span key={m.event} title={m.error ?? undefined} className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5',
+          m.status === 'sent' ? 'bg-[#E8F3EC] text-[#1F4D3A]' : m.status === 'failed' ? 'bg-[#FBE9E7] text-[#B3261E]' : 'bg-[#F1ECE0] text-[#566A5D]')}>
+          {m.status === 'sent' ? <Check className="h-3 w-3" /> : m.status === 'failed' ? <AlertTriangle className="h-3 w-3" /> : null}
+          {WA_LABEL[m.event] ?? m.event}{m.status === 'skipped' ? ' · not sent' : m.status === 'sending' ? ' · sending' : ''}
+          {(m.status === 'failed' || m.status === 'skipped') && (
+            <button disabled={busy} onClick={() => onResend(m.event)} className="ml-1 font-semibold underline underline-offset-2 disabled:opacity-50">Send again</button>
+          )}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+function OrderCard({ r, busy, onPatch, onResend }: { r: Row; busy: boolean; onPatch: (b: Record<string, unknown>, quiet?: boolean) => void; onResend: (event: string) => void }) {
   const [courier, setCourier] = useState(r.courier)
   const [tracking, setTracking] = useState(r.tracking)
   const [driverPhone, setDriverPhone] = useState(r.driverPhone)
@@ -207,6 +245,7 @@ function OrderCard({ r, busy, onPatch }: { r: Row; busy: boolean; onPatch: (b: R
           {wa && <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer" className={cn(btn.ghost, 'px-3 py-1.5 text-[12.5px]')}><MessageCircle className="h-3.5 w-3.5 text-[#1F8F5A]" />WhatsApp</a>}
         </div>
       )}
+      <WaLine r={r} busy={busy} onResend={onResend} />
 
       {r.status !== 'CANCELLED' && (
         <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">

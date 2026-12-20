@@ -28,6 +28,15 @@ export async function GET(req: NextRequest) {
     ? await prisma.orderDelivery.findMany({ where: { orderId: { in: orders.map(o => o.id) } } }).catch(() => [])
     : []
   const byId = new Map(details.map(d => [d.orderId, d]))
+  const msgs = orders.length
+    ? await prisma.customerMessage.findMany({ where: { orderId: { in: orders.map(o => o.id) } }, orderBy: { createdAt: 'asc' } }).catch(() => [])
+    : []
+  const msgsById = new Map<string, { event: string; status: string; error: string | null }[]>()
+  for (const m of msgs) {
+    const list = msgsById.get(m.orderId) ?? []
+    list.push({ event: m.event, status: m.status, error: m.error })
+    msgsById.set(m.orderId, list)
+  }
 
   const lateDays = 3
   const lateBefore = Date.now() - lateDays * DAY
@@ -55,6 +64,9 @@ export async function GET(req: NextRequest) {
       paymentRef: d?.paymentRef ?? '',
       shippedAt: d?.shippedAt?.toISOString() ?? null,
       deliveredAt: d?.deliveredAt?.toISOString() ?? null,
+      waOptIn: d?.waOptIn !== false,
+      lang: d?.lang === 'ar' ? 'ar' : 'en',
+      wa: msgsById.get(o.id) ?? [],
       late: (o.status === 'PENDING' || o.status === 'PROCESSING') && o.createdAt.getTime() < lateBefore,
     }
   })

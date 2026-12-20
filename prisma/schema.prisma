@@ -315,7 +315,26 @@ model OrderDelivery {
   paymentRef      String?   @map("payment_ref")
   shippedAt       DateTime? @map("shipped_at")
   deliveredAt     DateTime? @map("delivered_at")
+  lang            String?
+  waOptIn         Boolean?  @map("wa_opt_in")
   updatedAt       DateTime  @updatedAt @map("updated_at")
 
   @@map("order_delivery")
+}
+
+/// Order updates sent to customers (WhatsApp). One row per order and event.
+model CustomerMessage {
+  id         String   @id
+  createdAt  DateTime @default(now()) @map("created_at")
+  orderId    String   @map("order_id")
+  event      String
+  channel    String   @default("whatsapp")
+  status     String
+  toMasked   String?  @map("to_masked")
+  providerId String?  @map("provider_id")
+  error      String?
+
+  @@unique([orderId, event])
+  @@index([createdAt])
+  @@map("customer_messages")
 }

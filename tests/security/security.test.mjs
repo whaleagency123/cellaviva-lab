@@ -78,6 +78,10 @@ before(async () => {
 
 after(async () => {
   // Delete everything the tests created and put the stock back.
+  const testOrders = `select id from "Order" where "customerEmail" in ($1, $2)`
+  for (const table of ['order_delivery', 'customer_messages']) {
+    try { await db.query(`delete from ${table} where order_id in (${testOrders})`, [TEST_EMAIL, 'other-' + TEST_EMAIL]) } catch {}
+  }
   await db.query(`delete from "Order" where "customerEmail" in ($1, $2)`, [TEST_EMAIL, 'other-' + TEST_EMAIL])
   await db.query(`delete from "DiscountCode" where code = $1`, [TEST_CODE])
   for (const [id, stock] of stockBefore) await db.query('update "Product" set stock = $2 where id = $1', [id, stock])

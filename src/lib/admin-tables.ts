@@ -2,7 +2,8 @@ import 'server-only'
 import { prisma } from './prisma'
 
 /**
- * Creates the admin tables (activity log, visitor analytics, delivery details)
+ * Creates the admin tables (activity log, visitor analytics, delivery details,
+ * customer messages)
  * when they are missing, so a deploy needs no manual database migration.
  * Matches the models in prisma/schema.prisma exactly (same DDL Prisma generates).
  * Runs once per server process.
@@ -48,6 +49,22 @@ const DDL = [
     "updated_at" TIMESTAMP(3) NOT NULL,
     CONSTRAINT "order_delivery_pkey" PRIMARY KEY ("order_id")
   )`,
+  `ALTER TABLE "order_delivery" ADD COLUMN IF NOT EXISTS "lang" TEXT`,
+  `ALTER TABLE "order_delivery" ADD COLUMN IF NOT EXISTS "wa_opt_in" BOOLEAN`,
+  `CREATE TABLE IF NOT EXISTS "customer_messages" (
+    "id" TEXT NOT NULL,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "order_id" TEXT NOT NULL,
+    "event" TEXT NOT NULL,
+    "channel" TEXT NOT NULL DEFAULT 'whatsapp',
+    "status" TEXT NOT NULL,
+    "to_masked" TEXT,
+    "provider_id" TEXT,
+    "error" TEXT,
+    CONSTRAINT "customer_messages_pkey" PRIMARY KEY ("id")
+  )`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS "customer_messages_order_id_event_key" ON "customer_messages"("order_id", "event")`,
+  `CREATE INDEX IF NOT EXISTS "customer_messages_created_at_idx" ON "customer_messages"("created_at")`,
 ]
 
 let ready: Promise<boolean> | null = null
