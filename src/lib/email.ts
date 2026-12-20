@@ -236,3 +236,43 @@ export async function sendAdminCodeEmail(to: string, code: string, username: str
   }
   return info
 }
+
+/** Alert to the shop team: products that are running low or are sold out. */
+export async function sendLowStockEmail(
+  to: string[],
+  items: { title: string; stock: number; level: 'low' | 'out'; daysLeft: number | null }[],
+) {
+  const from = process.env.SMTP_FROM || 'CELLAVIVA Admin <noreply@cellavivalab.com>'
+  const out = items.filter((i) => i.level === 'out').length
+  const subject = out
+    ? `CELLAVIVA — ${out} product${out > 1 ? 's' : ''} sold out`
+    : `CELLAVIVA — Low stock: ${items.map((i) => i.title).join(', ')}`.slice(0, 140)
+  const rows = items.map((i) => `
+    <tr>
+      <td style="padding:10px 0;border-bottom:1px solid #eee">${escapeHtml(i.title)}</td>
+      <td style="padding:10px 0;border-bottom:1px solid #eee;text-align:right;font-weight:700;color:${i.level === 'out' ? '#B3261E' : '#9A7A43'}">
+        ${i.level === 'out' ? 'Sold out' : `${i.stock} left`}
+      </td>
+      <td style="padding:10px 0 10px 16px;border-bottom:1px solid #eee;text-align:right;color:#777;font-size:13px">
+        ${i.level === 'out' ? '' : i.daysLeft != null ? `≈ ${i.daysLeft} day${i.daysLeft === 1 ? '' : 's'} at the current pace` : ''}
+      </td>
+    </tr>`).join('')
+  const info = await createTransport().sendMail({
+    from,
+    to: to.join(', '),
+    subject,
+    html: emailWrapper(`
+      <h2 style="margin:0 0 8px;font-size:20px;color:#10231A">Time to restock</h2>
+      <p style="margin:0 0 20px;color:#555">These products just fell below your stock alert level:</p>
+      <table width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;color:#10231A">${rows}</table>
+      <p style="margin:24px 0 0">
+        <a href="https://www.cellavivalab.com/admin/stock" style="display:inline-block;background:${BRAND_GREEN};color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:600">Open stock in the admin</a>
+      </p>
+      <p style="margin:16px 0 0;color:#999;font-size:12px">You get this e-mail once per product until it is restocked. Change the alert level in Admin → Stock.</p>
+    `),
+  })
+  if (!emailConfigured() && process.env.NODE_ENV !== 'production') {
+    console.log(`[DEV] Low stock e-mail to ${to.join(', ')}: ${items.map((i) => `${i.title}=${i.level}/${i.stock}`).join('; ')}`)
+  }
+  return info
+}

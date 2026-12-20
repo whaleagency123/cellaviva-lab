@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { requireAdmin } from '@/lib/admin-guard'
+import { checkStockLater } from '@/lib/stock-alerts'
 
 // PATCH — update product
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -31,6 +32,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
         bundleProductIds: Array.isArray(bundleProductIds) ? bundleProductIds : undefined,
       },
     })
+    if (stock != null) await checkStockLater()
     return NextResponse.json(product)
   } catch (err) {
     console.error('[admin-products PATCH]', err)

@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import {
   LayoutDashboard, ShoppingCart, BarChart3, Settings, Package, ExternalLink, Users, Tag, Bell,
   LogOut, Shield, Palette, Repeat2, Star, RotateCcw, Megaphone, Type, CreditCard, Newspaper,
-  Puzzle, Layers, BookOpen, ShieldCheck, Radio, Truck, ScrollText, MessageCircle, Menu, X, ShieldAlert,
+  Puzzle, Layers, BookOpen, ShieldCheck, Radio, Truck, ScrollText, MessageCircle, Boxes, Menu, X, ShieldAlert,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Permission } from '@/lib/permissions-shared'
@@ -44,6 +44,7 @@ const GROUPS: { title: string; items: NavItem[] }[] = [
     title: 'Catalog',
     items: [
       { href: '/admin/products', icon: Package, label: 'Products', need: 'products' },
+      { href: '/admin/stock', icon: Boxes, label: 'Stock', need: ['products', 'dashboard'] },
       { href: '/admin/reviews',  icon: Star,    label: 'Reviews',  need: 'reviews' },
     ],
   },

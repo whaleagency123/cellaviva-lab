@@ -41,7 +41,7 @@ interface Stats {
   chart: { label: string; revenue: number; orders: number; prev: number }[]
   topProducts: { name: string; units: number; revenue: number; pct: number }[]
   recentOrders: { id: string; customer: string; date: string; status: OrderStatus; total: number }[]
-  lowStock: { name: string; stock: number; threshold: number }[]
+  lowStock: { name: string; stock: number; threshold: number; reason?: string | null }[]
   activity: { at: string; type: 'order' | 'payment' | 'ship' | 'customer' | 'alert'; text: string }[]
 }
 const TOP_COLORS = ['#1F4D3A', '#C5A46D', '#98CBB0', '#566A5D']
@@ -236,7 +236,7 @@ export default function AdminDashboard() {
                         </div>
                         <div>
                           <p className="text-xs font-semibold text-white/80">{item.name}</p>
-                          <p className="text-xs text-amber-400 mt-0.5">Only {item.stock} left in stock</p>
+                          <p className="text-xs text-amber-400 mt-0.5">{item.stock <= 0 ? 'Sold out' : `Only ${item.stock} left${item.reason?.startsWith('Runs out') ? ` · ${item.reason.toLowerCase()}` : ''}`}</p>
                         </div>
                       </div>
                     ))}
@@ -332,6 +332,7 @@ export default function AdminDashboard() {
             <div className="flex items-center gap-2 mb-3">
               <AlertTriangle className="w-3.5 h-3.5 text-[#f59e0b]" />
               <h3 className="text-xs font-bold text-white/60 uppercase tracking-wider">Low Stock Alert</h3>
+              <Link href="/admin/stock" className="ml-auto text-xs font-semibold text-[#2E6B4F] hover:underline">Manage stock</Link>
             </div>
             {lowStockData.length === 0 && (
               <p className="text-xs text-white/30">All products are well stocked.</p>
@@ -339,7 +340,7 @@ export default function AdminDashboard() {
             {lowStockData.map(item => (
               <div key={item.name} className="flex justify-between items-center text-xs py-2 border-b border-white/5 last:border-0">
                 <span className="text-white/50 truncate pr-2">{item.name}</span>
-                <span className={`font-bold flex-shrink-0 ${item.stock < item.threshold ? 'text-[#f87171]' : 'text-[#4ade80]'}`}>{item.stock} left</span>
+                <span className={`font-bold flex-shrink-0 ${item.stock < item.threshold ? 'text-[#f87171]' : 'text-[#f59e0b]'}`} title={item.reason ?? undefined}>{item.stock <= 0 ? 'Sold out' : `${item.stock} left`}</span>
               </div>
             ))}
           </div>

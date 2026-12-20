@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma'
+import { checkStockLater } from '@/lib/stock-alerts'
 
 type StockLine = { productId: string; quantity: number }
 
@@ -26,4 +27,6 @@ export async function adjustStock(lines: StockLine[], direction: 'decrement' | '
       prisma.product.update({ where: { id }, data: { stock: { [direction]: qty } } }).catch(() => {}),
     ),
   )
+  // Warn the team when a product drops below its alert level (after the response).
+  await checkStockLater()
 }

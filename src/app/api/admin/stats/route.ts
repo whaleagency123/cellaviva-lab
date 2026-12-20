@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { requireAdmin } from '@/lib/admin-guard'
+import { getStockConfig, getStockOverview } from '@/lib/stock-alerts'
 
-/** Products with fewer units than this show up in the low-stock list. */
-const LOW_STOCK_THRESHOLD = 20
 
 type RangeKey = 'today' | '7d' | '30d' | '90d'
 const DAY = 24 * 60 * 60 * 1000
@@ -46,6 +45,7 @@ export async function GET(req: NextRequest) {
     // Cancelled orders never count as sales.
     const counted = { status: { not: 'CANCELLED' as const } }
 
+    const stockCfg = await getStockConfig()
     const [periodOrders, prevOrders, items, recentOrders, products, openOrders, customerEmails, inquiries, reviews, unpaid] =
       await Promise.all([
         prisma.order.findMany({
@@ -65,11 +65,11 @@ export async function GET(req: NextRequest) {
           take: 5,
           select: { id: true, customerName: true, total: true, status: true, paymentStatus: true, createdAt: true, updatedAt: true },
         }),
-        prisma.product.findMany({
-          where: { active: true, comingSoon: false, isBundle: false, stock: { lt: LOW_STOCK_THRESHOLD } },
-          select: { title: true, stock: true },
-          orderBy: { stock: 'asc' },
-        }),
+        // Low or sold out by the alert level and sales pace set in Admin → Stock.
+        getStockOverview(stockCfg).then(rows => rows
+          .filter(r => r.level === 'low' || r.level === 'out')
+          .sort((a, b) => a.stock - b.stock)
+          .map(r => ({ title: r.title, stock: r.stock, reason: r.reason }))),
         prisma.order.count({ where: { status: { in: ['PENDING', 'PROCESSING'] } } }),
         prisma.order.findMany({ distinct: ['customerEmail'], select: { customerEmail: true } }),
         prisma.contactInquiry.findMany({ orderBy: { createdAt: 'desc' }, take: 5, select: { name: true, createdAt: true } }),
@@ -125,7 +125,7 @@ export async function GET(req: NextRequest) {
       })),
       ...inquiries.map(q => ({ at: q.createdAt.toISOString(), type: 'customer' as const, text: `New message from ${q.name}` })),
       ...reviews.map(r => ({ at: r.createdAt.toISOString(), type: 'payment' as const, text: `New ${r.rating}★ review by ${r.authorName}` })),
-      ...products.map(p => ({ at: now.toISOString(), type: 'alert' as const, text: `Low stock: ${p.title} at ${p.stock} units` })),
+      ...products.map(p => ({ at: now.toISOString(), type: 'alert' as const, text: p.stock <= 0 ? `Sold out: ${p.title}` : `Low stock: ${p.title} at ${p.stock} units` })),
     ]
       .sort((a, b) => b.at.localeCompare(a.at))
       .slice(0, 6)
@@ -150,7 +150,7 @@ export async function GET(req: NextRequest) {
         status: o.status,
         total: o.total,
       })),
-      lowStock: products.map(p => ({ name: p.title, stock: p.stock, threshold: LOW_STOCK_THRESHOLD })),
+      lowStock: products.map(p => ({ name: p.title, stock: p.stock, threshold: stockCfg.threshold, reason: p.reason })),
       activity,
     })
   } catch {
