@@ -28,23 +28,23 @@ export default function DashboardCharts({ chartData }: { chartData: DataPoint[] 
           <AreaChart data={chartData} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
             <defs>
               <linearGradient id="gCur" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%"  stopColor="#4ade80" stopOpacity={0.25} />
-                <stop offset="95%" stopColor="#4ade80" stopOpacity={0} />
+                <stop offset="5%"  stopColor="#2E6B4F" stopOpacity={0.25} />
+                <stop offset="95%" stopColor="#2E6B4F" stopOpacity={0} />
               </linearGradient>
               <linearGradient id="gPrev" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="5%"  stopColor="#f87171" stopOpacity={0.15} />
                 <stop offset="95%" stopColor="#f87171" stopOpacity={0} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" vertical={false} />
-            <XAxis dataKey="label" tick={{ fontSize: 10, fill: 'rgba(255,255,255,0.3)' }} tickLine={false} axisLine={false} />
-            <YAxis tick={{ fontSize: 10, fill: 'rgba(255,255,255,0.3)' }} tickLine={false} axisLine={false} tickFormatter={(v: number) => (v >= 1000 ? `$${(v / 1000).toFixed(1)}k` : `$${v}`)} allowDecimals={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(16,35,26,0.07)" vertical={false} />
+            <XAxis dataKey="label" tick={{ fontSize: 10, fill: 'rgba(16,35,26,0.5)' }} tickLine={false} axisLine={false} />
+            <YAxis tick={{ fontSize: 10, fill: 'rgba(16,35,26,0.5)' }} tickLine={false} axisLine={false} tickFormatter={(v: number) => (v >= 1000 ? `$${(v / 1000).toFixed(1)}k` : `$${v}`)} allowDecimals={false} />
             <Tooltip
-              contentStyle={{ background: '#1a1e2b', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12, fontSize: 12, color: '#fff' }}
+              contentStyle={{ background: '#FFFFFF', border: '1px solid rgba(16,35,26,0.12)', borderRadius: 12, fontSize: 12, color: '#10231A' }}
               formatter={(v: unknown, name: unknown) => [`$${Number(v).toLocaleString()}`, name === 'revenue' ? 'Current' : 'Previous']}
             />
             <Area type="monotone" dataKey="prev"    stroke="#f87171" strokeWidth={1.5} fill="url(#gPrev)" dot={false} />
-            <Area type="monotone" dataKey="revenue" stroke="#4ade80" strokeWidth={2}   fill="url(#gCur)"  dot={false} />
+            <Area type="monotone" dataKey="revenue" stroke="#2E6B4F" strokeWidth={2}   fill="url(#gCur)"  dot={false} />
           </AreaChart>
         </ResponsiveContainer>
       </div>
@@ -53,13 +53,13 @@ export default function DashboardCharts({ chartData }: { chartData: DataPoint[] 
         <h2 className="text-sm font-bold text-white mb-5">Orders</h2>
         <ResponsiveContainer width="100%" height={200}>
           <BarChart data={chartData.slice(-7)} margin={{ top: 5, right: 5, left: -30, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" vertical={false} />
-            <XAxis dataKey="label" tick={{ fontSize: 10, fill: 'rgba(255,255,255,0.3)' }} tickLine={false} axisLine={false} />
-            <YAxis tick={{ fontSize: 10, fill: 'rgba(255,255,255,0.3)' }} tickLine={false} axisLine={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(16,35,26,0.07)" vertical={false} />
+            <XAxis dataKey="label" tick={{ fontSize: 10, fill: 'rgba(16,35,26,0.5)' }} tickLine={false} axisLine={false} />
+            <YAxis tick={{ fontSize: 10, fill: 'rgba(16,35,26,0.5)' }} tickLine={false} axisLine={false} />
             <Tooltip
-              contentStyle={{ background: '#1a1e2b', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12, fontSize: 12, color: '#fff' }}
+              contentStyle={{ background: '#FFFFFF', border: '1px solid rgba(16,35,26,0.12)', borderRadius: 12, fontSize: 12, color: '#10231A' }}
             />
-            <Bar dataKey="orders" fill="#60a5fa" radius={[4, 4, 0, 0]} name="Orders" />
+            <Bar dataKey="orders" fill="#98CBB0" radius={[4, 4, 0, 0]} name="Orders" />
           </BarChart>
         </ResponsiveContainer>
       </div>

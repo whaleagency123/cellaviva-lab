@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { THEME_DEFAULTS } from '@/lib/storefront-theme-shared'
-import { isAdminSession as isAdmin } from '@/lib/permissions'
+import { requireAdmin } from '@/lib/admin-guard'
 
 const SF_KEYS = Object.keys(THEME_DEFAULTS)
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const g = await requireAdmin(req, ['settings'])
+  if (!g.ok) return g.res
   try {
     const rows = await prisma.storeSettings.findMany({
       where: { key: { in: SF_KEYS } },
@@ -20,7 +22,8 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const g = await requireAdmin(req, ['settings'])
+  if (!g.ok) return g.res
   try {
     const body: Record<string, string> = await req.json()
     const filtered = Object.fromEntries(

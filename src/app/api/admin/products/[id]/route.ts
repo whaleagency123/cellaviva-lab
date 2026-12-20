@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { isAdminSession as isAdmin } from '@/lib/permissions'
+import { requireAdmin } from '@/lib/admin-guard'
 
 // PATCH — update product
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const g = await requireAdmin(req, ['products'])
+  if (!g.ok) return g.res
   const { id } = await params
   try {
     const body = await req.json()
@@ -39,7 +40,8 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 
 // DELETE — delete product
 export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const g = await requireAdmin(_req, ['products'])
+  if (!g.ok) return g.res
   const { id } = await params
   try {
     await prisma.product.delete({ where: { id } })

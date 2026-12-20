@@ -1,15 +1,17 @@
 import { NextResponse, NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { isAdminSession as isAdmin } from '@/lib/permissions'
+import { requireAdmin } from '@/lib/admin-guard'
 
-export async function GET() {
-  if (!await isAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+export async function GET(req: NextRequest) {
+  const g = await requireAdmin(req, ['blog'])
+  if (!g.ok) return g.res
   const posts = await prisma.blogPost.findMany({ orderBy: { createdAt: 'desc' } })
   return NextResponse.json(posts)
 }
 
 export async function POST(req: NextRequest) {
-  if (!await isAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const g = await requireAdmin(req, ['blog'])
+  if (!g.ok) return g.res
   const body = await req.json()
   const { title, slug, excerpt, body: postBody, coverEmoji, category, published } = body
 

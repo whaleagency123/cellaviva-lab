@@ -167,7 +167,7 @@ export default function DiscountsPage() {
   const totalUses = discounts.reduce((s, d) => s + d.usedCount, 0)
 
   return (
-    <div className="p-8 space-y-6">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-black text-white">Discounts</h1>

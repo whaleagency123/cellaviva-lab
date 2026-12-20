@@ -11,6 +11,7 @@ import {
 import { rateLimit } from '@/lib/rate-limit'
 import { createChallenge, isMfaEnabled, maskEmail } from '@/lib/admin-mfa'
 import { emailConfigured, sendAdminCodeEmail } from '@/lib/email'
+import { audit } from '@/lib/admin-audit'
 
 export async function POST(request: NextRequest) {
   const rl = await rateLimit(request, 'admin-login', { limit: 10, windowMs: 15 * 60 * 1000 })
@@ -37,6 +38,8 @@ export async function POST(request: NextRequest) {
 
   const user = await getAdminByEmail(email)
   if (!user || !(await verifyPassword(password, user.passwordHash))) {
+    // The typed e-mail is logged only when it belongs to an admin.
+    await audit(request, { adminId: user?.id, adminName: user?.username, action: 'Login failed', detail: user ? 'Wrong password' : 'Unknown e-mail' })
     return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 })
   }
 
@@ -52,9 +55,11 @@ export async function POST(request: NextRequest) {
     } catch {
       return NextResponse.json({ error: 'Login codes cannot be sent right now. Please try again later.' }, { status: 503 })
     }
+    await audit(request, { adminId: user.id, adminName: user.username, action: 'Login code sent', detail: maskEmail(user.email) })
     return NextResponse.json({ mfaRequired: true, token: challenge.token, sentTo: maskEmail(user.email) })
   }
 
+  await audit(request, { adminId: user.id, adminName: user.username, action: 'Signed in', detail: 'Password only (login codes off)' })
   const response = NextResponse.json({ ok: true })
   response.cookies.set(ADMIN_COOKIE, await createAdminSessionToken(user.id), adminCookieOptions())
   for (const name of LEGACY_ADMIN_COOKIES) response.cookies.set(name, '', { maxAge: 0, path: '/' })

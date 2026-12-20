@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { getStripe } from '@/lib/stripe'
-import { isAdminSession as isAdmin } from '@/lib/permissions'
+import { requireAdmin } from '@/lib/admin-guard'
 
 const PAYMENT_KEYS = [
   'paymentEnabled',
@@ -19,7 +19,8 @@ const PAYMENT_KEYS = [
 ]
 
 export async function GET(req: NextRequest) {
-  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const g = await requireAdmin(req, ['payments', 'dashboard'])
+  if (!g.ok) return g.res
   const action = req.nextUrl.searchParams.get('action')
 
   if (action === 'test') {
@@ -49,7 +50,8 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const g = await requireAdmin(req, ['payments'])
+  if (!g.ok) return g.res
   try {
     const body: Record<string, string> = await req.json()
     const filtered = Object.fromEntries(

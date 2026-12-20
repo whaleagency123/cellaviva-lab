@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { isAdminSession as isAdmin } from '@/lib/permissions'
+import { requireAdmin } from '@/lib/admin-guard'
 
 export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const g = await requireAdmin(req, ['reviews'])
+  if (!g.ok) return g.res
   const { id } = await params
   try {
     const body = await req.json()
@@ -29,7 +30,8 @@ export async function DELETE(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const g = await requireAdmin(_req, ['reviews'])
+  if (!g.ok) return g.res
   const { id } = await params
   try {
     await prisma.review.delete({ where: { id } })

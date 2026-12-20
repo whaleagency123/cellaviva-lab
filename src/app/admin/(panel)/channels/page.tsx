@@ -193,7 +193,7 @@ export default function ChannelsPage() {
   function handleNewCampaign() {
     if (!newCampaign.name || !newCampaign.budget) return
     setCampaignSaving(true)
-    const color = INIT_CHANNELS.find(c => c.name === newCampaign.platform)?.color ?? '#4ade80'
+    const color = INIT_CHANNELS.find(c => c.name === newCampaign.platform)?.color ?? '#2E6B4F'
     const nc: AdCampaign = {
       id: 'c' + Date.now(), name: newCampaign.name, platform: newCampaign.platform,
       platformColor: color, status: 'DRAFT', budget: Number(newCampaign.budget),
@@ -250,7 +250,7 @@ export default function ChannelsPage() {
   ]
 
   return (
-    <div className="p-8 space-y-7 min-h-screen bg-[#0f1117]">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-7 min-h-screen bg-[#0f1117]">
 
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-4">
@@ -275,7 +275,7 @@ export default function ChannelsPage() {
       {/* KPIs */}
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
         {[
-          { label: 'Connected Platforms', value: `${connected}/${channels.length}`, icon: Zap,          accent: '#4ade80' },
+          { label: 'Connected Platforms', value: `${connected}/${channels.length}`, icon: Zap,          accent: '#2E6B4F' },
           { label: 'Ad Spend (Active)',   value: `$${totalSpend.toLocaleString()}`, icon: DollarSign,   accent: '#60a5fa' },
           { label: 'Avg. ROAS',           value: `${roas}×`,                        icon: TrendingUp,    accent: '#a78bfa' },
           { label: 'Conversions',         value: totalConv,                          icon: MousePointer,  accent: '#f59e0b' },

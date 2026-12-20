@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { revalidatePath } from 'next/cache'
 import { prisma } from '@/lib/prisma'
-import { isAdminSession as isAdmin } from '@/lib/permissions'
+import { requireAdmin } from '@/lib/admin-guard'
 
-export async function GET() {
-  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+export async function GET(req: NextRequest) {
+  const g = await requireAdmin(req, ['builder'])
+  if (!g.ok) return g.res
   try {
     const row = await prisma.storeSettings.findUnique({ where: { key: 'elementOverrides' } })
     return NextResponse.json({ overrides: row?.value ?? '{}' })
@@ -14,7 +15,8 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const g = await requireAdmin(req, ['builder'])
+  if (!g.ok) return g.res
   try {
     const { overrides } = await req.json()
     await prisma.storeSettings.upsert({

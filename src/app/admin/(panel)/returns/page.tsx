@@ -164,7 +164,7 @@ export default function ReturnsPage() {
   ]
 
   return (
-    <div className="p-8 space-y-7 min-h-screen bg-[#0f1117]">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-7 min-h-screen bg-[#0f1117]">
 
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-4">

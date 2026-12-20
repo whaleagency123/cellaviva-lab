@@ -1,30 +1,35 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getAllAdmins, createAdmin } from '@/lib/admin-users'
-import { getAdminUser } from '@/lib/permissions'
+import { requireAdmin } from '@/lib/admin-guard'
+import { PERMISSION_KEYS, type Permission } from '@/lib/permissions-shared'
 
-async function requireSuperAdmin() {
-  const u = await getAdminUser()
-  return u?.role === 'super_admin' ? u : null
-}
+const ROLES = ['admin', 'super_admin'] as const
 
-export async function GET() {
-  if (!(await requireSuperAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+export async function GET(req: NextRequest) {
+  const g = await requireAdmin(req, 'super')
+  if (!g.ok) return g.res
   const all = await getAllAdmins()
   return NextResponse.json(all.map(({ passwordHash: _, ...u }) => u))
 }
 
 export async function POST(req: NextRequest) {
-  const me = await requireSuperAdmin()
-  if (!me) return NextResponse.json({ error: 'Unauthorized — please log out and log back in' }, { status: 401 })
+  const g = await requireAdmin(req, 'super')
+  if (!g.ok) return g.res
 
-  const { username, email, password, role, permissions } = await req.json()
+  const { username, email, password, role, permissions } = await req.json().catch(() => ({}))
 
-  if (!username?.trim() || !email?.trim() || !password) {
+  if (typeof username !== 'string' || typeof email !== 'string' || typeof password !== 'string' || !username.trim() || !email.trim() || !password) {
     return NextResponse.json({ error: 'Username, email and password are required' }, { status: 400 })
   }
-  if (password.length < 8) {
-    return NextResponse.json({ error: 'Password must be at least 8 characters' }, { status: 400 })
+  if (password.length < 10) {
+    return NextResponse.json({ error: 'Password must be at least 10 characters' }, { status: 400 })
   }
+  if (role !== undefined && !ROLES.includes(role)) {
+    return NextResponse.json({ error: 'Invalid role' }, { status: 400 })
+  }
+  const perms: Permission[] = Array.isArray(permissions)
+    ? permissions.filter((p): p is Permission => (PERMISSION_KEYS as readonly string[]).includes(p))
+    : []
 
   // Check for existing username/email before attempting create
   const all = await getAllAdmins()
@@ -41,7 +46,7 @@ export async function POST(req: NextRequest) {
       email.trim().toLowerCase(),
       password,
       role ?? 'admin',
-      Array.isArray(permissions) ? permissions : [],
+      perms,
     )
     const { passwordHash: _, ...safe } = user
     return NextResponse.json(safe, { status: 201 })

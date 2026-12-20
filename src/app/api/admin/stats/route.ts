@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { isAdminSession as isAdmin } from '@/lib/permissions'
+import { requireAdmin } from '@/lib/admin-guard'
 
 /** Products with fewer units than this show up in the low-stock list. */
 const LOW_STOCK_THRESHOLD = 20
@@ -33,7 +33,8 @@ function pctChange(cur: number, prev: number) {
 }
 
 export async function GET(req: NextRequest) {
-  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const g = await requireAdmin(req, ['dashboard', 'orders', 'analytics'])
+  if (!g.ok) return g.res
 
   try {
     const raw = req.nextUrl.searchParams.get('range')

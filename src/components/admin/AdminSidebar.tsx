@@ -3,40 +3,77 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import {
-  LayoutDashboard, ShoppingCart, BarChart3, Settings,
-  Package, ExternalLink, Users, Tag, Bell, LogOut, Shield, Palette,
-  Repeat2, Star, RotateCcw, Megaphone, Type, CreditCard, Newspaper, Puzzle, Layers, BookOpen, ShieldCheck,
+  LayoutDashboard, ShoppingCart, BarChart3, Settings, Package, ExternalLink, Users, Tag, Bell,
+  LogOut, Shield, Palette, Repeat2, Star, RotateCcw, Megaphone, Type, CreditCard, Newspaper,
+  Puzzle, Layers, BookOpen, ShieldCheck, Radio, Truck, ScrollText, Menu, X, ShieldAlert,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Permission } from '@/lib/permissions-shared'
+
+type Need = Permission | Permission[] | 'any'
 
 interface NavItem {
   href: string
   icon: React.ElementType
   label: string
-  permission: Permission
+  need: Need
 }
 
-const ALL_NAV: NavItem[] = [
-  { href: '/admin',              icon: LayoutDashboard, label: 'Dashboard',          permission: 'dashboard'     },
-  { href: '/admin/builder',      icon: Layers,          label: 'Page Builder',       permission: 'builder'       },
-  { href: '/admin/library',      icon: BookOpen,        label: 'Section Library',    permission: 'builder'       },
-  { href: '/admin/orders',       icon: ShoppingCart,    label: 'Orders',             permission: 'orders'        },
-  { href: '/admin/payments',     icon: CreditCard,      label: 'Payments',           permission: 'payments'      },
-  { href: '/admin/products',     icon: Package,         label: 'Products',           permission: 'products'      },
-  { href: '/admin/customers',    icon: Users,           label: 'Customers',          permission: 'customers'     },
-  { href: '/admin/subscriptions',icon: Repeat2,         label: 'Subscriptions',      permission: 'subscriptions' },
-  { href: '/admin/reviews',      icon: Star,            label: 'Reviews',            permission: 'reviews'       },
-  { href: '/admin/returns',      icon: RotateCcw,       label: 'Returns',            permission: 'returns'       },
-  { href: '/admin/discounts',    icon: Tag,             label: 'Discounts',          permission: 'discounts'     },
-  { href: '/admin/channels',     icon: Megaphone,       label: 'Channels & Ads',     permission: 'channels'      },
-  { href: '/admin/analytics',    icon: BarChart3,       label: 'Analytics',          permission: 'analytics'     },
-  { href: '/admin/blog',         icon: Newspaper,       label: 'Blog Posts',         permission: 'blog'          },
-  { href: '/admin/users',        icon: Shield,          label: 'Admin Users',        permission: 'users'         },
-  { href: '/admin/settings',     icon: Settings,        label: 'Content & CMS',      permission: 'settings'      },
-  { href: '/admin/appearance',   icon: Palette,         label: 'Appearance',         permission: 'settings'      },
-  { href: '/admin/fonts',        icon: Type,            label: 'Typography',         permission: 'settings'      },
-  { href: '/admin/plugins',      icon: Puzzle,          label: 'Plugins',            permission: 'plugins'       },
+const GROUPS: { title: string; items: NavItem[] }[] = [
+  {
+    title: 'Overview',
+    items: [
+      { href: '/admin',          icon: LayoutDashboard, label: 'Dashboard',     need: 'dashboard' },
+      { href: '/admin/live',     icon: Radio,           label: 'Live visitors', need: ['analytics', 'dashboard'] },
+      { href: '/admin/delivery', icon: Truck,           label: 'Delivery',      need: 'orders' },
+    ],
+  },
+  {
+    title: 'Sales',
+    items: [
+      { href: '/admin/orders',        icon: ShoppingCart, label: 'Orders',        need: 'orders' },
+      { href: '/admin/payments',      icon: CreditCard,   label: 'Payments',      need: 'payments' },
+      { href: '/admin/customers',     icon: Users,        label: 'Customers',     need: 'customers' },
+      { href: '/admin/subscriptions', icon: Repeat2,      label: 'Subscriptions', need: 'subscriptions' },
+      { href: '/admin/returns',       icon: RotateCcw,    label: 'Returns',       need: 'returns' },
+      { href: '/admin/discounts',     icon: Tag,          label: 'Discounts',     need: 'discounts' },
+    ],
+  },
+  {
+    title: 'Catalog',
+    items: [
+      { href: '/admin/products', icon: Package, label: 'Products', need: 'products' },
+      { href: '/admin/reviews',  icon: Star,    label: 'Reviews',  need: 'reviews' },
+    ],
+  },
+  {
+    title: 'Marketing',
+    items: [
+      { href: '/admin/analytics', icon: BarChart3, label: 'Sales analytics', need: 'analytics' },
+      { href: '/admin/channels',  icon: Megaphone, label: 'Channels & Ads',  need: 'channels' },
+      { href: '/admin/blog',      icon: Newspaper, label: 'Blog posts',      need: 'blog' },
+    ],
+  },
+  {
+    title: 'Storefront',
+    items: [
+      { href: '/admin/builder',    icon: Layers,   label: 'Page builder',    need: 'builder' },
+      { href: '/admin/library',    icon: BookOpen, label: 'Section library', need: 'builder' },
+      { href: '/admin/settings',   icon: Settings, label: 'Content & CMS',   need: 'settings' },
+      { href: '/admin/appearance', icon: Palette,  label: 'Appearance',      need: 'settings' },
+      { href: '/admin/fonts',      icon: Type,     label: 'Typography',      need: 'settings' },
+      { href: '/admin/plugins',    icon: Puzzle,   label: 'Plugins',         need: 'plugins' },
+    ],
+  },
+  {
+    title: 'Admin & security',
+    items: [
+      { href: '/admin/users',         icon: Shield,      label: 'Admin users',    need: 'users' },
+      { href: '/admin/activity',      icon: ScrollText,  label: 'Activity log',   need: 'any' },
+      { href: '/admin/security',      icon: ShieldCheck, label: 'Login security', need: 'any' },
+      { href: '/admin/notifications', icon: Bell,        label: 'Notifications',  need: 'any' },
+    ],
+  },
 ]
 
 interface Me {
@@ -45,19 +82,29 @@ interface Me {
   email: string
   role: string
   permissions: Permission[]
+  mfaEnabled?: boolean
+}
+
+function allowed(me: Me | null, need: Need, fallback: boolean) {
+  if (!me) return fallback
+  if (me.role === 'super_admin' || need === 'any') return true
+  return (Array.isArray(need) ? need : [need]).some(p => me.permissions.includes(p))
 }
 
 export function AdminSidebar() {
   const pathname = usePathname()
-  const router   = useRouter()
+  const router = useRouter()
   const [me, setMe] = useState<Me | null>(null)
   const [loadTimeout, setLoadTimeout] = useState(false)
+  // The menu is open for the page it was opened on, so navigating closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null)
+  const open = openOn === pathname
+  const setOpen = (v: boolean) => setOpenOn(v ? pathname : null)
 
   useEffect(() => {
-    // Fallback: show full nav after 4s even if /api/admin/me is slow
     const timer = setTimeout(() => setLoadTimeout(true), 4000)
-    fetch('/api/admin/me')
-      .then(r => r.ok ? r.json() : null)
+    fetch('/api/admin/me', { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : null))
       .then(data => { clearTimeout(timer); setMe(data) })
       .catch(() => { clearTimeout(timer); setLoadTimeout(true) })
     return () => clearTimeout(timer)
@@ -65,127 +112,119 @@ export function AdminSidebar() {
 
   async function handleLogout() {
     await fetch('/api/admin/logout', { method: 'POST' })
-    router.replace('/')
+    router.replace('/admin/login')
   }
 
-  // Filter nav by permissions; super_admin sees everything
-  const visibleNav = ALL_NAV.filter((item, idx, arr) => {
-    if (!me) return loadTimeout // show all if timed-out waiting for me
-    if (me.role === 'super_admin') return true
-    // Deduplicate builder (Page Builder + Section Library both need 'builder')
-    const alreadyShown = arr.slice(0, idx).some(i => i.href === item.href)
-    if (alreadyShown) return false
-    return me.permissions.includes(item.permission)
-  })
-
-  // Deduplicate hrefs (builder shows twice)
-  const seen = new Set<string>()
-  const navItems = visibleNav.filter(item => {
-    if (seen.has(item.href)) return false
-    seen.add(item.href)
-    return true
-  })
-
+  const groups = GROUPS
+    .map(g => ({ ...g, items: g.items.filter(i => allowed(me, i.need, loadTimeout)) }))
+    .filter(g => g.items.length > 0)
+  const loading = !me && !loadTimeout
   const initials = me?.username?.slice(0, 2).toUpperCase() ?? 'A'
   const isSuperAdmin = me?.role === 'super_admin'
 
+  const isActive = (href: string) => (href === '/admin' ? pathname === '/admin' : pathname.startsWith(href))
+
   return (
-    <aside className="w-60 bg-[#0b0d13] flex flex-col shrink-0 min-h-screen border-r border-white/5">
-      {/* Logo */}
-      <div className="px-5 py-6 border-b border-white/5">
-        <span className="text-lg font-black tracking-tight">
-          <span className="text-white">CELLA</span>
-          <span className="text-[#4ade80]">VIVA</span>
-        </span>
-        <p className="text-[10px] text-white/25 mt-0.5 font-semibold uppercase tracking-[0.2em]">
-          Admin Panel
-        </p>
-      </div>
+    <>
+      {/* Mobile top bar */}
+      <header className="md:hidden sticky top-0 z-40 flex items-center justify-between px-4 h-14 bg-[#0F2E22] text-[#F1ECDF] border-b border-[#24402F]">
+        <button onClick={() => setOpen(true)} aria-label="Open menu" className="p-2 -ml-2 rounded-lg hover:bg-[#173A2C]">
+          <Menu className="w-5 h-5" />
+        </button>
+        <Link href="/admin" className="font-[family-name:var(--font-display)] text-lg tracking-[0.18em]">
+          CELLAVIVA <span className="text-[#C5A46D]">LAB</span>
+        </Link>
+        <Link href="/admin/delivery" aria-label="Delivery" className="p-2 -mr-2 rounded-lg hover:bg-[#173A2C]">
+          <Truck className="w-5 h-5" />
+        </Link>
+      </header>
 
-      {/* Role badge */}
-      {me && (
-        <div className="px-5 py-2.5 border-b border-white/5">
-          <span className={cn(
-            'inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full',
-            isSuperAdmin
-              ? 'bg-[#4ade80]/10 text-[#4ade80]'
-              : 'bg-white/8 text-white/40'
-          )}>
-            <Shield className="w-3 h-3" />
-            {isSuperAdmin ? 'Super Admin' : 'Admin'}
-          </span>
-        </div>
-      )}
+      {open && <div className="md:hidden fixed inset-0 z-40 bg-[#081711]/50 backdrop-blur-[2px]" onClick={() => setOpen(false)} />}
 
-      {/* Nav */}
-      <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
-        {!me && !loadTimeout ? (
-          // Skeleton while loading
-          Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="h-9 mx-1 rounded-xl bg-white/4 animate-pulse" />
-          ))
-        ) : navItems.length === 0 ? (
-          <p className="px-3 py-4 text-xs text-white/25 text-center">No permissions assigned.</p>
-        ) : (
-          navItems.map((item) => {
-            const active = item.href === '/admin'
-              ? pathname === '/admin'
-              : pathname.startsWith(item.href)
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  'flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group',
-                  active
-                    ? 'bg-white/8 text-white'
-                    : 'text-white/40 hover:bg-white/5 hover:text-white/80'
-                )}
-              >
-                <item.icon className={cn(
-                  'w-4 h-4 flex-shrink-0 transition-colors',
-                  active ? 'text-[#4ade80]' : 'text-white/30 group-hover:text-white/60'
-                )} />
-                <span>{item.label}</span>
-                {active && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#4ade80]" />}
-              </Link>
-            )
-          })
+      <aside
+        className={cn(
+          'fixed md:sticky top-0 left-0 z-50 h-dvh w-[264px] shrink-0 flex flex-col bg-[#0F2E22] text-[#F1ECDF] transition-transform duration-200 md:translate-x-0',
+          open ? 'translate-x-0 shadow-2xl' : '-translate-x-full',
         )}
-      </nav>
+      >
+        {/* Brand */}
+        <div className="px-5 pt-6 pb-5 flex items-start justify-between border-b border-[#24402F]">
+          <Link href="/admin" className="block">
+            <span className="font-[family-name:var(--font-display)] text-[22px] leading-none tracking-[0.2em]">
+              CELLAVIVA <span className="text-[#C5A46D]">LAB</span>
+            </span>
+            <span className="mt-1.5 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#AFC0B1]">
+              Admin
+              {me && (
+                <span className="rounded-full border border-[#3E7A5E] px-2 py-[1px] text-[9px] tracking-[0.15em] text-[#D9E6DC]">
+                  {isSuperAdmin ? 'Super admin' : 'Admin'}
+                </span>
+              )}
+            </span>
+          </Link>
+          <button onClick={() => setOpen(false)} aria-label="Close menu" className="md:hidden p-1.5 rounded-lg text-[#AFC0B1] hover:bg-[#173A2C]">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
 
-      {/* Footer */}
-      <div className="px-3 py-4 border-t border-white/5 space-y-0.5">
-        <Link href="/admin/notifications" className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-white/30 hover:text-white/70 hover:bg-white/5 transition-all">
-          <Bell className="w-4 h-4 flex-shrink-0" /> Notifications
-        </Link>
-        <Link href="/admin/security" className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-white/30 hover:text-white/70 hover:bg-white/5 transition-all">
-          <ShieldCheck className="w-4 h-4 flex-shrink-0" /> Login Security
-        </Link>
-        <Link href="/" target="_blank" className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-white/30 hover:text-white/70 hover:bg-white/5 transition-all">
-          <ExternalLink className="w-4 h-4 flex-shrink-0" /> View Storefront
-        </Link>
-      </div>
+        {/* Nav */}
+        <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5 [scrollbar-width:thin] [scrollbar-color:#24402F_transparent]">
+          {loading
+            ? Array.from({ length: 9 }).map((_, i) => <div key={i} className="h-9 mx-1 rounded-xl bg-[#173A2C] animate-pulse" />)
+            : groups.length === 0
+              ? <p className="px-3 py-4 text-xs text-[#AFC0B1] text-center">No permissions assigned.</p>
+              : groups.map(group => (
+                  <div key={group.title}>
+                    <p className="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7E978A]">{group.title}</p>
+                    <div className="space-y-0.5">
+                      {group.items.map(item => {
+                        const active = isActive(item.href)
+                        return (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            className={cn(
+                              'group flex items-center gap-3 px-3 py-2 rounded-xl text-[13.5px] transition-colors',
+                              active ? 'bg-[#F7F4EC] text-[#0F2E22] font-semibold' : 'text-[#D2DDD4] hover:bg-[#173A2C] hover:text-[#FBF9F3]',
+                            )}
+                          >
+                            <item.icon className={cn('w-4 h-4 shrink-0', active ? 'text-[#1F4D3A]' : 'text-[#98CBB0]/80 group-hover:text-[#98CBB0]')} />
+                            <span className="truncate">{item.label}</span>
+                            {active && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-[#C5A46D]" />}
+                          </Link>
+                        )
+                      })}
+                    </div>
+                  </div>
+                ))}
+        </nav>
 
-      {/* User strip */}
-      <div className="px-4 py-4 border-t border-white/5">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#4ade80] to-[#16a34a] flex items-center justify-center text-[#0b0d13] font-black text-xs flex-shrink-0">
-            {initials}
-          </div>
+        {/* Login-code reminder */}
+        {me && me.mfaEnabled === false && (
+          <Link href="/admin/security" className="mx-3 mb-3 flex items-start gap-2.5 rounded-xl border border-[#C5A46D]/40 bg-[#C5A46D]/10 px-3 py-2.5 text-[12px] leading-snug text-[#E7D6A8] hover:bg-[#C5A46D]/20">
+            <ShieldAlert className="w-4 h-4 mt-0.5 shrink-0" />
+            <span><b className="font-semibold">Recommended:</b> turn on e-mail login codes.</span>
+          </Link>
+        )}
+
+        <div className="px-3 pb-2">
+          <Link href="/" target="_blank" className="flex items-center gap-3 px-3 py-2 rounded-xl text-[12.5px] text-[#AFC0B1] hover:bg-[#173A2C] hover:text-[#FBF9F3]">
+            <ExternalLink className="w-4 h-4 shrink-0" /> View storefront
+          </Link>
+        </div>
+
+        {/* User */}
+        <div className="px-4 py-4 border-t border-[#24402F] flex items-center gap-3">
+          <div className="w-9 h-9 rounded-full bg-[#C5A46D] text-[#0F2E22] flex items-center justify-center font-bold text-xs shrink-0">{initials}</div>
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold text-white truncate">{me?.username ?? '…'}</p>
-            <p className="text-[10px] text-white/30 truncate">{me?.email ?? '…'}</p>
+            <p className="text-[13px] font-semibold truncate">{me?.username ?? '…'}</p>
+            <p className="text-[11px] text-[#AFC0B1] truncate">{me?.email ?? '…'}</p>
           </div>
-          <button
-            onClick={handleLogout}
-            title="Sign out"
-            className="text-white/25 hover:text-red-400 transition-colors p-1 rounded-lg hover:bg-red-500/10"
-          >
+          <button onClick={handleLogout} title="Sign out" aria-label="Sign out" className="p-2 rounded-lg text-[#AFC0B1] hover:text-[#FBF9F3] hover:bg-[#173A2C]">
             <LogOut className="w-4 h-4" />
           </button>
         </div>
-      </div>
-    </aside>
+      </aside>
+    </>
   )
 }

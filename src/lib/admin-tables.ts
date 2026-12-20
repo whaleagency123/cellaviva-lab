@@ -1,0 +1,69 @@
+import 'server-only'
+import { prisma } from './prisma'
+
+/**
+ * Creates the admin tables (activity log, visitor analytics, delivery details)
+ * when they are missing, so a deploy needs no manual database migration.
+ * Matches the models in prisma/schema.prisma exactly (same DDL Prisma generates).
+ * Runs once per server process.
+ */
+const DDL = [
+  `CREATE TABLE IF NOT EXISTS "admin_audit_log" (
+    "id" TEXT NOT NULL,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "admin_id" TEXT,
+    "admin_name" TEXT,
+    "action" TEXT NOT NULL,
+    "target" TEXT,
+    "detail" TEXT,
+    "ip_prefix" TEXT,
+    CONSTRAINT "admin_audit_log_pkey" PRIMARY KEY ("id")
+  )`,
+  `CREATE INDEX IF NOT EXISTS "admin_audit_log_created_at_idx" ON "admin_audit_log"("created_at")`,
+  `CREATE TABLE IF NOT EXISTS "analytics_events" (
+    "id" TEXT NOT NULL,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "visitor" TEXT NOT NULL,
+    "type" TEXT NOT NULL,
+    "path" TEXT NOT NULL,
+    "referrer" TEXT,
+    "device" TEXT,
+    "country" TEXT,
+    "lang" TEXT,
+    "value" DOUBLE PRECISION,
+    CONSTRAINT "analytics_events_pkey" PRIMARY KEY ("id")
+  )`,
+  `CREATE INDEX IF NOT EXISTS "analytics_events_created_at_idx" ON "analytics_events"("created_at")`,
+  `CREATE TABLE IF NOT EXISTS "order_delivery" (
+    "order_id" TEXT NOT NULL,
+    "courier" TEXT,
+    "tracking" TEXT,
+    "driver_phone" TEXT,
+    "note" TEXT,
+    "cash_collected" BOOLEAN NOT NULL DEFAULT false,
+    "cash_collected_at" TIMESTAMP(3),
+    "payment_ref" TEXT,
+    "shipped_at" TIMESTAMP(3),
+    "delivered_at" TIMESTAMP(3),
+    "updated_at" TIMESTAMP(3) NOT NULL,
+    CONSTRAINT "order_delivery_pkey" PRIMARY KEY ("order_id")
+  )`,
+]
+
+let ready: Promise<boolean> | null = null
+
+export function ensureAdminTables(): Promise<boolean> {
+  if (!ready) {
+    ready = (async () => {
+      try {
+        for (const sql of DDL) await prisma.$executeRawUnsafe(sql)
+        return true
+      } catch (err) {
+        console.error('[admin-tables] could not create tables', err)
+        ready = null // try again on the next request
+        return false
+      }
+    })()
+  }
+  return ready
+}

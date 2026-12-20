@@ -13,6 +13,7 @@ import {
   setMfaEnabled,
 } from '@/lib/admin-mfa'
 import { emailConfigured, sendAdminCodeEmail } from '@/lib/email'
+import { audit } from '@/lib/admin-audit'
 
 const canSendMail = () => emailConfigured() || process.env.NODE_ENV !== 'production'
 
@@ -82,14 +83,17 @@ export async function POST(req: NextRequest) {
       await prisma.adminUser.update({ where: { id: me.id }, data: { email: result.email } })
     }
     await setMfaEnabled(me.id, true)
+    await audit(req, { adminId: me.id, adminName: me.username, action: 'Login codes turned on', detail: maskEmail(result.email) })
     return NextResponse.json({ ok: true, enabled: true, email: result.email })
   }
 
   // disable
   const user = await prisma.adminUser.findUnique({ where: { id: me.id } })
   if (!user || !(await verifyPassword(body.password, user.passwordHash))) {
+    await audit(req, { adminId: me.id, adminName: me.username, action: 'Turning off login codes refused', detail: 'Wrong password' })
     return NextResponse.json({ error: 'Wrong password.' }, { status: 401 })
   }
   await setMfaEnabled(me.id, false)
+  await audit(req, { adminId: me.id, adminName: me.username, action: 'Login codes turned off' })
   return NextResponse.json({ ok: true, enabled: false })
 }

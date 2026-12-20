@@ -119,7 +119,7 @@ export default function ReviewsPage() {
   ] as const
 
   return (
-    <div className="p-8 space-y-7 min-h-screen bg-[#0f1117]">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-7 min-h-screen bg-[#0f1117]">
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
@@ -150,7 +150,7 @@ export default function ReviewsPage() {
           <h3 className="text-xs font-bold text-white/40 uppercase tracking-wider mb-4">Review Status</h3>
           {[
             { label: 'Pending Approval', count: pending.length, color: '#f59e0b' },
-            { label: 'Approved & Published', count: approved.length, color: '#4ade80' },
+            { label: 'Approved & Published', count: approved.length, color: '#2E6B4F' },
             { label: 'Verified Purchases', count: reviews.filter((r) => r.verified).length, color: '#60a5fa' },
           ].map((s) => (
             <div key={s.label} className="flex items-center justify-between">

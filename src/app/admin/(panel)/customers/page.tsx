@@ -103,7 +103,7 @@ export default function CustomersPage() {
   const avgLTV = customers.length ? Math.round(customers.reduce((s, c) => s + c.ltv, 0) / customers.length) : 0
 
   return (
-    <div className="p-8 space-y-6">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-black text-white">Customers</h1>
@@ -124,7 +124,7 @@ export default function CustomersPage() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
           { label: 'Total Customers', value: customers.length, icon: UserCheck, accent: '#60a5fa', bg: 'bg-blue-500/10' },
-          { label: 'Active', value: customers.filter((c) => c.status === 'ACTIVE').length, icon: Star, accent: '#4ade80', bg: 'bg-emerald-500/10' },
+          { label: 'Active', value: customers.filter((c) => c.status === 'ACTIVE').length, icon: Star, accent: '#2E6B4F', bg: 'bg-emerald-500/10' },
           { label: 'Avg LTV', value: `$${avgLTV}`, icon: TrendingUp, accent: '#a78bfa', bg: 'bg-purple-500/10' },
           { label: 'Total Orders', value: totalOrders, icon: ShoppingBag, accent: '#f59e0b', bg: 'bg-amber-500/10' },
         ].map((k) => (

@@ -21,6 +21,7 @@ import { EmojiIcon } from '@/components/ui/EmojiIcon'
 import { CartItemTitle, CartThumb } from '@/components/storefront/CartItemTitle'
 import { SuccessMark } from '@/components/storefront/SuccessMark'
 import { HygieneNotice } from '@/components/storefront/HygieneNotice'
+import { trackPurchase } from '@/lib/pixels'
 
 // Card payment needs a Stripe key; without one the checkout offers Whish and cash on delivery only.
 const STRIPE_KEY = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
@@ -453,6 +454,7 @@ export default function CheckoutPage() {
       clearCart()
       setManualOrderData(data)
       setManualOrderDone(true)
+      trackPurchase({ orderId: data.orderId, value: Number(data.total) || 0 })
       const waNumber = whatsappNumber.replace(/\D/g, '') || '9613054122'
       const msg = buildWhatsAppMessage(data)
       window.open(`https://wa.me/${waNumber}?text=${msg}`, '_blank')

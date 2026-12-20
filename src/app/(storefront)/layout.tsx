@@ -8,6 +8,7 @@ import { BuilderBridge } from '@/components/storefront/BuilderBridge'
 import { ElementOverrides } from '@/components/storefront/ElementOverrides'
 import { CookieConsent } from '@/components/storefront/CookieConsent'
 import { PixelScripts } from '@/components/storefront/PixelScripts'
+import { VisitTracker } from '@/components/storefront/VisitTracker'
 import { PWARegister } from '@/components/storefront/PWARegister'
 import { FloatingWhatsApp } from '@/components/storefront/FloatingWhatsApp'
 import { CurrencyLoader } from '@/components/storefront/CurrencyLoader'
@@ -85,6 +86,7 @@ export default async function StorefrontLayout({ children }: { children: React.R
         <Suspense><BuilderBridge /></Suspense>
         <CookieConsent />
         <PixelScripts />
+        <VisitTracker />
         <PWARegister />
         <FloatingWhatsApp />
         <CurrencyLoader />

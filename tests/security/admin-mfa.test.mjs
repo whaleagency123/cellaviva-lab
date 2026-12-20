@@ -69,6 +69,8 @@ after(async () => {
   await db.query('delete from admin_users where id = $1', [ADMIN_ID])
   await db.query('delete from store_settings where key = $1', [`adminMfa:${ADMIN_ID}`])
   await db.query(`delete from verification_codes where username = $1`, [ADMIN_ID])
+  await db.query(`delete from store_settings where key = $1`, [`adminSess:${ADMIN_ID}`])
+  try { await db.query(`delete from admin_audit_log where admin_id = $1 or (admin_id is null and action = 'Login failed')`, [ADMIN_ID]) } catch {}
   await clearLimits()
   await db.end()
 })

@@ -3,11 +3,15 @@ import { revalidatePath } from 'next/cache'
 import { prisma } from '@/lib/prisma'
 import type { StoreSettings } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
-import { isAdminSession as isAdmin } from '@/lib/permissions'
+import { requireAdmin } from '@/lib/admin-guard'
 
-/** Settings that only the admin may read (bank details for payouts, login security). */
+/**
+ * Settings that only the admin may read (bank details for payouts, login security,
+ * session revocation). The settings editor cannot write them either: payout details
+ * change only under Admin → Payments, login security only under Admin → Login Security.
+ */
 function isPrivateKey(key: string) {
-  return key.startsWith('payout') || key.startsWith('adminMfa:')
+  return key.startsWith('payout') || key.startsWith('adminMfa:') || key.startsWith('adminSess:')
 }
 
 export async function GET() {
@@ -28,14 +32,15 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const g = await requireAdmin(req, ['settings', 'builder'])
+  if (!g.ok) return g.res
   try {
     const settings: Partial<StoreSettings> = await req.json()
 
     // Use Promise.all instead of $transaction — pgBouncer transaction mode
     // does not support Prisma interactive transactions
-    // Login-security switches are changed only under Admin → Login Security.
-    const upserts = Object.entries(settings).filter(([key]) => !key.startsWith('adminMfa:')).map(([key, value]) =>
+    // Private keys (payouts, login security) are changed only on their own admin pages.
+    const upserts = Object.entries(settings).filter(([key]) => !isPrivateKey(key)).map(([key, value]) =>
       prisma.storeSettings.upsert({
         where: { key },
         create: { key, value: typeof value === 'string' ? value : JSON.stringify(value) },

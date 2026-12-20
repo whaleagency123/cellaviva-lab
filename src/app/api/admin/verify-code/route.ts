@@ -31,8 +31,8 @@ export async function POST(request: NextRequest) {
     if (me?.role !== 'super_admin') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
-    if (typeof password !== 'string' || password.length < 8) {
-      return NextResponse.json({ error: 'Password must be at least 8 characters' }, { status: 400 })
+    if (typeof password !== 'string' || password.length < 10) {
+      return NextResponse.json({ error: 'Password must be at least 10 characters' }, { status: 400 })
     }
     await createAdmin(entry.username, entry.email, password, 'admin')
   }

@@ -1,9 +1,10 @@
 import { NextResponse, NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { isAdminSession as isAdmin } from '@/lib/permissions'
+import { requireAdmin } from '@/lib/admin-guard'
 
 export async function GET(_: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  if (!await isAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const g = await requireAdmin(_, ['blog'])
+  if (!g.ok) return g.res
   const { id } = await params
   const post = await prisma.blogPost.findUnique({ where: { id } })
   if (!post) return NextResponse.json({ error: 'Not found' }, { status: 404 })
@@ -11,7 +12,8 @@ export async function GET(_: NextRequest, { params }: { params: Promise<{ id: st
 }
 
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  if (!await isAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const g = await requireAdmin(req, ['blog'])
+  if (!g.ok) return g.res
   const { id } = await params
   const body = await req.json()
   const post = await prisma.blogPost.update({
@@ -30,7 +32,8 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
 }
 
 export async function DELETE(_: NextRequest, { params }: { params: Promise<{ id: string }> }) {
-  if (!await isAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const g = await requireAdmin(_, ['blog'])
+  if (!g.ok) return g.res
   const { id } = await params
   await prisma.blogPost.delete({ where: { id } })
   return NextResponse.json({ ok: true })

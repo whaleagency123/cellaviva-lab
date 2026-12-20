@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { isAdminSession as isAdmin } from '@/lib/permissions'
+import { requireAdmin } from '@/lib/admin-guard'
 
-export async function GET() {
-  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+export async function GET(req: NextRequest) {
+  const g = await requireAdmin(req, ['discounts'])
+  if (!g.ok) return g.res
   try {
     const discounts = await prisma.discountCode.findMany({ orderBy: { createdAt: 'desc' } })
     return NextResponse.json(discounts)
@@ -14,7 +15,8 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const g = await requireAdmin(req, ['discounts'])
+  if (!g.ok) return g.res
   try {
     const body = await req.json()
     const { code, type, value, minOrder, usageLimit, expiresAt, active } = body

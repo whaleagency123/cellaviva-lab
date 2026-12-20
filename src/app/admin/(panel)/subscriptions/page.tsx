@@ -197,7 +197,7 @@ export default function SubscriptionsPage() {
   })
 
   const kpis = [
-    { label: 'Active Subscribers', value: active, icon: Users, accent: '#4ade80', change: 0 },
+    { label: 'Active Subscribers', value: active, icon: Users, accent: '#2E6B4F', change: 0 },
     { label: 'MRR', value: `$${Math.round(mrr).toLocaleString()}`, icon: DollarSign, accent: '#60a5fa', change: 0 },
     { label: 'Churn Rate', value: `${churnRate}%`, icon: TrendingDown, accent: '#f87171', change: 0 },
     { label: 'Avg. Customer Spend', value: `$${Math.round(avgRevenue).toLocaleString()}`, icon: BarChart2, accent: '#a78bfa', change: 0 },
@@ -211,7 +211,7 @@ export default function SubscriptionsPage() {
   ] as const
 
   return (
-    <div className="p-8 space-y-7 min-h-screen bg-[#0f1117]">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-7 min-h-screen bg-[#0f1117]">
 
       {/* ── Subscribe & Save Master Toggle ── */}
       <div className={`flex items-center justify-between p-5 rounded-2xl border-2 transition-all flex-wrap gap-4 ${

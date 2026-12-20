@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { isAdminSession } from '@/lib/permissions'
+import { requireAdmin } from '@/lib/admin-guard'
 
 const PIXEL_KEYS = ['meta_pixel_id', 'gtm_id', 'tiktok_pixel_id', 'pinterest_tag_id', 'snapchat_pixel_id'] as const
 
-export async function GET() {
-  if (!await isAdminSession()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+export async function GET(req: NextRequest) {
+  const g = await requireAdmin(req, ['channels'])
+  if (!g.ok) return g.res
 
   const rows = await prisma.storeSettings.findMany({
     where: { key: { in: [...PIXEL_KEYS] } },
@@ -18,7 +19,8 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  if (!await isAdminSession()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const g = await requireAdmin(req, ['channels'])
+  if (!g.ok) return g.res
 
   const { key, value } = await req.json()
 

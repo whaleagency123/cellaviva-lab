@@ -1,11 +1,12 @@
-import { NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 import { revalidatePath } from 'next/cache'
-import { isAdminSession as isAdmin } from '@/lib/permissions'
+import { requireAdmin } from '@/lib/admin-guard'
 import { applyStemuvitaCollection } from '@/lib/catalog-sync'
 
 /** Admin only: switch the store's products to the Stemuvita collection (see lib/catalog-sync). */
-export async function POST() {
-  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+export async function POST(req: NextRequest) {
+  const g = await requireAdmin(req, ['products'])
+  if (!g.ok) return g.res
   try {
     const result = await applyStemuvitaCollection()
     revalidatePath('/', 'layout')

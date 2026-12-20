@@ -150,7 +150,7 @@ export default function UsersPage() {
   }
 
   return (
-    <div className="p-8 space-y-6 min-h-screen bg-[#0f1117]">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-6 min-h-screen bg-[#0f1117]">
 
       {/* Toast */}
       {toast && (
@@ -203,7 +203,7 @@ export default function UsersPage() {
                 <Key className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20" />
                 <input type={showPw ? 'text' : 'password'} value={form.password}
                   onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
-                  placeholder="Min. 8 characters" className={`${INPUT} pl-9 pr-10`} />
+                  placeholder="Min. 10 characters" className={`${INPUT} pl-9 pr-10`} />
                 <button onClick={() => setShowPw(s => !s)} type="button"
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-white/25 hover:text-white/60">
                   {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}

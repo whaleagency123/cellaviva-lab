@@ -2,7 +2,7 @@ import { NextResponse, NextRequest } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { cookies } from 'next/headers'
 import type { Plugin } from '@/types'
-import { isAdminSession as isAdmin } from '@/lib/permissions'
+import { requireAdmin } from '@/lib/admin-guard'
 
 const BUILTIN_PLUGINS: Plugin[] = [
   // ── Analytics ────────────────────────────────────────────────────────────
@@ -108,8 +108,9 @@ const BUILTIN_PLUGINS: Plugin[] = [
   },
 ]
 
-export async function GET() {
-  if (!await isAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+export async function GET(req: NextRequest) {
+  const g = await requireAdmin(req, ['plugins'])
+  if (!g.ok) return g.res
 
   const row = await prisma.storeSettings.findUnique({ where: { key: 'plugins' } })
   if (!row) return NextResponse.json(BUILTIN_PLUGINS)
@@ -130,7 +131,8 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  if (!await isAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const g = await requireAdmin(req, ['plugins'])
+  if (!g.ok) return g.res
   const plugins: Plugin[] = await req.json()
   await prisma.storeSettings.upsert({
     where: { key: 'plugins' },

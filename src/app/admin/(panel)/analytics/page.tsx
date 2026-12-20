@@ -25,7 +25,7 @@ interface AdminOrder {
   items: { name: string; qty: number; price: number }[]
 }
 
-const COLORS = ['#4ade80', '#60a5fa', '#a78bfa', '#f59e0b', '#f87171', '#94a3b8']
+const COLORS = ['#2E6B4F', '#60a5fa', '#a78bfa', '#f59e0b', '#f87171', '#94a3b8']
 const CHANNEL_LABEL: Record<string, string> = {
   STOREFRONT: 'Website', WHATSAPP: 'WhatsApp', FACEBOOK: 'Facebook', INSTAGRAM: 'Instagram', TIKTOK: 'TikTok', DIRECT: 'Direct',
 }
@@ -111,7 +111,7 @@ export default function AnalyticsPage() {
   const places = [...placeTotals.entries()].sort((a, b) => b[1].revenue - a[1].revenue).slice(0, 8)
 
   const kpis = [
-    { label: 'Revenue', value: money(revenue), icon: DollarSign, accent: '#4ade80', bg: 'bg-emerald-500/10' },
+    { label: 'Revenue', value: money(revenue), icon: DollarSign, accent: '#2E6B4F', bg: 'bg-emerald-500/10' },
     { label: 'Paid', value: money(paid), icon: CreditCard, accent: '#60a5fa', bg: 'bg-blue-500/10' },
     { label: 'Orders', value: inRange.length, icon: ShoppingBag, accent: '#a78bfa', bg: 'bg-purple-500/10' },
     { label: 'Customers', value: customers, icon: Users, accent: '#f59e0b', bg: 'bg-amber-500/10' },
@@ -119,7 +119,7 @@ export default function AnalyticsPage() {
   ]
 
   return (
-    <div className="p-8 space-y-8">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-8">
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
           <h1 className="text-2xl font-black text-white">Analytics</h1>

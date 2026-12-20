@@ -11,6 +11,8 @@ declare global {
   }
 }
 
+import { sendVisitEvent } from './visit-tracking'
+
 const EUR = 'EUR'
 
 export function trackPageView() {
@@ -32,6 +34,7 @@ export function trackViewContent(p: { id: string; name: string; price: number })
 export function trackAddToCart(p: { id: string; name: string; price: number; qty?: number }) {
   if (typeof window === 'undefined') return
   const qty = p.qty ?? 1
+  sendVisitEvent('add_to_cart', { value: p.price * qty })
   window.fbq?.('track', 'AddToCart', { content_ids: [p.id], content_name: p.name, value: p.price * qty, currency: EUR })
   window.dataLayer?.push({ event: 'add_to_cart', ecommerce: { currency: EUR, value: p.price * qty, items: [{ item_id: p.id, item_name: p.name, price: p.price, quantity: qty }] } })
   window.ttq?.track('AddToCart', { content_id: p.id, value: p.price * qty, currency: EUR })
@@ -41,6 +44,7 @@ export function trackAddToCart(p: { id: string; name: string; price: number; qty
 
 export function trackInitiateCheckout(value: number) {
   if (typeof window === 'undefined') return
+  sendVisitEvent('checkout', { value })
   window.fbq?.('track', 'InitiateCheckout', { value, currency: EUR })
   window.dataLayer?.push({ event: 'begin_checkout', ecommerce: { currency: EUR, value } })
   window.ttq?.track('InitiateCheckout', { value, currency: EUR })
@@ -49,6 +53,7 @@ export function trackInitiateCheckout(value: number) {
 
 export function trackPurchase(p: { orderId: string; value: number; items?: Array<{ id: string; name: string; price: number; qty: number }> }) {
   if (typeof window === 'undefined') return
+  sendVisitEvent('purchase', { value: p.value })
   const gtmItems = (p.items ?? []).map(i => ({ item_id: i.id, item_name: i.name, price: i.price, quantity: i.qty }))
 
   window.fbq?.('track', 'Purchase', { value: p.value, currency: EUR })

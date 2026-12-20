@@ -1,6 +1,6 @@
-import { NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { isAdminSession as isAdmin } from '@/lib/permissions'
+import { requireAdmin } from '@/lib/admin-guard'
 
 function deriveStatus(lastOrderDate: string): 'ACTIVE' | 'NEW' | 'AT_RISK' | 'CHURNED' {
   const days = (Date.now() - new Date(lastOrderDate).getTime()) / 86_400_000
@@ -9,8 +9,9 @@ function deriveStatus(lastOrderDate: string): 'ACTIVE' | 'NEW' | 'AT_RISK' | 'CH
   return 'CHURNED'
 }
 
-export async function GET() {
-  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+export async function GET(req: NextRequest) {
+  const g = await requireAdmin(req, ['customers'])
+  if (!g.ok) return g.res
   try {
     // Merge: registered customers + customers derived from orders
     const [registeredCustomers, orders] = await Promise.all([

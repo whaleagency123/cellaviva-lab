@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState, FormEvent } from 'react'
-import { ShieldCheck, ShieldOff, Mail, Loader2, KeyRound, AlertTriangle } from 'lucide-react'
+import Link from 'next/link'
+import { ShieldCheck, ShieldOff, Mail, Loader2, KeyRound, AlertTriangle, LogOut, Clock, ScrollText } from 'lucide-react'
 
 interface Status { enabled: boolean; email: string; emailReady: boolean; switchedOff: boolean }
 
@@ -75,7 +76,7 @@ export default function SecurityPage() {
   }
 
   return (
-    <div className="p-8 space-y-7 min-h-screen bg-[#0f1117] max-w-2xl">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-7 min-h-screen bg-[#0f1117] max-w-2xl">
       <div>
         <h1 className="text-2xl font-black text-white flex items-center gap-2.5">
           <ShieldCheck className="w-6 h-6 text-[#4ade80]" /> Login Security
@@ -99,6 +100,13 @@ export default function SecurityPage() {
             <div className="flex gap-3 bg-amber-500/10 border border-amber-500/20 rounded-xl px-4 py-3 text-sm text-amber-300">
               <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0" />
               Login codes are switched off for all admins on this server (ADMIN_MFA_DISABLED=true in the hosting settings). Remove it to use them again.
+            </div>
+          )}
+
+          {!status.enabled && !status.switchedOff && (
+            <div className="flex gap-3 rounded-xl border border-[#C5A46D]/50 bg-[#F4ECD8] px-4 py-3 text-sm text-[#6f5426]">
+              <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0" />
+              <span><b>Strongly recommended.</b> Your shop holds customer addresses, phone numbers and your payout details. With login codes on, a leaked or guessed password is not enough to get in. It takes one minute below.</span>
             </div>
           )}
 
@@ -162,6 +170,46 @@ export default function SecurityPage() {
           {done && <div className="bg-[#4ade80]/10 border border-[#4ade80]/20 rounded-xl px-4 py-3 text-sm text-[#4ade80]">{done}</div>}
         </div>
       )}
+
+      <SessionsCard />
+    </div>
+  )
+}
+
+interface Me { sessionExpiresAt: string; sessionStartedAt: string | null }
+
+function SessionsCard() {
+  const [me, setMe] = useState<Me | null>(null)
+  const [busy, setBusy] = useState(false)
+  useEffect(() => { fetch('/api/admin/me', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(setMe).catch(() => {}) }, [])
+
+  async function signOutEverywhere() {
+    if (!window.confirm('Sign out on every device, this one included? You will need to sign in again.')) return
+    setBusy(true)
+    await fetch('/api/admin/sessions', { method: 'DELETE' }).catch(() => {})
+    window.location.href = '/admin/login'
+  }
+
+  const fmt = (iso: string | null | undefined) => (iso ? new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '—')
+  return (
+    <div className="bg-[#13161f] border border-white/5 rounded-2xl p-6 space-y-4">
+      <h2 className="text-sm font-semibold uppercase tracking-[0.14em] text-[#4ade80] flex items-center gap-2"><Clock className="w-4 h-4" /> Sessions</h2>
+      <p className="text-white/50 text-sm">
+        A sign-in lasts 3 days, then you sign in again. Changing your password or the button below ends every session at once,
+        for example if you lost a phone or used a shared computer.
+      </p>
+      <dl className="grid grid-cols-2 gap-3 text-sm">
+        <div><dt className="text-white/40 text-xs">This session started</dt><dd className="text-white font-medium">{fmt(me?.sessionStartedAt)}</dd></div>
+        <div><dt className="text-white/40 text-xs">Ends automatically</dt><dd className="text-white font-medium">{fmt(me?.sessionExpiresAt)}</dd></div>
+      </dl>
+      <div className="flex flex-wrap gap-2">
+        <button onClick={signOutEverywhere} disabled={busy} className={BTN}>
+          {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <LogOut className="w-4 h-4" />} Sign out everywhere
+        </button>
+        <Link href="/admin/activity" className="flex items-center gap-2 rounded-xl border border-white/10 px-5 py-3 text-sm text-white/70 hover:bg-white/5">
+          <ScrollText className="w-4 h-4" /> Activity log
+        </Link>
+      </div>
     </div>
   )
 }

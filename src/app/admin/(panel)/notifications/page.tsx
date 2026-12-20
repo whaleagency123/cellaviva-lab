@@ -85,7 +85,7 @@ const TYPE_COLOR: Record<NotifType, string> = {
   order:    '#60a5fa',
   stock:    '#f59e0b',
   customer: '#a78bfa',
-  payment:  '#4ade80',
+  payment:  '#2E6B4F',
   system:   '#94a3b8',
 }
 
@@ -127,7 +127,7 @@ export default function NotificationsPage() {
   const visible = filter === 'unread' ? notifs.filter(n => !n.read) : notifs
 
   return (
-    <div className="p-8 space-y-7 min-h-screen bg-[#0f1117]">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-7 min-h-screen bg-[#0f1117]">
 
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>

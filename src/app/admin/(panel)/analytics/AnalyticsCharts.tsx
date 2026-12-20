@@ -4,7 +4,7 @@ import {
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
 } from 'recharts'
 
-const TOOLTIP_STYLE = { background: '#1a1e2b', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12, fontSize: 12, color: '#fff' }
+const TOOLTIP_STYLE = { background: '#FFFFFF', border: '1px solid rgba(16,35,26,0.12)', borderRadius: 12, fontSize: 12, color: '#10231A' }
 const CARD = 'bg-[#13161f] border border-white/5 rounded-2xl'
 
 export interface DataPoint { date: string; revenue: number; orders: number }
@@ -53,15 +53,15 @@ export default function AnalyticsCharts({ data, channels, methods }: { data: Dat
           <AreaChart data={data} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
             <defs>
               <linearGradient id="aRevGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#4ade80" stopOpacity={0.25} />
-                <stop offset="95%" stopColor="#4ade80" stopOpacity={0} />
+                <stop offset="5%" stopColor="#2E6B4F" stopOpacity={0.25} />
+                <stop offset="95%" stopColor="#2E6B4F" stopOpacity={0} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" vertical={false} />
-            <XAxis dataKey="date" tick={{ fontSize: 11, fill: 'rgba(255,255,255,0.3)' }} axisLine={false} tickLine={false} />
-            <YAxis tick={{ fontSize: 11, fill: 'rgba(255,255,255,0.3)' }} axisLine={false} tickLine={false} tickFormatter={(v) => `$${v}`} allowDecimals={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(16,35,26,0.07)" vertical={false} />
+            <XAxis dataKey="date" tick={{ fontSize: 11, fill: 'rgba(16,35,26,0.5)' }} axisLine={false} tickLine={false} />
+            <YAxis tick={{ fontSize: 11, fill: 'rgba(16,35,26,0.5)' }} axisLine={false} tickLine={false} tickFormatter={(v) => `$${v}`} allowDecimals={false} />
             <Tooltip contentStyle={TOOLTIP_STYLE} formatter={(v: unknown) => [`$${Number(v).toFixed(2)}`, 'Revenue']} />
-            <Area type="monotone" dataKey="revenue" stroke="#4ade80" strokeWidth={2.5} fill="url(#aRevGrad)" dot={false} activeDot={{ r: 4, fill: '#4ade80' }} />
+            <Area type="monotone" dataKey="revenue" stroke="#2E6B4F" strokeWidth={2.5} fill="url(#aRevGrad)" dot={false} activeDot={{ r: 4, fill: '#2E6B4F' }} />
           </AreaChart>
         </ResponsiveContainer>
       </div>
@@ -70,11 +70,11 @@ export default function AnalyticsCharts({ data, channels, methods }: { data: Dat
         <h2 className="text-lg font-bold text-white mb-6">Orders</h2>
         <ResponsiveContainer width="100%" height={200}>
           <BarChart data={data} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" vertical={false} />
-            <XAxis dataKey="date" tick={{ fontSize: 10, fill: 'rgba(255,255,255,0.3)' }} axisLine={false} tickLine={false} />
-            <YAxis tick={{ fontSize: 10, fill: 'rgba(255,255,255,0.3)' }} axisLine={false} tickLine={false} allowDecimals={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(16,35,26,0.07)" vertical={false} />
+            <XAxis dataKey="date" tick={{ fontSize: 10, fill: 'rgba(16,35,26,0.5)' }} axisLine={false} tickLine={false} />
+            <YAxis tick={{ fontSize: 10, fill: 'rgba(16,35,26,0.5)' }} axisLine={false} tickLine={false} allowDecimals={false} />
             <Tooltip contentStyle={TOOLTIP_STYLE} />
-            <Bar dataKey="orders" fill="#60a5fa" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="orders" fill="#98CBB0" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>

@@ -1,3 +1,4 @@
+import { revokeAdminSessions } from './permissions'
 import { scrypt, randomBytes, timingSafeEqual } from 'crypto'
 import { promisify } from 'util'
 import { prisma } from './prisma'
@@ -64,6 +65,8 @@ export async function updateAdminPermissions(id: string, permissions: string[]):
 export async function updateAdminPassword(id: string, newPassword: string): Promise<boolean> {
   const passwordHash = await hashPassword(newPassword)
   await prisma.adminUser.update({ where: { id }, data: { passwordHash } })
+  // A new password signs the admin out on every device.
+  await revokeAdminSessions(id)
   return true
 }
 

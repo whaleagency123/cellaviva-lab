@@ -267,3 +267,55 @@ enum OrderSource {
   TIKTOK
   DIRECT
 }
+
+// ── Admin: activity log, visitor analytics, delivery details ──────────────
+// These tables are also created at runtime (src/lib/admin-tables.ts), so the
+// live database needs no manual migration. Keep both definitions in step.
+
+model AdminAuditLog {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now()) @map("created_at")
+  adminId   String?  @map("admin_id")
+  adminName String?  @map("admin_name")
+  action    String
+  target    String?
+  detail    String?
+  ipPrefix  String?  @map("ip_prefix")
+
+  @@index([createdAt])
+  @@map("admin_audit_log")
+}
+
+/// Consent-based, privacy-friendly visit tracking: no IP, no cookie, the visitor
+/// id is a salted hash of a per-tab random id that changes every day.
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now()) @map("created_at")
+  visitor   String
+  type      String
+  path      String
+  referrer  String?
+  device    String?
+  country   String?
+  lang      String?
+  value     Float?
+
+  @@index([createdAt])
+  @@map("analytics_events")
+}
+
+model OrderDelivery {
+  orderId         String    @id @map("order_id")
+  courier         String?
+  tracking        String?
+  driverPhone     String?   @map("driver_phone")
+  note            String?
+  cashCollected   Boolean   @default(false) @map("cash_collected")
+  cashCollectedAt DateTime? @map("cash_collected_at")
+  paymentRef      String?   @map("payment_ref")
+  shippedAt       DateTime? @map("shipped_at")
+  deliveredAt     DateTime? @map("delivered_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  @@map("order_delivery")
+}

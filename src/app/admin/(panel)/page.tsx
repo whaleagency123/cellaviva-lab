@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
+import TodayStrip from './TodayStrip'
 
 const DashboardCharts = dynamic(() => import('./DashboardCharts'), {
   ssr: false,
@@ -43,7 +44,7 @@ interface Stats {
   lowStock: { name: string; stock: number; threshold: number }[]
   activity: { at: string; type: 'order' | 'payment' | 'ship' | 'customer' | 'alert'; text: string }[]
 }
-const TOP_COLORS = ['#4ade80', '#f59e0b', '#60a5fa', '#a78bfa']
+const TOP_COLORS = ['#1F4D3A', '#C5A46D', '#98CBB0', '#566A5D']
 const money = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`
 
 function timeAgo(iso: string) {
@@ -159,7 +160,7 @@ export default function AdminDashboard() {
 
   const hasBank = bank.payoutIBAN || bank.payoutAccountNumber
 
-  const recentOrdersData = (stats?.recentOrders ?? []).map(o => ({ ...o, id: o.id.slice(0, 8).toUpperCase() }))
+  const recentOrdersData = (stats?.recentOrders ?? []).map(o => ({ ...o, key: o.id, id: o.id.slice(0, 8).toUpperCase() }))
   const lowStockData = stats?.lowStock ?? []
   const topProducts = stats?.topProducts ?? []
   const activity = stats?.activity ?? []
@@ -167,7 +168,7 @@ export default function AdminDashboard() {
   const show = (v: string) => (loading ? '…' : statsError ? '—' : v)
 
   const kpis = [
-    { label: 'Revenue',     value: show(money(stats?.revenue ?? 0)),      change: stats?.revChange ?? 0, icon: DollarSign,   accent: '#4ade80' },
+    { label: 'Revenue',     value: show(money(stats?.revenue ?? 0)),      change: stats?.revChange ?? 0, icon: DollarSign,   accent: '#2E6B4F' },
     { label: 'Orders',      value: show(String(stats?.orders ?? 0)),      change: stats?.ordChange ?? 0, icon: ShoppingCart, accent: '#60a5fa' },
     { label: 'Open Orders', value: show(String(stats?.openOrders ?? 0)),  change: 0,                     icon: Package,      accent: '#a78bfa' },
     { label: 'Customers',   value: show(String(stats?.customers ?? 0)),   change: 0,                     icon: Eye,          accent: '#f59e0b' },
@@ -179,15 +180,16 @@ export default function AdminDashboard() {
   ]
 
   return (
-    <div className="p-8 space-y-7 min-h-screen bg-[#0f1117]">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-7 min-h-screen bg-[#0f1117]">
 
       {/* Top bar */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h1 className="text-2xl font-black text-white">Hey, Admin <EmojiIcon emoji="👋" /></h1>
-          <p className="text-white/40 text-sm mt-0.5">Here's your store performance at a glance.</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9A7A43] mb-1">Overview</p>
+          <h1 className="text-[34px] leading-tight text-white">Dashboard</h1>
+          <p className="text-white/40 text-sm mt-0.5">Your shop at a glance: visitors, orders, deliveries and money.</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="flex bg-white/5 rounded-xl p-1 gap-0.5">
             {RANGES.map(r => (
               <button key={r} onClick={() => setRange(r)}
@@ -240,7 +242,7 @@ export default function AdminDashboard() {
                     ))}
                     {/* Recent orders */}
                     {recentOrdersData.slice(0, 3).map(o => (
-                      <div key={o.id} className="flex items-start gap-3 px-4 py-3 hover:bg-white/4 transition-colors border-b border-white/4">
+                      <div key={o.key} className="flex items-start gap-3 px-4 py-3 hover:bg-white/4 transition-colors border-b border-white/4">
                         <div className="w-8 h-8 bg-[#4ade80]/15 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5">
                           <Package className="w-4 h-4 text-[#4ade80]" />
                         </div>
@@ -278,6 +280,8 @@ export default function AdminDashboard() {
           </button>
         </div>
       </div>
+
+      <TodayStrip />
 
       {/* KPI cards */}
       <div className="grid grid-cols-2 md:grid-cols-3 2xl:grid-cols-6 gap-4">
@@ -362,7 +366,7 @@ export default function AdminDashboard() {
                   <tr><td colSpan={5} className="px-5 py-10 text-center text-xs text-white/30">No orders yet. New orders will appear here.</td></tr>
                 )}
                 {recentOrdersData.map(o => (
-                  <tr key={o.id} className="hover:bg-white/3 transition-colors">
+                  <tr key={o.key} className="hover:bg-white/3 transition-colors">
                     <td className="px-5 py-3.5">
                       <Link href="/admin/orders" className="font-mono text-xs text-[#4ade80] hover:text-[#86efac] font-semibold transition-colors">{o.id}</Link>
                     </td>

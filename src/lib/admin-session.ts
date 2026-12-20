@@ -10,7 +10,9 @@
  */
 
 export const ADMIN_COOKIE = 'admin_session'
-export const ADMIN_SESSION_MAX_AGE = 60 * 60 * 24 * 7 // 7 days, in seconds
+// 3 days: long enough for daily work from the phone, short enough that a lost
+// device or copied cookie stops working soon. "Sign out everywhere" ends all sessions at once.
+export const ADMIN_SESSION_MAX_AGE = 60 * 60 * 24 * 3 // in seconds
 
 /** Cookies of the old login, cleared on login and logout. */
 export const LEGACY_ADMIN_COOKIES = ['admin_user_id'] as const
@@ -18,6 +20,7 @@ export const LEGACY_ADMIN_COOKIES = ['admin_user_id'] as const
 export interface AdminSession {
   uid: string
   exp: number // unix seconds
+  iat: number // unix seconds, 0 for tokens from before this field existed
 }
 
 const enc = new TextEncoder()
@@ -59,7 +62,8 @@ export function adminSessionConfigured(): boolean {
 export async function createAdminSessionToken(uid: string, maxAgeSeconds = ADMIN_SESSION_MAX_AGE): Promise<string> {
   const secret = getSecret()
   if (!secret) throw new Error('ADMIN_SESSION_SECRET or NEXTAUTH_SECRET (16+ characters) must be set')
-  const payload: AdminSession = { uid, exp: Math.floor(Date.now() / 1000) + maxAgeSeconds }
+  const now = Math.floor(Date.now() / 1000)
+  const payload: AdminSession = { uid, exp: now + maxAgeSeconds, iat: now }
   const body = toB64url(enc.encode(JSON.stringify(payload)))
   const sig = new Uint8Array(await crypto.subtle.sign('HMAC', await hmacKey(secret), enc.encode(`v1.${body}`)))
   return `v1.${body}.${toB64url(sig)}`
@@ -86,7 +90,7 @@ export async function verifyAdminSessionToken(token: string | null | undefined):
     const data = JSON.parse(dec.decode(bodyBytes)) as Partial<AdminSession>
     if (typeof data.uid !== 'string' || !data.uid || typeof data.exp !== 'number') return null
     if (data.exp <= Math.floor(Date.now() / 1000)) return null
-    return { uid: data.uid, exp: data.exp }
+    return { uid: data.uid, exp: data.exp, iat: typeof data.iat === 'number' ? data.iat : 0 }
   } catch {
     return null
   }

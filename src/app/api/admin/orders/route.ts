@@ -1,12 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { isAdminSession as isAdmin } from '@/lib/permissions'
+import { requireAdmin } from '@/lib/admin-guard'
+import { setOrderStatus, FULFILLMENT, PAYMENT } from '@/lib/order-status'
+import { audit } from '@/lib/admin-audit'
 import { adjustStock } from '@/lib/stock'
 import { syncOrderToWhale } from '@/lib/whale-sync'
-import type { FulfillmentStatus, PaymentStatus, Prisma } from '@prisma/client'
-
-const FULFILLMENT: FulfillmentStatus[] = ['PENDING', 'PROCESSING', 'SHIPPED', 'DELIVERED', 'CANCELLED']
-const PAYMENT: PaymentStatus[] = ['PENDING', 'AUTHORIZED', 'PAID', 'REFUNDED', 'FAILED']
+import type { Prisma } from '@prisma/client'
 
 const orderInclude = { lineItems: { include: { product: { select: { title: true, slug: true } } } } } satisfies Prisma.OrderInclude
 type OrderRow = Prisma.OrderGetPayload<{ include: typeof orderInclude }>
@@ -72,8 +71,9 @@ function toDetail(o: OrderRow) {
   }
 }
 
-export async function GET() {
-  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+export async function GET(req: NextRequest) {
+  const g = await requireAdmin(req, ['orders', 'returns', 'analytics', 'dashboard'])
+  if (!g.ok) return g.res
   try {
     const orders = await prisma.order.findMany({ orderBy: { createdAt: 'desc' }, include: orderInclude, take: 1000 })
     return NextResponse.json(orders.map(toDetail))
@@ -84,40 +84,30 @@ export async function GET() {
 
 /** Update fulfillment or payment status, or add an internal note. */
 export async function PATCH(req: NextRequest) {
-  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const g = await requireAdmin(req, ['orders', 'returns'], { autoLog: false })
+  if (!g.ok) return g.res
   try {
     const { id, status, paymentStatus, note } = await req.json()
     if (typeof id !== 'string' || !id) return NextResponse.json({ error: 'Missing order id' }, { status: 400 })
     if (status !== undefined && !FULFILLMENT.includes(status)) return NextResponse.json({ error: 'Invalid status' }, { status: 400 })
     if (paymentStatus !== undefined && !PAYMENT.includes(paymentStatus)) return NextResponse.json({ error: 'Invalid payment status' }, { status: 400 })
 
-    const data: Prisma.OrderUpdateInput = {}
-    if (status) data.status = status
-    if (paymentStatus) data.paymentStatus = paymentStatus
+    const extra: Prisma.OrderUpdateInput = {}
     if (typeof note === 'string' && note.trim()) {
       const current = await prisma.order.findUnique({ where: { id }, select: { notes: true } })
       if (!current) return NextResponse.json({ error: 'Order not found' }, { status: 404 })
       const line = `${new Date().toISOString()} | ${note.trim().replace(/\s*\n\s*/g, ' ').slice(0, 1000)}`
-      data.notes = current.notes ? `${current.notes}\n${line}` : line
+      extra.notes = current.notes ? `${current.notes}\n${line}` : line
     }
-    if (Object.keys(data).length === 0) return NextResponse.json({ error: 'Nothing to update' }, { status: 400 })
+    if (!status && !paymentStatus && Object.keys(extra).length === 0) return NextResponse.json({ error: 'Nothing to update' }, { status: 400 })
 
-    const before = status
-      ? await prisma.order.findUnique({ where: { id }, select: { status: true, stripePaymentId: true } })
-      : null
-    if (status && !before) return NextResponse.json({ error: 'Order not found' }, { status: 404 })
-
-    const order = await prisma.order.update({ where: { id }, data, include: orderInclude })
-
-    // Cash on delivery, Whish and admin orders: cancelling puts the items back in
-    // stock, un-cancelling takes them out again. Card orders get their stock back
-    // from the Stripe refund webhook instead.
-    const isCard = /^(pi|cs)_/.test(before?.stripePaymentId ?? '')
-    if (before && !isCard && before.status !== status && (before.status === 'CANCELLED' || status === 'CANCELLED')) {
-      await adjustStock(order.lineItems, status === 'CANCELLED' ? 'increment' : 'decrement')
+    const done = await setOrderStatus(id, { status, paymentStatus, extra })
+    if (done) {
+      const what = [status && `status → ${String(status).toLowerCase()}`, paymentStatus && `payment → ${String(paymentStatus).toLowerCase()}`, extra.notes && 'note added'].filter(Boolean).join(', ')
+      await audit(req, { adminId: g.admin.id, adminName: g.admin.username, action: 'Updated · Orders', target: `#${id.slice(0, 8).toUpperCase()}`, detail: what })
     }
-    // Whale OS books only the difference, so reporting every status change is safe.
-    if (status || paymentStatus) await syncOrderToWhale(order.id)
+    const order = done ? await prisma.order.findUnique({ where: { id }, include: orderInclude }) : null
+    if (!order) return NextResponse.json({ error: 'Order not found' }, { status: 404 })
     return NextResponse.json(toDetail(order))
   } catch {
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
@@ -125,7 +115,8 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  const g = await requireAdmin(req, ['orders', 'returns'])
+  if (!g.ok) return g.res
 
   try {
     const body = await req.json()
