@@ -193,3 +193,46 @@ export async function sendPasswordResetEmail(to: string, code: string, username:
 
   return info
 }
+
+/** True when real e-mail sending is set up (otherwise mails are only simulated). */
+export function emailConfigured(): boolean {
+  return !!(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS)
+}
+
+const escapeHtml = (v: string) =>
+  v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
+
+/** The 6-digit code for an admin login, or for turning the code step on. */
+export async function sendAdminCodeEmail(to: string, code: string, username: string, purpose: 'login' | 'enroll') {
+  const from = process.env.SMTP_FROM || 'CELLAVIVA Admin <noreply@cellavivalab.com>'
+  const transport = createTransport()
+  const subject = purpose === 'login'
+    ? `CELLAVIVA Admin — Login code ${code}`
+    : 'CELLAVIVA Admin — Confirm your e-mail for login codes'
+  const intro = purpose === 'login'
+    ? 'someone just entered your password on the CELLAVIVA admin login. If that was you, use this code to finish signing in:'
+    : 'use this code to turn on login codes for your admin account:'
+
+  const info = await transport.sendMail({
+    from,
+    to,
+    subject,
+    html: `
+      <div style="font-family:system-ui,sans-serif;max-width:480px;margin:0 auto;padding:32px">
+        <h2 style="font-size:22px;font-weight:700;margin-bottom:8px">CELLA<span style="color:#4ade80">VIVA</span></h2>
+        <p style="color:#555;margin-bottom:24px">Admin Panel — Login Security</p>
+        <p style="margin-bottom:16px">Hi <strong>${escapeHtml(username)}</strong>, ${intro}</p>
+        <div style="background:#f4f4f4;border-radius:12px;padding:24px;text-align:center;margin-bottom:24px">
+          <span style="font-size:36px;font-weight:900;letter-spacing:12px;color:#111">${code}</span>
+        </div>
+        <p style="color:#888;font-size:13px">The code expires in 10 minutes. Never share it with anyone.${purpose === 'login' ? ' If you did not try to sign in, change your admin password now.' : ''}</p>
+      </div>
+    `,
+  })
+
+  // Codes never go to production logs.
+  if (!emailConfigured() && process.env.NODE_ENV !== 'production') {
+    console.log(`\n📧 [DEV] Admin ${purpose} code for ${to}: ${code}\n`)
+  }
+  return info
+}

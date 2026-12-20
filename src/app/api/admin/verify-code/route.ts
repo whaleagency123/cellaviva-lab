@@ -16,6 +16,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Missing token or code' }, { status: 400 })
   }
 
+  // Login-code tokens belong to the login only.
+  if (typeof token !== 'string' || token.startsWith('mfa-')) {
+    return NextResponse.json({ error: 'Invalid or expired code' }, { status: 400 })
+  }
   const entry = await verifyCode(token, code)
   if (!entry) {
     return NextResponse.json({ error: 'Invalid or expired code' }, { status: 400 })

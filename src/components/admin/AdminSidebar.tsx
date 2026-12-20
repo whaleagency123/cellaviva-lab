@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import {
   LayoutDashboard, ShoppingCart, BarChart3, Settings,
   Package, ExternalLink, Users, Tag, Bell, LogOut, Shield, Palette,
-  Repeat2, Star, RotateCcw, Megaphone, Type, CreditCard, Newspaper, Puzzle, Layers, BookOpen,
+  Repeat2, Star, RotateCcw, Megaphone, Type, CreditCard, Newspaper, Puzzle, Layers, BookOpen, ShieldCheck,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Permission } from '@/lib/permissions-shared'
@@ -158,6 +158,9 @@ export function AdminSidebar() {
       <div className="px-3 py-4 border-t border-white/5 space-y-0.5">
         <Link href="/admin/notifications" className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-white/30 hover:text-white/70 hover:bg-white/5 transition-all">
           <Bell className="w-4 h-4 flex-shrink-0" /> Notifications
+        </Link>
+        <Link href="/admin/security" className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-white/30 hover:text-white/70 hover:bg-white/5 transition-all">
+          <ShieldCheck className="w-4 h-4 flex-shrink-0" /> Login Security
         </Link>
         <Link href="/" target="_blank" className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs text-white/30 hover:text-white/70 hover:bg-white/5 transition-all">
           <ExternalLink className="w-4 h-4 flex-shrink-0" /> View Storefront

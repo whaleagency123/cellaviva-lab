@@ -5,9 +5,9 @@ import type { StoreSettings } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
 import { isAdminSession as isAdmin } from '@/lib/permissions'
 
-/** Settings that only the admin may read (bank details for payouts). */
+/** Settings that only the admin may read (bank details for payouts, login security). */
 function isPrivateKey(key: string) {
-  return key.startsWith('payout')
+  return key.startsWith('payout') || key.startsWith('adminMfa:')
 }
 
 export async function GET() {
@@ -34,7 +34,8 @@ export async function POST(req: NextRequest) {
 
     // Use Promise.all instead of $transaction — pgBouncer transaction mode
     // does not support Prisma interactive transactions
-    const upserts = Object.entries(settings).map(([key, value]) =>
+    // Login-security switches are changed only under Admin → Login Security.
+    const upserts = Object.entries(settings).filter(([key]) => !key.startsWith('adminMfa:')).map(([key, value]) =>
       prisma.storeSettings.upsert({
         where: { key },
         create: { key, value: typeof value === 'string' ? value : JSON.stringify(value) },

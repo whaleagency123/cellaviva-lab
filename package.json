@@ -10,7 +10,7 @@
     "db:start": "node scripts/dev-db.mjs",
     "db:push": "prisma db push",
     "db:studio": "prisma studio",
-    "test:security": "node --test tests/security/*.test.mjs"
+    "test:security": "node --test --test-concurrency=1 tests/security/*.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",

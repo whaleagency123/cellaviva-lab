@@ -1,7 +1,7 @@
 'use client'
 import { Suspense, useState, FormEvent } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Eye, EyeOff, Lock, Mail, Loader2 } from 'lucide-react'
+import { Eye, EyeOff, Lock, Mail, Loader2, ShieldCheck, ArrowLeft } from 'lucide-react'
 
 function LoginForm() {
   const router = useRouter()
@@ -13,28 +13,136 @@ function LoginForm() {
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  // Second step, when login codes are on for this account
+  const [challenge, setChallenge] = useState<{ token: string; sentTo: string } | null>(null)
+  const [code, setCode] = useState('')
+  const [notice, setNotice] = useState('')
+
+  // Only paths inside the admin are used after login (no redirect to other sites).
+  const target = from.startsWith('/admin') && !from.startsWith('//') ? from : '/admin'
+
+  async function requestLogin() {
+    const res = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    })
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok) {
+      setError(data.error || 'Invalid credentials')
+      return
+    }
+    if (data.mfaRequired) {
+      setChallenge({ token: data.token, sentTo: data.sentTo })
+      setCode('')
+      return
+    }
+    router.replace(target)
+  }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
     setError('')
+    setNotice('')
     setLoading(true)
     try {
-      const res = await fetch('/api/admin/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password }),
-      })
-      if (res.ok) {
-        router.replace(from)
-      } else {
-        const data = await res.json()
-        setError(data.error || 'Invalid credentials')
-      }
+      await requestLogin()
     } catch {
       setError('Something went wrong. Please try again.')
     } finally {
       setLoading(false)
     }
+  }
+
+  async function handleCode(e: FormEvent) {
+    e.preventDefault()
+    if (!challenge) return
+    setError('')
+    setNotice('')
+    setLoading(true)
+    try {
+      const res = await fetch('/api/admin/login/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: challenge.token, code }),
+      })
+      if (res.ok) {
+        router.replace(target)
+        return
+      }
+      const data = await res.json().catch(() => ({}))
+      setError(data.error || 'Wrong or expired code.')
+    } catch {
+      setError('Something went wrong. Please try again.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  async function resend() {
+    setError('')
+    setLoading(true)
+    try {
+      await requestLogin()
+      setNotice('A new code is on its way.')
+    } catch {
+      setError('Something went wrong. Please try again.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  if (challenge) {
+    return (
+      <div className="bg-[#13161f] border border-white/5 rounded-2xl p-8">
+        <div className="w-11 h-11 rounded-xl bg-[#4ade80]/10 flex items-center justify-center mb-5">
+          <ShieldCheck className="w-5 h-5 text-[#4ade80]" />
+        </div>
+        <h1 className="text-white font-bold text-xl mb-1">Enter your login code</h1>
+        <p className="text-white/40 text-sm mb-8">
+          We sent a 6-digit code to <span className="text-white/70">{challenge.sentTo}</span>. It expires in 10 minutes.
+        </p>
+
+        <form onSubmit={handleCode} className="space-y-5">
+          <input
+            value={code}
+            onChange={e => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            autoFocus
+            required
+            pattern="\d{6}"
+            placeholder="000000"
+            aria-label="Login code"
+            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-center text-2xl font-bold tracking-[0.5em] text-white placeholder-white/15 focus:outline-none focus:border-[#4ade80]/50 focus:ring-1 focus:ring-[#4ade80]/30 transition-all"
+          />
+
+          {error && (
+            <div className="bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3 text-sm text-red-400">{error}</div>
+          )}
+          {notice && !error && (
+            <div className="bg-[#4ade80]/10 border border-[#4ade80]/20 rounded-xl px-4 py-3 text-sm text-[#4ade80]">{notice}</div>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading || code.length !== 6}
+            className="w-full bg-[#4ade80] hover:bg-[#22c55e] disabled:opacity-60 disabled:cursor-not-allowed text-[#0b0d13] font-bold py-3 rounded-xl transition-colors duration-150 flex items-center justify-center gap-2 text-sm"
+          >
+            {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> Checking…</> : 'Verify & Sign In'}
+          </button>
+        </form>
+
+        <div className="flex items-center justify-between mt-6 text-xs">
+          <button type="button" onClick={() => { setChallenge(null); setError(''); setNotice('') }} className="flex items-center gap-1.5 text-white/40 hover:text-white/70">
+            <ArrowLeft className="w-3.5 h-3.5" /> Back
+          </button>
+          <button type="button" onClick={resend} disabled={loading} className="text-[#4ade80]/80 hover:text-[#4ade80] disabled:opacity-50">
+            Send a new code
+          </button>
+        </div>
+      </div>
+    )
   }
 
   return (

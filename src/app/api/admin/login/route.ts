@@ -9,6 +9,8 @@ import {
   createAdminSessionToken,
 } from '@/lib/admin-session'
 import { rateLimit } from '@/lib/rate-limit'
+import { createChallenge, isMfaEnabled, maskEmail } from '@/lib/admin-mfa'
+import { emailConfigured, sendAdminCodeEmail } from '@/lib/email'
 
 export async function POST(request: NextRequest) {
   const rl = await rateLimit(request, 'admin-login', { limit: 10, windowMs: 15 * 60 * 1000 })
@@ -36,6 +38,21 @@ export async function POST(request: NextRequest) {
   const user = await getAdminByEmail(email)
   if (!user || !(await verifyPassword(password, user.passwordHash))) {
     return NextResponse.json({ error: 'Invalid email or password' }, { status: 401 })
+  }
+
+  // Login codes on: no session yet, only a code by e-mail. The session is set by
+  // /api/admin/login/verify once the code is right.
+  if (await isMfaEnabled(user.id)) {
+    if (!emailConfigured() && process.env.NODE_ENV === 'production') {
+      return NextResponse.json({ error: 'Login codes cannot be sent right now. Please try again later.' }, { status: 503 })
+    }
+    const challenge = await createChallenge('login', user.id, user.email)
+    try {
+      await sendAdminCodeEmail(user.email, challenge.code, user.username, 'login')
+    } catch {
+      return NextResponse.json({ error: 'Login codes cannot be sent right now. Please try again later.' }, { status: 503 })
+    }
+    return NextResponse.json({ mfaRequired: true, token: challenge.token, sentTo: maskEmail(user.email) })
   }
 
   const response = NextResponse.json({ ok: true })
