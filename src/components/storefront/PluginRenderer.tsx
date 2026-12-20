@@ -10,7 +10,18 @@ interface Props {
 
 export function PluginRenderer({ plugins }: Props) {
   const enabled = plugins.filter(p => p.enabled)
-  const byId = (id: string) => enabled.find(p => p.id === id)
+  // Provider IDs below are written into inline scripts and script URLs, so only
+  // ID characters are kept. (The admin's "custom code" plugin is raw by design.)
+  const ID_KEYS = ['measurementId', 'pixelId', 'siteId', 'projectId', 'propertyId', 'widgetId', 'websiteId', 'publicKey', 'companyId']
+  const byId = (id: string) => {
+    const p = enabled.find(x => x.id === id)
+    if (!p) return p
+    const settings = { ...p.settings }
+    for (const k of ID_KEYS) {
+      if (typeof settings[k] === 'string') settings[k] = (settings[k] as string).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80)
+    }
+    return { ...p, settings }
+  }
 
   const ga      = byId('google_analytics')
   const fb      = byId('facebook_pixel')

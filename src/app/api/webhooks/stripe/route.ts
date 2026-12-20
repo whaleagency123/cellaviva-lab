@@ -72,11 +72,15 @@ export async function POST(req: NextRequest) {
             where: { stripePaymentId: piId },
             include: { lineItems: { include: { product: true } } },
           })
-          if (order) {
-            await prisma.order.update({
-              where: { id: order.id },
-              data: { paymentStatus: 'REFUNDED', status: 'CANCELLED' },
-            })
+          // Stripe may deliver the same event more than once: only the delivery that
+          // actually flips the order to REFUNDED restores the stock.
+          const flipped = order
+            ? await prisma.order.updateMany({
+                where: { id: order.id, paymentStatus: { not: 'REFUNDED' } },
+                data: { paymentStatus: 'REFUNDED', status: 'CANCELLED' },
+              })
+            : { count: 0 }
+          if (order && flipped.count === 1) {
             // Restore inventory — bundles restore their included products' real
             // inventory instead of any stock of their own.
             const increments = new Map<string, number>()
@@ -102,42 +106,6 @@ export async function POST(req: NextRequest) {
         break
       }
 
-      // Legacy: still handle hosted checkout sessions in case any are in-flight
-      case 'checkout.session.completed': {
-        const session = event.data.object as Stripe.Checkout.Session
-        if (session.payment_intent && session.metadata) {
-          const { customerName, customerEmail, productId, quantity } = session.metadata
-          if (customerName && customerEmail && productId) {
-            const product = await prisma.product.findUnique({ where: { id: productId } })
-            if (product) {
-              const qty = parseInt(quantity ?? '1')
-              const price = product.salePrice ?? product.price
-              const exists = await prisma.order.findFirst({
-                where: { stripePaymentId: session.payment_intent as string },
-              })
-              if (!exists) {
-                await prisma.order.create({
-                  data: {
-                    customerName,
-                    customerEmail,
-                    shippingAddress: (session as any).shipping_details ?? {},
-                    status: 'PENDING',
-                    paymentStatus: 'PAID',
-                    stripePaymentId: session.payment_intent as string,
-                    total: price * qty,
-                    lineItems: { create: [{ productId: product.id, quantity: qty, price }] },
-                  },
-                })
-                await prisma.product.update({
-                  where: { id: productId },
-                  data: { stock: { decrement: qty } },
-                })
-              }
-            }
-          }
-        }
-        break
-      }
 
       // ── Subscription created (first checkout) ────────────────────────
       case 'checkout.session.completed': {

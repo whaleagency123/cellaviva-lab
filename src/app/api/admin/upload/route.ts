@@ -8,6 +8,29 @@ const VIDEO_EXTS = new Set(['.mp4', '.webm', '.mov', '.avi', '.mkv', '.ogv'])
 const ALLOWED    = new Set([...IMAGE_EXTS, ...VIDEO_EXTS, '.svg'])
 const MAX_BYTES  = 200 * 1024 * 1024
 
+const startsWith = (b: Buffer, sig: number[], at = 0) => sig.every((x, i) => b[at + i] === x)
+
+/** True if the bytes are really the kind of file the extension says. */
+function contentMatchesExtension(b: Buffer, ext: string): boolean {
+  switch (ext) {
+    case '.jpg': case '.jpeg': return startsWith(b, [0xff, 0xd8, 0xff])
+    case '.png':  return startsWith(b, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+    case '.gif':  return b.subarray(0, 6).toString('latin1') === 'GIF87a' || b.subarray(0, 6).toString('latin1') === 'GIF89a'
+    case '.webp': return b.subarray(0, 4).toString('latin1') === 'RIFF' && b.subarray(8, 12).toString('latin1') === 'WEBP'
+    case '.avi':  return b.subarray(0, 4).toString('latin1') === 'RIFF' && b.subarray(8, 11).toString('latin1') === 'AVI'
+    case '.avif': case '.mp4': case '.mov': return b.subarray(4, 8).toString('latin1') === 'ftyp'
+    case '.webm': case '.mkv': return startsWith(b, [0x1a, 0x45, 0xdf, 0xa3])
+    case '.ogv':  return b.subarray(0, 4).toString('latin1') === 'OggS'
+    case '.svg': {
+      // SVG is text and can carry scripts: only plain drawings are accepted.
+      const text = b.toString('utf8')
+      return /<svg[\s>]/i.test(text)
+        && !/<script|<foreignObject|<iframe|<embed|<object|\son[a-z]+\s*=|javascript:|<!ENTITY|xlink:href\s*=\s*["']?(?!#)/i.test(text)
+    }
+    default: return false
+  }
+}
+
 export async function POST(req: NextRequest) {
   if (!await isAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
@@ -20,6 +43,11 @@ export async function POST(req: NextRequest) {
   if (file.size > MAX_BYTES) return NextResponse.json({ error: 'File too large' }, { status: 400 })
 
   const buffer     = Buffer.from(await file.arrayBuffer())
+
+  // The file name can say anything: check the first bytes to see what the file really is.
+  if (!contentMatchesExtension(buffer, ext)) {
+    return NextResponse.json({ error: 'The file content does not match its type' }, { status: 400 })
+  }
   const filename   = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}${ext}`
 
   // ── Auto-compress images with Sharp ─────────────────────────────────────────

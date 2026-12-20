@@ -142,3 +142,54 @@ export async function priceOrder(items: CartLineInput[], code?: string | null, c
     total,
   }
 }
+
+/**
+ * A Lebanese phone number in the form +961XXXXXXX(X), or null if it is not one.
+ * Accepts the usual ways people type it: "03 123 456", "70-123456",
+ * "+961 3 123456", "00961 71 123 456".
+ */
+export function normalizeLebanesePhone(input: unknown): string | null {
+  if (typeof input !== 'string') return null
+  let d = input.replace(/[\s\-().]/g, '')
+  if (!/^\+?\d{6,15}$/.test(d)) return null
+  d = d.replace(/^\+/, '')
+  if (d.startsWith('00961')) d = d.slice(5)
+  else if (d.startsWith('961')) d = d.slice(3)
+  d = d.replace(/^0/, '')
+  return /^\d{7,8}$/.test(d) ? `+961${d}` : null
+}
+
+/** True if this customer (same phone or e-mail) already has an order with this code. */
+export async function discountAlreadyUsedBy(code: string, email: string, phone: string): Promise<boolean> {
+  const or: { customerEmail?: { equals: string; mode: 'insensitive' }; customerPhone?: string }[] = []
+  if (email) or.push({ customerEmail: { equals: email, mode: 'insensitive' } })
+  if (phone) or.push({ customerPhone: phone })
+  if (or.length === 0) return false
+  const n = await prisma.order.count({
+    where: { discountCode: code, status: { not: 'CANCELLED' }, OR: or },
+  })
+  return n > 0
+}
+
+/**
+ * Counts one use of a discount code, only while it is under its usage limit.
+ * Atomic, so two orders at the same moment cannot both take the last use.
+ */
+export async function claimDiscountUse(code: string): Promise<boolean> {
+  const res = await prisma.discountCode.updateMany({
+    where: {
+      code,
+      active: true,
+      OR: [{ usageLimit: null }, { usedCount: { lt: prisma.discountCode.fields.usageLimit } }],
+    },
+    data: { usedCount: { increment: 1 } },
+  })
+  return res.count === 1
+}
+
+export async function releaseDiscountUse(code: string): Promise<void> {
+  await prisma.discountCode.updateMany({
+    where: { code, usedCount: { gt: 0 } },
+    data: { usedCount: { decrement: 1 } },
+  }).catch(() => {})
+}

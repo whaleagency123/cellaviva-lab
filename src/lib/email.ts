@@ -82,7 +82,8 @@ ${shippingCity ? `<p style="font-size:14px;color:#52796F;margin-bottom:24px">Shi
     html: emailWrapper(body),
   })
 
-  if (!process.env.SMTP_HOST) {
+  // Codes and links never go to production logs.
+  if (!process.env.SMTP_HOST && process.env.NODE_ENV !== 'production') {
     console.log(`\n📧 [DEV] Order confirmation for ${to}: ${orderId}\n`)
   }
 
@@ -129,7 +130,8 @@ export async function sendVerificationEmail(to: string, code: string, username: 
   })
 
   // Dev mode: log code to console since no SMTP is configured
-  if (!process.env.SMTP_HOST) {
+  // Codes and links never go to production logs.
+  if (!process.env.SMTP_HOST && process.env.NODE_ENV !== 'production') {
     console.log(`\n📧 [DEV] Verification code for ${to}: ${code}\n`)
   }
 
@@ -155,7 +157,8 @@ export async function sendCustomerPasswordResetEmail(to: string, resetUrl: strin
     html: emailWrapper(body),
   })
 
-  if (!process.env.SMTP_HOST) {
+  // Codes and links never go to production logs.
+  if (!process.env.SMTP_HOST && process.env.NODE_ENV !== 'production') {
     console.log(`\n📧 [DEV] Customer password reset for ${to}: ${resetUrl}\n`)
   }
 
@@ -183,7 +186,8 @@ export async function sendPasswordResetEmail(to: string, code: string, username:
     `,
   })
 
-  if (!process.env.SMTP_HOST) {
+  // Codes and links never go to production logs.
+  if (!process.env.SMTP_HOST && process.env.NODE_ENV !== 'production') {
     console.log(`\n📧 [DEV] Password reset code for ${to}: ${code}\n`)
   }
 

@@ -1,7 +1,7 @@
 'use client'
 import { zoneFor, shippingCost, SHIPPING_COUNTRIES } from '@/lib/shipping-zones'
 import { useTr, useLanguage } from '@/lib/i18n'
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { loadStripe } from '@stripe/stripe-js'
 import {
@@ -294,6 +294,8 @@ export default function CheckoutPage() {
   const ar = locale === 'ar'
   const { items, total, clearCart } = useCartStore()
   const [form, setForm] = useState<ContactForm>(INITIAL_FORM)
+  // Honeypot against order bots: hidden from people, left empty by them.
+  const honeypotRef = useRef<HTMLInputElement>(null)
   const [step, setStep] = useState<1 | 2>(1)
   const [clientSecret, setClientSecret] = useState<string | null>(null)
   const [intentTotal, setIntentTotal] = useState(0)
@@ -443,6 +445,7 @@ export default function CheckoutPage() {
           discountCode:   appliedDiscount?.code ?? null,
           discountAmount: appliedDiscount?.discountAmount ?? 0,
           paymentMethod,
+          website: honeypotRef.current?.value ?? '',
         }),
       })
       const data = await res.json()
@@ -607,6 +610,9 @@ export default function CheckoutPage() {
             {/* ── Step 1: Contact & Shipping ── */}
             {step === 1 && (
               <form onSubmit={paymentMethod === 'card' ? handleContinue : handleManualOrder} className="space-y-5">
+                <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', top: 'auto', width: 1, height: 1, overflow: 'hidden' }}>
+                  <label>Leave this field empty<input ref={honeypotRef} type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" /></label>
+                </div>
                 <div className={PANEL}>
                   <h2 className={H2}>{tr("Contact Information")}</h2>
                   <div className="space-y-4">

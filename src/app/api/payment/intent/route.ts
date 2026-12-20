@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { getStripe } from '@/lib/stripe'
-import { prisma } from '@/lib/prisma'
 import { rateLimit } from '@/lib/rate-limit'
-import { priceOrder } from '@/lib/order-pricing'
+import { priceOrder, discountAlreadyUsedBy, claimDiscountUse } from '@/lib/order-pricing'
+import { getCardPaymentsEnabled } from '@/lib/settings'
 
 const CartItemSchema = z.object({
   productId: z.string().min(1),
@@ -33,6 +33,11 @@ export async function POST(req: NextRequest) {
   if (!rl.ok) {
     return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
   }
+  // Card payments switched off in Admin → Payments: no PaymentIntents at all, so
+  // bots cannot use the shop's Stripe account for card testing.
+  if (!(await getCardPaymentsEnabled())) {
+    return NextResponse.json({ error: 'Card payments are not available' }, { status: 403 })
+  }
   try {
     const raw = await req.json()
     const body = BodySchema.safeParse(raw)
@@ -50,6 +55,14 @@ export async function POST(req: NextRequest) {
     const { total, shipping: shippingAmount, discountCode, discountAmount } = priced
     if (total < 0.5) {
       return NextResponse.json({ error: 'The order total is too low for card payment' }, { status: 400 })
+    }
+    if (discountCode) {
+      if (await discountAlreadyUsedBy(discountCode, customerEmail, customerPhone)) {
+        return NextResponse.json({ error: 'You have already used this discount code' }, { status: 400 })
+      }
+      if (!(await claimDiscountUse(discountCode))) {
+        return NextResponse.json({ error: 'This discount code has reached its usage limit' }, { status: 400 })
+      }
     }
     const amountInCents = Math.round(total * 100)
     const cartItemsForMeta = priced.cartItems
@@ -71,14 +84,6 @@ export async function POST(req: NextRequest) {
         ...(discountAmount && { discountAmount: String(discountAmount) }),
       },
     })
-
-    // Increment usage count for validated discount
-    if (discountCode) {
-      await prisma.discountCode.updateMany({
-        where: { code: discountCode.toUpperCase(), active: true },
-        data: { usedCount: { increment: 1 } },
-      }).catch(() => {}) // non-fatal
-    }
 
     return NextResponse.json({ clientSecret: paymentIntent.client_secret, total })
   } catch {

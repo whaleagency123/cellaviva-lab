@@ -21,12 +21,13 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Missing fields' }, { status: 400 })
   }
 
-  // For reset: the user must exist
+  // For reset: only an existing admin gets an e-mail, but the answer looks the
+  // same either way, so the form cannot be used to find out admin e-mail addresses.
   if (purpose === 'reset') {
     const admins = await getAllAdmins()
-    const user = admins.find(u => u.email.toLowerCase() === email.toLowerCase())
+    const user = admins.find(u => u.email.toLowerCase() === String(email).toLowerCase())
     if (!user) {
-      return NextResponse.json({ error: 'No admin found with that email' }, { status: 404 })
+      return NextResponse.json({ token: randomBytes(16).toString('hex') })
     }
   }
 

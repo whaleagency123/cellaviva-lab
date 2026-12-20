@@ -230,6 +230,10 @@ export const AR_DICT: Record<string, string> = {
   'One or more products are unavailable': 'بعض المنتجات غير متوفرة حاليًا',
   'We currently deliver only to Lebanon': 'نقوم حاليًا بالتوصيل داخل لبنان فقط',
   'Cash on delivery is not available for this country': 'الدفع عند الاستلام غير متاح لهذا البلد',
+  'Please enter a valid Lebanese phone number': 'يرجى إدخال رقم هاتف لبناني صحيح',
+  'Too many orders for this phone number. Please contact us on WhatsApp.': 'طلبات كثيرة جدًا لهذا الرقم. يرجى التواصل معنا عبر واتساب.',
+  'You have already used this discount code': 'لقد استخدمت رمز الخصم هذا من قبل',
+  'Card payments are not available': 'الدفع بالبطاقة غير متاح حاليًا',
   'Shipping within Lebanon is free on orders over $50; below that, delivery costs $5. We currently deliver only within Lebanon. Standard delivery takes 3–7 business days.':
     'التوصيل داخل لبنان مجاني للطلبات فوق 50$، وتكلفته 5$ للطلبات الأقل. نقوم حاليًا بالتوصيل داخل لبنان فقط. يستغرق التوصيل العادي 3–7 أيام عمل.',
   'Missing required fields': 'يرجى تعبئة جميع الحقول المطلوبة',

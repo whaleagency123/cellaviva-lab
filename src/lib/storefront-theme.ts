@@ -10,7 +10,15 @@ const ICON_SIZE_MAP = { sm: '16px', md: '20px', lg: '24px' } as const
 const RADIUS_BTN_MAP = { pill: '9999px', lg: '16px', md: '12px', sm: '8px', none: '0px' } as const
 const RADIUS_CARD_MAP = { xl: '24px', lg: '16px', md: '12px', sm: '8px', none: '0px' } as const
 
-export function buildCssVars(t: StorefrontTheme): string {
+/** A stored theme value made safe inside a CSS declaration in a <style> tag. */
+function cssValue(v: unknown): string {
+  return String(v ?? '').replace(/[<>{};\\]/g, '').slice(0, 200)
+}
+
+export function buildCssVars(raw: StorefrontTheme): string {
+  const t = Object.fromEntries(
+    Object.entries(raw).map(([k, v]) => [k, typeof v === 'string' ? cssValue(v) : v]),
+  ) as StorefrontTheme
   const displayStack = t.sfFontDisplay === 'Cormorant Garamond'
     ? `var(--font-display,'Cormorant Garamond',serif)`
     : `'${t.sfFontDisplay}',serif`

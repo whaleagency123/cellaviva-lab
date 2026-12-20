@@ -19,8 +19,14 @@ export async function rateLimit(
   route: string,
   opts: RateLimitOptions,
 ): Promise<{ ok: boolean; retryAfter?: number }> {
-  const ip = getIp(req)
-  const key = `${route}:${ip}`
+  return rateLimitKey(`${route}:${getIp(req)}`, opts)
+}
+
+/** Rate limit on any key, e.g. `order-phone:+9613123456` (per phone number, per account). */
+export async function rateLimitKey(
+  key: string,
+  opts: RateLimitOptions,
+): Promise<{ ok: boolean; retryAfter?: number }> {
   const now = new Date()
 
   try {

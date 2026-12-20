@@ -5,7 +5,15 @@ interface Props {
   metaId: string; gtmId: string; tiktokId: string; pinterestId: string; snapchatId: string
 }
 
-export function PixelScriptsClient({ metaId, gtmId, tiktokId, pinterestId, snapchatId }: Props) {
+/** Pixel IDs go into inline scripts, so only letters, digits, "-" and "_" are kept. */
+const cleanId = (v: string) => (v ?? '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64)
+
+export function PixelScriptsClient(props: Props) {
+  const metaId = cleanId(props.metaId)
+  const gtmId = cleanId(props.gtmId)
+  const tiktokId = cleanId(props.tiktokId)
+  const pinterestId = cleanId(props.pinterestId)
+  const snapchatId = cleanId(props.snapchatId)
   return (
     <>
       {metaId && (
