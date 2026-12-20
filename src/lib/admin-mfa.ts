@@ -72,7 +72,7 @@ export async function consumeChallenge(
   return { adminId: entry.username, email: entry.email }
 }
 
-/** "is***@gmail.com" — enough to recognise the mailbox, not enough to learn it. */
+/** "jo***@example.com" — enough to recognise the mailbox, not enough to learn it. */
 export function maskEmail(email: string): string {
   const [name, domain] = email.split('@')
   if (!domain) return '***'
