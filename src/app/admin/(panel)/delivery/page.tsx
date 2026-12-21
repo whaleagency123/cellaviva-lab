@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import {
   Truck, PackageCheck, Clock, Inbox, Banknote, Wallet, AlertTriangle, Phone, MessageCircle,
-  ChevronRight, Check, X, RefreshCw, Search, Loader2,
+  ChevronRight, Check, X, RefreshCw, Search, Loader2, Printer,
 } from 'lucide-react'
 import { Page, PageHeader, Card, Badge, btn } from '@/components/admin/ui'
 import { cn } from '@/lib/utils'
@@ -165,6 +165,12 @@ export default function DeliveryPage() {
           <h2 className="text-lg font-semibold text-[#10231A]">{tabs.find(t => t.key === tab)?.label ?? 'All'}</h2>
           <Badge>{rows.length}</Badge>
           <button onClick={() => setTab('all')} className={cn('text-[12.5px] underline-offset-2 hover:underline', tab === 'all' ? 'text-[#1F4D3A] font-semibold' : 'text-[#566A5D]')}>show all</button>
+          {rows.length > 0 && (
+            <a href={`/admin/slips?ids=${rows.filter(r => r.status !== 'CANCELLED').slice(0, 100).map(r => r.id).join(',')}`} target="_blank" rel="noopener"
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[12.5px] font-medium text-[#1F4D3A] hover:bg-[#EEF5EF]" title="Packing slips for every order in this list (max. 100)">
+              <Printer className="h-3.5 w-3.5" />Packing slips
+            </a>
+          )}
         </div>
         <label className="relative sm:w-72">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8e9a90]" />
@@ -224,6 +230,7 @@ function OrderCard({ r, busy, onPatch, onResend }: { r: Row; busy: boolean; onPa
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-[12.5px] font-semibold text-[#1F4D3A]">#{r.shortId}</span>
+            <a href={`/admin/slips?ids=${r.id}`} target="_blank" rel="noopener" className="rounded-md p-1 text-[#8e9a90] hover:bg-[#F4F0E6] hover:text-[#1F4D3A]" title="Packing slip" aria-label={`Packing slip for order ${r.shortId}`}><Printer className="h-3.5 w-3.5" /></a>
             <Badge tone={STATUS[r.status].tone}>{STATUS[r.status].label}</Badge>
             <Badge tone={METHOD[r.method].tone}>{METHOD[r.method].label}</Badge>
             {r.payment === 'PAID' ? <Badge tone="green"><Check className="h-3 w-3" />Paid</Badge> : r.payment === 'PENDING' ? <Badge tone="red">Not paid</Badge> : <Badge>{r.payment.toLowerCase()}</Badge>}

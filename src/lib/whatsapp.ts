@@ -96,7 +96,7 @@ export function waNumber(phone: string | null | undefined): string | null {
 }
 
 export const maskPhone = (n: string) => `…${n.slice(-3)}`
-export const orderNo = (id: string) => `#${id.slice(0, 8).toUpperCase()}`
+export const orderNo = (id: string) => `#${id.slice(0, 10).toUpperCase()}` // same number the customer sees at checkout and in e-mails
 
 /** Template parameters may not hold line breaks, tabs or long runs of spaces. */
 const clean = (s: string, max = 120) => s.replace(/[\r\n\t]+/g, ' ').replace(/\s{4,}/g, '   ').trim().slice(0, max) || '-'

@@ -522,20 +522,9 @@ export default function OrdersPage() {
     a.click(); URL.revokeObjectURL(url)
   }
 
+  /** Packing slip (print or save as PDF). The page escapes all customer data. */
   function printOrder(o: OrderDetail) {
-    const win = window.open('', '_blank')
-    if (!win) return
-    win.document.write(`<html><head><title>Order ${o.shortId}</title>
-      <style>body{font-family:sans-serif;padding:24px}h2{margin-bottom:8px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:8px;text-align:left}</style>
-      </head><body>
-      <h2>CELLAVIVA — Order ${o.shortId}</h2>
-      <p><b>Customer:</b> ${o.customer} | <b>Email:</b> ${o.email}</p>
-      <p><b>Status:</b> ${o.status} | <b>Payment:</b> ${o.payment} | <b>Channel:</b> ${o.source ?? 'Storefront'} | <b>Total:</b> $${o.total}</p>
-      <p><b>Ship to:</b> ${o.shippingAddress.line1}, ${o.shippingAddress.city}, ${o.shippingAddress.country}</p>
-      <table><tr><th>Product</th><th>Qty</th><th>Price</th></tr>
-      ${o.items.map(i => `<tr><td>${i.name}</td><td>${i.qty}</td><td>$${i.price}</td></tr>`).join('')}
-      </table></body></html>`)
-    win.document.close(); win.print()
+    window.open(`/admin/slips?ids=${encodeURIComponent(o.id)}`, '_blank', 'noopener')
   }
 
   return (
@@ -683,7 +672,7 @@ export default function OrdersPage() {
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <button onClick={() => detail && printOrder(detail)} className="p-2 text-white/30 hover:text-white/70 border border-white/10 rounded-lg hover:bg-white/5" title="Print order">
+                <button onClick={() => detail && printOrder(detail)} className="p-2 text-white/30 hover:text-white/70 border border-white/10 rounded-lg hover:bg-white/5" title="Packing slip (print or PDF)">
                   <Printer className="w-4 h-4" />
                 </button>
                 <button onClick={() => setDetail(null)} className="p-2 text-white/30 hover:text-white/70">
