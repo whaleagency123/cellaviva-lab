@@ -103,7 +103,7 @@ export function PluginRenderer({ plugins }: Props) {
       {wa?.settings.phoneNumber && <WhatsAppButton plugin={wa} />}
 
       {/* Cookie Banner */}
-      {cookie && <CookieBanner plugin={cookie} />}
+      {/* Cookie banner switched off: the shop shows no consent pop-up. */}
 
       {/* Exit Intent Popup */}
       {popup && <ExitIntentPopup plugin={popup} />}
