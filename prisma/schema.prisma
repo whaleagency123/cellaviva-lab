@@ -317,6 +317,7 @@ model OrderDelivery {
   deliveredAt     DateTime? @map("delivered_at")
   lang            String?
   waOptIn         Boolean?  @map("wa_opt_in")
+  settlementId    String?   @map("settlement_id")
   updatedAt       DateTime  @updatedAt @map("updated_at")
 
   @@map("order_delivery")
@@ -357,4 +358,25 @@ model AbandonedCart {
 
   @@index([updatedAt])
   @@map("abandoned_carts")
+}
+
+/// A settlement with a courier: cash they collected minus their delivery fees.
+model CourierSettlement {
+  id           String   @id
+  createdAt    DateTime @default(now()) @map("created_at")
+  courier      String
+  periodFrom   DateTime @map("period_from")
+  periodTo     DateTime @map("period_to")
+  orders       Int
+  cash         Float
+  fees         Float
+  net          Float
+  orderIds     Json     @map("order_ids")
+  paidOrderIds Json     @map("paid_order_ids")
+  reference    String?
+  note         String?
+  adminName    String?  @map("admin_name")
+
+  @@index([createdAt])
+  @@map("courier_settlements")
 }

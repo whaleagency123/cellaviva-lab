@@ -6,6 +6,7 @@ import {
   LayoutDashboard, ShoppingCart, BarChart3, Settings, Package, ExternalLink, Users, Tag, Bell,
   LogOut, Shield, Palette, Repeat2, Star, RotateCcw, Megaphone, Type, CreditCard, Newspaper,
   Puzzle, Layers, BookOpen, ShieldCheck, Radio, Truck, ScrollText, MessageCircle, Boxes, ShoppingBasket, Crown, Menu, X, ShieldAlert,
+  HandCoins,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Permission } from '@/lib/permissions-shared'
@@ -26,6 +27,7 @@ const GROUPS: { title: string; items: NavItem[] }[] = [
       { href: '/admin',          icon: LayoutDashboard, label: 'Dashboard',     need: 'dashboard' },
       { href: '/admin/live',     icon: Radio,           label: 'Live visitors', need: ['analytics', 'dashboard'] },
       { href: '/admin/delivery', icon: Truck,           label: 'Delivery',      need: 'orders' },
+      { href: '/admin/couriers', icon: HandCoins,       label: 'Courier settlement', need: 'orders' },
       { href: '/admin/whatsapp', icon: MessageCircle,   label: 'WhatsApp',      need: ['settings', 'orders'] },
     ],
   },
