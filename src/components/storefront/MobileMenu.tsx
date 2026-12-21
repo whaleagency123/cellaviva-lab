@@ -121,7 +121,7 @@ export function MobileMenu({ open, onClose, links }: MobileMenuProps) {
                   key={p.slug}
                   href={`/products/${p.slug}`}
                   onClick={onClose}
-                  className="group relative rounded-2xl overflow-hidden aspect-[4/5] bg-[var(--sf-ivory)] ring-1 ring-[var(--sf-border)]/60"
+                  className="group relative rounded-2xl overflow-hidden aspect-square bg-[var(--sf-ivory)] ring-1 ring-[var(--sf-border)]/60"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={p.image} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -154,7 +154,7 @@ export function MobileMenu({ open, onClose, links }: MobileMenuProps) {
             </a>
           )}
           <div className="flex items-center justify-between">
-            <ThemeSwitcher />
+            <ThemeSwitcher inline />
             <LanguageSwitcher />
           </div>
         </div>

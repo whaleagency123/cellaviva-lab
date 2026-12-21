@@ -11,7 +11,8 @@ const OPTIONS: { value: ThemeMode; icon: typeof Sun; label: string; ar: string }
   { value: 'system', icon: Monitor, label: 'System', ar: 'تلقائي' },
 ]
 
-export function ThemeSwitcher() {
+/** `inline` shows all three choices side by side (phone menu, where a dropdown would run off the screen). */
+export function ThemeSwitcher({ inline = false }: { inline?: boolean }) {
   const { mode, isDark, setMode } = useTheme()
   const tx = useTx()
   const [open, setOpen] = useState(false)
@@ -27,6 +28,28 @@ export function ThemeSwitcher() {
   }, [])
 
   const ActiveIcon = isDark ? Moon : Sun
+
+  if (inline) {
+    return (
+      <div role="group" aria-label={tx('Theme', 'المظهر')} className="inline-flex items-center gap-1 rounded-full border border-[var(--sf-border)] p-1">
+        {OPTIONS.map(({ value, icon: Icon, label, ar }) => (
+          <button
+            key={value}
+            onClick={() => setMode(value)}
+            aria-label={tx(label, ar)}
+            aria-pressed={mode === value}
+            className={`w-10 h-9 rounded-full flex items-center justify-center transition-colors ${
+              mode === value
+                ? 'bg-[var(--sf-gold)] text-[var(--sf-ink)]'
+                : 'text-[var(--sf-text-muted)] hover:text-[var(--sf-text)]'
+            }`}
+          >
+            <Icon className="w-4 h-4" strokeWidth={1.5} />
+          </button>
+        ))}
+      </div>
+    )
+  }
 
   return (
     <div ref={ref} className="relative">
