@@ -419,3 +419,25 @@ model StockBatch {
   @@index([productId])
   @@map("stock_batches")
 }
+
+/// A phone or browser of an admin that gets push notifications (e.g. new orders).
+model AdminPushSubscription {
+  id        String    @id @default(uuid())
+  createdAt DateTime  @default(now()) @map("created_at")
+  adminId   String    @map("admin_id")
+  endpoint  String    @unique
+  p256dh    String
+  auth      String
+  device    String?
+  lastOkAt  DateTime? @map("last_ok_at")
+
+  @@map("admin_push_subscriptions")
+}
+
+/// Orders already announced by push, so a repeated payment webhook does not ping twice.
+model AdminPushSent {
+  orderId   String   @id @map("order_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("admin_push_sent")
+}

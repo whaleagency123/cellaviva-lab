@@ -1,5 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
+import { Card } from '@/components/admin/ui'
+import { PushNotifications } from '@/components/admin/PushNotifications'
 import { Bell, Package, ShoppingCart, AlertTriangle, Users, X, CheckCheck } from 'lucide-react'
 
 type NotifType = 'order' | 'stock' | 'customer' | 'payment' | 'system'
@@ -127,7 +129,7 @@ export default function NotificationsPage() {
   const visible = filter === 'unread' ? notifs.filter(n => !n.read) : notifs
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 space-y-7 min-h-screen bg-[#0f1117]">
+    <div className="mx-auto max-w-[1200px] p-4 sm:p-6 lg:p-8 space-y-5 min-h-screen">
 
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
@@ -146,6 +148,10 @@ export default function NotificationsPage() {
           </button>
         )}
       </div>
+
+      <Card title="Phone notifications">
+        <PushNotifications />
+      </Card>
 
       {/* Filter tabs */}
       <div className="flex bg-white/5 rounded-xl p-1 gap-0.5 w-fit">

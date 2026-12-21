@@ -83,7 +83,7 @@ const ADMIN_APIS = [
   '/api/admin/orders', '/api/admin/payments', '/api/admin/customers', '/api/admin/products', '/api/admin/stats',
   '/api/admin/discounts', '/api/admin/reviews', '/api/admin/pixels', '/api/admin/plugins', '/api/admin/appearance',
   '/api/admin/custom-sections', '/api/admin/element-overrides', '/api/admin/subscriptions', '/api/admin/users',
-  '/api/admin/delivery', '/api/admin/live', '/api/admin/audit', '/api/admin/blog', '/api/admin/whatsapp', '/api/admin/stock', '/api/admin/carts', '/api/admin/customer-value', '/api/admin/slips', '/api/admin/courier-settlements', '/api/admin/returns', '/api/admin/daily-report', '/api/admin/stock/batches',
+  '/api/admin/delivery', '/api/admin/live', '/api/admin/audit', '/api/admin/blog', '/api/admin/whatsapp', '/api/admin/stock', '/api/admin/carts', '/api/admin/customer-value', '/api/admin/slips', '/api/admin/courier-settlements', '/api/admin/returns', '/api/admin/daily-report', '/api/admin/stock/batches', '/api/admin/push',
 ]
 
 test('every admin API refuses requests without a session', async () => {

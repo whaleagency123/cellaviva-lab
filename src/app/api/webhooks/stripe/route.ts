@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { notifyNewOrderLater } from '@/lib/admin-push'
 import Stripe from 'stripe'
 import { getStripe } from '@/lib/stripe'
 import { prisma } from '@/lib/prisma'
@@ -37,6 +38,7 @@ export async function POST(req: NextRequest) {
           include: { lineItems: { include: { product: { select: { title: true } } } } },
         })
         if (order) {
+          await notifyNewOrderLater(order.id)
           sendOrderConfirmationEmail({
             to:              order.customerEmail,
             customerName:    order.customerName,

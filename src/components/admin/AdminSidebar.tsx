@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { InstallApp } from './InstallApp'
+import { PushNotifications } from './PushNotifications'
 import type { Permission } from '@/lib/permissions-shared'
 
 type Need = Permission | Permission[] | 'any'
@@ -205,6 +206,7 @@ export function AdminSidebar() {
             <ExternalLink className="w-4 h-4 shrink-0 text-[#4A4A4A]" /> Online store
           </Link>
           <InstallApp />
+          <PushNotifications compact />
         </div>
 
         <div className="px-3 py-3 border-t border-[#E3E3E3] flex items-center gap-2.5">

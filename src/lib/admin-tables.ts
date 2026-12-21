@@ -102,6 +102,23 @@ const DDL = [
     CONSTRAINT "stock_batches_pkey" PRIMARY KEY ("id")
   )`,
   `CREATE INDEX IF NOT EXISTS "stock_batches_product_id_idx" ON "stock_batches"("product_id")`,
+  `CREATE TABLE IF NOT EXISTS "admin_push_subscriptions" (
+    "id" TEXT NOT NULL,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "admin_id" TEXT NOT NULL,
+    "endpoint" TEXT NOT NULL,
+    "p256dh" TEXT NOT NULL,
+    "auth" TEXT NOT NULL,
+    "device" TEXT,
+    "last_ok_at" TIMESTAMP(3),
+    CONSTRAINT "admin_push_subscriptions_pkey" PRIMARY KEY ("id")
+  )`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS "admin_push_subscriptions_endpoint_key" ON "admin_push_subscriptions"("endpoint")`,
+  `CREATE TABLE IF NOT EXISTS "admin_push_sent" (
+    "order_id" TEXT NOT NULL,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "admin_push_sent_pkey" PRIMARY KEY ("order_id")
+  )`,
   `CREATE TABLE IF NOT EXISTS "customer_messages" (
     "id" TEXT NOT NULL,
     "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,

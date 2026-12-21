@@ -13,6 +13,7 @@ import {
 import { adjustStock } from '@/lib/stock'
 import { syncOrderToWhale } from '@/lib/whale-sync'
 import { notifyLater, saveOrderContactPrefs } from '@/lib/whatsapp'
+import { notifyNewOrderLater } from '@/lib/admin-push'
 import { markRecovered } from '@/lib/abandoned-carts'
 
 const str = (max: number) => z.string().trim().max(max)
@@ -120,6 +121,8 @@ export async function POST(req: NextRequest) {
 
     await adjustStock(lineItems, 'decrement')
     await syncOrderToWhale(order.id)
+    // "New order" on the team's phones.
+    await notifyNewOrderLater(order.id)
 
     // The checkout is finished: it no longer counts as an abandoned cart.
     try {
