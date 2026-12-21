@@ -1,3 +1,5 @@
+import { runReviewRequests } from '@/lib/review-requests'
+import { runBackupIfDue } from '@/lib/backup'
 import 'server-only'
 import { createHash, randomUUID } from 'crypto'
 import { prisma } from './prisma'
@@ -175,6 +177,8 @@ export async function runCartJob(force = false): Promise<{ sent: number }> {
 
   // The morning report rides on the same traffic trigger (it sends once a day at most).
   await runDailyReportIfDue().catch((e) => console.error('[daily-report]', e))
+  await runReviewRequests().catch((e) => console.error('[review-requests]', e))
+  await runBackupIfDue().catch((e) => console.error('[backup]', e))
   await prisma.abandonedCart.deleteMany({ where: { updatedAt: { lt: new Date(now - 30 * 24 * HOUR) } } })
   const cfg = await getCartConfig()
   if (!cfg.enabled) return { sent: 0 }

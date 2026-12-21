@@ -5,13 +5,14 @@ import { MessageCircle, Check, Copy, AlertTriangle, Loader2, Send, PlugZap, Circ
 import { Page, PageHeader, Card, Stat, Badge, btn } from '@/components/admin/ui'
 import { cn } from '@/lib/utils'
 
-type WaEvent = 'received' | 'confirmed' | 'shipped' | 'delivered'
-const EVENTS: WaEvent[] = ['received', 'confirmed', 'shipped', 'delivered']
+type WaEvent = 'received' | 'confirmed' | 'shipped' | 'delivered' | 'review'
+const EVENTS: WaEvent[] = ['received', 'confirmed', 'shipped', 'delivered', 'review']
 const EVENT_INFO: Record<WaEvent, { label: string; when: string }> = {
   received: { label: 'Order received', when: 'Right after a customer orders (cash or Whish)' },
   confirmed: { label: 'Order confirmed', when: 'When the order goes to "Processing"' },
   shipped: { label: 'On the way', when: 'When the order goes to "On the way" – includes courier and driver phone' },
   delivered: { label: 'Delivered', when: 'When the order is marked "Delivered"' },
+  review: { label: 'Review request', when: 'A few days after delivery (set the days under Reviews)' },
 }
 
 interface Config { enabled: boolean; events: Record<WaEvent, boolean>; templates: Record<WaEvent, string> }

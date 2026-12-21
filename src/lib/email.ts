@@ -403,3 +403,65 @@ export async function sendTestEmail(to: string): Promise<{ ok: true } | { ok: fa
     return { ok: false, error: explainMailError(err) }
   }
 }
+
+/** The customer's invoice as a link they can open, print or save as PDF. */
+export async function sendInvoiceEmail(to: string, opts: { name: string; lang: 'en' | 'ar'; orderNo: string; invoiceNo: string; total: number; link: string }) {
+  const ar = opts.lang === 'ar'
+  const from = process.env.SMTP_FROM || 'CELLAVIVA LAB <noreply@cellavivalab.com>'
+  const first = escapeHtml(opts.name.split(/\s+/)[0] || opts.name)
+  const t = ar
+    ? { subject: `فاتورتك ${opts.invoiceNo} من CELLAVIVA LAB`, hi: `مرحباً ${first}،`, body: `مرفق رابط فاتورة طلبك <b dir="ltr">${escapeHtml(opts.orderNo)}</b>. يمكنك فتحها وطباعتها أو حفظها كملف PDF.`, cta: 'عرض الفاتورة', total: 'المجموع' }
+    : { subject: `Your invoice ${opts.invoiceNo} from CELLAVIVA LAB`, hi: `Hi ${first},`, body: `Here is the invoice for your order <b>${escapeHtml(opts.orderNo)}</b>. You can open it, print it or save it as a PDF.`, cta: 'View invoice', total: 'Total' }
+  const info = await createTransport().sendMail({
+    from, to, subject: t.subject,
+    html: emailWrapper(`
+      <div dir="${ar ? 'rtl' : 'ltr'}" style="text-align:${ar ? 'right' : 'left'}">
+        <p style="margin:0 0 8px;font-size:16px;color:#10231A">${t.hi}</p>
+        <p style="margin:0 0 16px;color:#555">${t.body}</p>
+        <p style="margin:0 0 20px;font-size:16px;font-weight:700;color:#10231A">${t.total}: <span dir="ltr">$${opts.total.toFixed(2)}</span></p>
+        <p style="margin:0"><a href="${escapeHtml(opts.link)}" style="display:inline-block;background:${BRAND_GREEN};color:#fff;text-decoration:none;padding:13px 22px;border-radius:10px;font-weight:600">${t.cta}</a></p>
+      </div>`),
+  })
+  if (!emailConfigured() && process.env.NODE_ENV !== 'production') console.log(`[DEV] Invoice ${opts.invoiceNo} (${opts.lang}) to ${to}: ${opts.link}`)
+  return info
+}
+
+/** A few days after delivery: ask the customer how they like their products. */
+export async function sendReviewRequestEmail(to: string, opts: { name: string; lang: 'en' | 'ar'; products: { title: string; image: string | null }[]; link: string }) {
+  const ar = opts.lang === 'ar'
+  const from = process.env.SMTP_FROM || 'CELLAVIVA LAB <noreply@cellavivalab.com>'
+  const site = 'https://www.cellavivalab.com'
+  const first = escapeHtml(opts.name.split(/\s+/)[0] || opts.name)
+  const t = ar
+    ? { subject: 'كيف وجدت منتجات CELLAVIVA؟', hi: `مرحباً ${first}،`, body: 'نأمل أن تكون منتجاتك قد أعجبتك. هل تشاركنا رأيك؟ يستغرق الأمر دقيقة واحدة ويساعد زبائن آخرين على الاختيار.', cta: 'اكتب تقييمك', stop: 'لا أريد طلبات تقييم بعد الآن' }
+    : { subject: 'How do you like your CELLAVIVA products?', hi: `Hi ${first},`, body: 'We hope you love your products. Would you share your opinion? It takes one minute and helps other customers choose.', cta: 'Write a review', stop: "Don't ask me again" }
+  const img = (src: string | null) => !src ? '' : `<img src="${escapeHtml(src.startsWith('http') ? src : site + src)}" width="56" height="56" alt="" style="border-radius:10px;object-fit:cover;display:block">`
+  const rows = opts.products.slice(0, 6).map((p) => `<tr><td style="padding:8px 0;width:64px">${img(p.image)}</td><td style="padding:8px;text-align:${ar ? 'right' : 'left'}">${escapeHtml(p.title)}</td></tr>`).join('')
+  const info = await createTransport().sendMail({
+    from, to, subject: t.subject,
+    html: emailWrapper(`
+      <div dir="${ar ? 'rtl' : 'ltr'}" style="text-align:${ar ? 'right' : 'left'}">
+        <p style="margin:0 0 8px;font-size:16px;color:#10231A">${t.hi}</p>
+        <p style="margin:0 0 16px;color:#555">${t.body}</p>
+        <table width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;color:#10231A;margin-bottom:18px">${rows}</table>
+        <p style="margin:0 0 24px"><a href="${escapeHtml(opts.link)}" style="display:inline-block;background:${BRAND_GREEN};color:#fff;text-decoration:none;padding:13px 22px;border-radius:10px;font-weight:600">${t.cta} ★★★★★</a></p>
+        <p style="margin:0;font-size:12px"><a href="${escapeHtml(opts.link)}?stop=1" style="color:#999">${t.stop}</a></p>
+      </div>`),
+  })
+  if (!emailConfigured() && process.env.NODE_ENV !== 'production') console.log(`[DEV] Review request (${opts.lang}) to ${to}: ${opts.link}`)
+  return info
+}
+
+/** The weekly backup as an attachment (gzip JSON). */
+export async function sendBackupEmail(to: string[], opts: { fileName: string; data: Buffer; summary: string }) {
+  const from = process.env.SMTP_FROM || 'CELLAVIVA Admin <noreply@cellavivalab.com>'
+  const info = await createTransport().sendMail({
+    from, to: to.join(', '), subject: `CELLAVIVA backup ${opts.fileName.replace(/^cellaviva-backup-|\.json\.gz$/g, '')}`,
+    html: emailWrapper(`<p style="margin:0 0 10px;color:#10231A;font-size:15px">Your automatic backup is attached.</p>
+      <p style="margin:0 0 10px;color:#555;font-size:14px">${opts.summary}</p>
+      <p style="margin:0;color:#777;font-size:13px">It holds orders, customers, products and settings (no passwords). Keep this e-mail private. To restore, send the file to your developer.</p>`),
+    attachments: [{ filename: opts.fileName, content: opts.data, contentType: 'application/gzip' }],
+  })
+  if (!emailConfigured() && process.env.NODE_ENV !== 'production') console.log(`[DEV] Backup e-mail to ${to.join(', ')}: ${opts.fileName} (${opts.data.length} bytes)`)
+  return info
+}

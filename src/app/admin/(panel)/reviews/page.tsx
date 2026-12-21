@@ -1,5 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react'
+import ReviewRequests from '@/components/admin/ReviewRequests'
 import {
   Star, CheckCircle, XCircle, MessageSquare, Search,
   X, Shield, TrendingUp, RefreshCw, Loader2, Trash2,
@@ -132,6 +133,8 @@ export default function ReviewsPage() {
           <RefreshCw className="w-4 h-4" /> Refresh
         </button>
       </div>
+
+      <ReviewRequests />
 
       {/* Stats */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">

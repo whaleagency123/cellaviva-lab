@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import {
   Truck, PackageCheck, Clock, Inbox, Banknote, Wallet, AlertTriangle, Phone, MessageCircle,
-  ChevronRight, Check, X, RefreshCw, Search, Loader2, Printer,
+  ChevronRight, Check, X, RefreshCw, Search, Loader2, Printer, Receipt,
 } from 'lucide-react'
 import { Page, PageHeader, Card, Badge, btn } from '@/components/admin/ui'
 import { cn } from '@/lib/utils'
@@ -191,7 +191,7 @@ export default function DeliveryPage() {
   )
 }
 
-const WA_LABEL: Record<string, string> = { received: 'Order received', confirmed: 'Confirmed', shipped: 'On the way', delivered: 'Delivered' }
+const WA_LABEL: Record<string, string> = { received: 'Order received', confirmed: 'Confirmed', shipped: 'On the way', delivered: 'Delivered', review: 'Review request' }
 
 function WaLine({ r, busy, onResend }: { r: Row; busy: boolean; onResend: (event: string) => void }) {
   if (!r.waOptIn) return <p className="mt-2 text-[12px] text-[#8e9a90]">Customer did not want WhatsApp updates.</p>
@@ -231,6 +231,7 @@ function OrderCard({ r, busy, onPatch, onResend }: { r: Row; busy: boolean; onPa
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-[12.5px] font-semibold text-[#1F4D3A]">#{r.shortId}</span>
             <a href={`/admin/slips?ids=${r.id}`} target="_blank" rel="noopener" className="rounded-md p-1 text-[#8e9a90] hover:bg-[#F4F0E6] hover:text-[#1F4D3A]" title="Packing slip" aria-label={`Packing slip for order ${r.shortId}`}><Printer className="h-3.5 w-3.5" /></a>
+            <a href={`/admin/invoice?ids=${r.id}`} target="_blank" rel="noopener" className="rounded-md p-1 text-[#8e9a90] hover:bg-[#F4F0E6] hover:text-[#1F4D3A]" title="Invoice" aria-label={`Invoice for order ${r.shortId}`}><Receipt className="h-3.5 w-3.5" /></a>
             <Badge tone={STATUS[r.status].tone}>{STATUS[r.status].label}</Badge>
             <Badge tone={METHOD[r.method].tone}>{METHOD[r.method].label}</Badge>
             {r.payment === 'PAID' ? <Badge tone="green"><Check className="h-3 w-3" />Paid</Badge> : r.payment === 'PENDING' ? <Badge tone="red">Not paid</Badge> : <Badge>{r.payment.toLowerCase()}</Badge>}

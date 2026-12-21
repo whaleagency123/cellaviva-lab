@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import {
   Search, Filter, Download, X, ChevronRight, Package, Truck,
   CheckCircle, Clock, RotateCcw, MessageSquare,
-  Printer, MapPin, Mail, Phone, CreditCard, Tag,
+  Printer, Receipt, MapPin, Mail, Phone, CreditCard, Tag,
   Plus, Minus, ShoppingCart, MessageCircle, Share2, Heart,
 } from 'lucide-react'
 import type { FulfillmentStatus } from '@/types'
@@ -673,6 +673,9 @@ export default function OrdersPage() {
                 <button onClick={() => detail && printOrder(detail)} className="p-2 text-white/30 hover:text-white/70 border border-white/10 rounded-lg hover:bg-white/5" title="Packing slip (print or PDF)">
                   <Printer className="w-4 h-4" />
                 </button>
+                <a href={`/admin/invoice?ids=${encodeURIComponent(detail.id)}`} target="_blank" rel="noopener" className="p-2 text-white/30 hover:text-white/70 border border-white/10 rounded-lg hover:bg-white/5" title="Invoice (print, PDF, e-mail)" aria-label="Invoice">
+                  <Receipt className="w-4 h-4" />
+                </a>
                 <button onClick={() => setDetail(null)} className="p-2 text-white/30 hover:text-white/70">
                   <X className="w-5 h-5" />
                 </button>

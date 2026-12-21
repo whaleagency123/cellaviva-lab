@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import {
   LayoutDashboard, ShoppingCart, BarChart3, Settings, Package, ExternalLink, Users, Tag, Bell,
   LogOut, Shield, Palette, Repeat2, Star, RotateCcw, Megaphone, Type, CreditCard, Newspaper,
-  Puzzle, Layers, BookOpen, ShieldCheck, Radio, Truck, ScrollText, MessageCircle, Boxes, ShoppingBasket, Crown, Menu, X, ShieldAlert,
+  Puzzle, Layers, BookOpen, ShieldCheck, Radio, Truck, ScrollText, Calculator, DatabaseBackup, MessageCircle, Boxes, ShoppingBasket, Crown, Menu, X, ShieldAlert,
   HandCoins, Mail,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -13,7 +13,7 @@ import { InstallApp } from './InstallApp'
 import { PushNotifications } from './PushNotifications'
 import type { Permission } from '@/lib/permissions-shared'
 
-type Need = Permission | Permission[] | 'any'
+type Need = Permission | Permission[] | 'any' | 'super'
 
 interface NavItem {
   href: string
@@ -39,6 +39,7 @@ const GROUPS: { title: string; items: NavItem[] }[] = [
       { href: '/admin/orders',        icon: ShoppingCart, label: 'Orders',        need: 'orders' },
       { href: '/admin/carts',         icon: ShoppingBasket, label: 'Abandoned carts', need: ['orders', 'customers'] },
       { href: '/admin/payments',      icon: CreditCard,   label: 'Payments',      need: 'payments' },
+      { href: '/admin/accounting',    icon: Calculator,   label: 'Accounting',    need: ['payments', 'analytics'] },
       { href: '/admin/customers',     icon: Users,        label: 'Customers',     need: 'customers' },
       { href: '/admin/loyalty',       icon: Crown,        label: 'Customer value', need: 'customers' },
       { href: '/admin/subscriptions', icon: Repeat2,      label: 'Subscriptions', need: 'subscriptions' },
@@ -79,6 +80,7 @@ const GROUPS: { title: string; items: NavItem[] }[] = [
     items: [
       { href: '/admin/users',         icon: Shield,      label: 'Admin users',    need: 'users' },
       { href: '/admin/activity',      icon: ScrollText,  label: 'Activity log',   need: 'any' },
+      { href: '/admin/backups',       icon: DatabaseBackup, label: 'Backups',     need: 'super' },
       { href: '/admin/security',      icon: ShieldCheck, label: 'Login security', need: 'any' },
       { href: '/admin/notifications', icon: Bell,        label: 'Notifications',  need: 'any' },
     ],
@@ -97,6 +99,7 @@ interface Me {
 function allowed(me: Me | null, need: Need, fallback: boolean) {
   if (!me) return fallback
   if (me.role === 'super_admin' || need === 'any') return true
+  if (need === 'super') return false
   return (Array.isArray(need) ? need : [need]).some(p => me.permissions.includes(p))
 }
 

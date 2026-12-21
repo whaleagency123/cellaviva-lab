@@ -1,3 +1,4 @@
+import { isPrivateSettingKey } from '@/lib/private-settings'
 import { NextRequest, NextResponse } from 'next/server'
 import { revalidatePath } from 'next/cache'
 import { prisma } from '@/lib/prisma'
@@ -10,9 +11,7 @@ import { requireAdmin } from '@/lib/admin-guard'
  * session revocation). The settings editor cannot write them either: payout details
  * change only under Admin → Payments, login security only under Admin → Login Security.
  */
-function isPrivateKey(key: string) {
-  return key.startsWith('payout') || key.startsWith('adminMfa:') || key.startsWith('adminSess:') || key.startsWith('whatsapp:') || key.startsWith('stockAlert') || key.startsWith('cartReminders:') || key.startsWith('cartOptOut:') || key.startsWith('courierFees') || key.startsWith('dailyReport:') || key.startsWith('adminPush:')
-}
+const isPrivateKey = isPrivateSettingKey
 
 export async function GET() {
   // Public endpoint — storefront components read settings without auth

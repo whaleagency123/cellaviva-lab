@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import Image from 'next/image'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { Search, Menu, X } from 'lucide-react'
 import { useCartStore } from '@/store/cart'
@@ -10,6 +10,7 @@ import { StorefrontIcon } from './StorefrontIcon'
 import { AuthButton } from './AuthButton'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { ThemeSwitcher } from './ThemeSwitcher'
+import { MobileMenu } from './MobileMenu'
 import { useLanguage, useT, useTx } from '@/lib/i18n'
 import { CART_BUMP_EVENT } from '@/lib/fly-to-cart'
 import type { NavLink } from '@/types'
@@ -22,6 +23,7 @@ interface HeaderProps {
 
 export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'ShoppingBag' }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const closeMobile = useCallback(() => setMobileOpen(false), [])
   const [searchOpen, setSearchOpen] = useState(false)
   const t = useT()
   const tx = useTx()
@@ -162,27 +164,22 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
           </div>
         </div>
 
-        {/* Mobile Nav */}
-        <div className={`lg:hidden border-t border-[var(--sf-gold)]/20 bg-[var(--sf-bg)] px-4 space-y-1 overflow-hidden transition-all duration-500 ease-in-out ${mobileOpen ? 'max-h-[34rem] py-5 opacity-100' : 'max-h-0 opacity-0'}`}>
-          {navLinks.map((l) => {
-            const arLabel: Record<string, string> = {
-              'Shop All': t('nav.shopAll'), 'Collection': t('nav.shopAll'), 'The Science': t('nav.theScience'),
-              'Subscribe & Save': t('nav.subscribeSave'),
-              'Take the Quiz': t('nav.takeTheQuiz'), 'Blog': t('nav.blog'),
-              'About': t('nav.about'), 'Contact': t('nav.contact'),
-            }
-            return (
-              <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="block text-[0.95rem] text-[var(--sf-text)] hover:text-[var(--sf-gold-dark)] border-b border-[var(--sf-border)]/50 last:border-0 px-2 py-3 transition-colors" style={{ fontFamily: 'var(--sf-font-display)', fontSize: '1.35rem' }}>
-                {isRTL ? (arLabel[l.label] || l.label) : l.label}
-              </Link>
-            )
-          })}
-          <div className="sm:hidden flex items-center justify-between gap-3 px-2 pt-4">
-            <ThemeSwitcher />
-            <LanguageSwitcher />
-          </div>
-        </div>
       </header>
+
+      {/* Phone menu lives outside the header: the header's blur would trap a fixed overlay inside it. */}
+      <MobileMenu
+        open={mobileOpen}
+        onClose={closeMobile}
+        links={navLinks.map(l => {
+          const arLabel: Record<string, string> = {
+            'Shop All': t('nav.shopAll'), 'Collection': t('nav.shopAll'), 'The Science': t('nav.theScience'),
+            'Subscribe & Save': t('nav.subscribeSave'),
+            'Take the Quiz': t('nav.takeTheQuiz'), 'Blog': t('nav.blog'),
+            'About': t('nav.about'), 'Contact': t('nav.contact'),
+          }
+          return { href: l.href, label: isRTL ? (arLabel[l.label] || l.label) : l.label }
+        })}
+      />
 
       <CartDrawer />
     </>

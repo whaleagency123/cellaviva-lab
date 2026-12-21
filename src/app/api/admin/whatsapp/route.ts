@@ -67,7 +67,7 @@ export async function PUT(req: NextRequest) {
     if (!to) return NextResponse.json({ error: 'Please enter a valid Lebanese number' }, { status: 400 })
     const { event, lang } = parsed.data
     const cfg = await getWaConfig()
-    const sample = { received: ['Test', '#TEST0001', '$49.00'], confirmed: ['Test', '#TEST0001'], shipped: ['Test', '#TEST0001', lang === 'ar' ? 'مندوب التوصيل لدينا' : 'our own courier'], delivered: ['Test', '#TEST0001'] }[event]
+    const sample = { received: ['Test', '#TEST0001', '$49.00'], confirmed: ['Test', '#TEST0001'], shipped: ['Test', '#TEST0001', lang === 'ar' ? 'مندوب التوصيل لدينا' : 'our own courier'], delivered: ['Test', '#TEST0001'], review: ['Test', '#TEST0001', 'https://www.cellavivalab.com'] }[event]
     const r = await sendTemplate(to, cfg.templates[event], lang, sample)
     await audit(req, { ...who, action: 'WhatsApp test sent', target: maskPhone(to), detail: `${event} · ${lang} · ${r.ok ? 'sent' : r.error}` })
     return r.ok ? NextResponse.json({ ok: true }) : NextResponse.json({ error: r.error }, { status: 502 })

@@ -1,3 +1,4 @@
+import { orderLink } from '@/lib/order-links'
 import 'server-only'
 import { randomUUID } from 'crypto'
 import { prisma } from './prisma'
@@ -12,7 +13,7 @@ import { ensureAdminTables } from './admin-tables'
  * only in environment variables, never in the database.
  */
 
-export const WA_EVENTS = ['received', 'confirmed', 'shipped', 'delivered'] as const
+export const WA_EVENTS = ['received', 'confirmed', 'shipped', 'delivered', 'review'] as const
 export type WaEvent = (typeof WA_EVENTS)[number]
 
 export type WaConfig = {
@@ -25,12 +26,13 @@ export const WA_CONFIG_KEY = 'whatsapp:config'
 
 export const DEFAULT_WA_CONFIG: WaConfig = {
   enabled: false,
-  events: { received: true, confirmed: true, shipped: true, delivered: true },
+  events: { received: true, confirmed: true, shipped: true, delivered: true, review: true },
   templates: {
     received: 'cellaviva_order_received',
     confirmed: 'cellaviva_order_confirmed',
     shipped: 'cellaviva_order_shipped',
     delivered: 'cellaviva_order_delivered',
+    review: 'cellaviva_review_request',
   },
 }
 
@@ -55,6 +57,11 @@ export const WA_TEMPLATE_TEXTS: Record<WaEvent, { en: string; ar: string; params
     en: 'Hi {{1}}, your order {{2}} has been delivered. Thank you for choosing CELLAVIVA LAB! Any questions? Just reply to this message.',
     ar: 'مرحباً {{1}}، تم توصيل طلبك {{2}}. شكراً لاختيارك CELLAVIVA LAB! لأي سؤال، رد على هذه الرسالة.',
     params: ['Customer first name', 'Order number'],
+  },
+  review: {
+    en: 'Hi {{1}}, we hope you love your order {{2}}. Would you share your opinion? It takes one minute: {{3}}',
+    ar: 'مرحباً {{1}}، نأمل أن يكون طلبك {{2}} قد أعجبك. هل تشاركنا رأيك؟ يستغرق الأمر دقيقة واحدة: {{3}}',
+    params: ['Customer first name', 'Order number', 'Review link'],
   },
 }
 
@@ -127,6 +134,8 @@ async function prepare(orderId: string, event: WaEvent): Promise<Prepared | { sk
     if (delivery?.tracking) parts.push(lang === 'ar' ? `رقم التتبع ${delivery.tracking}` : `tracking ${delivery.tracking}`)
     const details = parts.length ? parts.join(lang === 'ar' ? '، ' : ', ') : (lang === 'ar' ? 'مندوب التوصيل لدينا' : 'our own courier')
     params = [first, no, clean(details)]
+  } else if (event === 'review') {
+    params = [first, no, await orderLink('review', order.id)]
   } else {
     params = [first, no]
   }

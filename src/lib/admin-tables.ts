@@ -150,6 +150,34 @@ const DDL = [
     CONSTRAINT "abandoned_carts_pkey" PRIMARY KEY ("id")
   )`,
   `CREATE INDEX IF NOT EXISTS "abandoned_carts_updated_at_idx" ON "abandoned_carts"("updated_at")`,
+  `CREATE TABLE IF NOT EXISTS "review_requests" (
+    "order_id" TEXT NOT NULL,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "status" TEXT NOT NULL,
+    "email_status" TEXT,
+    "whatsapp_status" TEXT,
+    "error" TEXT,
+    "reviewed_at" TIMESTAMP(3),
+    CONSTRAINT "review_requests_pkey" PRIMARY KEY ("order_id")
+  )`,
+  `CREATE TABLE IF NOT EXISTS "order_invoices" (
+    "order_id" TEXT NOT NULL,
+    "number" INTEGER NOT NULL,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT "order_invoices_pkey" PRIMARY KEY ("order_id")
+  )`,
+  `CREATE UNIQUE INDEX IF NOT EXISTS "order_invoices_number_key" ON "order_invoices"("number")`,
+  `CREATE TABLE IF NOT EXISTS "backup_runs" (
+    "id" TEXT NOT NULL,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "kind" TEXT NOT NULL,
+    "status" TEXT NOT NULL,
+    "bytes" INTEGER,
+    "tables" INTEGER,
+    "rows" INTEGER,
+    "detail" TEXT,
+    CONSTRAINT "backup_runs_pkey" PRIMARY KEY ("id")
+  )`,
 ]
 
 let ready: Promise<boolean> | null = null
