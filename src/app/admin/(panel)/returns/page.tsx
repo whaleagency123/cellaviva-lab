@@ -1,364 +1,252 @@
 'use client'
-import { useState, useEffect } from 'react'
-import {
-  RotateCcw, Search, X, ChevronRight,
-  CheckCircle, XCircle, Package, DollarSign,
-  AlertTriangle, Clock, ArrowDownLeft, Mail,
-  TrendingDown,
-} from 'lucide-react'
 
-type ReturnStatus = 'REQUESTED' | 'APPROVED' | 'ITEM_RECEIVED' | 'REFUNDED' | 'REJECTED'
+import { useCallback, useEffect, useState } from 'react'
+import { RotateCcw, Plus, Search, Loader2, Undo2, PackageCheck, Banknote, Percent, X, MessageCircle } from 'lucide-react'
+import { Page, PageHeader, Card, Stat, Badge, btn } from '@/components/admin/ui'
+import { cn } from '@/lib/utils'
 
-type ReturnReason =
-  | 'Damaged / Defective'
-  | 'Wrong item sent'
-  | 'Not as described'
-  | 'Changed mind'
-  | 'No results'
-  | 'Allergic reaction'
-  | 'Refunded order'
-
-interface ReturnRequest {
-  id: string
-  orderId: string
-  customer: string
-  email: string
-  product: string
-  qty: number
-  reason: ReturnReason
-  details: string
-  status: ReturnStatus
-  requestedAt: string
-  refundAmount: number
-  refundMethod: 'Original Payment' | 'Store Credit'
-  timeline: { label: string; date: string; done: boolean }[]
+type Status = 'REQUESTED' | 'APPROVED' | 'RECEIVED' | 'REFUNDED' | 'REJECTED'
+interface Item { productId: string; title: string; quantity: number; price: number }
+interface Ret {
+  id: string; createdAt: string; status: Status; reason: string; note: string | null; items: Item[]
+  refundAmount: number; restock: boolean; restocked: boolean; refundedAt: string | null; adminName: string | null
+  order: { number: string; customer: string; phone: string | null; total: number; method: string }
+}
+interface Data {
+  reasons: Record<string, string>
+  stats: { returns90: number; rate90: number; refunded90: number; open: number }
+  byReason: { key: string; label: string; count: number }[]
+  byProduct: { title: string; units: number; topReason: string }[]
+  unrecorded: { number: string; customer: string; total: number; refundedAt: string }[]
+  returns: Ret[]
+}
+interface FoundOrder {
+  id: string; number: string; customer: string; status: string; payment: string; method: string; total: number
+  refundable: number; stockAlreadyBack: boolean; earlierReturns: number
+  items: { productId: string; title: string; price: number; ordered: number; left: number }[]
 }
 
-interface AdminOrder {
-  shortId: string; customer: string; email: string; date: string; payment: string; total: number
-  items: { name: string; qty: number }[]; notes: { text: string }[]
+const money = (n: number) => `$${n.toFixed(2)}`
+const when = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+const TONE: Record<Status, 'gold' | 'blue' | 'violet' | 'green' | 'red'> = { REQUESTED: 'gold', APPROVED: 'blue', RECEIVED: 'violet', REFUNDED: 'green', REJECTED: 'red' }
+const LABEL: Record<Status, string> = { REQUESTED: 'Requested', APPROVED: 'Approved', RECEIVED: 'Item received', REFUNDED: 'Refunded', REJECTED: 'Rejected' }
+const METHOD: Record<string, string> = { cod: 'Cash', whish: 'Whish', card: 'Card', admin: 'Manual', other: 'Other' }
+
+async function call(method: string, body: unknown) {
+  const r = await fetch('/api/admin/returns', { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+  const j = await r.json().catch(() => ({}))
+  if (!r.ok) throw new Error(j.error ?? 'Something went wrong')
+  return j
 }
 
-/** Refunded orders, shown as completed returns. */
-function refundedToReturn(o: AdminOrder): ReturnRequest {
-  const date = new Date(o.date).toISOString().split('T')[0]
-  return {
-    id: `RET-${o.shortId}`,
-    orderId: o.shortId,
-    customer: o.customer,
-    email: o.email,
-    product: o.items.map(i => (i.qty > 1 ? `${i.name} ×${i.qty}` : i.name)).join(', '),
-    qty: 1,
-    reason: 'Refunded order',
-    details: o.notes.map(n => n.text).join(' · ') || 'Marked as refunded in Orders.',
-    status: 'REFUNDED',
-    requestedAt: date,
-    refundAmount: o.total,
-    refundMethod: 'Original Payment',
-    timeline: [
-      { label: 'Order placed', date, done: true },
-      { label: 'Refund processed', date: '', done: true },
-    ],
-  }
+async function lookup(code: string): Promise<{ ok: boolean; order?: FoundOrder; error?: string }> {
+  const r = await fetch(`/api/admin/returns?order=${encodeURIComponent(code)}`, { cache: 'no-store' })
+  const j = await r.json().catch(() => ({}))
+  return { ok: r.ok, order: j.order, error: j.error }
 }
-
-const STATUS_STYLE: Record<ReturnStatus, string> = {
-  REQUESTED:     'bg-amber-500/15 text-amber-400',
-  APPROVED:      'bg-blue-500/15 text-blue-400',
-  ITEM_RECEIVED: 'bg-purple-500/15 text-purple-400',
-  REFUNDED:      'bg-emerald-500/15 text-emerald-400',
-  REJECTED:      'bg-red-500/15 text-red-400',
-}
-
-const STATUS_LABEL: Record<ReturnStatus, string> = {
-  REQUESTED:     'Requested',
-  APPROVED:      'Approved',
-  ITEM_RECEIVED: 'Item Received',
-  REFUNDED:      'Refunded',
-  REJECTED:      'Rejected',
-}
-
-const CARD = 'bg-[#13161f] border border-white/5 rounded-2xl'
 
 export default function ReturnsPage() {
-  const [returns, setReturns] = useState<ReturnRequest[]>([])
-  const [orderCount, setOrderCount] = useState(0)
-  const [loading, setLoading] = useState(true)
+  const [data, setData] = useState<Data | null>(null)
+  const [msg, setMsg] = useState<{ text: string; error?: boolean } | null>(null)
+  const [filter, setFilter] = useState<'OPEN' | 'ALL' | Status>('OPEN')
+  const [creating, setCreating] = useState<string | null>(null)
 
-  useEffect(() => {
-    fetch('/api/admin/orders', { cache: 'no-store' })
-      .then(r => (r.ok ? r.json() : []))
-      .then((orders: AdminOrder[]) => {
-        setOrderCount(orders.length)
-        setReturns(orders.filter(o => o.payment === 'REFUNDED').map(refundedToReturn))
-      })
-      .catch(() => {})
-      .finally(() => setLoading(false))
+  const load = useCallback(() => {
+    fetch('/api/admin/returns', { cache: 'no-store' })
+      .then(async r => { const j = await r.json(); if (!r.ok) throw new Error(j.error ?? 'Could not load'); setData(j) })
+      .catch(e => setMsg({ text: e.message, error: true }))
   }, [])
-  const [filter, setFilter] = useState<'ALL' | ReturnStatus>('ALL')
-  const [search, setSearch] = useState('')
-  const [selected, setSelected] = useState<ReturnRequest | null>(null)
+  useEffect(() => { load() }, [load])
+  const done = (text: string, error?: boolean) => { setMsg({ text, error }); if (!error) load() }
 
-  function advanceStatus(id: string, newStatus: ReturnStatus) {
-    const today = new Date().toISOString().split('T')[0]
-    const stepIndex: Partial<Record<ReturnStatus, number>> = {
-      APPROVED: 1, ITEM_RECEIVED: 2, REFUNDED: 3, REJECTED: 1,
-    }
-    setReturns(prev => prev.map(r => {
-      if (r.id !== id) return r
-      const idx = stepIndex[newStatus] ?? 0
-      const timeline = r.timeline.map((t, i) => {
-        if (i < idx) return t
-        if (i === idx) return { ...t, done: true, date: t.date || today }
-        return t
-      })
-      return { ...r, status: newStatus, timeline }
-    }))
-    setSelected(prev => {
-      if (!prev || prev.id !== id) return prev
-      const idx = stepIndex[newStatus] ?? 0
-      const today2 = new Date().toISOString().split('T')[0]
-      const timeline = prev.timeline.map((t, i) => {
-        if (i < idx) return t
-        if (i === idx) return { ...t, done: true, date: t.date || today2 }
-        return t
-      })
-      return { ...prev, status: newStatus, timeline }
-    })
-  }
-
-  const counts: Record<string, number> = {
-    ALL:           returns.length,
-    REQUESTED:     returns.filter(r => r.status === 'REQUESTED').length,
-    APPROVED:      returns.filter(r => r.status === 'APPROVED').length,
-    ITEM_RECEIVED: returns.filter(r => r.status === 'ITEM_RECEIVED').length,
-    REFUNDED:      returns.filter(r => r.status === 'REFUNDED').length,
-    REJECTED:      returns.filter(r => r.status === 'REJECTED').length,
-  }
-
-  const totalRefunded = returns.filter(r => r.status === 'REFUNDED').reduce((s, r) => s + r.refundAmount, 0)
-  const openReturns   = returns.filter(r => ['REQUESTED', 'APPROVED', 'ITEM_RECEIVED'].includes(r.status)).length
-  const returnRate    = orderCount ? `${Math.round((counts.REFUNDED / orderCount) * 1000) / 10}%` : '0%'
-
-  const filtered = returns.filter(r => {
-    const matchFilter = filter === 'ALL' || r.status === filter
-    const q = search.toLowerCase()
-    const matchSearch = !q || r.customer.toLowerCase().includes(q) || r.id.toLowerCase().includes(q) || r.orderId.toLowerCase().includes(q)
-    return matchFilter && matchSearch
-  })
-
-  const FILTER_TABS = [
-    { key: 'ALL',           label: 'All' },
-    { key: 'REQUESTED',     label: 'Requested' },
-    { key: 'APPROVED',      label: 'Approved' },
-    { key: 'ITEM_RECEIVED', label: 'Received' },
-    { key: 'REFUNDED',      label: 'Refunded' },
-    { key: 'REJECTED',      label: 'Rejected' },
-  ] as const
-
-  const kpis = [
-    { label: 'Open Returns',    value: openReturns,           icon: Clock,         accent: '#f59e0b' },
-    { label: 'Refunded (Total)',value: `$${totalRefunded.toFixed(2)}`, icon: DollarSign, accent: '#f87171' },
-    { label: 'Return Rate',     value: returnRate,             icon: TrendingDown,  accent: '#a78bfa' },
-    { label: 'Pending Review',  value: counts.REQUESTED,       icon: AlertTriangle, accent: '#60a5fa' },
-  ]
+  if (!data) return <Page><PageHeader eyebrow="Sales" title="Returns" />{msg?.error ? <p className="text-sm text-[#B3261E]">{msg.text}</p> : <Loader2 className="h-5 w-5 animate-spin text-[#1F4D3A]" />}</Page>
+  const isOpen = (r: Ret) => r.status === 'REQUESTED' || r.status === 'APPROVED' || (r.status === 'RECEIVED' && r.refundAmount > 0)
+  const list = data.returns.filter(r => filter === 'ALL' ? true : filter === 'OPEN' ? isOpen(r) : r.status === filter)
+  const maxReason = Math.max(1, ...data.byReason.map(r => r.count))
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 space-y-7 min-h-screen bg-[#0f1117]">
+    <Page>
+      <PageHeader
+        eyebrow="Sales"
+        title="Returns"
+        subtitle="Every return with its reason: what came back, why, and what was refunded. Goods go back into stock when the parcel arrives."
+        actions={<button onClick={() => setCreating('')} className={btn.primary}><Plus className="h-4 w-4" />Record a return</button>}
+      />
+      {msg && <p className={cn('rounded-xl border px-4 py-2.5 text-sm', msg.error ? 'border-[#F3C9C4] bg-[#FBE9E7] text-[#B3261E]' : 'border-[#CFE0D3] bg-[#EEF5EF] text-[#1F4D3A]')}>{msg.text}</p>}
+      {creating !== null && <NewReturn initial={creating} reasons={data.reasons} onClose={() => setCreating(null)} onDone={(t, e) => { done(t, e); if (!e) setCreating(null) }} />}
 
-      {/* Header */}
-      <div className="flex items-center justify-between flex-wrap gap-4">
-        <div>
-          <h1 className="text-2xl font-black text-white flex items-center gap-2.5">
-            <RotateCcw className="w-6 h-6 text-purple-400" /> Returns &amp; Refunds
-          </h1>
-          <p className="text-white/40 text-sm mt-0.5">
-            Refunded orders appear here. To refund an order, open it in Orders and set Payment to REFUNDED.
-          </p>
-        </div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Stat label="Open returns" icon={RotateCcw} tone="gold" value={data.stats.open} hint="Waiting for a decision, the parcel or the refund" />
+        <Stat label="Returns · 90 days" icon={PackageCheck} tone="ink" value={data.stats.returns90} />
+        <Stat label="Return rate · 90 days" icon={Percent} tone={data.stats.rate90 > 5 ? 'red' : 'green'} value={`${data.stats.rate90}%`} hint="Orders with a return" />
+        <Stat label="Refunded · 90 days" icon={Banknote} value={money(data.stats.refunded90)} />
       </div>
 
-      {/* KPIs */}
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
-        {kpis.map(k => (
-          <div key={k.label} className={`${CARD} p-5`}>
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center mb-4" style={{ background: `${k.accent}18` }}>
-              <k.icon className="w-4 h-4" style={{ color: k.accent }} />
-            </div>
-            <p className="text-2xl font-black text-white">{k.value}</p>
-            <p className="text-xs text-white/35 mt-0.5">{k.label}</p>
+      {data.unrecorded.length > 0 && (
+        <Card title="Refunded orders without a reason">
+          <p className="mb-3 text-[13px] text-[#566A5D]">These orders were refunded before returns were tracked here. Add the reason so the numbers above are complete.</p>
+          <div className="flex flex-wrap gap-2">
+            {data.unrecorded.map(o => (
+              <button key={o.number} onClick={() => setCreating(o.number)} className={cn(btn.ghost, 'py-1.5 text-[12.5px]')}>
+                <span className="font-mono">#{o.number}</span><bdi>{o.customer}</bdi><span className="text-[#8e9a90]">{money(o.total)}</span>
+              </button>
+            ))}
           </div>
-        ))}
+        </Card>
+      )}
+
+      <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
+        <Card title="Why customers return · 90 days">
+          {data.byReason.length === 0 ? <p className="text-sm text-[#8e9a90]">No returns yet.</p> : (
+            <ul className="space-y-2.5">
+              {data.byReason.map(r => (
+                <li key={r.key} className="text-[13px]">
+                  <div className="mb-1 flex justify-between"><span>{r.label}</span><span className="tabular-nums text-[#566A5D]">{r.count}</span></div>
+                  <div className="h-2 rounded-full bg-[#F1ECE0]"><div className="h-2 rounded-full bg-[#1F4D3A]" style={{ width: `${(r.count / maxReason) * 100}%` }} /></div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+        <Card title="Most returned products · 90 days">
+          {data.byProduct.length === 0 ? <p className="text-sm text-[#8e9a90]">No returns yet.</p> : (
+            <div className="-mx-2 overflow-x-auto px-2"><table className="w-full text-[13px]">
+              <thead><tr className="text-left text-[11px] uppercase tracking-wider text-[#8e9a90]"><th className="py-1.5">Product</th><th className="text-right">Units</th><th className="pl-3">Main reason</th></tr></thead>
+              <tbody>{data.byProduct.map(p => <tr key={p.title} className="border-t border-[#F1ECE0]"><td className="py-2">{p.title}</td><td className="text-right tabular-nums">{p.units}</td><td className="pl-3 text-[#566A5D]">{p.topReason}</td></tr>)}</tbody>
+            </table></div>
+          )}
+        </Card>
       </div>
 
-      {/* Filter + Search */}
-      <div className="flex items-center justify-between flex-wrap gap-3">
-        <div className="flex bg-white/5 rounded-xl p-1 gap-0.5 flex-wrap">
-          {FILTER_TABS.map(t => (
-            <button key={t.key} onClick={() => setFilter(t.key)}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center gap-1.5 ${filter === t.key ? 'bg-white/10 text-white' : 'text-white/35 hover:text-white/60'}`}>
-              {t.label}
-              {counts[t.key] > 0 && (
-                <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${filter === t.key ? 'bg-white/15' : 'bg-white/5'}`}>{counts[t.key]}</span>
-              )}
+      <Card title="Returns">
+        <div className="mb-3 flex flex-wrap gap-1.5">
+          {(['OPEN', 'ALL', 'REQUESTED', 'APPROVED', 'RECEIVED', 'REFUNDED', 'REJECTED'] as const).map(f => (
+            <button key={f} onClick={() => setFilter(f)} className={cn('rounded-full border px-3 py-1 text-[12.5px]', filter === f ? 'border-[#1F4D3A] bg-[#1F4D3A] text-white' : 'border-[#E6DFCF] text-[#455a4d] hover:bg-[#F4F0E6]')}>
+              {f === 'OPEN' ? 'Open' : f === 'ALL' ? 'All' : LABEL[f]}
             </button>
           ))}
         </div>
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/25" />
-          <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search returns…"
-            className="bg-white/5 border border-white/10 rounded-xl pl-9 pr-4 py-2 text-sm text-white placeholder-white/25 focus:outline-none focus:border-white/25 transition-colors w-64" />
+        {list.length === 0 ? <p className="text-sm text-[#8e9a90]">Nothing here.</p> : <div className="divide-y divide-[#F1ECE0]">{list.map(r => <ReturnRow key={r.id} r={r} reasons={data.reasons} onDone={done} />)}</div>}
+      </Card>
+    </Page>
+  )
+}
+
+function ReturnRow({ r, reasons, onDone }: { r: Ret; reasons: Record<string, string>; onDone: (t: string, e?: boolean) => void }) {
+  const [busy, setBusy] = useState(false)
+  async function move(status: Status, extra: Record<string, unknown> = {}) {
+    if (status === 'REFUNDED' && !window.confirm(`Mark ${money(r.refundAmount)} as refunded to ${r.order.customer}?\n\nSend the money yourself (cash, Whish or the Stripe dashboard).`)) return
+    setBusy(true)
+    try { await call('PATCH', { id: r.id, status, ...extra }); onDone(`Return #${r.order.number}: ${LABEL[status].toLowerCase()}`) }
+    catch (e) { onDone(e instanceof Error ? e.message : 'Failed', true) }
+    finally { setBusy(false) }
+  }
+  async function editRefund() {
+    const v = window.prompt('Refund amount in $', String(r.refundAmount))
+    if (v === null) return
+    const n = Number(v.replace(',', '.'))
+    if (!Number.isFinite(n) || n < 0) return onDone('Enter a valid amount', true)
+    await move(r.status, { refundAmount: n })
+  }
+  const wa = r.order.phone ? `https://wa.me/${r.order.phone.replace(/\D/g, '')}` : null
+  return (
+    <div className="flex flex-wrap items-start justify-between gap-3 py-3">
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-mono text-[12px] text-[#1F4D3A]">#{r.order.number}</span>
+          <Badge tone={TONE[r.status]}>{LABEL[r.status]}</Badge>
+          <span className="text-[12px] text-[#8e9a90]">{when(r.createdAt)} · {METHOD[r.order.method] ?? r.order.method}</span>
+        </div>
+        <p className="mt-1 text-[14px] font-medium text-[#10231A]"><bdi>{r.order.customer}</bdi> · {reasons[r.reason] ?? r.reason}</p>
+        <p className="text-[12.5px] text-[#566A5D]">{r.items.map(i => `${i.quantity}× ${i.title}`).join(', ')}{r.restock ? (r.restocked ? ' · back in stock' : ' · goes back into stock when received') : ' · not restocked'}</p>
+        {r.note && <p className="mt-1 text-[12.5px] text-[#455a4d]">“{r.note}”</p>}
+      </div>
+      <div className="flex flex-col items-end gap-2">
+        <button onClick={editRefund} disabled={r.status === 'REFUNDED' || busy} className="text-right text-[15px] font-semibold tabular-nums text-[#10231A] disabled:cursor-default" title={r.status === 'REFUNDED' ? '' : 'Change the refund amount'}>
+          {money(r.refundAmount)}<span className="block text-[11px] font-normal text-[#8e9a90]">{r.status === 'REFUNDED' ? `refunded ${r.refundedAt ? when(r.refundedAt) : ''}` : 'to refund'}</span>
+        </button>
+        <div className="flex flex-wrap justify-end gap-1.5">
+          {wa && <a href={wa} target="_blank" rel="noopener" className={cn(btn.ghost, 'px-2 py-1.5')} aria-label="WhatsApp the customer"><MessageCircle className="h-4 w-4 text-[#1F8A4C]" /></a>}
+          {r.status === 'REQUESTED' && <button disabled={busy} onClick={() => move('APPROVED')} className={cn(btn.ghost, 'py-1.5')}>Approve</button>}
+          {(r.status === 'REQUESTED' || r.status === 'APPROVED') && <button disabled={busy} onClick={() => move('RECEIVED')} className={cn(btn.ghost, 'py-1.5')}>Item received</button>}
+          {['REQUESTED', 'APPROVED', 'RECEIVED'].includes(r.status) && r.refundAmount > 0 && <button disabled={busy} onClick={() => move('REFUNDED')} className={cn(btn.primary, 'py-1.5')}>Refunded</button>}
+          {(r.status === 'REQUESTED' || r.status === 'APPROVED') && <button disabled={busy} onClick={() => move('REJECTED')} className="rounded-lg px-2 py-1.5 text-[12.5px] text-[#8e9a90] hover:bg-[#F4F0E6] hover:text-[#B3261E]">Reject</button>}
+          {r.status === 'REJECTED' && <button disabled={busy} onClick={() => move('REQUESTED')} className={cn(btn.ghost, 'py-1.5')}><Undo2 className="h-4 w-4" />Reopen</button>}
         </div>
       </div>
+    </div>
+  )
+}
 
-      {/* Table */}
-      <div className={`${CARD} overflow-hidden`}>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-white/5">
-                {['Return ID', 'Order', 'Customer', 'Product', 'Reason', 'Status', 'Refund', ''].map(h => (
-                  <th key={h} className="px-5 py-3 text-left text-[10px] font-semibold text-white/25 uppercase tracking-wider">{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/4">
-              {filtered.map(r => (
-                <tr key={r.id} className="hover:bg-white/3 transition-colors cursor-pointer" onClick={() => setSelected(r)}>
-                  <td className="px-5 py-3.5 font-mono text-xs text-purple-400 font-semibold">{r.id}</td>
-                  <td className="px-5 py-3.5 font-mono text-xs text-[#4ade80] font-semibold">{r.orderId}</td>
-                  <td className="px-5 py-3.5">
-                    <div className="font-semibold text-white/80 text-xs">{r.customer}</div>
-                    <div className="text-white/30 text-[10px]">{r.email}</div>
-                  </td>
-                  <td className="px-5 py-3.5 text-white/50 text-xs max-w-[140px] truncate">{r.product}{r.qty > 1 ? ` ×${r.qty}` : ''}</td>
-                  <td className="px-5 py-3.5 text-white/50 text-xs max-w-[120px] truncate">{r.reason}</td>
-                  <td className="px-5 py-3.5">
-                    <span className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${STATUS_STYLE[r.status]}`}>
-                      {STATUS_LABEL[r.status]}
-                    </span>
-                  </td>
-                  <td className="px-5 py-3.5 font-bold text-white text-xs">${r.refundAmount}</td>
-                  <td className="px-5 py-3.5"><ChevronRight className="w-4 h-4 text-white/20" /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        {filtered.length === 0 && (
-          <div className="py-16 text-center text-white/30 text-sm">{loading ? 'Loading…' : returns.length === 0 ? 'No refunds yet.' : 'No returns match your search.'}</div>
-        )}
-      </div>
+function NewReturn({ initial, reasons, onClose, onDone }: { initial: string; reasons: Record<string, string>; onClose: () => void; onDone: (t: string, e?: boolean) => void }) {
+  const [code, setCode] = useState(initial)
+  const [order, setOrder] = useState<FoundOrder | null>(null)
+  const [err, setErr] = useState('')
+  const [qty, setQty] = useState<Record<string, number>>({})
+  const [reason, setReason] = useState('damaged')
+  const [note, setNote] = useState('')
+  const [refund, setRefund] = useState('')
+  const [restock, setRestock] = useState(true)
+  const [status, setStatus] = useState<Status>('REQUESTED')
+  const [busy, setBusy] = useState(false)
 
-      {/* Detail Panel */}
-      {selected && (
-        <div className="fixed inset-0 z-50 flex">
-          <div className="flex-1 bg-black/50 backdrop-blur-sm" onClick={() => setSelected(null)} />
-          <div className="w-full max-w-md bg-[#13161f] border-l border-white/5 overflow-y-auto">
-            <div className="px-6 py-5 border-b border-white/5 flex items-center justify-between sticky top-0 bg-[#13161f] z-10">
-              <div>
-                <h2 className="font-bold text-white">{selected.id}</h2>
-                <p className="text-xs text-white/40 mt-0.5">{selected.customer} · {selected.orderId}</p>
-              </div>
-              <button onClick={() => setSelected(null)} className="text-white/30 hover:text-white transition-colors p-2 rounded-xl hover:bg-white/5">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <div className="p-6 space-y-6">
-              {/* Status */}
-              <span className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${STATUS_STYLE[selected.status]}`}>
-                {STATUS_LABEL[selected.status]}
-              </span>
+  const apply = useCallback((res: { ok: boolean; order?: FoundOrder; error?: string }) => {
+    setErr(''); setOrder(null)
+    if (!res.ok || !res.order) return setErr(res.error ?? 'Not found')
+    const o = res.order
+    setOrder(o)
+    setQty(Object.fromEntries(o.items.map(i => [i.productId, i.left])))
+    setRefund(String(o.payment === 'REFUNDED' ? o.refundable : Math.min(o.refundable, o.items.reduce((s, i) => s + i.left * i.price, 0)).toFixed(2)))
+    setRestock(!o.stockAlreadyBack)
+    if (o.payment === 'REFUNDED') setStatus('REFUNDED')
+  }, [])
+  const find = useCallback((c: string) => lookup(c).then(apply), [apply])
+  useEffect(() => { if (initial) lookup(initial).then(apply) }, [initial, apply])
 
-              {/* Details */}
-              <div className="space-y-3">
-                <div className="flex justify-between text-sm">
-                  <span className="text-white/40">Product</span>
-                  <span className="text-white/80 font-semibold text-right max-w-[200px]">{selected.product}{selected.qty > 1 ? ` ×${selected.qty}` : ''}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-white/40">Reason</span>
-                  <span className="text-white/80 font-semibold">{selected.reason}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-white/40">Refund Amount</span>
-                  <span className="font-bold text-white">${selected.refundAmount}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-white/40">Refund Method</span>
-                  <span className="text-white/80">{selected.refundMethod}</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-white/40">Requested</span>
-                  <span className="text-white/80">{selected.requestedAt}</span>
-                </div>
-              </div>
+  async function save() {
+    if (!order) return
+    setBusy(true)
+    try {
+      await call('POST', { order: order.id, items: Object.entries(qty).map(([productId, quantity]) => ({ productId, quantity })), reason, note: note || undefined, refundAmount: Number(refund.replace(',', '.')) || 0, restock, status })
+      onDone(`Return for #${order.number} recorded`)
+    } catch (e) { onDone(e instanceof Error ? e.message : 'Could not save', true) }
+    finally { setBusy(false) }
+  }
 
-              {/* Customer note */}
-              <div className="bg-white/4 border border-white/8 rounded-xl p-4">
-                <p className="text-[10px] font-bold text-white/30 uppercase tracking-wider mb-1.5">Customer Note</p>
-                <p className="text-sm text-white/60 leading-relaxed">{selected.details}</p>
-              </div>
-
-              {/* Timeline */}
-              <div>
-                <h3 className="text-[10px] font-bold text-white/30 uppercase tracking-wider mb-4">Timeline</h3>
-                <div className="space-y-0">
-                  {selected.timeline.map((t, i) => (
-                    <div key={i} className="flex items-start gap-3">
-                      <div className="flex flex-col items-center">
-                        <div className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${t.done ? 'bg-[#4ade80]/20' : 'bg-white/8'}`}>
-                          {t.done
-                            ? <CheckCircle className="w-3 h-3 text-[#4ade80]" />
-                            : <div className="w-2 h-2 rounded-full bg-white/20" />
-                          }
-                        </div>
-                        {i < selected.timeline.length - 1 && (
-                          <div className={`w-px h-8 mt-1 ${t.done ? 'bg-[#4ade80]/20' : 'bg-white/8'}`} />
-                        )}
-                      </div>
-                      <div className="pb-4">
-                        <p className={`text-sm font-semibold ${t.done ? 'text-white/80' : 'text-white/25'}`}>{t.label}</p>
-                        {t.date && <p className="text-[10px] text-white/30 mt-0.5">{t.date}</p>}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Actions */}
-              <div className="space-y-2 pt-2 border-t border-white/5">
-                <h3 className="text-[10px] font-bold text-white/30 uppercase tracking-wider mb-3">Actions</h3>
-
-                {selected.status === 'REQUESTED' && (
-                  <>
-                    <button onClick={() => advanceStatus(selected.id, 'APPROVED')} className="w-full flex items-center justify-center gap-2 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/20 text-emerald-400 font-semibold py-2.5 rounded-xl text-sm transition-colors">
-                      <CheckCircle className="w-4 h-4" /> Approve Return
-                    </button>
-                    <button onClick={() => advanceStatus(selected.id, 'REJECTED')} className="w-full flex items-center justify-center gap-2 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400 font-semibold py-2.5 rounded-xl text-sm transition-colors">
-                      <XCircle className="w-4 h-4" /> Reject Return
-                    </button>
-                  </>
-                )}
-                {selected.status === 'APPROVED' && (
-                  <button onClick={() => advanceStatus(selected.id, 'ITEM_RECEIVED')} className="w-full flex items-center justify-center gap-2 bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/20 text-purple-400 font-semibold py-2.5 rounded-xl text-sm transition-colors">
-                    <Package className="w-4 h-4" /> Mark Item Received
-                  </button>
-                )}
-                {selected.status === 'ITEM_RECEIVED' && (
-                  <button onClick={() => advanceStatus(selected.id, 'REFUNDED')} className="w-full flex items-center justify-center gap-2 bg-[#4ade80]/15 hover:bg-[#4ade80]/25 border border-[#4ade80]/20 text-[#4ade80] font-semibold py-2.5 rounded-xl text-sm transition-colors">
-                    <ArrowDownLeft className="w-4 h-4" /> Process Refund ${selected.refundAmount}
-                  </button>
-                )}
-
-                <button className="w-full flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white/60 font-semibold py-2.5 rounded-xl text-sm transition-colors">
-                  <Mail className="w-4 h-4" /> Email Customer
-                </button>
-              </div>
-            </div>
+  return (
+    <Card title="Record a return" action={<button onClick={onClose} className="rounded-lg p-1.5 text-[#8e9a90] hover:bg-[#F4F0E6]" aria-label="Close"><X className="h-4 w-4" /></button>}>
+      <form onSubmit={e => { e.preventDefault(); void find(code) }} className="flex max-w-md gap-2">
+        <input value={code} onChange={e => setCode(e.target.value)} placeholder="Order number, e.g. CMXWHDKRS0" className={btn.input} aria-label="Order number" />
+        <button className={btn.ghost}><Search className="h-4 w-4" />Find</button>
+      </form>
+      {err && <p className="mt-2 text-[13px] text-[#B3261E]">{err}</p>}
+      {order && (
+        <div className="mt-4 grid gap-4">
+          <p className="text-[13px] text-[#566A5D]"><b className="text-[#10231A]"><bdi>{order.customer}</bdi></b> · #{order.number} · {METHOD[order.method] ?? order.method} · total {money(order.total)} · {order.status.toLowerCase()} / {order.payment.toLowerCase()}{order.earlierReturns ? ` · ${order.earlierReturns} earlier return(s)` : ''}</p>
+          <div className="grid gap-2">
+            {order.items.map(i => (
+              <label key={i.productId} className="flex items-center justify-between gap-3 rounded-xl border border-[#E6DFCF] px-3 py-2 text-[13px]">
+                <span>{i.title} <span className="text-[#8e9a90]">· {money(i.price)} · {i.ordered} ordered{i.left < i.ordered ? `, ${i.ordered - i.left} already returned` : ''}</span></span>
+                <input type="number" min={0} max={i.left} value={qty[i.productId] ?? 0} disabled={i.left === 0} onChange={e => setQty({ ...qty, [i.productId]: Math.max(0, Math.min(i.left, Number(e.target.value) || 0)) })} className={cn(btn.input, 'w-20 text-right')} aria-label={`Units of ${i.title} returned`} />
+              </label>
+            ))}
+          </div>
+          <div className="grid gap-3 md:grid-cols-3">
+            <label className="text-[12px] text-[#566A5D]">Reason<select value={reason} onChange={e => setReason(e.target.value)} className={cn(btn.input, 'mt-1')}>{Object.entries(reasons).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
+            <label className="text-[12px] text-[#566A5D]">Refund ($, max {money(order.refundable)})<input value={refund} onChange={e => setRefund(e.target.value)} inputMode="decimal" className={cn(btn.input, 'mt-1')} /></label>
+            <label className="text-[12px] text-[#566A5D]">Status<select value={status} onChange={e => setStatus(e.target.value as Status)} className={cn(btn.input, 'mt-1')}>{(['REQUESTED', 'APPROVED', 'RECEIVED', 'REFUNDED'] as Status[]).map(s => <option key={s} value={s}>{LABEL[s]}</option>)}</select></label>
+          </div>
+          <label className="text-[12px] text-[#566A5D]">Note (optional)<input value={note} onChange={e => setNote(e.target.value)} maxLength={1000} placeholder="What the customer said" className={cn(btn.input, 'mt-1')} /></label>
+          <label className="flex items-center gap-2 text-[13px] text-[#455a4d]">
+            <input type="checkbox" checked={restock} disabled={order.stockAlreadyBack} onChange={e => setRestock(e.target.checked)} className="accent-[#1F4D3A]" />
+            Put the goods back into stock when received{order.stockAlreadyBack && <span className="text-[#8e9a90]"> (already back: the order was cancelled)</span>}
+          </label>
+          <div className="flex justify-end gap-2">
+            <button onClick={onClose} className={btn.ghost}>Cancel</button>
+            <button onClick={save} disabled={busy} className={btn.primary}>{busy && <Loader2 className="h-4 w-4 animate-spin" />}Save return</button>
           </div>
         </div>
       )}
-    </div>
+    </Card>
   )
 }

@@ -70,6 +70,24 @@ const DDL = [
     CONSTRAINT "courier_settlements_pkey" PRIMARY KEY ("id")
   )`,
   `CREATE INDEX IF NOT EXISTS "courier_settlements_created_at_idx" ON "courier_settlements"("created_at")`,
+  `CREATE TABLE IF NOT EXISTS "order_returns" (
+    "id" TEXT NOT NULL,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "order_id" TEXT NOT NULL,
+    "status" TEXT NOT NULL,
+    "reason" TEXT NOT NULL,
+    "note" TEXT,
+    "items" JSONB NOT NULL,
+    "refund_amount" DOUBLE PRECISION NOT NULL,
+    "restock" BOOLEAN NOT NULL,
+    "restocked_at" TIMESTAMP(3),
+    "refunded_at" TIMESTAMP(3),
+    "admin_name" TEXT,
+    CONSTRAINT "order_returns_pkey" PRIMARY KEY ("id")
+  )`,
+  `CREATE INDEX IF NOT EXISTS "order_returns_order_id_idx" ON "order_returns"("order_id")`,
+  `CREATE INDEX IF NOT EXISTS "order_returns_created_at_idx" ON "order_returns"("created_at")`,
   `CREATE TABLE IF NOT EXISTS "customer_messages" (
     "id" TEXT NOT NULL,
     "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,

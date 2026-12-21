@@ -380,3 +380,24 @@ model CourierSettlement {
   @@index([createdAt])
   @@map("courier_settlements")
 }
+
+/// A return of (part of) an order, with the customer's reason.
+model OrderReturn {
+  id           String    @id
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @default(now()) @map("updated_at")
+  orderId      String    @map("order_id")
+  status       String
+  reason       String
+  note         String?
+  items        Json
+  refundAmount Float     @map("refund_amount")
+  restock      Boolean
+  restockedAt  DateTime? @map("restocked_at")
+  refundedAt   DateTime? @map("refunded_at")
+  adminName    String?   @map("admin_name")
+
+  @@index([orderId])
+  @@index([createdAt])
+  @@map("order_returns")
+}
