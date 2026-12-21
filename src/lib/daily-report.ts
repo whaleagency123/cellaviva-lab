@@ -3,6 +3,7 @@ import { prisma } from './prisma'
 import { ensureAdminTables } from './admin-tables'
 import { paymentKind } from './order-status'
 import { getStockOverview } from './stock-alerts'
+import { getBatchOverview } from './batches'
 import { DEFAULT_SETTINGS } from './settings'
 import { emailConfigured, escapeHtml, sendAdminEmail, wrapAdminEmail } from './email'
 
@@ -83,13 +84,14 @@ export async function buildReport(ymd?: string) {
   const seen = new Set([...earlier.map((e) => e.customerEmail.toLowerCase()), ...earlier.map((e) => e.customerPhone).filter(Boolean) as string[]])
   const returning = today.filter((o) => seen.has(o.customerEmail.toLowerCase()) || (o.customerPhone && seen.has(o.customerPhone))).length
 
-  const [visitors, toShip, codOpen, openReturns, carts, stock] = await Promise.all([
+  const [visitors, toShip, codOpen, openReturns, carts, stock, batches] = await Promise.all([
     prisma.analyticsEvent.findMany({ where: { createdAt: { gte: new Date(dayStart(day)), lt: new Date(to) } }, distinct: ['visitor'], select: { visitor: true } }).then((v) => v.length).catch(() => 0),
     prisma.order.count({ where: { status: { in: ['PENDING', 'PROCESSING'] }, paymentStatus: { notIn: ['FAILED', 'REFUNDED'] } } }),
     prisma.order.findMany({ where: { status: { not: 'CANCELLED' }, paymentStatus: 'PENDING', stripePaymentId: { startsWith: 'COD-' } }, select: { total: true, status: true } }),
     prisma.orderReturn.count({ where: { status: { in: ['REQUESTED', 'APPROVED'] } } }).catch(() => 0),
     prisma.abandonedCart.findMany({ where: { status: 'open', createdAt: { gte: new Date(dayStart(day)), lt: new Date(to) } }, select: { value: true } }).catch(() => []),
     getStockOverview().catch(() => []),
+    getBatchOverview().catch(() => null),
   ])
   const delivered = codOpen.filter((o) => o.status === 'DELIVERED')
   return {
@@ -103,6 +105,7 @@ export async function buildReport(ymd?: string) {
       toShip, openReturns,
       cashWithCouriers: r2(delivered.reduce((s, o) => s + o.total, 0)), cashWithCouriersOrders: delivered.length,
       abandoned: carts.length, abandonedValue: r2(carts.reduce((s, c) => s + c.value, 0)),
+      expiring: (batches?.attention ?? []).map((b) => ({ title: b.productTitle, code: b.code, units: b.left, expiresOn: b.expiresOn!, expired: b.status === 'expired' })),
       lowStock: stock.filter((s) => s.level === 'low' || s.level === 'out').map((s) => ({ title: s.title, stock: s.stock, level: s.level })),
     },
   }
@@ -126,6 +129,7 @@ export function renderReport(r: Report) {
     r.todo.cashWithCouriersOrders && `<b>${money(r.todo.cashWithCouriers)}</b> cash with couriers (${r.todo.cashWithCouriersOrders} delivered order${r.todo.cashWithCouriersOrders > 1 ? 's' : ''})`,
     r.todo.openReturns && `<b>${r.todo.openReturns}</b> return${r.todo.openReturns > 1 ? 's' : ''} waiting for a decision`,
     r.todo.abandoned && `<b>${r.todo.abandoned}</b> unfinished checkout${r.todo.abandoned > 1 ? 's' : ''} yesterday worth ${money(r.todo.abandonedValue)}`,
+    ...r.todo.expiring.map((b) => `<b>${escapeHtml(b.title)}</b>${b.code ? ` (batch ${escapeHtml(b.code)})` : ''}: ${b.units} units ${b.expired ? '<span style="color:#B3261E">expired</span> – write them off' : `expire ${b.expiresOn}`}`),
     ...r.todo.lowStock.map((s) => `<b>${escapeHtml(s.title)}</b>: ${s.level === 'out' ? '<span style="color:#B3261E">sold out</span>' : `${s.stock} left`}`),
   ].filter(Boolean)
   const subject = `CELLAVIVA · ${dayName}: ${money(r.revenue)} from ${r.orders} order${r.orders === 1 ? '' : 's'}`

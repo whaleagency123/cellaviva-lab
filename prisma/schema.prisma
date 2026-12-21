@@ -401,3 +401,21 @@ model OrderReturn {
   @@index([createdAt])
   @@map("order_returns")
 }
+
+/// One delivery of a product: batch code, expiry date and units received.
+/// Units left are worked out from the product's stock, earliest expiry sold first.
+model StockBatch {
+  id         String   @id @default(uuid())
+  createdAt  DateTime @default(now()) @map("created_at")
+  productId  String   @map("product_id")
+  code       String?
+  expiresOn  String?  @map("expires_on")
+  quantity   Int
+  writtenOff Int      @default(0) @map("written_off")
+  note       String?
+  adminName  String?  @map("admin_name")
+  closedAt   DateTime? @map("closed_at")
+
+  @@index([productId])
+  @@map("stock_batches")
+}

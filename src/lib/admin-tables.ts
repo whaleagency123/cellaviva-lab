@@ -88,6 +88,20 @@ const DDL = [
   )`,
   `CREATE INDEX IF NOT EXISTS "order_returns_order_id_idx" ON "order_returns"("order_id")`,
   `CREATE INDEX IF NOT EXISTS "order_returns_created_at_idx" ON "order_returns"("created_at")`,
+  `CREATE TABLE IF NOT EXISTS "stock_batches" (
+    "id" TEXT NOT NULL,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "product_id" TEXT NOT NULL,
+    "code" TEXT,
+    "expires_on" TEXT,
+    "quantity" INTEGER NOT NULL,
+    "written_off" INTEGER NOT NULL DEFAULT 0,
+    "note" TEXT,
+    "admin_name" TEXT,
+    "closed_at" TIMESTAMP(3),
+    CONSTRAINT "stock_batches_pkey" PRIMARY KEY ("id")
+  )`,
+  `CREATE INDEX IF NOT EXISTS "stock_batches_product_id_idx" ON "stock_batches"("product_id")`,
   `CREATE TABLE IF NOT EXISTS "customer_messages" (
     "id" TEXT NOT NULL,
     "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
