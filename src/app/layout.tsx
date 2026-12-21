@@ -74,8 +74,10 @@ export const metadata: Metadata = {
 const themeScript = `
 (function(){
   try{
-    var t=localStorage.getItem('cellaviva_theme')||'system';
     var d=document.documentElement;
+    // The admin always uses its own light look, also when the phone is in dark mode.
+    if(location.pathname.indexOf('/admin')===0){d.setAttribute('data-theme','light');d.classList.remove('dark');return;}
+    var t=localStorage.getItem('cellaviva_theme')||'system';
     var dark=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
     d.setAttribute('data-theme',dark?'dark':'light');
     if(dark)d.classList.add('dark');

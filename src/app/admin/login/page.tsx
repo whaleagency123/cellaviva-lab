@@ -94,13 +94,13 @@ function LoginForm() {
 
   if (challenge) {
     return (
-      <div className="bg-[#13161f] border border-white/5 rounded-2xl p-8">
-        <div className="w-11 h-11 rounded-xl bg-[#4ade80]/10 flex items-center justify-center mb-5">
-          <ShieldCheck className="w-5 h-5 text-[#4ade80]" />
+      <div className="bg-white border border-[#E3E3E3] rounded-xl p-6 sm:p-8 shadow-[0_1px_0_rgba(0,0,0,.05)]">
+        <div className="w-11 h-11 rounded-xl bg-[#F1F1F1] flex items-center justify-center mb-5">
+          <ShieldCheck className="w-5 h-5 text-[#303030]" />
         </div>
-        <h1 className="text-white font-bold text-xl mb-1">Enter your login code</h1>
-        <p className="text-white/40 text-sm mb-8">
-          We sent a 6-digit code to <span className="text-white/70">{challenge.sentTo}</span>. It expires in 10 minutes.
+        <h1 className="text-[#303030] font-semibold text-xl mb-1">Enter your login code</h1>
+        <p className="text-[#616161] text-sm mb-6">
+          We sent a 6-digit code to <span className="text-[#303030] font-medium">{challenge.sentTo}</span>. It expires in 10 minutes.
         </p>
 
         <form onSubmit={handleCode} className="space-y-5">
@@ -114,30 +114,30 @@ function LoginForm() {
             pattern="\d{6}"
             placeholder="000000"
             aria-label="Login code"
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-center text-2xl font-bold tracking-[0.5em] text-white placeholder-white/15 focus:outline-none focus:border-[#4ade80]/50 focus:ring-1 focus:ring-[#4ade80]/30 transition-all"
+            className="w-full bg-white border border-[#8A8A8A] rounded-lg px-4 py-3 text-center text-2xl font-semibold tracking-[0.5em] text-[#303030] placeholder-[#B5B5B5] focus:outline-none focus:border-[#303030] focus:ring-2 focus:ring-[#005BD3]/30 transition-all"
           />
 
           {error && (
-            <div className="bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3 text-sm text-red-400">{error}</div>
+            <div className="bg-[#FEE9E8] border border-[#FEDAD9] rounded-lg px-4 py-3 text-sm text-[#8E0B21]">{error}</div>
           )}
           {notice && !error && (
-            <div className="bg-[#4ade80]/10 border border-[#4ade80]/20 rounded-xl px-4 py-3 text-sm text-[#4ade80]">{notice}</div>
+            <div className="bg-[#CDFEE1] border border-[#B4FED2] rounded-lg px-4 py-3 text-sm text-[#0C5132]">{notice}</div>
           )}
 
           <button
             type="submit"
             disabled={loading || code.length !== 6}
-            className="w-full bg-[#4ade80] hover:bg-[#22c55e] disabled:opacity-60 disabled:cursor-not-allowed text-[#0b0d13] font-bold py-3 rounded-xl transition-colors duration-150 flex items-center justify-center gap-2 text-sm"
+            className="w-full bg-[#303030] hover:bg-[#1A1A1A] disabled:opacity-60 disabled:cursor-not-allowed text-[#fff] font-semibold py-3 rounded-lg transition-colors duration-150 flex items-center justify-center gap-2 text-sm"
           >
-            {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> Checking…</> : 'Verify & Sign In'}
+            {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> Checking…</> : 'Verify and sign in'}
           </button>
         </form>
 
         <div className="flex items-center justify-between mt-6 text-xs">
-          <button type="button" onClick={() => { setChallenge(null); setError(''); setNotice('') }} className="flex items-center gap-1.5 text-white/40 hover:text-white/70">
+          <button type="button" onClick={() => { setChallenge(null); setError(''); setNotice('') }} className="flex items-center gap-1.5 text-[#616161] hover:text-[#303030]">
             <ArrowLeft className="w-3.5 h-3.5" /> Back
           </button>
-          <button type="button" onClick={resend} disabled={loading} className="text-[#4ade80]/80 hover:text-[#4ade80] disabled:opacity-50">
+          <button type="button" onClick={resend} disabled={loading} className="text-[#005BD3] hover:underline disabled:opacity-50">
             Send a new code
           </button>
         </div>
@@ -146,18 +146,18 @@ function LoginForm() {
   }
 
   return (
-    <div className="bg-[#13161f] border border-white/5 rounded-2xl p-8">
-      <h1 className="text-white font-bold text-xl mb-1">Sign in</h1>
-      <p className="text-white/40 text-sm mb-8">Enter your email and password to access the dashboard.</p>
+    <div className="bg-white border border-[#E3E3E3] rounded-xl p-6 sm:p-8 shadow-[0_1px_0_rgba(0,0,0,.05)]">
+      <h1 className="text-[#303030] font-semibold text-xl mb-1">Sign in</h1>
+      <p className="text-[#616161] text-sm mb-6">Enter your email and password to access the dashboard.</p>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         {/* Email */}
         <div>
-          <label className="block text-xs font-semibold text-white/50 uppercase tracking-wider mb-2">
+          <label className="block text-[13px] font-medium text-[#303030] mb-1.5">
             Email
           </label>
           <div className="relative">
-            <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/25 pointer-events-none" />
+            <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8A8A8A] pointer-events-none" />
             <input
               type="email"
               value={email}
@@ -165,18 +165,18 @@ function LoginForm() {
               placeholder="admin@cellavivalab.com"
               required
               autoComplete="email"
-              className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-[#4ade80]/50 focus:ring-1 focus:ring-[#4ade80]/30 transition-all"
+              className="w-full bg-white border border-[#8A8A8A] rounded-lg pl-10 pr-4 py-3 text-[16px] sm:text-sm text-[#303030] placeholder-[#B5B5B5] focus:outline-none focus:border-[#303030] focus:ring-2 focus:ring-[#005BD3]/30 transition-all"
             />
           </div>
         </div>
 
         {/* Password */}
         <div>
-          <label className="block text-xs font-semibold text-white/50 uppercase tracking-wider mb-2">
+          <label className="block text-[13px] font-medium text-[#303030] mb-1.5">
             Password
           </label>
           <div className="relative">
-            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/25 pointer-events-none" />
+            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8A8A8A] pointer-events-none" />
             <input
               type={showPassword ? 'text' : 'password'}
               value={password}
@@ -184,12 +184,12 @@ function LoginForm() {
               placeholder="Enter password"
               required
               autoComplete="current-password"
-              className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-12 py-3 text-sm text-white placeholder-white/20 focus:outline-none focus:border-[#4ade80]/50 focus:ring-1 focus:ring-[#4ade80]/30 transition-all"
+              className="w-full bg-white border border-[#8A8A8A] rounded-lg pl-10 pr-12 py-3 text-[16px] sm:text-sm text-[#303030] placeholder-[#B5B5B5] focus:outline-none focus:border-[#303030] focus:ring-2 focus:ring-[#005BD3]/30 transition-all"
             />
             <button
               type="button"
               onClick={() => setShowPassword(v => !v)}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/25 hover:text-white/60 transition-colors"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8A8A8A] hover:text-[#303030] transition-colors"
               tabIndex={-1}
             >
               {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -199,7 +199,7 @@ function LoginForm() {
 
         {/* Error */}
         {error && (
-          <div className="bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3 text-sm text-red-400">
+          <div className="bg-[#FEE9E8] border border-[#FEDAD9] rounded-lg px-4 py-3 text-sm text-[#8E0B21]">
             {error}
           </div>
         )}
@@ -208,7 +208,7 @@ function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-[#4ade80] hover:bg-[#22c55e] disabled:opacity-60 disabled:cursor-not-allowed text-[#0b0d13] font-bold py-3 rounded-xl transition-colors duration-150 flex items-center justify-center gap-2 text-sm mt-2"
+          className="w-full bg-[#303030] hover:bg-[#1A1A1A] disabled:opacity-60 disabled:cursor-not-allowed text-[#fff] font-semibold py-3 rounded-lg transition-colors duration-150 flex items-center justify-center gap-2 text-sm mt-2"
         >
           {loading ? (
             <>
@@ -216,7 +216,7 @@ function LoginForm() {
               Signing in…
             </>
           ) : (
-            'Sign In'
+            'Sign in'
           )}
         </button>
       </form>
@@ -226,24 +226,22 @@ function LoginForm() {
 
 export default function AdminLoginPage() {
   return (
-    <div className="min-h-screen bg-[#0b0d13] flex items-center justify-center px-4">
+    <div className="min-h-screen bg-[#F1F1F1] flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
         {/* Logo */}
-        <div className="text-center mb-10">
-          <span className="text-3xl font-black tracking-tight">
-            <span className="text-white">CELLA</span>
-            <span className="text-[#4ade80]">VIVA</span>
-          </span>
-          <p className="text-white/30 text-xs font-semibold uppercase tracking-[0.2em] mt-1.5">
-            Admin Panel
+        <div className="text-center mb-6">
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#1A1A1A] text-[#fff] text-lg font-semibold">C</span>
+          <p className="mt-3 text-lg font-semibold text-[#303030]">CELLAVIVA</p>
+          <p className="text-[#616161] text-sm mt-0.5">
+            Admin
           </p>
         </div>
 
-        <Suspense fallback={<div className="bg-[#13161f] border border-white/5 rounded-2xl p-8 text-white/30 text-sm text-center">Loading…</div>}>
+        <Suspense fallback={<div className="bg-white border border-[#E3E3E3] rounded-xl p-6 sm:p-8 shadow-[0_1px_0_rgba(0,0,0,.05)] text-[#616161] text-sm text-center">Loading…</div>}>
           <LoginForm />
         </Suspense>
 
-        <p className="text-center text-white/15 text-xs mt-6">
+        <p className="text-center text-[#8A8A8A] text-xs mt-6">
           CELLAVIVA Admin · Protected Area
         </p>
       </div>

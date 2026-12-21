@@ -1,4 +1,5 @@
 'use client'
+import { saveFile } from '@/lib/save-file'
 import { useState, useEffect } from 'react'
 import {
   Search, Filter, Download, X, ChevronRight, Package, Truck,
@@ -516,11 +517,7 @@ export default function OrdersPage() {
       ])
     ]
     const csv = rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n')
-    const blob = new Blob([csv], { type: 'text/csv' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a'); a.href = url
-    a.download = `orders-${new Date().toISOString().slice(0,10)}.csv`
-    a.click(); URL.revokeObjectURL(url)
+    void saveFile(csv, `orders-${new Date().toISOString().slice(0,10)}.csv`)
   }
 
   /** Packing slip (print or save as PDF). The page escapes all customer data. */

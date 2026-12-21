@@ -1,4 +1,5 @@
 'use client'
+import { saveFile } from '@/lib/save-file'
 import { useState, useEffect } from 'react'
 import {
   Megaphone, ExternalLink, CheckCircle, AlertCircle,
@@ -231,10 +232,7 @@ export default function ChannelsPage() {
       ...campaigns.map(c => [c.name, c.platform, c.status, `$${c.budget}`, `$${c.spent}`, c.impressions, c.clicks, `${c.roas}x`, c.conversions])
     ]
     const csv = rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n')
-    const blob = new Blob([csv], { type: 'text/csv' })
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob)
-    a.download = `campaigns-${new Date().toISOString().slice(0,10)}.csv`
-    a.click()
+    void saveFile(csv, `campaigns-${new Date().toISOString().slice(0,10)}.csv`)
   }
 
   const totalSpend = campaigns.filter(c => c.status === 'ACTIVE').reduce((s, c) => s + c.spent, 0)

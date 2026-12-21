@@ -1,4 +1,5 @@
 'use client'
+import { saveFile } from '@/lib/save-file'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
@@ -151,11 +152,7 @@ export default function AdminDashboard() {
       ...data.map(o => [o.id, o.customer, o.date, o.status, `$${o.total}`])
     ]
     const csv = rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n')
-    const blob = new Blob([csv], { type: 'text/csv' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a'); a.href = url
-    a.download = `dashboard-${range.replace(' ','-')}-${new Date().toISOString().slice(0,10)}.csv`
-    a.click(); URL.revokeObjectURL(url)
+    void saveFile(csv, `dashboard-${range.replace(' ','-')}-${new Date().toISOString().slice(0,10)}.csv`)
   }
 
   const hasBank = bank.payoutIBAN || bank.payoutAccountNumber

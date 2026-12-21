@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { LightOnly } from '@/components/admin/LightOnly'
 
 export const metadata: Metadata = {
   title: { default: 'Admin Dashboard', template: '%s | Admin — CELLAVIVA' },
@@ -9,8 +10,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-export const viewport: Viewport = { themeColor: '#F1F1F1', viewportFit: 'cover' }
+export const viewport: Viewport = { themeColor: '#F1F1F1', viewportFit: 'cover', colorScheme: 'light' }
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>
+  return <><LightOnly />{children}</>
 }
