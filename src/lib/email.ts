@@ -355,3 +355,51 @@ export async function sendAdminEmail(to: string[], subject: string, body: string
 }
 
 export { emailWrapper as wrapAdminEmail, escapeHtml }
+
+// ── Mail setup check (Admin → Login Security) ────────────────────────────────
+const SMTP_VARS = ['SMTP_HOST', 'SMTP_USER', 'SMTP_PASS'] as const
+
+/** What is set up for sending, without any secret: names of missing settings, host, port, sender. */
+export function emailSetupStatus() {
+  return {
+    ready: emailConfigured(),
+    missing: SMTP_VARS.filter((k) => !process.env[k]),
+    host: process.env.SMTP_HOST || null,
+    port: Number(process.env.SMTP_PORT || 587),
+    secure: process.env.SMTP_SECURE === 'true',
+    from: process.env.SMTP_FROM || 'CELLAVIVA Admin <noreply@cellavivalab.com>',
+  }
+}
+
+/** A plain explanation of why the mail server refused, never containing the password. */
+export function explainMailError(err: unknown): string {
+  const e = err as { code?: string; responseCode?: number; command?: string; message?: string }
+  const raw = (e?.message || String(err)).replace(/\s+/g, ' ').slice(0, 180)
+  if (e?.code === 'EAUTH' || e?.responseCode === 535 || e?.responseCode === 534)
+    return 'The mail server refused the login (SMTP_USER / SMTP_PASS). With Gmail you need an app password, not your normal password. Server said: ' + raw
+  if (['ECONNECTION', 'ETIMEDOUT', 'ESOCKET', 'EDNS', 'ECONNREFUSED'].includes(e?.code || ''))
+    return 'Could not reach the mail server. Check SMTP_HOST and SMTP_PORT (587 with SMTP_SECURE=false, or 465 with SMTP_SECURE=true). Server said: ' + raw
+  if (e?.code === 'EENVELOPE' || (e?.responseCode && e.responseCode >= 550))
+    return 'The mail server refused the sender or the address. Set SMTP_FROM to an address of the same mail account. Server said: ' + raw
+  return 'Sending failed: ' + raw
+}
+
+/** Checks the login to the mail server and sends a short test e-mail. */
+export async function sendTestEmail(to: string): Promise<{ ok: true } | { ok: false; error: string }> {
+  const st = emailSetupStatus()
+  if (!st.ready) return { ok: false, error: `E-mail sending is not set up: ${st.missing.join(', ')} missing in Vercel.` }
+  const transport = createTransport()
+  try {
+    await transport.verify()
+    await transport.sendMail({
+      from: st.from,
+      to,
+      subject: 'CELLAVIVA Admin: test e-mail',
+      text: 'E-mail sending works. Login codes, order e-mails and the daily report can be delivered.',
+    })
+    return { ok: true }
+  } catch (err) {
+    console.error('[email] test failed:', explainMailError(err))
+    return { ok: false, error: explainMailError(err) }
+  }
+}

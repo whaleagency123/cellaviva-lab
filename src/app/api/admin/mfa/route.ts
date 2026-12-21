@@ -12,7 +12,7 @@ import {
   mfaSwitchedOff,
   setMfaEnabled,
 } from '@/lib/admin-mfa'
-import { emailConfigured, sendAdminCodeEmail } from '@/lib/email'
+import { emailConfigured, emailSetupStatus, explainMailError, sendAdminCodeEmail } from '@/lib/email'
 import { audit } from '@/lib/admin-audit'
 
 const canSendMail = () => emailConfigured() || process.env.NODE_ENV !== 'production'
@@ -26,6 +26,7 @@ export async function GET() {
     email: me.email,
     emailReady: canSendMail(),
     switchedOff: mfaSwitchedOff(),
+    mail: emailSetupStatus(),
   })
 }
 
@@ -64,8 +65,10 @@ export async function POST(req: NextRequest) {
     const challenge = await createChallenge('enroll', me.id, body.email)
     try {
       await sendAdminCodeEmail(body.email, challenge.code, me.username, 'enroll')
-    } catch {
-      return NextResponse.json({ error: 'The e-mail could not be sent. Check the address and try again.' }, { status: 502 })
+    } catch (err) {
+      const why = explainMailError(err)
+      console.error('[admin-mfa] code e-mail failed:', why)
+      return NextResponse.json({ error: `The e-mail could not be sent. ${why}` }, { status: 502 })
     }
     return NextResponse.json({ token: challenge.token, sentTo: maskEmail(body.email) })
   }

@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useState, FormEvent } from 'react'
+import { MailCheck } from '@/components/admin/MailCheck'
 import Link from 'next/link'
 import { ShieldCheck, ShieldOff, Mail, Loader2, KeyRound, AlertTriangle, LogOut, Clock, ScrollText } from 'lucide-react'
 
@@ -86,6 +87,8 @@ export default function SecurityPage() {
         </p>
       </div>
 
+      {status && <MailCheck key={status.email} defaultTo={status.email} />}
+
       {!status ? (
         <div className="text-white/30 text-sm flex items-center gap-2"><Loader2 className="w-4 h-4 animate-spin" /> Loading…</div>
       ) : (
@@ -124,7 +127,7 @@ export default function SecurityPage() {
                   </p>
                 </div>
                 {!status.emailReady && (
-                  <p className="text-amber-300 text-sm">E-mail sending is not set up on this server, so no code can be sent.</p>
+                  <p className="text-amber-300 text-sm">E-mail sending is not set up yet, so no code can be sent. See “E-mail sending” above.</p>
                 )}
                 <button type="submit" disabled={busy || !status.emailReady} className={BTN}>
                   {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : null} Send confirmation code

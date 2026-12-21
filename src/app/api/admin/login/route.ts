@@ -10,7 +10,7 @@ import {
 } from '@/lib/admin-session'
 import { rateLimit } from '@/lib/rate-limit'
 import { createChallenge, isMfaEnabled, maskEmail } from '@/lib/admin-mfa'
-import { emailConfigured, sendAdminCodeEmail } from '@/lib/email'
+import { emailConfigured, explainMailError, sendAdminCodeEmail } from '@/lib/email'
 import { audit } from '@/lib/admin-audit'
 
 export async function POST(request: NextRequest) {
@@ -52,7 +52,8 @@ export async function POST(request: NextRequest) {
     const challenge = await createChallenge('login', user.id, user.email)
     try {
       await sendAdminCodeEmail(user.email, challenge.code, user.username, 'login')
-    } catch {
+    } catch (err) {
+      console.error('[admin-login] code e-mail failed:', explainMailError(err))
       return NextResponse.json({ error: 'Login codes cannot be sent right now. Please try again later.' }, { status: 503 })
     }
     await audit(request, { adminId: user.id, adminName: user.username, action: 'Login code sent', detail: maskEmail(user.email) })
