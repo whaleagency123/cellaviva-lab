@@ -9,6 +9,7 @@ import {
   HandCoins, Mail,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { InstallApp } from './InstallApp'
 import type { Permission } from '@/lib/permissions-shared'
 
 type Need = Permission | Permission[] | 'any'
@@ -134,7 +135,7 @@ export function AdminSidebar() {
   return (
     <>
       {/* Mobile top bar */}
-      <header className="md:hidden sticky top-0 z-40 flex items-center justify-between px-3 h-14 bg-[#1A1A1A] text-[#fff]">
+      <header className="md:hidden sticky top-0 z-40 flex items-center justify-between px-3 h-[calc(3.5rem+env(safe-area-inset-top))] pt-[env(safe-area-inset-top)] bg-[#1A1A1A] text-[#fff]">
         <button onClick={() => setOpen(true)} aria-label="Open menu" className="p-2 rounded-lg hover:bg-white/10">
           <Menu className="w-5 h-5" />
         </button>
@@ -148,7 +149,7 @@ export function AdminSidebar() {
 
       <aside
         className={cn(
-          'sb fixed md:sticky top-0 left-0 z-50 h-dvh w-[240px] shrink-0 flex flex-col bg-[#EBEBEB] text-[#303030] border-r border-[#E3E3E3] transition-transform duration-200 md:translate-x-0',
+          'sb fixed md:sticky top-0 left-0 z-50 h-dvh pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] w-[240px] shrink-0 flex flex-col bg-[#EBEBEB] text-[#303030] border-r border-[#E3E3E3] transition-transform duration-200 md:translate-x-0',
           open ? 'translate-x-0 shadow-xl' : '-translate-x-full',
         )}
       >
@@ -203,6 +204,7 @@ export function AdminSidebar() {
           <Link href="/" target="_blank" className="flex items-center gap-2.5 px-3 h-8 rounded-lg text-[13px] font-medium text-[#303030] hover:bg-black/[.04]">
             <ExternalLink className="w-4 h-4 shrink-0 text-[#4A4A4A]" /> Online store
           </Link>
+          <InstallApp />
         </div>
 
         <div className="px-3 py-3 border-t border-[#E3E3E3] flex items-center gap-2.5">
