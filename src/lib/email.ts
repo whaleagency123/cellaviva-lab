@@ -345,3 +345,13 @@ export async function sendCartReminderEmail(to: string, opts: {
   }
   return info
 }
+
+/** A plain admin e-mail in the shop's frame (body is already escaped HTML). */
+export async function sendAdminEmail(to: string[], subject: string, body: string) {
+  const from = process.env.SMTP_FROM || 'CELLAVIVA Admin <noreply@cellavivalab.com>'
+  const info = await createTransport().sendMail({ from, to: to.join(', '), subject, html: emailWrapper(body) })
+  if (!emailConfigured() && process.env.NODE_ENV !== 'production') console.log(`[DEV] Admin e-mail to ${to.join(', ')}: ${subject}`)
+  return info
+}
+
+export { emailWrapper as wrapAdminEmail, escapeHtml }

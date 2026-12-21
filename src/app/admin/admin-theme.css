@@ -1,128 +1,117 @@
 /*
- * CELLAVIVA admin theme: brand green on cream.
- * The admin pages were written with dark-mode utility classes (text-white/40,
- * bg-[#13161f], #4ade80 …). Inside .admin-ui these rules turn them into the
- * brand's light palette. Unlayered CSS wins over Tailwind's layered utilities,
- * so every page follows without rewriting each class.
+ * Admin look: a plain commerce back office (light grey canvas, white cards,
+ * dark primary buttons, system font). Older pages were written with dark-mode
+ * utilities (text-white/40, bg-[#13161f], #4ade80 …) and some with the earlier
+ * green-on-cream palette. Inside .admin-ui these rules map all of them onto one
+ * neutral palette. Unlayered CSS wins over Tailwind's layered utilities.
  */
-.admin-ui { background:#F7F4EC; color:#10231A; color-scheme: light; font-family: var(--font-body, 'DM Sans', system-ui, sans-serif); }
-.admin-ui ::selection { background: rgba(31,77,58,.18); }
-.admin-ui .text-white { color:#10231A; }
-.admin-ui .text-white\/90 { color:#142a1f; }
-.admin-ui .text-white\/80 { color:#1d3328; }
-.admin-ui .text-white\/70 { color:#2f4639; }
-.admin-ui .text-white\/60 { color:#455a4d; }
-.admin-ui .text-white\/50 { color:#53675a; }
-.admin-ui .text-white\/40 { color:#64766a; }
-.admin-ui .text-white\/35 { color:#6f8075; }
-.admin-ui .text-white\/30 { color:#768679; }
-.admin-ui .text-white\/25 { color:#8e9a90; }
-.admin-ui .text-white\/20 { color:#9aa59c; }
-.admin-ui .text-white\/15 { color:#adb6ac; }
-.admin-ui .text-white\/10 { color:#bcc3b9; }
-.admin-ui .text-\[\#4ade80\] { color:#2E6B4F; }
-.admin-ui .text-\[\#0b0d13\] { color:#FBF9F3; }
-.admin-ui .text-\[\#60a5fa\] { color:#1d4ed8; }
-.admin-ui .text-\[\#f87171\] { color:#b91c1c; }
-.admin-ui .text-emerald-400 { color:#15803d; }
-.admin-ui .text-emerald-300 { color:#15803d; }
-.admin-ui .text-green-400 { color:#15803d; }
-.admin-ui .text-red-400 { color:#b91c1c; }
-.admin-ui .text-red-300 { color:#b91c1c; }
-.admin-ui .text-red-400\/50 { color:rgba(185,28,28,.55); }
-.admin-ui .text-red-400\/60 { color:rgba(185,28,28,.65); }
-.admin-ui .text-amber-400 { color:#b45309; }
-.admin-ui .text-amber-300 { color:#a16207; }
-.admin-ui .text-yellow-400 { color:#a16207; }
-.admin-ui .text-blue-400 { color:#1d4ed8; }
-.admin-ui .text-sky-400 { color:#0369a1; }
-.admin-ui .text-purple-400 { color:#7e22ce; }
-.admin-ui .text-violet-400 { color:#6d28d9; }
-.admin-ui .text-pink-400 { color:#be185d; }
-.admin-ui .text-orange-400 { color:#c2410c; }
-.admin-ui .text-teal-400 { color:#0f766e; }
-.admin-ui .text-cyan-400 { color:#0e7490; }
-.admin-ui .text-indigo-400 { color:#4338ca; }
-.admin-ui .bg-\[\#0f1117\] { background-color:#F7F4EC; }
-.admin-ui .bg-\[\#13161f\] { background-color:#FFFFFF; }
-.admin-ui .bg-\[\#0b0d13\] { background-color:#FBF9F3; }
-.admin-ui .bg-\[\#1a1e2b\] { background-color:#FFFFFF; }
-.admin-ui .bg-\[\#181c27\] { background-color:#FFFFFF; }
-.admin-ui .bg-white\/3 { background-color:#FBF9F3; }
-.admin-ui .bg-white\/4 { background-color:#FAF7F0; }
-.admin-ui .bg-white\/5 { background-color:#F5F1E7; }
-.admin-ui .bg-white\/8 { background-color:#EFEADD; }
-.admin-ui .bg-white\/10 { background-color:#EBE5D7; }
-.admin-ui .bg-white\/12 { background-color:#E7E0D0; }
-.admin-ui .bg-white\/15 { background-color:#E3DBCA; }
-.admin-ui .bg-white\/20 { background-color:#DDD5C2; }
-.admin-ui .bg-\[\#4ade80\] { background-color:#1F4D3A; }
-.admin-ui .bg-\[\#4ade80\]\/8 { background-color:rgba(31,77,58,.06); }
-.admin-ui .bg-\[\#4ade80\]\/10 { background-color:rgba(31,77,58,.08); }
-.admin-ui .bg-\[\#4ade80\]\/15 { background-color:rgba(31,77,58,.11); }
-.admin-ui .bg-\[\#4ade80\]\/20 { background-color:rgba(31,77,58,.15); }
-.admin-ui .bg-\[\#4ade80\]\/25 { background-color:rgba(31,77,58,.2); }
-.admin-ui .bg-black\/60 { background-color:rgba(16,35,26,.45); }
-.admin-ui .bg-black\/50 { background-color:rgba(16,35,26,.4); }
-.admin-ui .bg-black\/70 { background-color:rgba(16,35,26,.55); }
-.admin-ui .bg-black\/40 { background-color:rgba(16,35,26,.35); }
-.admin-ui .bg-red-950 { background-color:#fef2f2; }
-.admin-ui .border-white\/5 { border-color:#ECE6D8; }
-.admin-ui .border-white\/8 { border-color:#E6DFCF; }
-.admin-ui .border-white\/10 { border-color:#E1D9C7; }
-.admin-ui .border-white\/15 { border-color:#D8CFBB; }
-.admin-ui .border-white\/20 { border-color:#D2C8B2; }
-.admin-ui .border-white\/25 { border-color:#C9BEA6; }
-.admin-ui .border-white\/30 { border-color:#C2B69C; }
-.admin-ui .border-\[\#4ade80\] { border-color:#1F4D3A; }
-.admin-ui .border-\[\#4ade80\]\/20 { border-color:rgba(31,77,58,.2); }
-.admin-ui .border-\[\#4ade80\]\/30 { border-color:rgba(31,77,58,.3); }
-.admin-ui .border-\[\#4ade80\]\/40 { border-color:rgba(31,77,58,.4); }
-.admin-ui .border-\[\#4ade80\]\/50 { border-color:rgba(31,77,58,.5); }
-.admin-ui .hover\:bg-white\/3:hover { background-color:#F7F3EA; }
-.admin-ui .hover\:bg-white\/5:hover { background-color:#F1ECE0; }
-.admin-ui .hover\:bg-white\/8:hover { background-color:#EDE7D9; }
-.admin-ui .hover\:bg-white\/10:hover { background-color:#E9E2D3; }
-.admin-ui .hover\:bg-white\/12:hover { background-color:#E5DECD; }
-.admin-ui .hover\:bg-white\/15:hover { background-color:#E1D9C7; }
-.admin-ui .hover\:bg-\[\#22c55e\]:hover { background-color:#163A2B; }
-.admin-ui .hover\:bg-\[\#4ade80\]\/10:hover { background-color:rgba(31,77,58,.1); }
-.admin-ui .hover\:bg-\[\#4ade80\]\/20:hover { background-color:rgba(31,77,58,.16); }
-.admin-ui .hover\:bg-\[\#4ade80\]\/25:hover { background-color:rgba(31,77,58,.2); }
-.admin-ui .hover\:bg-\[\#4ade80\]:hover { background-color:#163A2B; }
-.admin-ui .hover\:text-white:hover { color:#10231A; }
-.admin-ui .hover\:text-white\/80:hover { color:#1d3328; }
-.admin-ui .hover\:text-white\/70:hover { color:#2f4639; }
-.admin-ui .hover\:text-white\/60:hover { color:#455a4d; }
-.admin-ui .hover\:text-white\/50:hover { color:#53675a; }
-.admin-ui .hover\:text-\[\#4ade80\]:hover { color:#1F4D3A; }
-.admin-ui .hover\:text-red-400:hover { color:#b91c1c; }
-.admin-ui .hover\:border-white\/15:hover { border-color:#D2C8B2; }
-.admin-ui .hover\:border-white\/20:hover { border-color:#C9BEA6; }
-.admin-ui .hover\:border-white\/25:hover { border-color:#C2B69C; }
-.admin-ui .hover\:border-white\/30:hover { border-color:#B8AC91; }
-.admin-ui .hover\:border-\[\#4ade80\]\/50:hover { border-color:rgba(31,77,58,.5); }
-.admin-ui .hover\:border-\[\#4ade80\]:hover { border-color:#1F4D3A; }
-.admin-ui .focus\:border-\[\#4ade80\]:focus { border-color:#2E6B4F; }
-.admin-ui .focus\:border-\[\#4ade80\]\/40:focus { border-color:rgba(46,107,79,.6); }
-.admin-ui .focus\:border-\[\#4ade80\]\/50:focus { border-color:rgba(46,107,79,.7); }
-.admin-ui .divide-white\/5 > :not(:last-child), .admin-ui .divide-white\/4 > :not(:last-child), .admin-ui .divide-white\/10 > :not(:last-child) { border-color:#ECE6D8; }
-.admin-ui .placeholder-white\/20::placeholder, .admin-ui .placeholder-white\/25::placeholder, .admin-ui .placeholder-white\/30::placeholder { color:#9aa59c; }
-.admin-ui .focus\:ring-\[\#4ade80\]\/30:focus { --tw-ring-color: rgba(31,77,58,.25); }
-.admin-ui .from-\[\#4ade80\] { --tw-gradient-from:#2E6B4F; }
-.admin-ui .to-\[\#16a34a\] { --tw-gradient-to:#1F4D3A; }
-/* Text on filled buttons stays light. */
-.admin-ui .bg-\[\#4ade80\].text-white, .admin-ui .bg-red-500.text-white, .admin-ui .bg-red-600.text-white, .admin-ui .bg-blue-500.text-white, .admin-ui .bg-emerald-500.text-white, .admin-ui .bg-\[\#4ade80\] .text-white { color:#FBF9F3; }
-/* Cards: a soft lift instead of dark-on-dark contrast. */
-.admin-ui .bg-\[\#13161f\] { box-shadow: 0 1px 2px rgba(16,35,26,.04), 0 8px 24px -16px rgba(16,35,26,.12); }
+.admin-ui {
+  --ink:#303030; --ink-2:#616161; --ink-3:#8A8A8A; --ink-4:#B5B5B5;
+  --canvas:#F1F1F1; --surface:#FFFFFF; --subdued:#F7F7F7; --line:#E3E3E3; --line-2:#EBEBEB;
+  --card-shadow: 0 1px 0 rgba(26,26,26,.07), 0 0 0 1px rgba(26,26,26,.07);
+  background:var(--canvas); color:var(--ink); color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.admin-ui ::selection { background: rgba(0,91,211,.18); }
+
+/* No shouting labels or display fonts: sentence case, normal spacing. */
+.admin-ui main .uppercase { text-transform:none; }
+.admin-ui main [class*="tracking-"] { letter-spacing:normal; }
+.admin-ui main h1 { font-family:inherit; font-size:20px; line-height:28px; font-weight:650; letter-spacing:normal; color:var(--ink); }
+.admin-ui main h2, .admin-ui main [class*="font-[family-name"] { font-family:inherit; }
+
+/* Text */
+.admin-ui .text-white, .admin-ui .text-white\/90, .admin-ui .text-white\/80,
+.admin-ui .text-\[\#10231A\], .admin-ui .text-\[\#1F4D3A\], .admin-ui .text-\[\#0F2E22\], .admin-ui .text-\[\#142a1f\], .admin-ui .text-\[\#2f4237\] { color:var(--ink); }
+.admin-ui .text-white\/70, .admin-ui .text-white\/60, .admin-ui .text-white\/50, .admin-ui .text-white\/40,
+.admin-ui .text-\[\#566A5D\], .admin-ui .text-\[\#455a4d\], .admin-ui .text-\[\#53675a\], .admin-ui .text-\[\#64766a\], .admin-ui .text-\[\#9A7A43\], .admin-ui .text-\[\#544d43\] { color:var(--ink-2); }
+.admin-ui .text-white\/35, .admin-ui .text-white\/30, .admin-ui .text-white\/25, .admin-ui .text-\[\#8e9a90\], .admin-ui .text-\[\#9aa59c\] { color:var(--ink-3); }
+.admin-ui .text-white\/20, .admin-ui .text-white\/15, .admin-ui .text-white\/10 { color:var(--ink-4); }
+.admin-ui .text-\[\#4ade80\], .admin-ui .text-\[\#4ade80\]\/70, .admin-ui .text-\[\#2E6B4F\] { color:var(--ink); }
+.admin-ui .text-\[\#4ade80\]\/60, .admin-ui .text-\[\#4ade80\]\/50 { color:var(--ink-2); }
+.admin-ui .text-\[\#0b0d13\], .admin-ui .text-\[\#FBF9F3\], .admin-ui .text-\[\#F1ECDF\] { color:#FFFFFF; }
+.admin-ui .text-emerald-400, .admin-ui .text-emerald-300, .admin-ui .text-green-400, .admin-ui .text-\[\#1F8F5A\], .admin-ui .text-\[\#1F8A4C\] { color:#0C5132; }
+.admin-ui .text-red-400, .admin-ui .text-red-300, .admin-ui .text-\[\#f87171\], .admin-ui .text-\[\#B3261E\] { color:#8E0B21; }
+.admin-ui .text-red-400\/50, .admin-ui .text-red-400\/60 { color:rgba(142,11,33,.6); }
+.admin-ui .text-amber-400, .admin-ui .text-amber-300, .admin-ui .text-yellow-400, .admin-ui .text-\[\#f59e0b\],
+.admin-ui .text-\[\#6b5428\], .admin-ui .text-\[\#6f5426\], .admin-ui .text-\[\#8a6a33\], .admin-ui .text-\[\#9a6a1f\] { color:#5E4200; }
+.admin-ui .text-blue-400, .admin-ui .text-sky-400, .admin-ui .text-\[\#60a5fa\], .admin-ui .text-\[\#1D4ED8\] { color:#005BD3; }
+.admin-ui .text-purple-400, .admin-ui .text-violet-400, .admin-ui .text-indigo-400 { color:#5C2EB8; }
+.admin-ui .text-pink-400 { color:#9F1F64; }
+.admin-ui .text-orange-400 { color:#8F3A00; }
+.admin-ui .text-teal-400, .admin-ui .text-cyan-400 { color:#00527C; }
+
+/* Surfaces */
+.admin-ui .bg-\[\#0f1117\], .admin-ui .bg-\[\#F7F4EC\] { background-color:var(--canvas); }
+.admin-ui .bg-\[\#13161f\], .admin-ui .bg-\[\#1a1e2b\], .admin-ui .bg-\[\#181c27\] { background-color:var(--surface); }
+.admin-ui .bg-\[\#13161f\] { box-shadow: var(--card-shadow); border-color:transparent; }
+.admin-ui .bg-\[\#0b0d13\], .admin-ui .bg-\[\#0c0e15\], .admin-ui .bg-white\/3, .admin-ui .bg-white\/4,
+.admin-ui .bg-\[\#FBF9F3\], .admin-ui .bg-\[\#FBF9F4\], .admin-ui .bg-\[\#FDFAF2\], .admin-ui .bg-\[\#F4F0E6\] { background-color:var(--subdued); }
+.admin-ui .bg-white\/5, .admin-ui .bg-white\/8, .admin-ui .bg-\[\#F1ECE0\], .admin-ui .bg-\[\#E4EBE1\] { background-color:#F1F1F1; }
+.admin-ui .bg-white\/10, .admin-ui .bg-white\/12 { background-color:#EBEBEB; }
+.admin-ui .bg-white\/15, .admin-ui .bg-white\/20, .admin-ui .bg-\[\#DDD5C2\] { background-color:var(--line); }
+.admin-ui .bg-\[\#4ade80\], .admin-ui .bg-\[\#1F4D3A\], .admin-ui .bg-\[\#0F2E22\], .admin-ui .bg-\[\#4fbf8b\] { background-color:#303030; }
+.admin-ui .bg-\[\#4ade80\]\/5, .admin-ui .bg-\[\#4ade80\]\/8, .admin-ui .bg-\[\#4ade80\]\/10 { background-color:#F1F1F1; }
+.admin-ui .bg-\[\#4ade80\]\/15, .admin-ui .bg-\[\#4ade80\]\/20, .admin-ui .bg-\[\#4ade80\]\/25 { background-color:#EBEBEB; }
+.admin-ui .bg-\[\#EEF5EF\], .admin-ui .bg-\[\#E8F3EC\] { background-color:#CDFEE1; }
+.admin-ui .bg-\[\#FBE9E7\], .admin-ui .bg-\[\#FDF5F4\], .admin-ui .bg-red-950 { background-color:#FEE9E8; }
+.admin-ui .bg-\[\#F4ECD8\], .admin-ui .bg-\[\#FBF5E6\] { background-color:#FFF1E3; }
+.admin-ui .bg-\[\#E6EEF8\] { background-color:#EAF4FF; }
+.admin-ui .bg-black\/40, .admin-ui .bg-black\/50, .admin-ui .bg-black\/60, .admin-ui .bg-black\/70 { background-color:rgba(0,0,0,.45); }
+
+/* Borders */
+.admin-ui .border-white\/5, .admin-ui .border-white\/8, .admin-ui .border-\[\#F1ECE0\], .admin-ui .border-\[\#EDE6D6\] { border-color:var(--line-2); }
+.admin-ui .border-white\/10, .admin-ui .border-white\/15, .admin-ui .border-\[\#E6DFCF\], .admin-ui .border-\[\#DDD5C2\], .admin-ui .border-\[\#CFE0D3\], .admin-ui .border-\[\#dad7d4\] { border-color:var(--line); }
+.admin-ui .border-white\/20, .admin-ui .border-white\/25, .admin-ui .border-white\/30 { border-color:#CCCCCC; }
+.admin-ui .border-\[\#4ade80\], .admin-ui .border-\[\#1F4D3A\], .admin-ui .border-\[\#3E7A5E\] { border-color:#303030; }
+.admin-ui .border-\[\#4ade80\]\/15, .admin-ui .border-\[\#4ade80\]\/20, .admin-ui .border-\[\#4ade80\]\/30, .admin-ui .border-\[\#4ade80\]\/40, .admin-ui .border-\[\#4ade80\]\/50 { border-color:#B5B5B5; }
+.admin-ui .border-\[\#F3C9C4\] { border-color:#FECDCA; }
+.admin-ui .border-\[\#F0DDB0\] { border-color:#FFD6A4; }
+.admin-ui .divide-white\/4 > :not(:last-child), .admin-ui .divide-white\/5 > :not(:last-child), .admin-ui .divide-white\/10 > :not(:last-child), .admin-ui .divide-\[\#F1ECE0\] > :not(:last-child) { border-color:var(--line-2); }
+
+/* Hover / focus */
+.admin-ui .hover\:bg-white\/3:hover, .admin-ui .hover\:bg-white\/5:hover, .admin-ui .hover\:bg-\[\#F4F0E6\]:hover, .admin-ui .hover\:bg-\[\#FBF9F3\]:hover, .admin-ui .hover\:bg-\[\#EEF5EF\]:hover { background-color:var(--subdued); }
+.admin-ui .hover\:bg-white\/8:hover, .admin-ui .hover\:bg-white\/10:hover, .admin-ui .hover\:bg-white\/12:hover, .admin-ui .hover\:bg-white\/15:hover,
+.admin-ui .hover\:bg-\[\#4ade80\]\/10:hover, .admin-ui .hover\:bg-\[\#4ade80\]\/20:hover, .admin-ui .hover\:bg-\[\#4ade80\]\/25:hover, .admin-ui .hover\:bg-\[\#4ade80\]\/30:hover { background-color:#EBEBEB; }
+.admin-ui .hover\:bg-\[\#22c55e\]:hover, .admin-ui .hover\:bg-\[\#4ade80\]:hover, .admin-ui .hover\:bg-\[\#163A2B\]:hover, .admin-ui .hover\:bg-\[\#173A2C\]:hover, .admin-ui .hover\:bg-\[\#1F4D3A\]:hover { background-color:#1A1A1A; }
+.admin-ui .hover\:bg-\[\#FBE9E7\]:hover { background-color:#FEE9E8; }
+.admin-ui .hover\:text-white:hover, .admin-ui .hover\:text-white\/80:hover, .admin-ui .hover\:text-white\/70:hover, .admin-ui .hover\:text-\[\#1F4D3A\]:hover { color:var(--ink); }
+.admin-ui .hover\:text-white\/60:hover, .admin-ui .hover\:text-white\/50:hover { color:var(--ink-2); }
+.admin-ui .hover\:text-\[\#4ade80\]:hover, .admin-ui .hover\:text-\[\#86efac\]:hover { color:#005BD3; }
+.admin-ui .hover\:text-red-400:hover, .admin-ui .hover\:text-\[\#B3261E\]:hover { color:#8E0B21; }
+.admin-ui .hover\:border-white\/15:hover, .admin-ui .hover\:border-white\/20:hover, .admin-ui .hover\:border-white\/25:hover, .admin-ui .hover\:border-white\/30:hover,
+.admin-ui .hover\:border-\[\#C9BEA6\]:hover, .admin-ui .hover\:border-\[\#4ade80\]\/20:hover, .admin-ui .hover\:border-\[\#4ade80\]\/40:hover, .admin-ui .hover\:border-\[\#4ade80\]\/50:hover { border-color:#B5B5B5; }
+.admin-ui .hover\:border-\[\#4ade80\]:hover, .admin-ui .hover\:border-\[\#1F4D3A\]\/40:hover { border-color:#303030; }
+.admin-ui .focus\:border-\[\#4ade80\]:focus, .admin-ui .focus\:border-\[\#4ade80\]\/40:focus, .admin-ui .focus\:border-\[\#4ade80\]\/50:focus, .admin-ui .focus\:border-\[\#2E6B4F\]:focus { border-color:#303030; }
+.admin-ui .placeholder-white\/20::placeholder, .admin-ui .placeholder-white\/25::placeholder, .admin-ui .placeholder-white\/30::placeholder { color:var(--ink-3); }
+.admin-ui .focus\:ring-\[\#4ade80\]\/30:focus, .admin-ui .focus\:ring-\[\#2E6B4F\]\/15:focus { --tw-ring-color: rgba(0,91,211,.3); }
+.admin-ui .accent-\[\#4ade80\], .admin-ui .accent-\[\#1F4D3A\] { accent-color:#303030; }
+.admin-ui .from-\[\#4ade80\], .admin-ui .from-\[\#1F4D3A\] { --tw-gradient-from:#303030; }
+.admin-ui .to-\[\#16a34a\], .admin-ui .to-\[\#3E7A5E\], .admin-ui .to-\[\#22c55e\] { --tw-gradient-to:#4A4A4A; }
+
+/* Text on filled dark buttons stays white. */
+.admin-ui .bg-\[\#4ade80\].text-white, .admin-ui .bg-\[\#4ade80\] .text-white, .admin-ui .bg-\[\#1F4D3A\].text-white,
+.admin-ui .bg-red-500.text-white, .admin-ui .bg-red-600.text-white, .admin-ui .bg-blue-500.text-white, .admin-ui .bg-emerald-500.text-white { color:#FFFFFF; }
+
+/* Overlays dim without blur. */
+.admin-ui .backdrop-blur-sm { backdrop-filter:none; }
+
+/* Corners and lifts: smaller, flatter. */
+.admin-ui main .rounded-2xl { border-radius:12px; }
+.admin-ui main .rounded-3xl { border-radius:16px; }
+.admin-ui .shadow-2xl, .admin-ui .shadow-xl { box-shadow: 0 20px 40px -12px rgba(0,0,0,.25), 0 0 0 1px rgba(0,0,0,.06); }
+
 /* Form fields: white with a clear outline. */
-.admin-ui input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]).bg-white\/5, .admin-ui select.bg-white\/5, .admin-ui textarea.bg-white\/5 { background-color:#FFFFFF; border-color:#DDD5C2; }
-.admin-ui select option { background:#FFFFFF; color:#10231A; }
-.admin-ui .shadow-2xl, .admin-ui .shadow-xl { box-shadow: 0 24px 48px -16px rgba(16,35,26,.25); }
-/* Scrollbars */
+.admin-ui input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]).bg-white\/5,
+.admin-ui select.bg-white\/5, .admin-ui textarea.bg-white\/5 { background-color:#FFFFFF; border-color:#8A8A8A66; }
+.admin-ui select option { background:#FFFFFF; color:var(--ink); }
+
+/* Tables: quiet header row like a back office list. */
+.admin-ui main thead th { font-weight:550; color:var(--ink-2); background:var(--subdued); }
+
 .admin-ui ::-webkit-scrollbar { width:10px; height:10px; }
-.admin-ui ::-webkit-scrollbar-thumb { background:#DDD5C2; border-radius:999px; border:2px solid #F7F4EC; }
-/* Display font for headings, like the shop. */
-.admin-ui h1 { font-family: var(--font-display, 'Cormorant Garamond', serif); font-weight:600; letter-spacing:-.01em; }
+.admin-ui ::-webkit-scrollbar-thumb { background:#CCCCCC; border-radius:999px; border:2px solid var(--canvas); }
+
 /* Mobile: tables scroll sideways instead of squeezing. */
 @media (max-width: 767px) { .admin-ui table { min-width: 640px; } .admin-ui .overflow-hidden:has(> table) { overflow-x:auto; } }

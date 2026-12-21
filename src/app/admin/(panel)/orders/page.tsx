@@ -49,6 +49,7 @@ function channelBadge(source?: string) {
   )
 }
 
+const cap = (s: string) => s.charAt(0) + s.slice(1).toLowerCase()
 const statusBadge: Record<string, string> = {
   PENDING: 'bg-white/8 text-white/50', PROCESSING: 'bg-blue-500/15 text-blue-400',
   SHIPPED: 'bg-amber-500/15 text-amber-400', DELIVERED: 'bg-emerald-500/15 text-emerald-400',
@@ -618,10 +619,10 @@ export default function OrdersPage() {
                   <td className="px-4 py-4 text-xs text-white/50">{o.items.length} item{o.items.length > 1 ? 's' : ''}</td>
                   <td className="px-4 py-4">{channelBadge(o.source)}</td>
                   <td className="px-4 py-4">
-                    <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${statusBadge[o.status]}`}>{o.status}</span>
+                    <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${statusBadge[o.status]}`}>{cap(o.status)}</span>
                   </td>
                   <td className="px-4 py-4">
-                    <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${paymentBadge[o.payment]}`}>{o.payment}</span>
+                    <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${paymentBadge[o.payment]}`}>{cap(o.payment)}</span>
                   </td>
                   <td className="px-4 py-4 font-bold text-white">${o.total.toFixed(2)}</td>
                   <td className="px-4 py-4">
@@ -683,8 +684,8 @@ export default function OrdersPage() {
 
             <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
               <div className="flex flex-wrap gap-2">
-                <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${statusBadge[detail.status]}`}>{detail.status}</span>
-                <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${paymentBadge[detail.payment]}`}>{detail.payment}</span>
+                <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${statusBadge[detail.status]}`}>{cap(detail.status)}</span>
+                <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${paymentBadge[detail.payment]}`}>{cap(detail.payment)}</span>
                 {channelBadge(detail.source)}
                 {detail.tags.map((t) => (
                   <span key={t} className="inline-flex items-center gap-1 bg-[#4ade80]/10 text-[#4ade80] rounded-full px-3 py-1 text-xs font-semibold">

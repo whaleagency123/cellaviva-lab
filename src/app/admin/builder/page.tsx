@@ -1149,15 +1149,6 @@ export default function BuilderPage() {
                   ))}
 
                   <div>
-                    <label className="block text-[11px] text-white/40 mb-1">Section Spacing</label>
-                    <select value={raw['sfSpacing'] ?? 'default'} onChange={e => updateField('sfSpacing', e.target.value)} className={SELECT}>
-                      <option value="compact">Compact</option>
-                      <option value="default">Default</option>
-                      <option value="comfortable">Comfortable</option>
-                    </select>
-                  </div>
-
-                  <div>
                     <label className="block text-[11px] text-white/40 mb-1">Button Shape</label>
                     <select value={raw['sfRadiusBtn'] ?? 'pill'} onChange={e => updateField('sfRadiusBtn', e.target.value)} className={SELECT}>
                       <option value="pill">Pill (fully rounded)</option>

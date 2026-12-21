@@ -37,7 +37,7 @@ export default function TodayStrip() {
   return (
     <div className="space-y-3">
       {mfaOff && (
-        <Link href="/admin/security" className="flex items-center gap-3 rounded-2xl border border-[#C5A46D]/50 bg-[#F4ECD8] px-4 py-3 text-sm text-[#6f5426] hover:bg-[#EFE3C8]">
+        <Link href="/admin/security" className="flex items-center gap-3 rounded-2xl bg-[#FFF1E3] px-4 py-3 text-[13px] text-[#5E4200] hover:bg-[#FFE4C6]">
           <ShieldAlert className="h-5 w-5 shrink-0" />
           <span className="flex-1"><b>Recommended for your security:</b> turn on e-mail login codes, so a stolen password alone cannot open the admin.</span>
           <ArrowRight className="h-4 w-4" />
@@ -45,17 +45,17 @@ export default function TodayStrip() {
       )}
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         {live && (
-          <Link href="/admin/live" className="group flex items-center gap-4 rounded-2xl bg-[#0F2E22] px-5 py-4 text-[#F1ECDF] shadow-[0_14px_30px_-20px_rgba(8,23,17,.9)]">
-            <span className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-[#173A2C]">
-              <Radio className="h-5 w-5 text-[#98CBB0]" />
-              <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full bg-[#4fbf8b] ring-2 ring-[#0F2E22] animate-pulse" />
+          <Link href="/admin/live" className="group flex items-center gap-4 rounded-xl bg-white px-5 py-4 shadow-[0_1px_0_rgba(26,26,26,.07),0_0_0_1px_rgba(26,26,26,.07)] hover:bg-[#FAFAFA]">
+            <span className="relative flex h-10 w-10 items-center justify-center rounded-lg bg-[#F1F1F1]">
+              <Radio className="h-5 w-5 text-[#303030]" />
+              <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#29845A] ring-2 ring-white animate-pulse" />
             </span>
             <div className="flex-1">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#98CBB0]">Live now</p>
-              <p className="font-[family-name:var(--font-display)] text-3xl leading-none">{live.visitors} <span className="text-base text-[#AFC0B1]">on the site</span></p>
-              <p className="mt-1 text-[12px] text-[#AFC0B1]">{live.inCheckout} in cart or checkout · {live.today} visitors today</p>
+              <p className="text-[13px] font-medium text-[#616161]">Live now</p>
+              <p className="text-[22px] font-semibold leading-7 text-[#303030] tabular-nums">{live.visitors} <span className="text-[13px] font-normal text-[#616161]">on the site</span></p>
+              <p className="text-[12px] text-[#8A8A8A]">{live.inCheckout} in cart or checkout · {live.today} visitors today</p>
             </div>
-            <ArrowRight className="h-4 w-4 text-[#C5A46D] transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight className="h-4 w-4 text-[#8A8A8A] transition-transform group-hover:translate-x-0.5" />
           </Link>
         )}
         {counts && (

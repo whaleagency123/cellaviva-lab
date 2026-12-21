@@ -3,6 +3,7 @@ import { createHash, randomUUID } from 'crypto'
 import { prisma } from './prisma'
 import { ensureAdminTables } from './admin-tables'
 import { sendCartReminderEmail } from './email'
+import { runDailyReportIfDue } from './daily-report'
 
 /**
  * Abandoned checkouts. The checkout saves what is in the cart once the customer
@@ -172,6 +173,8 @@ export async function runCartJob(force = false): Promise<{ sent: number }> {
   }
   await prisma.storeSettings.upsert({ where: { key: JOB_KEY }, create: { key: JOB_KEY, value: String(now) }, update: { value: String(now) } })
 
+  // The morning report rides on the same traffic trigger (it sends once a day at most).
+  await runDailyReportIfDue().catch((e) => console.error('[daily-report]', e))
   await prisma.abandonedCart.deleteMany({ where: { updatedAt: { lt: new Date(now - 30 * 24 * HOUR) } } })
   const cfg = await getCartConfig()
   if (!cfg.enabled) return { sent: 0 }

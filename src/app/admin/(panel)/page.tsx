@@ -219,7 +219,7 @@ export default function AdminDashboard() {
             {/* Notifications dropdown */}
             {showNotifications && (
               <>
-                <div className="fixed inset-0 z-40" onClick={() => setShowNotifications(false)} />
+                <div data-backdrop className="fixed inset-0 z-40" onClick={() => setShowNotifications(false)} />
                 <div className="absolute right-0 top-11 w-80 bg-[#13161f] border border-white/10 rounded-2xl shadow-2xl z-50 overflow-hidden">
                   <div className="flex items-center justify-between px-4 py-3 border-b border-white/8">
                     <p className="text-sm font-bold text-white">Notifications</p>

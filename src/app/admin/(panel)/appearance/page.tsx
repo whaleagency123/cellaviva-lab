@@ -342,31 +342,6 @@ export default function AppearancePage() {
             </div>
           </div>
 
-          {/* Spacing */}
-          <div className={CARD}>
-            <p className={LABEL}>Section Spacing</p>
-            <p className="text-xs text-white/30 mb-4">Controls vertical padding between sections (coming soon — affects future components).</p>
-            <div className="flex gap-3">
-              {([
-                { value: 'compact',     label: 'Compact',     desc: 'Tighter layout' },
-                { value: 'default',     label: 'Default',     desc: 'Standard spacing' },
-                { value: 'comfortable', label: 'Comfortable', desc: 'More breathing room' },
-              ] as const).map((opt) => (
-                <button
-                  key={opt.value}
-                  onClick={() => set('sfSpacing', opt.value)}
-                  className={`flex-1 flex flex-col items-center gap-1 py-4 rounded-xl border transition-all ${
-                    theme.sfSpacing === opt.value
-                      ? 'bg-[#4ade80]/10 border-[#4ade80] text-[#4ade80]'
-                      : 'bg-white/3 border-white/10 text-white/50 hover:border-white/20'
-                  }`}
-                >
-                  <span className="text-sm font-semibold">{opt.label}</span>
-                  <span className="text-[10px] opacity-60">{opt.desc}</span>
-                </button>
-              ))}
-            </div>
-          </div>
         </div>
       )}
 
