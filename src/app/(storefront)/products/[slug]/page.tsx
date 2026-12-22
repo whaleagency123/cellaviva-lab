@@ -144,6 +144,7 @@ export default function ProductPage() {
   const [reviewForm, setReviewForm] = useState({ name: '', email: '', rating: 5, title: '', body: '' })
   const [reviewSubmitting, setReviewSubmitting] = useState(false)
   const [reviewSubmitted, setReviewSubmitted] = useState(false)
+  const [reviewError, setReviewError] = useState(false)
   const [subscriptionsEnabled, setSubscriptionsEnabled] = useState(true)
   const [purchase, setPurchase] = useState<'once' | 'sub' | 'duo'>('once')
   const [subBusy, setSubBusy] = useState(false)
@@ -155,6 +156,14 @@ export default function ProductPage() {
       .then((data) => { setReviews(Array.isArray(data) ? data : []); setReviewsLoading(false) })
       .catch(() => setReviewsLoading(false))
   }, [slug])
+  // Stars tapped elsewhere (?stars=4) open the review form with that rating.
+  useEffect(() => {
+    const n = Number(new URLSearchParams(window.location.search).get('stars'))
+    if (!Number.isInteger(n) || n < 1 || n > 5) return
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setReviewForm(f => ({ ...f, rating: n }))
+    setShowReviewForm(true)
+  }, [])
   useEffect(() => {
     fetch('/api/settings')
       .then((r) => r.json())
@@ -234,15 +243,24 @@ export default function ProductPage() {
   async function submitReview(e: React.FormEvent) {
     e.preventDefault()
     setReviewSubmitting(true)
+    setReviewError(false)
     try {
-      await fetch('/api/reviews/submit', {
+      const res = await fetch('/api/reviews/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...reviewForm, productSlug: slug }),
+        body: JSON.stringify({
+          productSlug: slug,
+          authorName: reviewForm.name,
+          authorEmail: reviewForm.email,
+          rating: reviewForm.rating,
+          title: reviewForm.title,
+          body: reviewForm.body,
+        }),
       })
+      if (!res.ok) throw new Error('review not saved')
       setReviewSubmitted(true)
       setShowReviewForm(false)
-    } catch {}
+    } catch { setReviewError(true) }
     finally { setReviewSubmitting(false) }
   }
 
@@ -781,7 +799,7 @@ export default function ProductPage() {
           {reviewSubmitted && (
             <div className="mt-6 bg-[var(--sf-accent-light)] border border-[var(--sf-gold)]/30 rounded-2xl px-5 py-4 flex items-center gap-3">
               <CheckCircle2 className="w-5 h-5 text-[var(--sf-primary)]" />
-              <p className="text-sm text-[var(--sf-primary-dark)] font-semibold">Thank you! Your review is pending approval.</p>
+              <p className="text-sm text-[var(--sf-primary-dark)] font-semibold">{locale === 'ar' ? 'شكرًا لك! سيظهر رأيك بعد مراجعته.' : 'Thank you! Your review is pending approval.'}</p>
             </div>
           )}
 
@@ -790,50 +808,53 @@ export default function ProductPage() {
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
               <div className="absolute inset-0 bg-black/50" onClick={() => setShowReviewForm(false)} />
               <div className="relative bg-white rounded-3xl shadow-2xl w-full max-w-lg p-8">
-                <h3 className="text-xl font-black text-gray-900 mb-6">Write a Review</h3>
+                <h3 className="text-xl font-black text-gray-900 mb-6">{locale === 'ar' ? 'اكتب رأيك' : 'Write a Review'}</h3>
                 <form onSubmit={submitReview} className="space-y-4">
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-gray-500 uppercase mb-1">Name *</label>
+                      <label className="block text-xs font-semibold text-gray-500 uppercase mb-1">{locale === 'ar' ? 'الاسم *' : 'Name *'}</label>
                       <input required value={reviewForm.name} onChange={(e) => setReviewForm({ ...reviewForm, name: e.target.value })}
                         className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-gold)]" />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-gray-500 uppercase mb-1">Email *</label>
+                      <label className="block text-xs font-semibold text-gray-500 uppercase mb-1">{locale === 'ar' ? 'البريد الإلكتروني *' : 'Email *'}</label>
                       <input required type="email" value={reviewForm.email} onChange={(e) => setReviewForm({ ...reviewForm, email: e.target.value })}
                         className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-gold)]" />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-gray-500 uppercase mb-2">Rating *</label>
+                    <label className="block text-xs font-semibold text-gray-500 uppercase mb-2">{locale === 'ar' ? 'التقييم *' : 'Rating *'}</label>
                     <div className="flex gap-2">
                       {[1, 2, 3, 4, 5].map((n) => (
-                        <button key={n} type="button" onClick={() => setReviewForm({ ...reviewForm, rating: n })}>
+                        <button key={n} type="button" onClick={() => setReviewForm({ ...reviewForm, rating: n })} aria-label={locale === 'ar' ? `${n} من 5 نجوم` : `${n} out of 5 stars`}>
                           <Star className={`w-7 h-7 transition-colors ${n <= reviewForm.rating ? 'text-amber-400 fill-amber-400' : 'text-gray-200 fill-gray-200'}`} />
                         </button>
                       ))}
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-gray-500 uppercase mb-1">Review Title *</label>
+                    <label className="block text-xs font-semibold text-gray-500 uppercase mb-1">{locale === 'ar' ? 'عنوان رأيك *' : 'Review Title *'}</label>
                     <input required value={reviewForm.title} onChange={(e) => setReviewForm({ ...reviewForm, title: e.target.value })}
-                      placeholder="Summarise your experience"
+                      placeholder={locale === 'ar' ? 'لخّص تجربتك' : 'Summarise your experience'}
                       className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-gold)]" />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-gray-500 uppercase mb-1">Your Review *</label>
+                    <label className="block text-xs font-semibold text-gray-500 uppercase mb-1">{locale === 'ar' ? 'رأيك *' : 'Your Review *'}</label>
                     <textarea required rows={4} value={reviewForm.body} onChange={(e) => setReviewForm({ ...reviewForm, body: e.target.value })}
-                      placeholder="Tell us about your experience with this product"
+                      placeholder={locale === 'ar' ? 'أخبرنا عن تجربتك مع هذا المنتج' : 'Tell us about your experience with this product'}
                       className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-gold)] resize-none" />
                   </div>
+                  {reviewError && (
+                    <p role="alert" className="text-sm text-red-700">{locale === 'ar' ? 'تعذّر إرسال رأيك. حاول مرة أخرى.' : 'Your review could not be sent. Please try again.'}</p>
+                  )}
                   <div className="flex gap-3 pt-2">
                     <button type="button" onClick={() => setShowReviewForm(false)}
                       className="flex-1 border border-gray-200 rounded-2xl py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50">
-                      Cancel
+                      {locale === 'ar' ? 'إلغاء' : 'Cancel'}
                     </button>
                     <button type="submit" disabled={reviewSubmitting}
                       className="flex-1 bg-[var(--sf-primary-dark)] text-white rounded-2xl py-3 text-sm font-semibold hover:bg-[var(--sf-primary)] disabled:opacity-50">
-                      {reviewSubmitting ? 'Submitting…' : 'Submit Review'}
+                      {reviewSubmitting ? (locale === 'ar' ? 'جارٍ الإرسال…' : 'Submitting…') : (locale === 'ar' ? 'إرسال' : 'Submit Review')}
                     </button>
                   </div>
                 </form>

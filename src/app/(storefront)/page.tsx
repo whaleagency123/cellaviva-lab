@@ -26,6 +26,21 @@ const getCustomSections = unstable_cache(
   { revalidate: 60 }
 )
 
+// Newest approved reviews, good and bad alike.
+const getHomeReviews = unstable_cache(
+  async () => {
+    const rows = await prisma.review.findMany({
+      where: { approved: true, body: { not: '' } },
+      orderBy: { createdAt: 'desc' },
+      take: 6,
+      select: { id: true, authorName: true, rating: true, title: true, body: true, verified: true, createdAt: true },
+    })
+    return rows.map(row => ({ ...row, createdAt: row.createdAt.toISOString() }))
+  },
+  ['home-reviews'],
+  { revalidate: 60 }
+)
+
 export const metadata: Metadata = {
   title: 'CELLAVIVA — Plant-Based Hair Care | Clinically Proven Results',
   description: 'Powered by nature, backed by science. Stemuvita plant-based hair care reduces shedding by 91% in 8 weeks. Free shipping on orders over $50.',
@@ -37,10 +52,11 @@ export const metadata: Metadata = {
 }
 
 export default async function HomePage() {
-  const [s, csRow, cardPayments] = await Promise.all([
+  const [s, csRow, cardPayments, reviews] = await Promise.all([
     getStoreSettings(),
     getCustomSections(),
     getCardPaymentsEnabled(),
+    getHomeReviews().catch(() => []),
   ])
   const sections = s.pageSections ?? DEFAULT_SETTINGS.pageSections
   const customSections: CustomSection[] = csRow ? (() => { try { return JSON.parse(csRow.value) } catch { return [] } })() : []
@@ -63,7 +79,7 @@ export default async function HomePage() {
     ),
     press: <PressSection items={s.pressItems} />,
     testimonials: <TestimonialGrid testimonials={s.testimonials} />,
-    beforeafter: <BeforeAfterSection cases={s.beforeAfterCases} />,
+    beforeafter: <BeforeAfterSection cases={s.beforeAfterCases} reviews={reviews} />,
     'before-after-slider': (
       <BeforeAfterSlider
         title={s.sliderTitle}

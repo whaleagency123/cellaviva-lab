@@ -1,27 +1,123 @@
 'use client'
-import { useT, useLanguage, useTr } from '@/lib/i18n'
+import { useT, useLanguage, useTr, useTx } from '@/lib/i18n'
 import { useState } from 'react'
+import Link from 'next/link'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { Star } from 'lucide-react'
 import type { BeforeAfterCase } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
+import { CompareSlider } from '@/components/storefront/CompareSlider'
 
-const BG_BEFORE = ['from-[#F1E9D8] to-[#E2D1AF]', 'from-[#EFE6D2] to-[#DAC59F]', 'from-[#ECE2CD] to-[#D3BB92]']
-const BG_AFTER  = ['from-[#E4EBE1] to-[#B9CFBC]', 'from-[#E4EBE1] to-[#8FB39B]', 'from-[#DCE6D9] to-[#5E9479]']
+/** An approved review from the shop. */
+export interface HomeReview {
+  id: string
+  authorName: string
+  rating: number
+  title: string
+  body: string
+  verified: boolean
+  createdAt: string
+}
 
 interface BeforeAfterSectionProps {
   cases?: BeforeAfterCase[]
+  reviews?: HomeReview[]
 }
 
-export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases }: BeforeAfterSectionProps) {
+/** What the card shows for one tab. Stars and quotation marks only for real customers. */
+interface Comment {
+  id: string
+  tab: string
+  text: string
+  name: string
+  sub: string
+  stars?: number
+  badge?: { top: string; bottom: string }
+  stat: { value: string; label: string }
+}
+
+export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases, reviews = [] }: BeforeAfterSectionProps) {
   const t = useT()
   const { locale } = useLanguage()
   const ar = locale === 'ar'
   const tr = useTr()
+  const tx = useTx()
   const [active, setActive] = useState(0)
-  const safeCases = cases.length > 0 ? cases : DEFAULT_SETTINGS.beforeAfterCases
-  const c = safeCases[active] ?? safeCases[0]
+
+  const studyStat = {
+    value: tx('91% less hair shedding', 'تساقط أقل بنسبة 91٪'),
+    label: tx('Clinical study, 8 weeks, 200 participants', 'دراسة سريرية، 8 أسابيع، 200 مشارك'),
+  }
+
+  // 1. Customer stories entered in the admin, 2. shop reviews, 3. notes from our own team.
+  const stories = cases.filter(cs => cs.name && cs.quote)
+  const comments: Comment[] = stories.length > 0
+    ? stories.map(cs => ({
+        id: cs.id,
+        tab: `${cs.name} · ${tr(cs.duration)}`,
+        text: `"${tr(cs.quote)}"`,
+        name: cs.age ? `${cs.name}, ${cs.age}` : cs.name,
+        sub: tr(cs.concern),
+        stars: cs.stars,
+        stat: { value: tr(cs.result), label: tr(cs.concern) },
+      }))
+    : reviews.length > 0
+      ? reviews.slice(0, 3).map(rv => ({
+          id: rv.id,
+          tab: rv.authorName,
+          text: `"${rv.body}"`,
+          name: rv.authorName,
+          sub: rv.title,
+          stars: rv.rating,
+          badge: rv.verified ? { top: tx('Verified', 'موثّق'), bottom: tx('Purchase', 'عملية شراء') } : undefined,
+          stat: studyStat,
+        }))
+      : [
+          {
+            id: 'shedding',
+            tab: tx('Hair shedding', 'تساقط الشعر'),
+            text: tx(
+              'We all struggle with hair shedding, men and women alike. That is why we start at the scalp, with grape stem cells, exosomes and peptides.',
+              'كلنا بنعاني من تساقط الشعر، إن كان رجال أو نساء. كرمال هيك منبلّش من فروة الراس، بخلايا جذعية من العنب وإكسوسومات وببتيدات.',
+            ),
+            name: 'CELLAVIVA LAB',
+            sub: tx('A note from our team', 'كلمة من فريقنا'),
+            badge: { top: tx('Study', 'الدراسة'), bottom: tx('8 weeks', '8 أسابيع') },
+            stat: studyStat,
+          },
+          {
+            id: 'gentle',
+            tab: tx('Gentle care', 'عناية ناعمة'),
+            text: tx(
+              'Good care should not strain your scalp. Our formulas are sulfate-free and 97% plant-based, so you can use them as part of your normal routine.',
+              'العناية المنيحة ما لازم تتعّب فروة راسك. تركيباتنا بلا سلفات و97٪ نباتية، وبتفوت بروتينك العادي بكل سهولة.',
+            ),
+            name: 'CELLAVIVA LAB',
+            sub: tx('A note from our team', 'كلمة من فريقنا'),
+            badge: { top: tx('Plant-based', 'نباتي'), bottom: ar ? '97٪' : '97%' },
+            stat: { value: tx('94% saw visible results', '94٪ لاحظوا نتائج واضحة'), label: studyStat.label },
+          },
+          {
+            id: 'patience',
+            tab: tx('When will I see it?', 'إيمتى بشوف الفرق؟'),
+            text: tx(
+              'Hair grows slowly, so we promise no overnight miracle. Stay with your routine: the best results show within 4 to 12 weeks.',
+              'الشعر بيطوّل ع مهلو، وما رح نوعدك بعجايب بين ليلة ونهار. ضلّك ع روتينك: أحلى النتايج بتبيّن من 4 لـ 12 أسبوع.',
+            ),
+            name: 'CELLAVIVA LAB',
+            sub: tx('A note from our team', 'كلمة من فريقنا'),
+            badge: { top: tx('Best results', 'أفضل النتائج'), bottom: tx('4–12 weeks', '4–12 أسبوع') },
+            stat: { value: tx('Best results in 4–12 weeks', 'أفضل النتائج من 4 لـ 12 أسبوع'), label: tx('With regular use', 'مع الاستخدام المنتظم') },
+          },
+        ]
+  const c = comments[active] ?? comments[0]
+
+  // Photos of the chosen story, else the standard pair.
+  const own = stories[active]
+  const photos = own?.beforeImage && own?.afterImage
+    ? own
+    : cases.find(cs => cs.beforeImage && cs.afterImage) ?? DEFAULT_SETTINGS.beforeAfterCases[0]
 
   return (
     <section className="py-28 lux-ivory">
@@ -35,19 +131,19 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases }
             {ar ? t('beforeAfter.heading') : <>The Proof Is In<br className="hidden sm:block" /> The Before &amp; After</>}
           </h2>
           <p className="mt-4 text-[var(--sf-text-muted)] max-w-xl mx-auto">
-            {ar ? t("beforeAfter.subtext") : "Verified customer results from an independent 8-week clinical study with 200 participants."}
+            {ar ? t("beforeAfter.subtext") : "Results from an independent 8-week clinical study with 200 participants."}
           </p>
         </ScrollReveal>
 
         {/* Case selector */}
         <div className="flex justify-center gap-3 mb-10 flex-wrap">
-          {safeCases.map((cs, i) => (
+          {comments.map((cm, i) => (
             <button
-              key={cs.id}
+              key={cm.id}
               onClick={() => setActive(i)}
               className={`px-5 py-2 rounded-[var(--sf-radius-btn)] text-sm font-semibold transition-all ${active === i ? 'bg-[var(--sf-primary)] text-[#F7F4EC] shadow-[0_10px_24px_-12px_rgba(15,46,34,0.7)]' : 'bg-transparent text-[var(--sf-text-muted)] border border-[var(--sf-gold)]/35 hover:border-[var(--sf-gold)] hover:text-[var(--sf-text)]'}`}
             >
-              {cs.name} · {tr(cs.duration)}
+              <bdi>{cm.tab}</bdi>
             </button>
           ))}
         </div>
@@ -55,69 +151,19 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases }
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           {/* Before / After visual */}
           <ScrollReveal direction="left">
-            <div className="grid grid-cols-2 gap-4">
-              {/* Before */}
-              <div className="group relative overflow-hidden rounded-[var(--sf-radius-card)] aspect-square">
-                {c.beforeImage ? (
-                  <img src={c.beforeImage} alt={tr(c.beforeLabel)} className="absolute inset-0 w-full h-full object-cover object-[50%_40%] transition-transform duration-700 group-hover:scale-105" />
-                ) : (
-                  <div className={`absolute inset-0 bg-gradient-to-br ${BG_BEFORE[active % BG_BEFORE.length]} flex items-end justify-center pb-6`}>
-                    <div className="text-center">
-                      <div className="text-5xl mb-3"><EmojiIcon emoji="🪮" /></div>
-                      <div className="flex gap-1 justify-center mb-1">
-                        {Array.from({ length: 6 }).map((_, i) => (
-                          <div key={i} className="w-0.5 h-6 bg-[#9A7A43]/45 rounded-full" />
-                        ))}
-                      </div>
-                      <div className="flex gap-1 justify-center">
-                        {Array.from({ length: 4 }).map((_, i) => (
-                          <div key={i} className="w-0.5 h-4 bg-[#9A7A43]/30 rounded-full" />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                )}
-                <div className="absolute top-4 start-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-bold text-[var(--sf-text)]">
-                  {tr(c.beforeLabel)}
-                </div>
-                <div className="absolute bottom-4 end-4 bg-[#FBF9F3]/90 rounded-full px-2.5 py-1 text-[10px] uppercase tracking-[0.15em] rtl:tracking-normal font-semibold text-[#8A5A2B]">
-                  {ar ? 'قبل الاستخدام' : c.concern.split(' ').slice(0, 2).join(' ')}
-                </div>
-              </div>
+            <CompareSlider
+              key={photos.id}
+              before={photos.beforeImage!}
+              after={photos.afterImage!}
+              beforeLabel={tr(photos.beforeLabel)}
+              afterLabel={ar && photos.afterLabel === 'After' ? 'بعد' : tr(photos.afterLabel)}
+              label={tx('Compare before and after', 'قارن بين قبل وبعد')}
+              rtl={ar}
+            />
 
-              {/* After */}
-              <div className="group relative overflow-hidden rounded-[var(--sf-radius-card)] aspect-square">
-                {c.afterImage ? (
-                  <img src={c.afterImage} alt={tr(c.afterLabel)} className="absolute inset-0 w-full h-full object-cover object-[50%_40%] transition-transform duration-700 group-hover:scale-105" />
-                ) : (
-                  <div className={`absolute inset-0 bg-gradient-to-br ${BG_AFTER[active % BG_AFTER.length]} flex items-end justify-center pb-6`}>
-                    <div className="text-center">
-                      <div className="text-5xl mb-3"><EmojiIcon emoji="✨" /></div>
-                      <div className="flex gap-0.5 justify-center mb-1">
-                        {Array.from({ length: 12 }).map((_, i) => (
-                          <div key={i} className="w-0.5 h-8 bg-[#1F4D3A]/55 rounded-full" />
-                        ))}
-                      </div>
-                      <div className="flex gap-0.5 justify-center">
-                        {Array.from({ length: 10 }).map((_, i) => (
-                          <div key={i} className="w-0.5 h-6 bg-[#1F4D3A]/35 rounded-full" />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                )}
-                <div className="absolute top-4 start-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-bold text-[var(--sf-text)]">
-                  {tr(c.afterLabel)}
-                </div>
-                <div className="absolute bottom-4 end-4 bg-[var(--sf-primary)] rounded-full px-2.5 py-1 text-[10px] uppercase tracking-[0.15em] rtl:tracking-normal font-semibold text-[var(--sf-gold-light)]">
-                  {ar ? tr(c.afterLabel) : c.result.split(' ').slice(0, 2).join(' ')}
-                </div>
-              </div>
-            </div>
-
-            {c.illustrative && (c.beforeImage || c.afterImage) && (
+            {photos.illustrative && (
               <p className="mt-2 text-[11px] text-[var(--sf-text-muted)] text-center">
-                {ar ? 'صور توضيحية، وليست صور العميلة نفسها' : "Illustrative images, not the customer's own photos"}
+                {tx('Illustrative images, not customer photos', 'صور توضيحية، وليست صورًا لعملاء')}
               </p>
             )}
 
@@ -125,8 +171,8 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases }
             <div className="mt-4 lux-card p-4 flex items-center gap-4">
               <div className="lux-medallion flex-shrink-0 text-xl"><EmojiIcon emoji="📊" /></div>
               <div>
-                <p className="font-semibold text-[var(--sf-primary-dark)] text-lg">{tr(c.result)}</p>
-                <p className="text-xs text-[var(--sf-text-muted)]">{tr(c.concern)}</p>
+                <p className="font-semibold text-[var(--sf-primary-dark)] text-lg">{c.stat.value}</p>
+                <p className="text-xs text-[var(--sf-text-muted)]">{c.stat.label}</p>
               </div>
             </div>
           </ScrollReveal>
@@ -134,26 +180,31 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases }
           {/* Testimonial */}
           <ScrollReveal direction="right">
             <div className="lux-card p-10">
-              <div className="flex gap-0.5 mb-6">
-                {Array.from({ length: c.stars }).map((_, i) => (
-                  <Star key={i} className="w-5 h-5 text-amber-400 fill-amber-400" />
-                ))}
-              </div>
-              <p className="text-2xl text-[var(--sf-text)] leading-snug font-light italic mb-8" style={{ fontFamily: 'var(--sf-font-display)' }}>
-                "{tr(c.quote)}"
+              {c.stars === undefined && <RateStars />}
+              {c.stars !== undefined && (
+                <div className="flex gap-0.5 mb-6" role="img" aria-label={tx(`${c.stars} out of 5 stars`, `${c.stars} من 5 نجوم`)}>
+                  {Array.from({ length: c.stars }).map((_, i) => (
+                    <Star key={i} className="w-5 h-5 text-amber-400 fill-amber-400" />
+                  ))}
+                </div>
+              )}
+              <p dir="auto" className={`text-start text-2xl text-[var(--sf-text)] leading-snug font-light italic mb-8 ${c.stars === undefined ? '' : 'line-clamp-[8]'}`} style={{ fontFamily: 'var(--sf-font-display)' }}>
+                {c.text}
               </p>
               <div className="flex items-center gap-4 pt-6 border-t border-[var(--sf-border)]/50">
-                <div className="w-12 h-12 rounded-full bg-[var(--sf-primary)] ring-1 ring-[var(--sf-gold)]/50 ring-offset-2 ring-offset-[var(--sf-ivory)] flex items-center justify-center text-[var(--sf-gold-light)] text-xl" style={{ fontFamily: 'var(--sf-font-display)' }}>
+                <div className="w-12 h-12 flex-shrink-0 rounded-full bg-[var(--sf-primary)] ring-1 ring-[var(--sf-gold)]/50 ring-offset-2 ring-offset-[var(--sf-ivory)] flex items-center justify-center text-[var(--sf-gold-light)] text-xl" style={{ fontFamily: 'var(--sf-font-display)' }}>
                   {c.name[0]}
                 </div>
-                <div>
-                  <p className="font-semibold text-[var(--sf-text)]">{c.name}, {c.age}</p>
-                  <p className="text-sm text-[var(--sf-text-muted)]">{tr(c.concern)}</p>
+                <div className="min-w-0">
+                  <p className="font-semibold text-[var(--sf-text)]"><bdi>{c.name}</bdi></p>
+                  <p className="text-sm text-[var(--sf-text-muted)]">{c.sub}</p>
                 </div>
-                <div className="ml-auto border border-[var(--sf-gold)]/40 rounded-full px-4 py-1.5 text-center">
-                  <p className="text-[10px] font-semibold text-[var(--sf-gold-dark)] uppercase tracking-[0.2em]">{tr('Verified')}</p>
-                  <p className="text-xs text-[var(--sf-primary)]">{ar ? `${tr('result')}: ${tr(c.duration)}` : `${c.duration} result`}</p>
-                </div>
+                {c.badge && (
+                  <div className="ms-auto hidden flex-shrink-0 sm:block border border-[var(--sf-gold)]/40 rounded-full px-4 py-1.5 text-center">
+                    <p className="text-[10px] font-semibold text-[var(--sf-gold-dark)] uppercase tracking-[0.2em] rtl:tracking-normal">{c.badge.top}</p>
+                    <p className="text-xs text-[var(--sf-primary)]">{c.badge.bottom}</p>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -186,5 +237,31 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases }
         </ScrollReveal>
       </div>
     </section>
+  )
+}
+
+/** Five empty stars to tap: they open the review form with that rating. Never shown as a rating of ours. */
+function RateStars() {
+  const tx = useTx()
+  const [hover, setHover] = useState(0)
+  return (
+    <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1">
+      <div className="-ms-1 flex" onMouseLeave={() => setHover(0)}>
+        {[1, 2, 3, 4, 5].map(n => (
+          <Link
+            key={n}
+            href={`/products/stemuvita?stars=${n}#reviews`}
+            onMouseEnter={() => setHover(n)}
+            onFocus={() => setHover(n)}
+            onBlur={() => setHover(0)}
+            aria-label={tx(`Rate Stemuvita ${n} out of 5 stars`, `قيّم ستيموفيتا ${n} من 5 نجوم`)}
+            className="p-1"
+          >
+            <Star className={`h-6 w-6 text-amber-400 transition-colors ${n <= hover ? 'fill-amber-400' : ''}`} />
+          </Link>
+        ))}
+      </div>
+      <span className="text-sm text-[var(--sf-text-muted)]">{tx('Tried it? Rate it', 'جرّبتوه؟ عطونا رأيكن')}</span>
+    </div>
   )
 }
