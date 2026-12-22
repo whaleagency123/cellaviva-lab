@@ -2,6 +2,7 @@
 import { Suspense, useState, FormEvent } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Eye, EyeOff, Lock, Mail, Loader2, ShieldCheck, ArrowLeft } from 'lucide-react'
+import { ForgotPassword } from './ForgotPassword'
 
 function LoginForm() {
   const router = useRouter()
@@ -16,7 +17,8 @@ function LoginForm() {
   // Second step, when login codes are on for this account
   const [challenge, setChallenge] = useState<{ token: string; sentTo: string } | null>(null)
   const [code, setCode] = useState('')
-  const [notice, setNotice] = useState('')
+  const [notice, setNotice] = useState(params.get('changed') ? 'Password changed. Sign in with your new password.' : '')
+  const [forgot, setForgot] = useState(false)
 
   // Only paths inside the admin are used after login (no redirect to other sites).
   const target = from.startsWith('/admin') && !from.startsWith('//') ? from : '/admin'
@@ -145,6 +147,22 @@ function LoginForm() {
     )
   }
 
+  if (forgot) {
+    return (
+      <ForgotPassword
+        initialEmail={email}
+        onBack={() => setForgot(false)}
+        onDone={address => {
+          setEmail(address)
+          setPassword('')
+          setError('')
+          setNotice('Password changed. Sign in with your new password.')
+          setForgot(false)
+        }}
+      />
+    )
+  }
+
   return (
     <div className="bg-white border border-[#E3E3E3] rounded-xl p-6 sm:p-8 shadow-[0_1px_0_rgba(0,0,0,.05)]">
       <h1 className="text-[#303030] font-semibold text-xl mb-1">Sign in</h1>
@@ -172,9 +190,12 @@ function LoginForm() {
 
         {/* Password */}
         <div>
-          <label className="block text-[13px] font-medium text-[#303030] mb-1.5">
-            Password
-          </label>
+          <div className="flex items-center justify-between mb-1.5">
+            <label className="block text-[13px] font-medium text-[#303030]">Password</label>
+            <button type="button" onClick={() => { setForgot(true); setError(''); setNotice('') }} className="text-[13px] text-[#005BD3] hover:underline">
+              Forgot password?
+            </button>
+          </div>
           <div className="relative">
             <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8A8A8A] pointer-events-none" />
             <input
@@ -202,6 +223,9 @@ function LoginForm() {
           <div className="bg-[#FEE9E8] border border-[#FEDAD9] rounded-lg px-4 py-3 text-sm text-[#8E0B21]">
             {error}
           </div>
+        )}
+        {notice && !error && (
+          <div className="bg-[#CDFEE1] border border-[#B4FED2] rounded-lg px-4 py-3 text-sm text-[#0C5132]">{notice}</div>
         )}
 
         {/* Submit */}

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { randomBytes } from 'crypto'
 import { generateCode, storeCode } from '@/lib/verification'
-import { sendVerificationEmail, sendPasswordResetEmail } from '@/lib/email'
+import { sendVerificationEmail, sendPasswordResetEmail, explainMailError } from '@/lib/email'
 import { getAllAdmins } from '@/lib/admin-users'
 import { rateLimit } from '@/lib/rate-limit'
 import { getAdminUser } from '@/lib/permissions'
@@ -15,9 +15,11 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  const { email, username, purpose } = await request.json()
+  const body = await request.json().catch(() => ({}))
+  const { purpose } = body
+  let { email, username } = body
 
-  if (!email || !username || !purpose) {
+  if (typeof email !== 'string' || !email || !purpose || (purpose !== 'reset' && !username)) {
     return NextResponse.json({ error: 'Missing fields' }, { status: 400 })
   }
 
@@ -29,6 +31,9 @@ export async function POST(request: NextRequest) {
     if (!user) {
       return NextResponse.json({ token: randomBytes(16).toString('hex') })
     }
+    // The mail is built from the stored account, never from what the form sent.
+    email = user.email
+    username = user.username
   }
 
   if (purpose !== 'reset' && purpose !== 'invite') {
@@ -60,7 +65,10 @@ export async function POST(request: NextRequest) {
     } else {
       await sendVerificationEmail(email, code, username)
     }
-  } catch {
+  } catch (err) {
+    console.error('[send-code] e-mail failed:', explainMailError(err))
+    // Same answer as for an unknown address, so the form gives nothing away.
+    if (purpose === 'reset') return NextResponse.json({ token })
     // Still return token in dev so flow can continue
     if (!process.env.SMTP_HOST) {
       return NextResponse.json({ token })
