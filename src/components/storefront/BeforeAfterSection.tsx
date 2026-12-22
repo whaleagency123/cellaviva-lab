@@ -226,6 +226,7 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases, 
               { value: '91%', label: 'Reduction in shedding', icon: '📉' },
               { value: '94%', label: 'Saw visible results', icon: '✨' },
               { value: '8 wks', label: 'Average to see results', icon: '⏱' },
+              { value: '200', label: 'Study participants', icon: '🔬' },
             ].map((s) => (
               <div key={s.label} className="bg-white rounded-2xl p-5 border border-[var(--sf-border)]/50 text-center shadow-sm">
                 <p className="text-2xl mb-1"><EmojiIcon emoji={s.icon} /></p>

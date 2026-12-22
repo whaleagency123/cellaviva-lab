@@ -30,6 +30,7 @@ export const AR_DICT: Record<string, string> = {
   'Saw visible results': 'لاحظوا نتائج واضحة',
   '8 wks': '8 أسابيع',
   'Average to see results': 'متوسط مدة ظهور النتائج',
+  'Study participants': 'مشارك في الدراسة',
   'Average rating (1,247)': 'متوسط التقييم (1,247)',
 
   // ── Home: timeline ──────────────────────────────────────────────────────
@@ -102,6 +103,7 @@ export const AR_DICT: Record<string, string> = {
   'Silicone-Free': 'خالٍ من السيليكون',
   'Dermatologist Tested': 'مُختبر من أطباء الجلد',
   'pH Balanced 4.5–5.5': 'متوازن الحموضة 4.5–5.5',
+  'For All Hair Types': 'لجميع أنواع الشعر',
   'Recyclable Packaging': 'تغليف قابل لإعادة التدوير',
 
   // ── Home: featured product ──────────────────────────────────────────────

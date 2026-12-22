@@ -96,6 +96,9 @@ const HOW_TO_MEDIA: Record<string, SideMediaItem> = {
   'stemuvita-duo': { video: '/videos/hair-brush.mp4', image: '/videos/hair-brush-poster.webp' },
 }
 
+/** "Only a few left" shows only at or below this real stock level. */
+const LOW_STOCK = 20
+
 export default function ProductPage() {
   const params = useParams()
   const slug = params?.slug as string
@@ -497,7 +500,7 @@ export default function ProductPage() {
               </p>
             ) : (
               <p className="text-sm font-semibold text-[var(--sf-gold-dark)]">
-                <EmojiIcon emoji="⚡" /> {t('shop.lowStock', { count: product.stock })}
+                <EmojiIcon emoji="⚡" /> {t((ownDeal ? ownDeal.stock : product.stock) <= LOW_STOCK ? 'shop.lowStock' : 'shop.inStockNow')}
               </p>
             )}
 

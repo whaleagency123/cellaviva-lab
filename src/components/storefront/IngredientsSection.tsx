@@ -15,6 +15,7 @@ const CERTIFICATIONS = [
   { label: 'Silicone-Free', icon: '✅' },
   { label: 'pH Balanced 4.5–5.5', icon: '⚗️' },
   { label: 'Recyclable Packaging', icon: '♻️' },
+  { label: 'For All Hair Types', icon: '🪮' },
 ]
 
 interface IngredientsSectionProps {

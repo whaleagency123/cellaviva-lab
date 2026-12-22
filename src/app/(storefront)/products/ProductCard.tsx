@@ -60,7 +60,7 @@ export function ProductCard({ product }: { product: Product }) {
             )}
           </div>
           <p className="text-xs text-[var(--sf-gold-dark)] mb-5 min-h-[1rem]">
-            {preOrder ? t('shop.preOrderNote') : product.stock > 0 && product.stock <= 20 ? t('shop.lowStock', { count: product.stock }) : ''}
+            {preOrder ? t('shop.preOrderNote') : product.stock > 0 && product.stock <= 20 ? t('shop.lowStock') : ''}
           </p>
 
           <Link href={`/products/${product.slug}`} className={`lux-btn w-full ${preOrder ? 'lux-btn-gold' : 'lux-btn-emerald'}`}>
