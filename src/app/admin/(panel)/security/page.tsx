@@ -2,6 +2,7 @@
 import { useEffect, useState, FormEvent } from 'react'
 import { MailCheck } from '@/components/admin/MailCheck'
 import { PasswordCard } from '@/components/admin/PasswordCard'
+import { LoginEmailCard } from '@/components/admin/LoginEmailCard'
 import Link from 'next/link'
 import { ShieldCheck, ShieldOff, Mail, Loader2, KeyRound, AlertTriangle, LogOut, Clock, ScrollText } from 'lucide-react'
 
@@ -174,6 +175,8 @@ export default function SecurityPage() {
           {done && <div className="bg-[#4ade80]/10 border border-[#4ade80]/20 rounded-xl px-4 py-3 text-sm text-[#4ade80]">{done}</div>}
         </div>
       )}
+
+      {status && !status.enabled && <LoginEmailCard current={status.email} onChanged={load} />}
 
       <PasswordCard />
 
