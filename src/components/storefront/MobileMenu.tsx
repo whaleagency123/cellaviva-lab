@@ -2,7 +2,7 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { X, ChevronRight, MessageCircle } from 'lucide-react'
+import { X, ChevronRight, Mail, MessageCircle } from 'lucide-react'
 import { ThemeSwitcher } from './ThemeSwitcher'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { useLanguage, useTx } from '@/lib/i18n'
@@ -27,6 +27,7 @@ export function MobileMenu({ open, onClose, links }: MobileMenuProps) {
   const { isRTL } = useLanguage()
   const pathname = usePathname()
   const [phone, setPhone] = useState('')
+  const [email, setEmail] = useState('')
 
   // Close when the page changes (e.g. via browser back).
   useEffect(() => { onClose() }, [pathname]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -41,11 +42,14 @@ export function MobileMenu({ open, onClose, links }: MobileMenuProps) {
     return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey) }
   }, [open, onClose])
 
-  // WhatsApp number from the shop settings, loaded the first time the menu opens.
+  // WhatsApp number and e-mail from the shop settings, loaded the first time the menu opens.
   useEffect(() => {
     if (!open || phone) return
     fetch('/api/settings').then(r => r.json())
-      .then((d: { storeWhatsapp?: string }) => { if (d.storeWhatsapp) setPhone(d.storeWhatsapp.replace(/\D/g, '')) })
+      .then((d: { storeWhatsapp?: string; storeEmail?: string }) => {
+        if (d.storeWhatsapp) setPhone(d.storeWhatsapp.replace(/\D/g, ''))
+        if (d.storeEmail) setEmail(d.storeEmail)
+      })
       .catch(() => {})
   }, [open, phone])
 
@@ -151,6 +155,12 @@ export function MobileMenu({ open, onClose, links }: MobileMenuProps) {
             >
               <MessageCircle className="w-4 h-4" />
               {tx('Order or ask on WhatsApp', 'اطلب أو اسأل عبر واتساب')}
+            </a>
+          )}
+          {email && (
+            <a href={`mailto:${email}`} className="flex items-center justify-center gap-2 text-sm text-[var(--sf-text)]">
+              <Mail className="h-4 w-4 flex-shrink-0 text-[var(--sf-gold-dark)]" aria-hidden />
+              <span dir="ltr">{email}</span>
             </a>
           )}
           <div className="flex items-center justify-between">

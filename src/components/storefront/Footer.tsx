@@ -1,4 +1,5 @@
 'use client'
+import { Mail } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 import type { StoreSettings } from '@/types'
@@ -151,6 +152,15 @@ export function Footer({ settings = DEFAULT_SETTINGS, cardPayments = false }: Fo
                 </a>
               ))}
             </div>
+            {settings.storeEmail && (
+              <a
+                href={`mailto:${settings.storeEmail}`}
+                className="mt-5 inline-flex items-center gap-2 text-sm text-[var(--sf-gold-light)]/80 transition-colors hover:text-[var(--sf-gold-light)]"
+              >
+                <Mail className="h-4 w-4 flex-shrink-0" aria-hidden />
+                <span dir="ltr">{settings.storeEmail}</span>
+              </a>
+            )}
           </div>
 
           {/* Shop */}
