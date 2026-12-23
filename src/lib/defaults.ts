@@ -220,7 +220,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
     {
       id: '2',
       question: 'How long before I see results?',
-      answer: 'Most customers notice first improvements within 2–4 weeks of consistent use. The best results show after 8–12 weeks, so give your hair at least two to three months. For best results, use the full Stemuvita routine — shampoo + leave-in mask.',
+      answer: 'Most customers notice first improvements within 2–4 weeks of consistent use. The best results show within 4–12 weeks, so give your hair up to three months. For best results, use the full Stemuvita routine — shampoo + leave-in mask.',
     },
     {
       id: '3',

@@ -188,8 +188,8 @@ export const AR_DICT: Record<string, string> = {
   'Stemuvita is built on three key actives: Grape Stem Cells protect the follicle and support a longer growth phase, Exosomes deliver growth signals to revitalise the scalp, and Peptides strengthen the follicles. The formula is 97% plant-based, with zero harsh sulfates, parabens or silicones, and is clinically tested and proven to show results in as little as 4 weeks.':
     'تعتمد ستيموفيتا على ثلاثة مكوّنات فعّالة أساسية: الخلايا الجذعية من العنب تحمي البصيلة وتدعم مرحلة نمو أطول، والإكسوسومات توصل إشارات النمو لتنشيط فروة الرأس، والببتيدات تقوّي البصيلات. التركيبة نباتية بنسبة 97٪، خالية من الكبريتات القاسية والبارابين والسيليكون، ومختبرة سريريًا وأثبتت نتائجها خلال 4 أسابيع فقط.',
   'How long before I see results?': 'متى سأرى النتائج؟',
-  'Most customers notice first improvements within 2–4 weeks of consistent use. The best results show after 8–12 weeks, so give your hair at least two to three months. For best results, use the full Stemuvita routine — shampoo + leave-in mask.':
-    'يلاحظ معظم العملاء أولى التحسّنات خلال 2–4 أسابيع من الاستخدام المنتظم، وتظهر أفضل النتائج بعد 8–12 أسبوعًا، لذا امنح شعرك شهرين إلى ثلاثة أشهر على الأقل. للحصول على أفضل النتائج، استخدم روتين ستيموفيتا الكامل — الشامبو مع الماسك بدون غسل.',
+  'Most customers notice first improvements within 2–4 weeks of consistent use. The best results show within 4–12 weeks, so give your hair up to three months. For best results, use the full Stemuvita routine — shampoo + leave-in mask.':
+    'يلاحظ معظم العملاء أولى التحسّنات خلال 2–4 أسابيع من الاستخدام المنتظم، وتظهر أفضل النتائج خلال 4–12 أسبوعًا، لذا امنح شعرك حتى ثلاثة أشهر. للحصول على أفضل النتائج، استخدم روتين ستيموفيتا الكامل — الشامبو مع الماسك بدون غسل.',
   'Is it suitable for all hair types?': 'هل هو مناسب لجميع أنواع الشعر؟',
   'Yes. Stemuvita is formulated for all hair types including oily, dry, curly, straight, color-treated, and chemically processed hair.':
     'نعم. ستيموفيتا مصمّم لجميع أنواع الشعر، بما في ذلك الدهني والجاف والمجعّد والناعم والمصبوغ والمعالج كيميائيًا.',
