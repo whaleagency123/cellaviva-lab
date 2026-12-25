@@ -6,19 +6,20 @@ import { BLOG_BODY_AR } from '@/lib/blog-ar'
 const BASE = process.env.NEXTAUTH_URL ?? 'https://www.cellavivalab.com'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // No lastModified here: a date that changes on every request makes Google ignore all of them.
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: BASE,              lastModified: new Date(), changeFrequency: 'weekly',  priority: 1.0 },
-    { url: `${BASE}/products`, lastModified: new Date(), changeFrequency: 'daily',   priority: 0.9 },
-    { url: `${BASE}/blog`,     lastModified: new Date(), changeFrequency: 'weekly',  priority: 0.7 },
-    { url: `${BASE}/about`,    lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${BASE}/contact`,  lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${BASE}/science`,  lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${BASE}/quiz`,     lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${BASE}/subscribe`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${BASE}/privacy`,  lastModified: new Date(), changeFrequency: 'yearly',  priority: 0.3 },
-    { url: `${BASE}/imprint`,  lastModified: new Date(), changeFrequency: 'yearly',  priority: 0.3 },
-    { url: `${BASE}/terms`,    lastModified: new Date(), changeFrequency: 'yearly',  priority: 0.3 },
-    { url: `${BASE}/returns`,  lastModified: new Date(), changeFrequency: 'yearly',  priority: 0.3 },
+    { url: BASE, changeFrequency: 'weekly',  priority: 1.0 },
+    { url: `${BASE}/products`, changeFrequency: 'daily',   priority: 0.9 },
+    { url: `${BASE}/blog`, changeFrequency: 'weekly',  priority: 0.7 },
+    { url: `${BASE}/about`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${BASE}/contact`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${BASE}/science`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${BASE}/quiz`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${BASE}/subscribe`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${BASE}/privacy`, changeFrequency: 'yearly',  priority: 0.3 },
+    { url: `${BASE}/imprint`, changeFrequency: 'yearly',  priority: 0.3 },
+    { url: `${BASE}/terms`, changeFrequency: 'yearly',  priority: 0.3 },
+    { url: `${BASE}/returns`, changeFrequency: 'yearly',  priority: 0.3 },
   ]
 
   // Dynamic product pages
@@ -28,7 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }).catch(() => [])
 
   // The collection pages exist even before the products are in the database.
-  const productSlugs = new Map<string, Date>(COLLECTION_ORDER.map((slug) => [slug, new Date()]))
+  const productSlugs = new Map<string, Date | undefined>(COLLECTION_ORDER.map((slug) => [slug, undefined]))
   for (const p of products) productSlugs.set(p.slug, p.updatedAt)
 
   const productRoutes: MetadataRoute.Sitemap = [...productSlugs].map(([slug, updatedAt]) => ({

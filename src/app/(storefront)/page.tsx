@@ -42,8 +42,8 @@ const getHomeReviews = unstable_cache(
 )
 
 export const metadata: Metadata = {
-  title: 'CELLAVIVA — Plant-Based Hair Care | Scientifically Proven Results',
-  description: 'Powered by nature, backed by science. Stemuvita plant-based hair care reduces shedding by 91% in 8 weeks. Free shipping on orders over $50.',
+  title: { absolute: 'CELLAVIVA LAB — Plant-Based Hair Care | Scientifically Proven Results' },
+  description: 'Powered by nature, backed by science. Stemuvita plant-based hair care reduces shedding by 91% in 8 weeks. Free shipping in Lebanon over $50.',
   openGraph: {
     title: 'CELLAVIVA — Plant-Based Hair Care',
     description: 'Scientifically proven plant-based hair care. Reduces shedding by 91% in 8 weeks.',

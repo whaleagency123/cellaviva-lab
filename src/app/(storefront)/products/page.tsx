@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma'
 import { CATALOG, FALLBACK_PRODUCTS, FALLBACK_TEASERS, sortCollection } from '@/lib/catalog'
 import { firstDeal } from '@/lib/bundles'
 import { getStoreSettings } from '@/lib/settings'
+import { collectionSchema, jsonLd } from '@/lib/structured-data'
 import type { Product } from '@/types'
 import { CollectionView } from './CollectionView'
 
@@ -54,12 +55,15 @@ export default async function ProductsPage({
     : FALLBACK_TEASERS
 
   return (
-    <CollectionView
-      products={products}
-      teasers={teasers}
-      deal={deal}
-      query={q ?? ''}
-      whatsapp={settings.storeWhatsapp || settings.storePhone}
-    />
+    <>
+      <script type="application/ld+json">{jsonLd(collectionSchema())}</script>
+      <CollectionView
+        products={products}
+        teasers={teasers}
+        deal={deal}
+        query={q ?? ''}
+        whatsapp={settings.storeWhatsapp || settings.storePhone}
+      />
+    </>
   )
 }

@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
 import { T, LocalDate, ArticleBody } from '@/components/storefront/T'
 import { BLOG_BODY_AR } from '@/lib/blog-ar'
+import { articleSchema, jsonLd, metaText } from '@/lib/structured-data'
 
 interface Post {
   id: string
@@ -198,10 +199,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   return {
     title: post.title,
-    description: post.excerpt.slice(0, 160),
+    description: metaText(post.excerpt),
     openGraph: {
       title: post.title,
-      description: post.excerpt.slice(0, 160),
+      description: metaText(post.excerpt),
       type: 'article',
     },
   }
@@ -225,6 +226,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <div className="min-h-screen bg-[#f8f9f4]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(articleSchema(post)) }} />
       {/* Breadcrumb */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <nav className="flex items-center gap-2 text-xs text-gray-400">

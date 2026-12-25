@@ -28,6 +28,8 @@ export const metadata: Metadata = {
   keywords: ['hair care', 'plant-based', 'scalp health', 'stemuvita', 'cellaviva', 'hair loss', 'hair growth'],
   authors: [{ name: 'CELLAVIVA', url: BASE_URL }],
   creator: 'CELLAVIVA',
+  // Relative to each page: every page names its own address without tracking parameters.
+  alternates: { canonical: './' },
   openGraph: {
     type: 'website',
     siteName: 'CELLAVIVA',

@@ -17,6 +17,7 @@ import { ThemeProvider } from '@/lib/theme'
 import { getStoreSettings, getCardPaymentsEnabled, getTextOverrides } from '@/lib/settings'
 import { getStorefrontTheme, buildCssVars } from '@/lib/storefront-theme'
 import { prisma } from '@/lib/prisma'
+import { jsonLd, organizationSchema } from '@/lib/structured-data'
 import type { Plugin } from '@/types'
 
 const PRELOADED_FONTS = ['Cormorant Garamond', 'DM Sans']
@@ -76,6 +77,7 @@ export default async function StorefrontLayout({ children }: { children: React.R
           </>
         )}
         <style dangerouslySetInnerHTML={{ __html: cssVars }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationSchema(s)) }} />
         <div className="sf-root">
         <AnnouncementBar text={s.announcementText} />
         <Header navLinks={navLinks} sfIconCart={theme.sfIconCart} />

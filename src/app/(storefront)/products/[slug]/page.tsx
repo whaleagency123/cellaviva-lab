@@ -285,13 +285,17 @@ export default function ProductPage() {
     name: product.title,
     description: product.description,
     url: productUrl,
-    brand: { '@type': 'Brand', name: 'CELLAVIVA' },
+    sku: slug,
+    ...(product.images?.length ? { image: product.images.map((src) => new URL(src, appUrl).href) } : {}),
+    brand: { '@type': 'Brand', name: 'Stemuvita' },
     offers: {
       '@type': 'Offer',
       price: activePrice,
       priceCurrency: 'USD',
       availability: preOrder ? 'https://schema.org/PreOrder' : product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       url: productUrl,
+      itemCondition: 'https://schema.org/NewCondition',
+      seller: { '@type': 'Organization', name: 'CELLAVIVA LAB' },
     },
     ...(showRating ? { aggregateRating: {
       '@type': 'AggregateRating',

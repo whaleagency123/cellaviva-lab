@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Subscribe & Save 15%',
-  description: 'Get Stemuvita delivered automatically every 30 days and save up to 22%. Pause or cancel anytime.',
+  description: 'Get Stemuvita delivered automatically every 30 days and save 15%. Pause or cancel anytime.',
   robots: { index: true, follow: true },
 }
 
