@@ -5,6 +5,7 @@ import { Star, CheckCircle2, Quote } from 'lucide-react'
 import type { Testimonial } from '@/types'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
+import { bi, ovText } from '@/lib/i18n/texts'
 
 /** Arabic versions of the default testimonials, matched by their English text. */
 const AR_TEXT: Record<string, string> = {
@@ -50,9 +51,9 @@ export function TestimonialGrid({ testimonials = DEFAULT_SETTINGS.testimonials }
     <section className="py-28 lux-paper overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal className="text-center mb-14">
-          <p className="lux-eyebrow mb-6">{ar ? t('testimonials.badge') : 'Real customers · Real results'}</p>
+          <p className="lux-eyebrow mb-6">{ar ? t('testimonials.badge') : ovText('en', 'Real customers · Real results')}</p>
           <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)' }}>
-            {ar ? t('testimonials.heading') : 'Rave Reviews From Happy Hair Days'}
+            {ar ? t('testimonials.heading') : ovText('en', 'Rave Reviews From Happy Hair Days')}
           </h2>
         </ScrollReveal>
 
@@ -81,7 +82,7 @@ export function TestimonialGrid({ testimonials = DEFAULT_SETTINGS.testimonials }
                     {t.verified && (
                       <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-[var(--sf-gold-dark)] font-semibold">
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        {ar ? 'موثّق' : 'Verified'}
+                        {bi(ar, 'Verified', 'موثّق')}
                       </div>
                     )}
                   </div>
@@ -95,9 +96,9 @@ export function TestimonialGrid({ testimonials = DEFAULT_SETTINGS.testimonials }
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal delay={200} className="mt-14 flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12 text-center">
           {[
-            { value: '4.9', label: ar ? 'متوسط التقييم' : 'Average Rating', stars: true },
-            { value: '12K+', label: ar ? 'عميل موثّق' : 'Verified Customers', stars: false },
-            { value: '94%', label: ar ? 'لاحظوا نتائج واضحة' : 'Report Visible Results', stars: false },
+            { value: '4.9', label: bi(ar, 'Average Rating', 'متوسط التقييم'), stars: true },
+            { value: '12K+', label: bi(ar, 'Verified Customers', 'عميل موثّق'), stars: false },
+            { value: '94%', label: bi(ar, 'Report Visible Results', 'لاحظوا نتائج واضحة'), stars: false },
           ].map((s, i) => (
             <Fragment key={s.value}>
             {i > 0 && <span aria-hidden className="hidden sm:block self-stretch w-px bg-gradient-to-b from-transparent via-[var(--sf-gold)]/40 to-transparent" />}

@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { ShieldCheck } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n'
+import { bi } from '@/lib/i18n/texts'
 
 type Variant = 'product' | 'line' | 'checkout'
 
@@ -31,7 +32,7 @@ export function HygieneNotice({ variant, className = '', onNavigate }: { variant
   const t = TEXT[variant][ar ? 'ar' : 'en']
   const link = (
     <Link href="/returns" onClick={onNavigate} className="underline underline-offset-2 decoration-[var(--sf-gold)]/60 hover:text-[var(--sf-gold-dark)] whitespace-nowrap">
-      {variant === 'checkout' ? (ar ? 'حق العدول' : 'Right of Withdrawal') : (ar ? 'سياسة الإرجاع' : 'Return policy')}
+      {variant === 'checkout' ? (bi(ar, 'Right of Withdrawal', 'حق العدول')) : (bi(ar, 'Return policy', 'سياسة الإرجاع'))}
     </Link>
   )
 

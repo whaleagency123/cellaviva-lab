@@ -1,6 +1,23 @@
 'use client'
-import type { ReactNode } from 'react'
+import { Children, isValidElement, type ReactNode } from 'react'
 import { useLanguage, useTr } from '@/lib/i18n'
+import { hasOverride, ovText } from '@/lib/i18n/texts'
+
+/** Plain text of simple markup: <>Pure <em>Plant</em></> → "Pure Plant". Must match scripts/build-text-catalog.cjs. */
+export function plainText(node: ReactNode): string {
+  let out = ''
+  Children.forEach(node, (c) => {
+    if (typeof c === 'string' || typeof c === 'number') out += c
+    else if (isValidElement<{ children?: ReactNode }>(c)) out += c.type === 'br' ? ' ' : plainText(c.props.children)
+  })
+  return out.replace(/\s+/g, ' ').trim()
+}
+
+/** English heading with markup. Once changed in Admin → Texts it shows as plain text. */
+export function En({ children }: { children: ReactNode }) {
+  const text = plainText(children)
+  return <>{hasOverride('en', text) ? ovText('en', text) : children}</>
+}
 
 /**
  * Translatable text for server components, which cannot call useTr() themselves.
@@ -10,8 +27,8 @@ import { useLanguage, useTr } from '@/lib/i18n'
 export function T({ children, ar }: { children: ReactNode; ar?: string }) {
   const { locale } = useLanguage()
   const tr = useTr()
-  if (locale !== 'ar') return <>{children}</>
-  if (ar !== undefined) return <>{ar}</>
+  if (locale !== 'ar') return typeof children === 'string' ? <>{tr(children)}</> : <En>{children}</En>
+  if (ar !== undefined) return <>{ovText('ar', ar)}</>
   return <>{typeof children === 'string' ? tr(children) : children}</>
 }
 
@@ -47,7 +64,9 @@ function renderMarkdown(body: string) {
  */
 export function ArticleBody({ en, ar }: { en: string; ar?: string }) {
   const { locale } = useLanguage()
-  if (locale === 'ar' && ar) return <div className="prose max-w-none">{renderMarkdown(ar)}</div>
+  // Posts written in the admin have no Arabic body in the code; it can be added in Admin → Texts.
+  if (locale === 'ar' && !ar && hasOverride('ar', en)) ar = en
+  if (locale === 'ar' && ar) return <div className="prose max-w-none">{renderMarkdown(ovText('ar', ar))}</div>
   return (
     <>
       {locale === 'ar' && (
@@ -55,7 +74,7 @@ export function ArticleBody({ en, ar }: { en: string; ar?: string }) {
           هذه المقالة متاحة حاليًا باللغة الإنجليزية فقط.
         </p>
       )}
-      <div className="prose max-w-none" dir="ltr" lang="en">{renderMarkdown(en)}</div>
+      <div className="prose max-w-none" dir="ltr" lang="en">{renderMarkdown(ovText('en', en))}</div>
     </>
   )
 }

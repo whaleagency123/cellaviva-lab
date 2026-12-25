@@ -4,6 +4,7 @@ import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { StorefrontIcon } from './StorefrontIcon'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
 import type { GuaranteeCard } from '@/types'
+import { bi } from '@/lib/i18n/texts'
 
 const ACCENTS = [
   'text-[var(--sf-primary)] bg-[var(--sf-accent-light)]',
@@ -31,7 +32,7 @@ export function GuaranteeSection({
   const tr = useTr()
 
   const icons = [sfIconGuarantee1, sfIconGuarantee2, sfIconGuarantee3]
-  const waText = ar ? 'مرحبًا سيلافيفا، أحتاج نصيحة لاختيار المنتج المناسب لشعري.' : 'Hello CELLAVIVA, I would like advice on which product suits my hair.'
+  const waText = bi(ar, 'Hello CELLAVIVA, I would like advice on which product suits my hair.', 'مرحبًا سيلافيفا، أحتاج نصيحة لاختيار المنتج المناسب لشعري.')
   const waHref = `https://wa.me/${(whatsapp || '').replace(/\D/g, '')}?text=${encodeURIComponent(waText)}`
 
   return (
@@ -43,18 +44,16 @@ export function GuaranteeSection({
             <div className="relative flex-shrink-0">
               <div className="w-28 h-28 rounded-full lux-forest ring-1 ring-[var(--sf-gold)]/60 ring-offset-4 ring-offset-[var(--sf-ivory)] flex items-center justify-center text-center">
                 <div>
-                  <p className="text-[var(--sf-gold-light)] text-[9px] tracking-[0.3em] leading-tight">{ar ? 'الدفع' : 'PAY ON'}</p>
-                  <p className="text-[#F7F4EC] text-xl leading-none mt-1 italic" style={{ fontFamily: 'var(--sf-font-display)' }}>{ar ? 'عند الاستلام' : 'Delivery'}</p>
+                  <p className="text-[var(--sf-gold-light)] text-[9px] tracking-[0.3em] leading-tight">{bi(ar, 'PAY ON', 'الدفع')}</p>
+                  <p className="text-[#F7F4EC] text-xl leading-none mt-1 italic" style={{ fontFamily: 'var(--sf-font-display)' }}>{bi(ar, 'Delivery', 'عند الاستلام')}</p>
                 </div>
               </div>
               <div className="absolute inset-0 rounded-full border border-[var(--sf-gold)] animate-ping opacity-20" />
             </div>
             <div>
-              <h3 className="lux-display text-3xl text-[var(--sf-text)]">{ar ? 'ادفع عندما يصلك طلبك.' : 'Pay When It Arrives.'}</h3>
+              <h3 className="lux-display text-3xl text-[var(--sf-text)]">{bi(ar, 'Pay When It Arrives.', 'ادفع عندما يصلك طلبك.')}</h3>
               <p className="text-[var(--sf-text-muted)] mt-1.5 text-sm leading-relaxed">
-                {ar
-                  ? 'لا حاجة إلى بطاقة: ادفع نقدًا عند استلام طلبك، أو ادفع عبر Whish. لست متأكدًا أي منتج يناسب شعرك؟ اسأل فريقنا عبر واتساب قبل أن تطلب، ويسعدنا مساعدتك.'
-                  : 'No card needed: pay in cash when your order is delivered, or pay with Whish. Not sure which product suits your hair? Ask our team on WhatsApp before you order — we are happy to help.'}
+                {bi(ar, 'No card needed: pay in cash when your order is delivered, or pay with Whish. Not sure which product suits your hair? Ask our team on WhatsApp before you order — we are happy to help.', 'لا حاجة إلى بطاقة: ادفع نقدًا عند استلام طلبك، أو ادفع عبر Whish. لست متأكدًا أي منتج يناسب شعرك؟ اسأل فريقنا عبر واتساب قبل أن تطلب، ويسعدنا مساعدتك.')}
               </p>
               <a
                 href={waHref}
@@ -62,7 +61,7 @@ export function GuaranteeSection({
                 rel="noopener noreferrer"
                 className="inline-block mt-4 text-[11px] uppercase tracking-[0.22em] font-semibold text-[var(--sf-gold-dark)] link-underline"
               >
-                {ar ? 'اسألنا عبر واتساب ←' : 'Ask us on WhatsApp →'}
+                {bi(ar, 'Ask us on WhatsApp →', 'اسألنا عبر واتساب ←')}
               </a>
             </div>
           </div>

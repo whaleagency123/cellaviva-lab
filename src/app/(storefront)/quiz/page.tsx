@@ -5,6 +5,7 @@ import { ArrowLeft, Clock } from 'lucide-react'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
 import { useLanguage } from '@/lib/i18n'
 import { productText } from '@/lib/catalog'
+import { loc } from '@/lib/i18n/texts'
 
 type L = 'en' | 'ar'
 type Text = Record<L, string>
@@ -207,7 +208,7 @@ export default function QuizPage() {
   if (done) {
     const key = getResult(answers)
     const result = RESULTS[key]
-    const title = result.title?.[l] ?? productText({ slug: result.slug, title: '', description: '' }, l).title
+    const title = loc(result.title, l) ?? productText({ slug: result.slug, title: '', description: '' }, l).title
     const href = key === 'routine' ? '/products' : `/products/${result.slug}`
 
     return (
@@ -218,15 +219,15 @@ export default function QuizPage() {
           </div>
           <div><p className="lux-eyebrow mb-4">{t('quiz.result')}</p></div>
           <h1 className="lux-display text-[2.4rem] sm:text-[3rem] text-[var(--sf-text)] mb-4">{title}</h1>
-          <p className="text-[var(--sf-text-muted)] text-lg mb-8">{result.subtitle[l]}</p>
+          <p className="text-[var(--sf-text-muted)] text-lg mb-8">{loc(result.subtitle, l)}</p>
 
           <div className="lux-card p-8 mb-8 text-start">
-            <p className="text-[var(--sf-text-muted)] text-sm leading-relaxed mb-6">{result.description[l]}</p>
+            <p className="text-[var(--sf-text-muted)] text-sm leading-relaxed mb-6">{loc(result.description, l)}</p>
             <div className={`grid gap-3 mb-6 ${result.benefits.length > 3 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'}`}>
               {result.benefits.map((b) => (
                 <div key={b.label.en} className="text-center bg-[var(--sf-ivory)] border border-[var(--sf-gold)]/20 rounded-2xl py-3 px-2">
                   <p className="text-xl mb-1 text-[var(--sf-gold-dark)]"><EmojiIcon emoji={b.icon} /></p>
-                  <p className="text-xs text-[var(--sf-text)] font-medium">{b.label[l]}</p>
+                  <p className="text-xs text-[var(--sf-text)] font-medium">{loc(b.label, l)}</p>
                 </div>
               ))}
             </div>
@@ -236,7 +237,7 @@ export default function QuizPage() {
               </p>
             )}
             <Link href={href} className={`lux-btn w-full ${result.preOrder ? 'lux-btn-gold' : 'lux-btn-emerald'}`}>
-              {result.cta[l]}
+              {loc(result.cta, l)}
             </Link>
           </div>
 
@@ -319,7 +320,7 @@ export default function QuizPage() {
 
         {/* Question */}
         <div key={step} style={{ animation: 'hero-fade-up 0.4s cubic-bezier(0.16,1,0.3,1) both' }}>
-          <h2 className="lux-display text-[2rem] sm:text-[2.6rem] text-[var(--sf-text)] mb-8">{current.question[l]}</h2>
+          <h2 className="lux-display text-[2rem] sm:text-[2.6rem] text-[var(--sf-text)] mb-8">{loc(current.question, l)}</h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {current.options.map((opt) => {
@@ -333,7 +334,7 @@ export default function QuizPage() {
                   }`}
                 >
                   <span className="text-xl flex-shrink-0 text-[var(--sf-gold-dark)]"><EmojiIcon emoji={opt.icon} /></span>
-                  <span className="text-sm font-medium text-[var(--sf-text)]">{opt.label[l]}</span>
+                  <span className="text-sm font-medium text-[var(--sf-text)]">{loc(opt.label, l)}</span>
                 </button>
               )
             })}

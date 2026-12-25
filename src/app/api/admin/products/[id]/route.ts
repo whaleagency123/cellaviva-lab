@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { requireAdmin } from '@/lib/admin-guard'
 import { checkStockLater } from '@/lib/stock-alerts'
+import { productTextsChanged } from '@/lib/text-catalog'
+import { revalidatePath, revalidateTag } from 'next/cache'
 
 // PATCH — update product
 export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -16,6 +18,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
     const active = status !== undefined ? (status === 'ACTIVE' || status === 'PREORDER') : undefined
     const isComing = status !== undefined ? (status === 'PREORDER' || (!active && status === 'DRAFT')) : undefined
 
+    const before = await prisma.product.findUnique({ where: { id }, select: { slug: true, title: true, description: true } })
     const product = await prisma.product.update({
       where: { id },
       data: {
@@ -32,6 +35,9 @@ export async function PATCH(req: NextRequest, { params }: { params: Promise<{ id
         bundleProductIds: Array.isArray(bundleProductIds) ? bundleProductIds : undefined,
       },
     })
+    if (before) await productTextsChanged(before, product)
+    revalidateTag('store-settings', { expire: 0 })
+    revalidatePath('/', 'layout')
     if (stock != null) await checkStockLater()
     return NextResponse.json(product)
   } catch (err) {

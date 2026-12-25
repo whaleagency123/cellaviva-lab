@@ -2,6 +2,8 @@
 const PRIVATE_PREFIXES = [
   'payout', 'adminMfa:', 'adminSess:', 'whatsapp:', 'stockAlert', 'cartReminders:', 'cartOptOut:', 'courierFees',
   'dailyReport:', 'adminPush:', 'orderLink:', 'reviewRequest:', 'reviewOptOut:', 'backup:',
+  // Not secret, but edited only in Admin → Texts: other editors save all settings back at once.
+  'textOverrides',
 ]
 
 export function isPrivateSettingKey(key: string) {

@@ -5,6 +5,8 @@ import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import type { TimelineStep } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
+import { ovText } from '@/lib/i18n/texts'
+import { En } from '@/components/storefront/T'
 
 // Progression from light to deep. Everything uses theme variables so both light
 // and dark mode stay readable; the last card is always the forest "finale".
@@ -80,9 +82,9 @@ export function ResultsTimeline({ timeline = DEFAULT_SETTINGS.timeline }: Result
     <section className="py-28 lux-paper">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal direction="up" className="text-center mb-16">
-          <p className="lux-eyebrow mb-6">{ar ? t('timeline.badge') : 'Your treatment journey'}</p>
+          <p className="lux-eyebrow mb-6">{ar ? t('timeline.badge') : ovText('en', 'Your treatment journey')}</p>
           <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)' }}>
-            {ar ? t('timeline.heading') : <>What to Expect,<br className="hidden sm:block" /> Week by Week</>}
+            {ar ? t('timeline.heading') : <En>What to Expect,<br className="hidden sm:block" /> Week by Week</En>}
           </h2>
           <p className="mt-4 text-[var(--sf-text-muted)] max-w-xl mx-auto text-lg">
             {tr('Unlike conventional shampoos, Stemuvita works at the follicle level — results build progressively and keep improving.')}

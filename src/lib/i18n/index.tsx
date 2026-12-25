@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import en from '../../../messages/en.json'
 import ar from '../../../messages/ar.json'
 import { AR_DICT } from './ar-dict'
+import { ovText, hasOverride, setTextOverrides, type TextOverrides } from './texts'
 
 export type Locale = 'en' | 'ar'
 
@@ -32,7 +33,9 @@ function getNestedValue(obj: Record<string, unknown>, path: string): string {
   return typeof cur === 'string' ? cur : path
 }
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
+export function LanguageProvider({ children, texts }: { children: ReactNode; texts?: TextOverrides }) {
+  // Before the children render, so the first paint already has the admin's texts.
+  setTextOverrides(texts)
   const [locale, setLocaleState] = useState<Locale>('en')
 
   useEffect(() => {
@@ -57,6 +60,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const t = useCallback((key: string, vars?: Record<string, string | number>): string => {
     let str = getNestedValue(messages[locale] as unknown as Record<string, unknown>, key)
     if (str === key) str = getNestedValue(messages.en as unknown as Record<string, unknown>, key)
+    str = ovText(locale, str)
     if (vars) {
       Object.entries(vars).forEach(([k, v]) => {
         str = str.replace(`{${k}}`, String(v))
@@ -87,7 +91,7 @@ export function useT() {
  */
 export function useTx() {
   const { locale } = useLanguage()
-  return (en: string, ar: string) => (locale === 'ar' ? ar : en)
+  return (en: string, ar: string) => (locale === 'ar' ? ovText('ar', ar) : ovText('en', en))
 }
 
 /**
@@ -96,5 +100,10 @@ export function useTx() {
  */
 export function useTr() {
   const { locale } = useLanguage()
-  return (en: string) => (locale === 'ar' ? AR_DICT[en] ?? en : en)
+  return (en: string) => {
+    if (locale !== 'ar') return ovText('en', en)
+    // Text without a built-in translation (typed in the admin) is stored under its English wording.
+    if (hasOverride('ar', en)) return ovText('ar', en)
+    return ovText('ar', AR_DICT[en] ?? en)
+  }
 }

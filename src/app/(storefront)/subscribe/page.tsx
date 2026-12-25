@@ -5,6 +5,7 @@ import { Check, Loader2, Shield, Truck, RefreshCw, Leaf, Clock } from 'lucide-re
 import Link from 'next/link'
 import { useLanguage } from '@/lib/i18n'
 import { productText } from '@/lib/catalog'
+import { loc } from '@/lib/i18n/texts'
 
 type L = 'en' | 'ar'
 type Text = Record<L, string>
@@ -165,10 +166,10 @@ export default function SubscribePage() {
         body: JSON.stringify({ productSlug: slug }),
       })
       const data = await res.json()
-      if (!res.ok) { setError(data.error ?? COPY.error[l]); return }
+      if (!res.ok) { setError(data.error ?? loc(COPY.error, l)); return }
       window.location.href = data.url
     } catch {
-      setError(COPY.network[l])
+      setError(loc(COPY.network, l))
     } finally {
       setLoading(null)
     }
@@ -192,16 +193,16 @@ export default function SubscribePage() {
         <img src="/images/brand/stemuvita-grapes.webp" alt="" className="lux-kenburns absolute inset-0 w-full h-full object-cover opacity-30" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(8,23,17,0.55),rgba(8,23,17,0.92))]" />
         <div className="relative">
-          <p className="lux-eyebrow on-dark mb-6">{COPY.eyebrow[l]}</p>
+          <p className="lux-eyebrow on-dark mb-6">{loc(COPY.eyebrow, l)}</p>
           <h1 className="lux-display text-[3rem] sm:text-[4rem] text-[#F7F4EC] mb-5">
-            {COPY.title1[l]}<br /><em className="lux-gold-text inline-block pe-[0.1em]">{COPY.title2[l]}</em>
+            {loc(COPY.title1, l)}<br /><em className="lux-gold-text inline-block pe-[0.1em]">{loc(COPY.title2, l)}</em>
           </h1>
-          <p className="text-white/70 max-w-lg mx-auto text-lg mb-10">{COPY.intro[l]}</p>
+          <p className="text-white/70 max-w-lg mx-auto text-lg mb-10">{loc(COPY.intro, l)}</p>
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-3">
             {PERKS.map(({ icon: Icon, text }) => (
               <div key={text.en} className="flex items-center gap-2 text-sm text-white/75">
                 <Icon className="w-4 h-4 text-[var(--sf-gold-light)]" />
-                {text[l]}
+                {loc(text, l)}
               </div>
             ))}
           </div>
@@ -226,7 +227,7 @@ export default function SubscribePage() {
             >
               {(plan.popular || plan.bestValue) && (
                 <div className="absolute -top-3.5 inset-x-0 mx-auto w-max lux-btn-gold text-[var(--sf-ink)] text-[10px] font-semibold uppercase tracking-[0.22em] px-4 py-1.5 rounded-full">
-                  {plan.popular ? COPY.popular[l] : COPY.bestValue[l]}
+                  {plan.popular ? loc(COPY.popular, l) : loc(COPY.bestValue, l)}
                 </div>
               )}
 
@@ -234,7 +235,7 @@ export default function SubscribePage() {
                 <h3 className={`text-2xl mb-2 ${plan.popular ? 'text-[#F7F4EC]' : 'text-[var(--sf-text)]'}`} style={{ fontFamily: 'var(--sf-font-display)' }}>
                   {name(plan.slug)}
                 </h3>
-                <p className={`text-sm ${plan.popular ? 'text-[#F1ECDF]/70' : 'text-[var(--sf-text-muted)]'}`}>{plan.desc[l]}</p>
+                <p className={`text-sm ${plan.popular ? 'text-[#F1ECDF]/70' : 'text-[var(--sf-text-muted)]'}`}>{loc(plan.desc, l)}</p>
               </div>
 
               <div className="mb-6">
@@ -242,12 +243,12 @@ export default function SubscribePage() {
                   <span className={`text-4xl font-light ${plan.popular ? 'text-[#F7F4EC]' : 'text-[var(--sf-text)]'}`} style={{ fontFamily: 'var(--sf-font-display)' }}>
                     {plan.monthlyPrice}
                   </span>
-                  <span className={`text-sm ${plan.popular ? 'text-white/60' : 'text-[var(--sf-text-muted)]'}`}>{COPY.perMonth[l]}</span>
+                  <span className={`text-sm ${plan.popular ? 'text-white/60' : 'text-[var(--sf-text-muted)]'}`}>{loc(COPY.perMonth, l)}</span>
                 </div>
                 <div className="flex items-center gap-2 mt-1">
                   <span className={`text-sm line-through ${plan.popular ? 'text-white/45' : 'text-[var(--sf-text-muted)]/70'}`}>{plan.regularPrice}</span>
                   <span className="text-[10px] font-bold tracking-[0.1em] px-2 py-0.5 rounded-full bg-[var(--sf-gold)] text-[var(--sf-ink)]">
-                    {COPY.save[l]} {plan.savings}
+                    {loc(COPY.save, l)} {plan.savings}
                   </span>
                 </div>
               </div>
@@ -256,7 +257,7 @@ export default function SubscribePage() {
                 {plan.features.map(f => (
                   <li key={f.en} className="flex items-start gap-2.5 text-sm">
                     <Check className={`w-4 h-4 flex-shrink-0 mt-0.5 ${plan.popular ? 'text-[var(--sf-gold-light)]' : 'text-[var(--sf-gold-dark)]'}`} />
-                    <span className={plan.popular ? 'text-[#F1ECDF]/85' : 'text-[var(--sf-text-muted)]'}>{f[l]}</span>
+                    <span className={plan.popular ? 'text-[#F1ECDF]/85' : 'text-[var(--sf-text-muted)]'}>{loc(f, l)}</span>
                   </li>
                 ))}
               </ul>
@@ -266,7 +267,7 @@ export default function SubscribePage() {
                 disabled={!!loading}
                 className={`lux-btn w-full disabled:opacity-60 ${plan.popular ? 'lux-btn-gold' : 'lux-btn-emerald'}`}
               >
-                {loading === plan.slug ? <><Loader2 className="w-4 h-4 animate-spin" /> {COPY.redirecting[l]}</> : COPY.subscribe[l]}
+                {loading === plan.slug ? <><Loader2 className="w-4 h-4 animate-spin" /> {loc(COPY.redirecting, l)}</> : loc(COPY.subscribe, l)}
               </button>
             </div>
           ))}
@@ -274,30 +275,30 @@ export default function SubscribePage() {
           {/* Serum: pre-order only */}
           <div className="rounded-[var(--sf-radius-card)] border border-dashed border-[var(--sf-gold)]/50 bg-[var(--sf-ivory)] p-7 flex flex-col">
             <p className="text-[10px] uppercase tracking-[0.22em] text-[var(--sf-gold-dark)] mb-3 flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5" /> {COPY.serumTitle[l]}
+              <Clock className="w-3.5 h-3.5" /> {loc(COPY.serumTitle, l)}
             </p>
             <h3 className="text-2xl text-[var(--sf-text)] mb-3" style={{ fontFamily: 'var(--sf-font-display)' }}>{name('stemuvita-serum')}</h3>
-            <p className="text-sm text-[var(--sf-text-muted)] mb-8 flex-1">{COPY.serumText[l]}</p>
-            <Link href="/products/stemuvita-serum" className="lux-btn lux-btn-gold w-full">{COPY.serumCta[l]}</Link>
+            <p className="text-sm text-[var(--sf-text-muted)] mb-8 flex-1">{loc(COPY.serumText, l)}</p>
+            <Link href="/products/stemuvita-serum" className="lux-btn lux-btn-gold w-full">{loc(COPY.serumCta, l)}</Link>
           </div>
         </div>
 
         {/* One-time option */}
         <p className="text-center mt-12 text-sm text-[var(--sf-text-muted)]">
-          {COPY.oneTime[l]}{' '}
+          {loc(COPY.oneTime, l)}{' '}
           <Link href="/products" className="text-[var(--sf-gold-dark)] font-semibold hover:underline">
-            {COPY.oneTimeLink[l]} <span className="inline-block rtl:rotate-180">→</span>
+            {loc(COPY.oneTimeLink, l)} <span className="inline-block rtl:rotate-180">→</span>
           </Link>
         </p>
 
         {/* FAQ */}
         <div className="mt-16 lux-card p-8 sm:p-10">
-          <h2 className="lux-display text-[2rem] text-[var(--sf-text)] mb-8">{COPY.faqTitle[l]}</h2>
+          <h2 className="lux-display text-[2rem] text-[var(--sf-text)] mb-8">{loc(COPY.faqTitle, l)}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
             {FAQS.map(({ q, a }) => (
               <div key={q.en} className="border-t border-[var(--sf-gold)]/25 pt-4">
-                <p className="font-semibold text-[var(--sf-text)] text-sm mb-1">{q[l]}</p>
-                <p className="text-sm text-[var(--sf-text-muted)]">{a[l]}</p>
+                <p className="font-semibold text-[var(--sf-text)] text-sm mb-1">{loc(q, l)}</p>
+                <p className="text-sm text-[var(--sf-text-muted)]">{loc(a, l)}</p>
               </div>
             ))}
           </div>

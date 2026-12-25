@@ -1,6 +1,6 @@
 {
   "framework": "nextjs",
-  "buildCommand": "npx prisma generate && next build",
+  "buildCommand": "npx prisma generate && npm run build",
   "installCommand": "npm install --legacy-peer-deps",
   "regions": [
     "fra1"

@@ -13,6 +13,7 @@ import { BundleOffer } from '@/components/storefront/BundleOffer'
 import type { BundleDeal } from '@/lib/bundles'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { SearchInput } from './SearchInput'
+import { bi } from '@/lib/i18n/texts'
 
 export function CollectionView({ products, teasers, deal, query, whatsapp }: { products: Product[]; teasers: Product[]; deal: BundleDeal | null; query: string; whatsapp?: string }) {
   const { locale, t } = useLanguage()
@@ -20,9 +21,7 @@ export function CollectionView({ products, teasers, deal, query, whatsapp }: { p
   const waDigits = (whatsapp ?? '').replace(/\D/g, '')
   /** WhatsApp link with a ready-made reservation message for an announced product. */
   const reserveHref = (title: string) => {
-    const msg = ar
-      ? `مرحبًا CELLAVIVA، أودّ حجز ${title}. يُرجى إعلامي عندما يصبح متوفرًا.`
-      : `Hello CELLAVIVA, I would like to reserve the ${title}. Please let me know as soon as it is available.`
+    const msg = bi(ar, 'Hello CELLAVIVA, I would like to reserve the {0}. Please let me know as soon as it is available.', 'مرحبًا CELLAVIVA، أودّ حجز {0}. يُرجى إعلامي عندما يصبح متوفرًا.', [title])
     return `https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}`
   }
   const badges = ['shop.badgePlant', 'shop.badgeTested', 'shop.badgeVegan', 'shop.badgeSulfate']
@@ -119,10 +118,10 @@ export function CollectionView({ products, teasers, deal, query, whatsapp }: { p
                             className="mt-5 w-full lux-btn lux-btn-emerald"
                           >
                             <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                            {ar ? 'احجز عبر واتساب' : 'Reserve on WhatsApp'}
+                            {bi(ar, 'Reserve on WhatsApp', 'احجز عبر واتساب')}
                           </a>
                           <p className="mt-2.5 text-[11px] text-center text-[var(--sf-text-muted)]">
-                            {ar ? 'بدون دفع الآن — نتواصل معك فور إطلاقه.' : 'No payment now — we will contact you as soon as it launches.'}
+                            {bi(ar, 'No payment now — we will contact you as soon as it launches.', 'بدون دفع الآن — نتواصل معك فور إطلاقه.')}
                           </p>
                         </>
                       ) : (

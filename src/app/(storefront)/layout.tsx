@@ -14,7 +14,7 @@ import { FloatingWhatsApp } from '@/components/storefront/FloatingWhatsApp'
 import { CurrencyLoader } from '@/components/storefront/CurrencyLoader'
 import { LanguageProvider } from '@/lib/i18n'
 import { ThemeProvider } from '@/lib/theme'
-import { getStoreSettings, getCardPaymentsEnabled } from '@/lib/settings'
+import { getStoreSettings, getCardPaymentsEnabled, getTextOverrides } from '@/lib/settings'
 import { getStorefrontTheme, buildCssVars } from '@/lib/storefront-theme'
 import { prisma } from '@/lib/prisma'
 import type { Plugin } from '@/types'
@@ -41,11 +41,12 @@ async function loadPlugins(): Promise<Plugin[]> {
 }
 
 export default async function StorefrontLayout({ children }: { children: React.ReactNode }) {
-  const [s, theme, plugins, cardPayments] = await Promise.all([
+  const [s, theme, plugins, cardPayments, texts] = await Promise.all([
     getStoreSettings(),
     getStorefrontTheme(),
     loadPlugins(),
     getCardPaymentsEnabled(),
+    getTextOverrides(),
   ])
   const cssVars = buildCssVars(theme)
   const navLinks = s.subscriptionsEnabled === 'false'
@@ -65,7 +66,7 @@ export default async function StorefrontLayout({ children }: { children: React.R
 
   return (
     <ThemeProvider>
-    <LanguageProvider>
+    <LanguageProvider texts={texts}>
       <AuthProvider>
         {googleFontsUrl && (
           <>

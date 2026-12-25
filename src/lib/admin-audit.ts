@@ -61,7 +61,7 @@ export async function audit(req: Pick<NextRequest, 'headers'> | null, e: AuditEn
 /** Readable names for the admin API areas, used for automatic entries. */
 const AREA: Record<string, string> = {
   orders: 'Orders', payments: 'Payments', products: 'Products', customers: 'Customers',
-  discounts: 'Discounts', reviews: 'Reviews', pixels: 'Channels & pixels', appearance: 'Appearance',
+  discounts: 'Discounts', reviews: 'Reviews', pixels: 'Channels & pixels', appearance: 'Appearance', texts: 'Website texts',
   plugins: 'Plugins', 'custom-sections': 'Section library', 'element-overrides': 'Page builder',
   blog: 'Blog', subscriptions: 'Subscriptions', upload: 'File upload', 'catalog-sync': 'Catalog sync',
   'whale-sync': 'Whale OS sync', users: 'Admin users', delivery: 'Delivery', settings: 'Store settings',

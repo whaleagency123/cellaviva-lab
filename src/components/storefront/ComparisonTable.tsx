@@ -4,6 +4,7 @@ import { Check, X } from 'lucide-react'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import type { ComparisonRow } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
+import { ovText } from '@/lib/i18n/texts'
 
 interface ComparisonTableProps {
   rows?: ComparisonRow[]
@@ -21,10 +22,10 @@ export function ComparisonTable({ rows = DEFAULT_SETTINGS.comparisonRows }: Comp
         {/* Heading */}
         <ScrollReveal direction="up" className="text-center mb-14">
           <p className="lux-eyebrow on-dark mb-6">
-            {ar ? t('comparison.badge') : 'Why Choose Cellaviva'}
+            {ar ? t('comparison.badge') : ovText('en', 'Why Choose Cellaviva')}
           </p>
           <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[#F7F4EC]">
-            {ar ? t('comparison.heading') : 'Plant-Based vs. Harsh Chemicals'}
+            {ar ? t('comparison.heading') : ovText('en', 'Plant-Based vs. Harsh Chemicals')}
           </h2>
           <p className="text-white/70 mt-4 max-w-lg mx-auto">
             {tr("Don't settle for products loaded with chemicals your scalp doesn't need.")}
@@ -44,7 +45,7 @@ export function ComparisonTable({ rows = DEFAULT_SETTINGS.comparisonRows }: Comp
             </div>
             <div className="p-5 text-center">
               <span className="inline-block border border-white/15 text-white/45 text-[10px] font-semibold tracking-[0.22em] rounded-full px-4 py-1.5">
-                {ar ? t('comparison.them') : 'COMPETITORS'}
+                {ar ? t('comparison.them') : ovText('en', 'COMPETITORS')}
               </span>
             </div>
           </ScrollReveal>

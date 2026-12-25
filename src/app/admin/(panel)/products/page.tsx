@@ -410,6 +410,11 @@ export default function ProductsAdminPage() {
                     <label className="block text-xs font-semibold text-white/50 mb-1.5">Description</label>
                     <textarea value={ep.description} onChange={(e) => setEditProduct({ ...ep, description: e.target.value })} rows={4}
                       className={`${INPUT} resize-none`} placeholder="Product description" />
+                    {ep.id && (
+                      <p className="mt-1.5 text-xs text-white/50">
+                        Arabic name, description, benefits and FAQ: <a href={`/admin/texts?group=${encodeURIComponent(`product:${ep.slug}`)}`} className="font-semibold text-[#005BD3] underline">Texts EN / AR</a>
+                      </p>
+                    )}
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div>

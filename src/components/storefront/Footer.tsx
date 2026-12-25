@@ -7,6 +7,8 @@ import { DEFAULT_SETTINGS } from '@/lib/defaults'
 import { useLanguage, useTx } from '@/lib/i18n'
 import { productText } from '@/lib/catalog'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
+import { bi, ovText } from '@/lib/i18n/texts'
+import { COPYRIGHT_AR, STORE_TAGLINE_AR } from '@/lib/i18n/fixed-ar'
 
 const CERTIFICATIONS = [
   { icon: '🌱', label: 'Vegan', ar: 'نباتي' },
@@ -78,7 +80,7 @@ export function Footer({ settings = DEFAULT_SETTINGS, cardPayments = false }: Fo
               className="h-16 w-auto"
             />
             <p className="mt-4 text-sm text-[#F1ECDF]/55 leading-relaxed max-w-xs">
-              {locale === 'ar' ? 'مدعوم بالطبيعة، ومثبت بالعلم. عناية نباتية بالشعر لفروة رأس أكثر صحة وشعر أكثف.' : settings.storeTagline}
+              {locale === 'ar' ? ovText('ar', STORE_TAGLINE_AR) : settings.storeTagline}
             </p>
 
             {/* Certifications */}
@@ -86,7 +88,7 @@ export function Footer({ settings = DEFAULT_SETTINGS, cardPayments = false }: Fo
               {CERTIFICATIONS.map((c) => (
                 <div key={c.label} className="flex flex-col items-center gap-1 border border-[var(--sf-gold)]/20 rounded-xl px-3 py-2.5 text-center">
                   <span className="text-lg text-[var(--sf-gold-light)]"><EmojiIcon emoji={c.icon} /></span>
-                  <span className="text-[9px] uppercase tracking-[0.15em] text-[#F1ECDF]/45">{locale === 'ar' ? c.ar : c.label}</span>
+                  <span className="text-[9px] uppercase tracking-[0.15em] text-[#F1ECDF]/45">{tx(c.label, c.ar)}</span>
                 </div>
               ))}
             </div>
@@ -264,7 +266,7 @@ export function Footer({ settings = DEFAULT_SETTINGS, cardPayments = false }: Fo
           <div className="flex flex-col lg:flex-row items-center justify-between gap-5">
             <p className="text-[11px] tracking-wide text-[#F1ECDF]/45 text-center lg:text-start">
               {locale === 'ar'
-                ? `© ${new Date().getFullYear()} CELLAVIVA LAB. جميع الحقوق محفوظة.`
+                ? bi(true, '', COPYRIGHT_AR, [new Date().getFullYear()])
                 : settings.copyrightText || `© ${new Date().getFullYear()} CELLAVIVA LAB. All rights reserved.`}
               {settings.storeCommercialRegister && (
                 <span className="block mt-1">

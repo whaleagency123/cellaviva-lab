@@ -6,6 +6,7 @@ import { StorefrontIcon } from './StorefrontIcon'
 import type { FAQItem } from '@/types'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
+import { ovText } from '@/lib/i18n/texts'
 
 interface FAQAccordionProps {
   items: FAQItem[]
@@ -29,10 +30,10 @@ export function FAQAccordion({ items, sfIconFaq = DEFAULT_SETTINGS.sfIconFaq }: 
             <StorefrontIcon name={sfIconFaq} className="text-[var(--sf-gold-dark)]" style={{ width: 'var(--sf-icon-size)', height: 'var(--sf-icon-size)' }} />
           </div>
           <p className="lux-eyebrow mb-6">
-            {ar ? t('faq.badge') : 'Got Questions?'}
+            {ar ? t('faq.badge') : ovText('en', 'Got Questions?')}
           </p>
           <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[var(--sf-text)]">
-            {ar ? t('faq.heading') : 'Frequently Asked Questions'}
+            {ar ? t('faq.heading') : ovText('en', 'Frequently Asked Questions')}
           </h2>
         </ScrollReveal>
 

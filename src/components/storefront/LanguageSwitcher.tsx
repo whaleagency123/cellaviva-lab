@@ -1,5 +1,6 @@
 'use client'
 import { useLanguage } from '@/lib/i18n'
+import { bi } from '@/lib/i18n/texts'
 
 const LANGS = [
   { code: 'en', label: 'EN', title: 'English' },
@@ -10,7 +11,7 @@ export function LanguageSwitcher() {
   const { locale, setLocale } = useLanguage()
 
   return (
-    <div className="flex items-center" role="group" aria-label={locale === 'ar' ? 'اللغة' : 'Language'}>
+    <div className="flex items-center" role="group" aria-label={bi(locale === 'ar', 'Language', 'اللغة')}>
       {LANGS.map((l, i) => {
         const active = locale === l.code
         return (

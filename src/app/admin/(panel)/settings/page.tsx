@@ -172,7 +172,7 @@ export default function AdminCMSPage() {
         <div className="sticky top-0 z-10 bg-[#0f1117] border-b border-white/5 px-8 py-4 flex items-center justify-between">
           <div>
             <h1 className="text-xl font-bold text-white"><EmojiIcon emoji={TABS.find(t => t.id === activeTab)?.emoji} /> {TABS.find(t => t.id === activeTab)?.label}</h1>
-            <p className="text-xs text-white/30 mt-0.5">Changes are saved to the database and reflected on the storefront immediately</p>
+            <p className="text-xs text-white/30 mt-0.5">English texts and settings. Arabic is under <a href="/admin/texts" className="font-semibold text-[#005BD3] underline">Texts EN / AR</a>.</p>
           </div>
           <button
             onClick={save}

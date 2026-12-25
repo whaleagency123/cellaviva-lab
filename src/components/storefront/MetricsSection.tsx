@@ -6,6 +6,8 @@ import { CountUp } from '@/components/ui/count-up'
 import { AmbientVideo } from '@/components/ui/AmbientVideo'
 import type { MetricItem } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
+import { bi, ovText } from '@/lib/i18n/texts'
+import { En } from '@/components/storefront/T'
 
 /** Clip next to the study results. Set to null to show the brand placeholder. */
 const RESULTS_VIDEO: { src: string; poster: string } | null = { src: '/videos/model-hair.mp4', poster: '/videos/model-hair-poster.webp' }
@@ -52,7 +54,7 @@ export function MetricsSection({ metrics = DEFAULT_SETTINGS.metrics }: MetricsSe
                     <AmbientVideo src={RESULTS_VIDEO.src} poster={RESULTS_VIDEO.poster} className="w-full h-full object-cover object-[50%_35%]" />
                     {/* Stock footage: label it so it is not read as a study or customer result */}
                     <span className="absolute top-4 start-4 rounded-full bg-black/45 backdrop-blur-sm px-3 py-1 text-[10px] uppercase tracking-[0.2em] text-white/85">
-                      {ar ? 'عارضة أزياء' : 'Model'}
+                      {bi(ar, 'Model', 'عارضة أزياء')}
                     </span>
                   </>
                 ) : (
@@ -60,21 +62,21 @@ export function MetricsSection({ metrics = DEFAULT_SETTINGS.metrics }: MetricsSe
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src="/images/brand/crest-icon-gold.png" alt="" className="h-28 w-auto mb-8 opacity-90" style={{ animation: 'float 7s ease-in-out infinite' }} />
                     <p className="lux-eyebrow on-dark mb-4">{tr('Cellaviva Lab')}</p>
-                    <p className="lux-display text-4xl text-[#F7F4EC]">{ar ? t('metrics.pureLabel') : <>Pure <em className="lux-gold-text">Plant Power</em></>}</p>
+                    <p className="lux-display text-4xl text-[#F7F4EC]">{ar ? t('metrics.pureLabel') : <En>Pure <em className="lux-gold-text">Plant Power</em></En>}</p>
                   </div>
                 )}
               </div>
               <div className="absolute -bottom-5 -right-5 bg-[var(--sf-ivory)] text-[var(--sf-text)] border border-[var(--sf-gold)]/40 rounded-2xl px-6 py-4 shadow-xl" style={{ animation: 'float-badge 3s ease-in-out infinite' }}>
                 <p className="text-3xl font-light" style={{ fontFamily: 'var(--sf-font-display)' }}>97<span className="text-[var(--sf-gold)]">%</span></p>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--sf-text-muted)] mt-1">{ar ? 'نباتي' : 'Plant-Based'}</p>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--sf-text-muted)] mt-1">{bi(ar, 'Plant-Based', 'نباتي')}</p>
               </div>
             </div>
           </ScrollReveal>
 
           <ScrollReveal direction="right">
-            <p className="lux-eyebrow lux-left mb-6">{ar ? t('metrics.badge') : 'Clinical study results'}</p>
+            <p className="lux-eyebrow lux-left mb-6">{ar ? t('metrics.badge') : ovText('en', 'Clinical study results')}</p>
             <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[var(--sf-text)] mb-6" style={{ fontFamily: 'var(--sf-font-display)' }}>
-              {ar ? 'نتائج حقيقية، فروة رأس أكثر صحة' : <>Real Results,<br />Healthier Scalp</>}
+              {ar ? ovText('ar', 'نتائج حقيقية، فروة رأس أكثر صحة') : <En>Real Results,<br />Healthier Scalp</En>}
             </h2>
             <p className="text-[var(--sf-text-muted)] text-lg mb-10 leading-relaxed">
               {tr('In an independent 8-week clinical study with 200 participants, Stemuvita delivered measurable improvements across every key scalp health metric.')}
@@ -94,7 +96,7 @@ export function MetricsSection({ metrics = DEFAULT_SETTINGS.metrics }: MetricsSe
                 </div>
               ))}
             </div>
-            <p className="mt-8 text-xs text-gray-400">{ar ? t('metrics.disclaimer') : '*Results based on independent 8-week double-blind study. Individual results may vary.'}</p>
+            <p className="mt-8 text-xs text-gray-400">{ar ? t('metrics.disclaimer') : ovText('en', '*Results based on independent 8-week double-blind study. Individual results may vary.')}</p>
           </ScrollReveal>
         </div>
       </div>

@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { AmbientVideo } from '@/components/ui/AmbientVideo'
 import { ArrowRight } from 'lucide-react'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
-import { useT, useLanguage } from '@/lib/i18n'
+import { useT, useTr, useTx, useLanguage } from '@/lib/i18n'
 
 interface HeroSectionProps {
   heading?: string
@@ -93,9 +93,9 @@ export function HeroSection({
   const t = useT()
   const { locale } = useLanguage()
   const ar = locale === 'ar'
-  const tx = (en: string, arText: string) => (ar ? arText : en)
-  const AR_MARQUEE = ['تركيبة نباتية بنسبة 97٪', 'نتائج مثبتة سريريًا', 'خالٍ من الكبريتات والبارابين', 'شحن مجاني للطلبات فوق 50$', 'الدفع عند الاستلام', 'نباتي وخالٍ من القسوة']
-  const marquee = ar ? AR_MARQUEE : marqueeItems
+  const tx = useTx()
+  const tr = useTr()
+  const marquee = marqueeItems.map(tr)
 
   const headingText = ar ? t('hero.heading') : (heading || t('hero.heading'))
   const [headLead, headAccent] = ar ? [headingText, ''] : splitHeading(headingText)

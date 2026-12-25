@@ -6,6 +6,8 @@ import { DEFAULT_SETTINGS } from '@/lib/defaults'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
 import { AmbientVideo } from '@/components/ui/AmbientVideo'
 import { TiltCard } from '@/components/ui/TiltCard'
+import { ovText } from '@/lib/i18n/texts'
+import { En } from '@/components/storefront/T'
 
 const CERTIFICATIONS = [
   { label: '97% Plant-Based', icon: '🌱' },
@@ -35,9 +37,9 @@ export function IngredientsSection({ ingredients = DEFAULT_SETTINGS.ingredients 
       </div>
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal direction="up" className="text-center mb-16">
-          <p className="lux-eyebrow on-dark mb-6">{ar ? t('ingredients.badge') : 'The science'}</p>
+          <p className="lux-eyebrow on-dark mb-6">{ar ? t('ingredients.badge') : ovText('en', 'The science')}</p>
           <h2 className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[#F7F4EC]" style={{ fontFamily: 'var(--sf-font-display)' }}>
-            {ar ? t('ingredients.heading') : <>Every Ingredient Has<br className="hidden sm:block" /> A Reason to Be There</>}
+            {ar ? t('ingredients.heading') : <En>Every Ingredient Has<br className="hidden sm:block" /> A Reason to Be There</En>}
           </h2>
           <p className="mt-4 text-white/55 max-w-xl mx-auto text-lg">
             {tr('No fillers. No fragrance. No marketing fluff. Just clinically-active ingredients chosen for one purpose: making your hair grow back.')}
@@ -54,7 +56,7 @@ export function IngredientsSection({ ingredients = DEFAULT_SETTINGS.ingredients 
                   <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-white/20 text-white">{tr(ing.role)}</span>
                 </div>
                 <h3 className="text-lg font-semibold mb-1">{tr(ing.name)}</h3>
-                <p className={`text-xs mb-3 font-medium ${ing.highlight ? 'text-white/70' : 'text-white/45'}`}>{ar ? t('ingredients.sourceLabel') : 'Source:'} {tr(ing.source)}</p>
+                <p className={`text-xs mb-3 font-medium ${ing.highlight ? 'text-white/70' : 'text-white/45'}`}>{ar ? t('ingredients.sourceLabel') : ovText('en', 'Source:')} {tr(ing.source)}</p>
                 <p className={`text-sm leading-relaxed ${ing.highlight ? 'text-white/85' : 'text-white/65'}`}>{tr(ing.description)}</p>
               </TiltCard>
             </ScrollReveal>

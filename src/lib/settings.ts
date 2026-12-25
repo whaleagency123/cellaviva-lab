@@ -3,6 +3,7 @@ import { unstable_cache } from 'next/cache'
 import { prisma } from './prisma'
 import { DEFAULT_SETTINGS } from './defaults'
 import type { StoreSettings } from '@/types'
+import { NO_OVERRIDES, type TextOverrides } from './i18n/texts'
 
 export { DEFAULT_SETTINGS }
 
@@ -11,7 +12,8 @@ function parseJSON<T>(val: string | undefined, fallback: T): T {
   try { return JSON.parse(val) as T } catch { return fallback }
 }
 
-async function fetchStoreSettings(): Promise<StoreSettings> {
+/** Uncached: use when the settings are changed and written back. */
+export async function fetchStoreSettings(): Promise<StoreSettings> {
   try {
     const rows = await prisma.storeSettings.findMany()
     if (!rows.length) return DEFAULT_SETTINGS
@@ -104,7 +106,21 @@ async function fetchStoreSettings(): Promise<StoreSettings> {
 export const getStoreSettings = unstable_cache(
   fetchStoreSettings,
   ['store-settings'],
-  { revalidate: 10 }
+  { revalidate: 10, tags: ['store-settings'] }
+)
+
+/** Texts changed in Admin → Texts (see lib/i18n/texts.ts). */
+export const getTextOverrides = unstable_cache(
+  async (): Promise<TextOverrides> => {
+    try {
+      const row = await prisma.storeSettings.findUnique({ where: { key: 'textOverrides' } })
+      return { ...NO_OVERRIDES, ...parseJSON<Partial<TextOverrides>>(row?.value, {}) }
+    } catch {
+      return NO_OVERRIDES
+    }
+  },
+  ['text-overrides'],
+  { revalidate: 10, tags: ['store-settings'] }
 )
 
 /**

@@ -585,4 +585,9 @@ export const AR_DICT: Record<string, string> = {
   "The order total is too low for card payment": "مجموع الطلب أقل من الحد الأدنى للدفع بالبطاقة",
   "Could not determine order total": "تعذّر حساب مجموع الطلب",
   "Too many requests": "طلبات كثيرة جدًا، يرجى المحاولة بعد قليل",
+  // ── Home: scrolling line under the hero ─────────────────────────────────
+  'Clinically Proven Results': 'نتائج مثبتة سريريًا',
+  'Sulfate & Paraben Free': 'خالٍ من الكبريتات والبارابين',
+  'Free Shipping on $50+': 'شحن مجاني للطلبات فوق 50$',
+  'Vegan & Cruelty-Free': 'نباتي وخالٍ من القسوة',
 }

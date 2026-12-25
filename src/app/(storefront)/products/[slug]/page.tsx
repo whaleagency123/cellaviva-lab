@@ -22,6 +22,7 @@ import { bundleDeal, dealsContaining } from '@/lib/bundles'
 import { BundleOffer } from '@/components/storefront/BundleOffer'
 import { CartThumb } from '@/components/storefront/CartItemTitle'
 import { HygieneNotice } from '@/components/storefront/HygieneNotice'
+import { bi, loc } from '@/lib/i18n/texts'
 
 /** Products with a monthly subscription plan (same list as the /subscribe page). */
 const SUBSCRIBABLE = new Set(['stemuvita', 'stemuvita-leave-in-mask', 'stemuvita-duo'])
@@ -122,11 +123,11 @@ export default function ProductPage() {
   const product = dbProduct ?? FALLBACK_PRODUCTS.find((p) => p.slug === slug)
   const entry    = CATALOG[slug]
   const details  = {
-    story:       entry?.story[locale] ?? '',
-    benefits:    entry?.benefits[locale] ?? [],
-    ingredients: entry?.ingredients[locale] ?? [],
-    howToUse:    entry?.howToUse[locale] ?? [],
-    faqs:        entry?.faqs[locale] ?? [],
+    story:       loc(entry?.story, locale) ?? '',
+    benefits:    loc(entry?.benefits, locale) ?? [],
+    ingredients: loc(entry?.ingredients, locale) ?? [],
+    howToUse:    loc(entry?.howToUse, locale) ?? [],
+    faqs:        loc(entry?.faqs, locale) ?? [],
   }
   const related  = sortCollection(dbRelated.length > 0 ? dbRelated : FALLBACK_PRODUCTS.filter((p) => p.slug !== slug))
   const relatedProducts = related.filter((p) => !p.isBundle)
@@ -219,12 +220,12 @@ export default function ProductPage() {
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok || !data.url) {
-        setSubError(ar ? 'الاشتراك غير متاح حاليًا. يمكنك الشراء لمرة واحدة أو مراسلتنا عبر واتساب.' : 'Subscriptions are not available right now. You can buy once instead, or message us on WhatsApp.')
+        setSubError(bi(ar, 'Subscriptions are not available right now. You can buy once instead, or message us on WhatsApp.', 'الاشتراك غير متاح حاليًا. يمكنك الشراء لمرة واحدة أو مراسلتنا عبر واتساب.'))
         return
       }
       window.location.assign(data.url)
     } catch {
-      setSubError(ar ? 'خطأ في الاتصال. يرجى المحاولة مرة أخرى.' : 'Network error. Please try again.')
+      setSubError(bi(ar, 'Network error. Please try again.', 'خطأ في الاتصال. يرجى المحاولة مرة أخرى.'))
     } finally {
       setSubBusy(false)
     }
@@ -451,7 +452,7 @@ export default function ProductPage() {
             {ownDeal && (
               <div className="rounded-2xl border border-[var(--sf-gold)]/30 bg-[var(--sf-ivory)] p-4">
                 <p className="text-[10px] uppercase tracking-[0.24em] text-[var(--sf-gold-dark)] font-semibold mb-3">
-                  {locale === 'ar' ? 'تحتوي المجموعة على' : 'In this set'}
+                  {bi(locale === 'ar', 'In this set', 'تحتوي المجموعة على')}
                 </p>
                 <div className="space-y-2.5">
                   {ownDeal.components.map((c) => (
@@ -463,9 +464,7 @@ export default function ProductPage() {
                   ))}
                 </div>
                 <p className="mt-3 pt-3 border-t border-[var(--sf-gold)]/20 text-sm text-[var(--sf-gold-dark)]">
-                  {locale === 'ar'
-                    ? `توفّر ${formatPrice(ownDeal.savings)} مقارنةً بالشراء منفصلًا`
-                    : `You save ${formatPrice(ownDeal.savings)} compared to buying separately`}
+                  {bi(locale === 'ar', 'You save {0} compared to buying separately', 'توفّر {0} مقارنةً بالشراء منفصلًا', [formatPrice(ownDeal.savings)])}
                 </p>
               </div>
             )}
@@ -506,28 +505,26 @@ export default function ProductPage() {
 
             {/* Purchase type: one-time, subscribe & save, or the Duo set */}
             {showPicker && (
-              <div role="radiogroup" aria-label={ar ? 'طريقة الشراء' : 'Purchase option'} className="space-y-2.5">
+              <div role="radiogroup" aria-label={bi(ar, 'Purchase option', 'طريقة الشراء')} className="space-y-2.5">
                 {([
                   {
                     id: 'once' as const,
-                    title: ar ? 'شراء لمرة واحدة' : 'One-time purchase',
-                    sub: ar ? 'بدون التزام · ادفع عبر Whish أو نقدًا عند الاستلام' : 'No commitment · Pay with Whish or cash on delivery',
+                    title: bi(ar, 'One-time purchase', 'شراء لمرة واحدة'),
+                    sub: bi(ar, 'No commitment · Pay with Whish or cash on delivery', 'بدون التزام · ادفع عبر Whish أو نقدًا عند الاستلام'),
                     price: formatPrice(activePrice),
                     was: null as string | null,
                   },
                   ...(canSubscribe ? [{
                     id: 'sub' as const,
                     title: t('shop.subscribe'),
-                    sub: ar ? 'يُوصَل كل 30 يومًا · ألغِ في أي وقت · توصيل مجاني' : 'Delivered every 30 days · Cancel anytime · Free delivery',
-                    price: `${formatPrice(subPrice)}${ar ? ' / شهريًا' : ' / month'}`,
+                    sub: bi(ar, 'Delivered every 30 days · Cancel anytime · Free delivery', 'يُوصَل كل 30 يومًا · ألغِ في أي وقت · توصيل مجاني'),
+                    price: `${formatPrice(subPrice)}${bi(ar, ' / month', ' / شهريًا')}`,
                     was: formatPrice(activePrice) as string | null,
                   }] : []),
                   ...(duoDeal ? [{
                     id: 'duo' as const,
                     title: productText(duoDeal.bundle, locale).title,
-                    sub: ar
-                      ? `${duoDeal.components.map((c) => productText(c, locale).title).join(' + ')} · وفّر ${formatPrice(duoDeal.savings)}`
-                      : `${duoDeal.components.map((c) => productText(c, locale).title).join(' + ')} · save ${formatPrice(duoDeal.savings)}`,
+                    sub: bi(ar, '{0} · save {1}', '{0} · وفّر {1}', [duoDeal.components.map((c) => productText(c, locale).title).join(' + '), formatPrice(duoDeal.savings)]),
                     price: formatPrice(duoDeal.price),
                     was: formatPrice(duoDeal.separately) as string | null,
                   }] : []),
@@ -553,10 +550,10 @@ export default function ProductPage() {
                         <span className="flex items-center gap-2 flex-wrap">
                           <span className="text-sm font-bold text-[var(--sf-primary-dark)]">{o.title}</span>
                           {o.id === 'sub' && (
-                            <span className="text-[10px] font-bold tracking-[0.1em] px-2 py-0.5 rounded-full bg-[var(--sf-gold)] text-[var(--sf-ink)]">{ar ? 'وفّر 15٪' : 'SAVE 15%'}</span>
+                            <span className="text-[10px] font-bold tracking-[0.1em] px-2 py-0.5 rounded-full bg-[var(--sf-gold)] text-[var(--sf-ink)]">{bi(ar, 'SAVE 15%', 'وفّر 15٪')}</span>
                           )}
                           {o.id === 'duo' && (
-                            <span className="text-[10px] font-bold tracking-[0.1em] px-2 py-0.5 rounded-full bg-[var(--sf-primary-dark)] text-[var(--sf-gold-light)]">{ar ? 'أفضل قيمة' : 'BEST VALUE'}</span>
+                            <span className="text-[10px] font-bold tracking-[0.1em] px-2 py-0.5 rounded-full bg-[var(--sf-primary-dark)] text-[var(--sf-gold-light)]">{bi(ar, 'BEST VALUE', 'أفضل قيمة')}</span>
                           )}
                         </span>
                         <span className="block text-xs text-[var(--sf-text-muted)] mt-0.5">{o.sub}</span>
@@ -605,11 +602,11 @@ export default function ProductPage() {
                 ) : isSub ? (
                   subBusy
                     ? <Loader2 className="w-4 h-4 animate-spin" />
-                    : <><RefreshCw className="w-4 h-4" /> {ar ? `اشترك · ${formatPrice(subPrice)} شهريًا` : `Subscribe · ${formatPrice(subPrice)}/month`}</>
+                    : <><RefreshCw className="w-4 h-4" /> {bi(ar, 'Subscribe · {0}/month', 'اشترك · {0} شهريًا', [formatPrice(subPrice)])}</>
                 ) : added ? (
                   <><CheckCircle2 className="w-4 h-4 lux-check-draw" /> <span className="lux-added-in">{t('shop.added')}</span></>
                 ) : isDuo ? (
-                  <>{ar ? 'أضف المجموعة إلى السلة' : 'Add the Set to Cart'} · {formatPrice(duoDeal!.price * qty)}</>
+                  <>{bi(ar, 'Add the Set to Cart', 'أضف المجموعة إلى السلة')} · {formatPrice(duoDeal!.price * qty)}</>
                 ) : (
                   <>{preOrder ? t('shop.preOrderNow') : t('shop.addToCart')} · {formatPrice(activePrice * qty)}</>
                 )}
@@ -642,7 +639,7 @@ export default function ProductPage() {
       <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-100 px-4 py-3 flex gap-3 shadow-lg">
         <div className="flex-1">
           <p className="text-xs font-semibold text-gray-700 truncate">{isDuo ? productText(duoDeal!.bundle, locale).title : text.title}</p>
-          <p className="text-lg font-black text-[var(--sf-primary)]">{formatPrice(isSub ? subPrice : isDuo ? duoDeal!.price : activePrice)}{isSub && <span className="text-xs font-semibold">{ar ? ' / شهريًا' : ' / month'}</span>}</p>
+          <p className="text-lg font-black text-[var(--sf-primary)]">{formatPrice(isSub ? subPrice : isDuo ? duoDeal!.price : activePrice)}{isSub && <span className="text-xs font-semibold">{bi(ar, ' / month', ' / شهريًا')}</span>}</p>
         </div>
         <button
           onClick={isSub ? () => void handleSubscribe() : handleAddToCart}
@@ -651,7 +648,7 @@ export default function ProductPage() {
             outOfStock ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : added || preOrder ? 'bg-[var(--sf-gold)] text-[var(--sf-ink)]' : 'bg-[var(--sf-primary-dark)] text-white'
           }`}
         >
-          {outOfStock ? t('shop.outOfStock') : isSub ? (ar ? 'اشترك' : 'Subscribe') : added ? `${t('shop.addedShort')} ✓` : preOrder ? t('shop.preOrderNow') : t('shop.addToCart')}
+          {outOfStock ? t('shop.outOfStock') : isSub ? (bi(ar, 'Subscribe', 'اشترك')) : added ? `${t('shop.addedShort')} ✓` : preOrder ? t('shop.preOrderNow') : t('shop.addToCart')}
         </button>
       </div>
 
@@ -802,7 +799,7 @@ export default function ProductPage() {
           {reviewSubmitted && (
             <div className="mt-6 bg-[var(--sf-accent-light)] border border-[var(--sf-gold)]/30 rounded-2xl px-5 py-4 flex items-center gap-3">
               <CheckCircle2 className="w-5 h-5 text-[var(--sf-primary)]" />
-              <p className="text-sm text-[var(--sf-primary-dark)] font-semibold">{locale === 'ar' ? 'شكرًا لك! سيظهر رأيك بعد مراجعته.' : 'Thank you! Your review is pending approval.'}</p>
+              <p className="text-sm text-[var(--sf-primary-dark)] font-semibold">{bi(locale === 'ar', 'Thank you! Your review is pending approval.', 'شكرًا لك! سيظهر رأيك بعد مراجعته.')}</p>
             </div>
           )}
 
@@ -811,53 +808,53 @@ export default function ProductPage() {
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
               <div className="absolute inset-0 bg-black/50" onClick={() => setShowReviewForm(false)} />
               <div className="relative bg-white rounded-3xl shadow-2xl w-full max-w-lg p-8">
-                <h3 className="text-xl font-black text-gray-900 mb-6">{locale === 'ar' ? 'اكتب رأيك' : 'Write a Review'}</h3>
+                <h3 className="text-xl font-black text-gray-900 mb-6">{bi(locale === 'ar', 'Write a Review', 'اكتب رأيك')}</h3>
                 <form onSubmit={submitReview} className="space-y-4">
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-gray-500 uppercase mb-1">{locale === 'ar' ? 'الاسم *' : 'Name *'}</label>
+                      <label className="block text-xs font-semibold text-gray-500 uppercase mb-1">{bi(locale === 'ar', 'Name *', 'الاسم *')}</label>
                       <input required value={reviewForm.name} onChange={(e) => setReviewForm({ ...reviewForm, name: e.target.value })}
                         className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-gold)]" />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-gray-500 uppercase mb-1">{locale === 'ar' ? 'البريد الإلكتروني *' : 'Email *'}</label>
+                      <label className="block text-xs font-semibold text-gray-500 uppercase mb-1">{bi(locale === 'ar', 'Email *', 'البريد الإلكتروني *')}</label>
                       <input required type="email" value={reviewForm.email} onChange={(e) => setReviewForm({ ...reviewForm, email: e.target.value })}
                         className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-gold)]" />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-gray-500 uppercase mb-2">{locale === 'ar' ? 'التقييم *' : 'Rating *'}</label>
+                    <label className="block text-xs font-semibold text-gray-500 uppercase mb-2">{bi(locale === 'ar', 'Rating *', 'التقييم *')}</label>
                     <div className="flex gap-2">
                       {[1, 2, 3, 4, 5].map((n) => (
-                        <button key={n} type="button" onClick={() => setReviewForm({ ...reviewForm, rating: n })} aria-label={locale === 'ar' ? `${n} من 5 نجوم` : `${n} out of 5 stars`}>
+                        <button key={n} type="button" onClick={() => setReviewForm({ ...reviewForm, rating: n })} aria-label={bi(locale === 'ar', '{0} out of 5 stars', '{0} من 5 نجوم', [n])}>
                           <Star className={`w-7 h-7 transition-colors ${n <= reviewForm.rating ? 'text-amber-400 fill-amber-400' : 'text-gray-200 fill-gray-200'}`} />
                         </button>
                       ))}
                     </div>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-gray-500 uppercase mb-1">{locale === 'ar' ? 'عنوان رأيك *' : 'Review Title *'}</label>
+                    <label className="block text-xs font-semibold text-gray-500 uppercase mb-1">{bi(locale === 'ar', 'Review Title *', 'عنوان رأيك *')}</label>
                     <input required value={reviewForm.title} onChange={(e) => setReviewForm({ ...reviewForm, title: e.target.value })}
-                      placeholder={locale === 'ar' ? 'لخّص تجربتك' : 'Summarise your experience'}
+                      placeholder={bi(locale === 'ar', 'Summarise your experience', 'لخّص تجربتك')}
                       className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-gold)]" />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-gray-500 uppercase mb-1">{locale === 'ar' ? 'رأيك *' : 'Your Review *'}</label>
+                    <label className="block text-xs font-semibold text-gray-500 uppercase mb-1">{bi(locale === 'ar', 'Your Review *', 'رأيك *')}</label>
                     <textarea required rows={4} value={reviewForm.body} onChange={(e) => setReviewForm({ ...reviewForm, body: e.target.value })}
-                      placeholder={locale === 'ar' ? 'أخبرنا عن تجربتك مع هذا المنتج' : 'Tell us about your experience with this product'}
+                      placeholder={bi(locale === 'ar', 'Tell us about your experience with this product', 'أخبرنا عن تجربتك مع هذا المنتج')}
                       className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--sf-gold)] resize-none" />
                   </div>
                   {reviewError && (
-                    <p role="alert" className="text-sm text-red-700">{locale === 'ar' ? 'تعذّر إرسال رأيك. حاول مرة أخرى.' : 'Your review could not be sent. Please try again.'}</p>
+                    <p role="alert" className="text-sm text-red-700">{bi(locale === 'ar', 'Your review could not be sent. Please try again.', 'تعذّر إرسال رأيك. حاول مرة أخرى.')}</p>
                   )}
                   <div className="flex gap-3 pt-2">
                     <button type="button" onClick={() => setShowReviewForm(false)}
                       className="flex-1 border border-gray-200 rounded-2xl py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50">
-                      {locale === 'ar' ? 'إلغاء' : 'Cancel'}
+                      {bi(locale === 'ar', 'Cancel', 'إلغاء')}
                     </button>
                     <button type="submit" disabled={reviewSubmitting}
                       className="flex-1 bg-[var(--sf-primary-dark)] text-white rounded-2xl py-3 text-sm font-semibold hover:bg-[var(--sf-primary)] disabled:opacity-50">
-                      {reviewSubmitting ? (locale === 'ar' ? 'جارٍ الإرسال…' : 'Submitting…') : (locale === 'ar' ? 'إرسال' : 'Submit Review')}
+                      {reviewSubmitting ? (bi(locale === 'ar', 'Submitting…', 'جارٍ الإرسال…')) : (bi(locale === 'ar', 'Submit Review', 'إرسال'))}
                     </button>
                   </div>
                 </form>

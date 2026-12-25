@@ -11,6 +11,8 @@ import { formatPrice } from '@/lib/utils'
 import { flyToCart } from '@/lib/fly-to-cart'
 import { useCartStore } from '@/store/cart'
 import type { Product } from '@/types'
+import { bi, ovText } from '@/lib/i18n/texts'
+import { En } from '@/components/storefront/T'
 
 interface SubscriptionSectionProps {
   perks?: string[]
@@ -30,13 +32,13 @@ export function SubscriptionSection({ perks = DEFAULT_SETTINGS.subscriptionPerks
             <div className="p-10 sm:p-14">
               <ScrollReveal direction="left">
                 <span className="inline-block border border-[var(--sf-gold)]/50 text-[var(--sf-gold-light)] text-[10px] font-semibold px-4 py-1.5 rounded-full mb-7 uppercase tracking-[0.28em]">
-                  {ar ? t('subscription.badge') : 'Subscribe & Save'}
+                  {ar ? t('subscription.badge') : ovText('en', 'Subscribe & Save')}
                 </span>
                 <h2 className="lux-display text-[2.6rem] sm:text-5xl text-[#F7F4EC] mb-5" style={{ fontFamily: 'var(--sf-font-display)' }}>
-                  {ar ? t('subscription.heading') : <>Never Run Out.<br />Always Save 15%.</>}
+                  {ar ? t('subscription.heading') : <En>Never Run Out.<br />Always Save 15%.</En>}
                 </h2>
                 <p className="text-white/65 text-lg mb-8 leading-relaxed">
-                  {ar ? t('subscription.subtext') : 'Join over 4,200 subscribers who get Stemuvita delivered automatically — and keep the results they\'ve worked for.'}
+                  {ar ? t('subscription.subtext') : ovText('en', 'Join over 4,200 subscribers who get Stemuvita delivered automatically — and keep the results they\'ve worked for.')}
                 </p>
                 <ul className="space-y-3 mb-10">
                   {perks.map((p) => (
@@ -135,7 +137,7 @@ function PlanPicker() {
   if (duo && duo.stock > 0) options.push({
     id: 'duo', title: productText(duo.bundle, locale).title, sub: tr('Shampoo + Leave-In Mask, one set'),
     price: duo.price, was: duo.separately, badge: tr('BEST VALUE'),
-    tags: [ar ? `وفّر ${formatPrice(duo.savings)}` : `Save ${formatPrice(duo.savings)}`, 'Free shipping', 'Cash on delivery'],
+    tags: [bi(ar, 'Save {0}', 'وفّر {0}', [formatPrice(duo.savings)]), 'Free shipping', 'Cash on delivery'],
   })
 
   const selected = options.find((o) => o.id === choice) ?? options[0]
@@ -162,12 +164,12 @@ function PlanPicker() {
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok || !data.url) {
-        setError(ar ? 'الاشتراك غير متاح حاليًا. يرجى المحاولة لاحقًا أو التواصل معنا عبر واتساب.' : 'Subscriptions are not available right now. Please try again later or message us on WhatsApp.')
+        setError(bi(ar, 'Subscriptions are not available right now. Please try again later or message us on WhatsApp.', 'الاشتراك غير متاح حاليًا. يرجى المحاولة لاحقًا أو التواصل معنا عبر واتساب.'))
         return
       }
       window.location.assign(data.url)
     } catch {
-      setError(ar ? 'خطأ في الاتصال. يرجى المحاولة مرة أخرى.' : 'Network error. Please try again.')
+      setError(bi(ar, 'Network error. Please try again.', 'خطأ في الاتصال. يرجى المحاولة مرة أخرى.'))
     } finally {
       setBusy(false)
     }
@@ -176,14 +178,14 @@ function PlanPicker() {
   if (!selected) return null
   const isSub = selected.id === 'sub-shampoo' || selected.id === 'sub-mask'
   const cta = isSub
-    ? (ar ? `اشترك — ${formatPrice(selected.price)} شهريًا` : `Subscribe — ${formatPrice(selected.price)}/month`)
+    ? (bi(ar, 'Subscribe — {0}/month', 'اشترك — {0} شهريًا', [formatPrice(selected.price)]))
     : selected.id === 'duo'
-      ? (ar ? `أضف المجموعة إلى السلة — ${formatPrice(selected.price)}` : `Add the Set to Cart — ${formatPrice(selected.price)}`)
-      : (ar ? `أضف إلى السلة — ${formatPrice(selected.price)}` : `Add to Cart — ${formatPrice(selected.price)}`)
+      ? (bi(ar, 'Add the Set to Cart — {0}', 'أضف المجموعة إلى السلة — {0}', [formatPrice(selected.price)]))
+      : (bi(ar, 'Add to Cart — {0}', 'أضف إلى السلة — {0}', [formatPrice(selected.price)]))
 
   return (
     <div>
-      <div role="radiogroup" aria-label={ar ? 'اختر خطتك' : 'Choose your plan'} className="space-y-3">
+      <div role="radiogroup" aria-label={bi(ar, 'Choose your plan', 'اختر خطتك')} className="space-y-3">
         {options.map((o) => {
           const on = o.id === selected.id
           return (
@@ -240,7 +242,7 @@ function PlanPicker() {
         className="lux-btn lux-btn-gold w-full mt-6 disabled:opacity-60"
       >
         {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : added ? <Check className="w-4 h-4" /> : isSub ? <RefreshCw className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-        {added ? (ar ? 'تمت الإضافة' : 'Added') : cta}
+        {added ? (bi(ar, 'Added', 'تمت الإضافة')) : cta}
       </button>
       {error && <p className="mt-3 text-xs text-[#F3D9A4] text-center" role="alert">{error}</p>}
     </div>

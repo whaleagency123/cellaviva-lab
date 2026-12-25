@@ -22,6 +22,7 @@ import { CartItemTitle, CartThumb } from '@/components/storefront/CartItemTitle'
 import { SuccessMark } from '@/components/storefront/SuccessMark'
 import { HygieneNotice } from '@/components/storefront/HygieneNotice'
 import { trackPurchase } from '@/lib/pixels'
+import { bi } from '@/lib/i18n/texts'
 
 // Card payment needs a Stripe key; without one the checkout offers Whish and cash on delivery only.
 const STRIPE_KEY = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
@@ -564,7 +565,7 @@ export default function CheckoutPage() {
       <div className="lux-paper min-h-screen flex items-center justify-center px-4 py-20">
         <div className="lux-panel max-w-md w-full text-center p-8 sm:p-10">
           <SuccessMark />
-          <p className="lux-eyebrow mb-3">{ar ? 'شكرًا لك' : 'Thank you'}</p>
+          <p className="lux-eyebrow mb-3">{bi(ar, 'Thank you', 'شكرًا لك')}</p>
           <h2 className="lux-display text-4xl text-[var(--sf-text)] mb-3">{tr("Order Placed!")}</h2>
           <p className="text-[var(--sf-text-muted)] mb-1">
             {tr('Order')} <span dir="ltr" className="font-semibold tracking-wider text-[var(--sf-text)]">#{manualOrderData.orderId.slice(0,10).toUpperCase()}</span>
@@ -590,16 +591,16 @@ export default function CheckoutPage() {
             <div className="rounded-2xl border border-[var(--sf-gold)]/40 bg-[var(--sf-gold)]/[0.06] p-5 mb-6 text-start">
               <p className="lux-eyebrow lux-left mb-3">{tr("Whish Payment Instructions")}</p>
               <ol className="text-[var(--sf-text)] text-sm leading-relaxed space-y-1.5 list-decimal ps-4 marker:text-[var(--sf-gold-dark)]">
-                <li>{ar ? 'افتح تطبيق Whish واختر «إرسال الأموال».' : 'Open your Whish app and choose “Send Money”.'}</li>
+                <li>{bi(ar, 'Open your Whish app and choose “Send Money”.', 'افتح تطبيق Whish واختر «إرسال الأموال».')}</li>
                 <li>
-                  {ar ? 'أرسل إلى رقمنا: ' : 'Send to our number: '}
+                  {bi(ar, 'Send to our number: ', 'أرسل إلى رقمنا: ')}
                   <span dir="ltr" className="font-bold">{whatsappNumber}</span>
                   <button type="button" onClick={() => navigator.clipboard?.writeText(whatsappNumber.replace(/\s/g, ''))} className="ms-2 text-xs uppercase tracking-[0.15em] text-[var(--sf-gold-dark)] underline underline-offset-4">
-                    {ar ? 'نسخ' : 'Copy'}
+                    {bi(ar, 'Copy', 'نسخ')}
                   </button>
                 </li>
-                <li>{ar ? 'المبلغ: ' : 'Amount: '}<span dir="ltr" className="font-bold">${manualOrderData.total.toFixed(2)}</span></li>
-                <li>{ar ? 'أرسل لقطة شاشة للتحويل عبر واتساب، وسنؤكّد طلبك.' : 'Send a screenshot of the transfer via WhatsApp and we will confirm your order.'}</li>
+                <li>{bi(ar, 'Amount: ', 'المبلغ: ')}<span dir="ltr" className="font-bold">${manualOrderData.total.toFixed(2)}</span></li>
+                <li>{bi(ar, 'Send a screenshot of the transfer via WhatsApp and we will confirm your order.', 'أرسل لقطة شاشة للتحويل عبر واتساب، وسنؤكّد طلبك.')}</li>
               </ol>
             </div>
           )}
@@ -638,8 +639,8 @@ export default function CheckoutPage() {
 
         {/* Title + step indicator */}
         <div className="mb-10">
-          <p className="lux-eyebrow lux-left mb-3">{ar ? 'دفع آمن' : 'Secure Checkout'}</p>
-          <h1 className="lux-display text-4xl sm:text-5xl text-[var(--sf-text)] mb-7">{ar ? 'إتمام الطلب' : 'Checkout'}</h1>
+          <p className="lux-eyebrow lux-left mb-3">{bi(ar, 'Secure Checkout', 'دفع آمن')}</p>
+          <h1 className="lux-display text-4xl sm:text-5xl text-[var(--sf-text)] mb-7">{bi(ar, 'Checkout', 'إتمام الطلب')}</h1>
           <div className="flex items-center gap-4">
             <div className={`flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] ${step === 1 ? 'text-[var(--sf-text)]' : 'text-[var(--sf-gold-dark)]'}`}>
               <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs border ${step === 1 ? 'bg-[var(--sf-primary)] border-[var(--sf-primary)] text-[#F7F4EC]' : 'border-[var(--sf-gold)] text-[var(--sf-gold-dark)]'}`}>
@@ -681,7 +682,7 @@ export default function CheckoutPage() {
                       <label className={LABEL}>{tr("Email Address")} <span className={REQ}>*</span></label>
                       <input required type="email" value={form.email} onChange={(e) => setField('email', e.target.value)} className={INPUT} placeholder="jane@example.com" />
                       <p className="mt-2 text-xs text-[var(--sf-text-muted)]">
-                        {ar ? 'إذا لم تكمل طلبك، قد نرسل لك تذكيراً واحداً بسلتك عبر البريد الإلكتروني. يمكنك إيقافه في أي وقت.' : "If you don't finish your order, we may send you one e-mail reminder about your cart. You can stop it anytime."}
+                        {bi(ar, 'If you don\'t finish your order, we may send you one e-mail reminder about your cart. You can stop it anytime.', 'إذا لم تكمل طلبك، قد نرسل لك تذكيراً واحداً بسلتك عبر البريد الإلكتروني. يمكنك إيقافه في أي وقت.')}
                       </p>
                     </div>
                     <div>
@@ -691,13 +692,13 @@ export default function CheckoutPage() {
                       <input type="tel" dir="ltr" required={paymentMethod !== 'card'} value={form.phone} onChange={(e) => setField('phone', e.target.value)} className={INPUT} placeholder="+961 3 000 000" />
                       {paymentMethod !== 'card' && (
                         <p className="mt-2 text-xs text-[var(--sf-text-muted)]">
-                          {ar ? 'نتواصل معك على هذا الرقم عبر واتساب لتأكيد الطلب والتوصيل.' : 'We contact you on this number via WhatsApp to confirm your order and delivery.'}
+                          {bi(ar, 'We contact you on this number via WhatsApp to confirm your order and delivery.', 'نتواصل معك على هذا الرقم عبر واتساب لتأكيد الطلب والتوصيل.')}
                         </p>
                       )}
                       {paymentMethod !== 'card' && (
                         <label className="mt-3 flex items-start gap-2.5 text-sm text-[var(--sf-text-muted)] cursor-pointer">
                           <input type="checkbox" checked={waUpdates} onChange={(e) => setWaUpdates(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#1F4D3A]" />
-                          <span>{ar ? 'أرسلوا لي تحديثات الطلب والتوصيل على واتساب.' : 'Send me order and delivery updates on WhatsApp.'}</span>
+                          <span>{bi(ar, 'Send me order and delivery updates on WhatsApp.', 'أرسلوا لي تحديثات الطلب والتوصيل على واتساب.')}</span>
                         </label>
                       )}
                     </div>
@@ -709,16 +710,16 @@ export default function CheckoutPage() {
                   <div className="space-y-4">
                     <div>
                       <label className={LABEL}>{tr("Address")} <span className={REQ}>*</span></label>
-                      <input required value={form.address} onChange={(e) => setField('address', e.target.value)} className={INPUT} placeholder={ar ? 'الشارع، المبنى، الطابق' : 'Street, building, floor'} />
+                      <input required value={form.address} onChange={(e) => setField('address', e.target.value)} className={INPUT} placeholder={bi(ar, 'Street, building, floor', 'الشارع، المبنى، الطابق')} />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <label className={LABEL}>{tr("City")} <span className={REQ}>*</span></label>
-                        <input required value={form.city} onChange={(e) => setField('city', e.target.value)} className={INPUT} placeholder={ar ? 'بيروت' : 'Beirut'} />
+                        <input required value={form.city} onChange={(e) => setField('city', e.target.value)} className={INPUT} placeholder={bi(ar, 'Beirut', 'بيروت')} />
                       </div>
                       <div>
                         <label className={LABEL}>{tr("Postal Code")} <span className={OPT}>{tr("(optional)")}</span></label>
-                        <input value={form.postalCode} onChange={(e) => setField('postalCode', e.target.value)} className={INPUT} placeholder={ar ? 'إن وُجد' : 'If any'} />
+                        <input value={form.postalCode} onChange={(e) => setField('postalCode', e.target.value)} className={INPUT} placeholder={bi(ar, 'If any', 'إن وُجد')} />
                       </div>
                     </div>
                     {showCountry && (
@@ -764,9 +765,9 @@ export default function CheckoutPage() {
                       <div>
                         <p className="text-[1.05rem] text-[var(--sf-text)]" style={{ fontFamily: 'var(--sf-font-display)' }}>{tr("Whish Money")}</p>
                         <p className="text-xs text-[var(--sf-text-muted)] leading-relaxed">
-                          {ar ? 'حوّل المبلغ عبر تطبيق Whish إلى ' : 'Transfer the amount via the Whish app to '}
+                          {bi(ar, 'Transfer the amount via the Whish app to ', 'حوّل المبلغ عبر تطبيق Whish إلى ')}
                           <span dir="ltr" className="font-semibold text-[var(--sf-gold-dark)]">{whatsappNumber}</span>
-                          {ar ? ' — نؤكّد طلبك عبر واتساب' : ' — we confirm via WhatsApp'}
+                          {bi(ar, ' — we confirm via WhatsApp', ' — نؤكّد طلبك عبر واتساب')}
                         </p>
                       </div>
                     </label>
@@ -812,7 +813,7 @@ export default function CheckoutPage() {
                 {/* Trust strip */}
                 <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[10px] uppercase tracking-[0.18em] text-[var(--sf-text-muted)]">
                   <span className="flex items-center gap-1.5"><Lock className="w-3.5 h-3.5 text-[var(--sf-gold-dark)]" /> {tr("SSL Secured")}</span>
-                  <span className="flex items-center gap-1.5"><MessageCircle className="w-3.5 h-3.5 text-[var(--sf-gold-dark)]" /> {ar ? 'تأكيد عبر واتساب' : 'WhatsApp confirmation'}</span>
+                  <span className="flex items-center gap-1.5"><MessageCircle className="w-3.5 h-3.5 text-[var(--sf-gold-dark)]" /> {bi(ar, 'WhatsApp confirmation', 'تأكيد عبر واتساب')}</span>
                   <span className="flex items-center gap-1.5"><Truck className="w-3.5 h-3.5 text-[var(--sf-gold-dark)]" /> {tr("Fast Delivery")}</span>
                 </div>
               </form>
@@ -922,7 +923,7 @@ export default function CheckoutPage() {
               <p className="text-center text-xs text-[var(--sf-text-muted)] leading-relaxed mt-6">
                 {tr('By continuing, you agree to our')}{' '}
                 <Link href="/terms" className="underline underline-offset-2 hover:text-[var(--sf-gold-dark)]">{tr("Terms")}</Link>,{' '}
-                <Link href="/returns" className="underline underline-offset-2 hover:text-[var(--sf-gold-dark)]">{ar ? 'سياسة الإرجاع' : 'Returns Policy'}</Link> {tr('and')}{' '}
+                <Link href="/returns" className="underline underline-offset-2 hover:text-[var(--sf-gold-dark)]">{bi(ar, 'Returns Policy', 'سياسة الإرجاع')}</Link> {tr('and')}{' '}
                 <Link href="/privacy" className="underline underline-offset-2 hover:text-[var(--sf-gold-dark)]">{tr("Privacy Policy")}</Link>.
               </p>
             </div>

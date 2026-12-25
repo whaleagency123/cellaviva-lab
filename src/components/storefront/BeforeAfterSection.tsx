@@ -8,6 +8,8 @@ import type { BeforeAfterCase } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
 import { EmojiIcon } from '@/components/ui/EmojiIcon'
 import { CompareSlider } from '@/components/storefront/CompareSlider'
+import { bi, ovText } from '@/lib/i18n/texts'
+import { En } from '@/components/storefront/T'
 
 /** An approved review from the shop. */
 export interface HomeReview {
@@ -95,7 +97,7 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases, 
             ),
             name: 'CELLAVIVA LAB',
             sub: tx('A note from our team', 'كلمة من فريقنا'),
-            badge: { top: tx('Plant-based', 'نباتي'), bottom: ar ? '97٪' : '97%' },
+            badge: { top: tx('Plant-based', 'نباتي'), bottom: bi(ar, '97%', '97٪') },
             stat: { value: tx('94% saw visible results', '94٪ لاحظوا نتائج واضحة'), label: studyStat.label },
           },
           {
@@ -123,15 +125,15 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases, 
     <section className="py-28 lux-ivory">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal direction="up" className="text-center mb-14">
-          <p className="lux-eyebrow mb-6">{ar ? t('beforeAfter.badge') : 'Real results'}</p>
+          <p className="lux-eyebrow mb-6">{ar ? t('beforeAfter.badge') : ovText('en', 'Real results')}</p>
           <h2
             className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[var(--sf-text)]"
             style={{ fontFamily: 'var(--sf-font-display)' }}
           >
-            {ar ? t('beforeAfter.heading') : <>The Proof Is In<br className="hidden sm:block" /> The Before &amp; After</>}
+            {ar ? t('beforeAfter.heading') : <En>The Proof Is In<br className="hidden sm:block" /> The Before &amp; After</En>}
           </h2>
           <p className="mt-4 text-[var(--sf-text-muted)] max-w-xl mx-auto">
-            {ar ? t("beforeAfter.subtext") : "Results from an independent 8-week clinical study with 200 participants."}
+            {ar ? t("beforeAfter.subtext") : ovText('en', 'Results from an independent 8-week clinical study with 200 participants.')}
           </p>
         </ScrollReveal>
 
@@ -212,8 +214,8 @@ export function BeforeAfterSection({ cases = DEFAULT_SETTINGS.beforeAfterCases, 
             <div className="mt-5 lux-forest rounded-[var(--sf-radius-card)] p-5 flex items-center gap-4">
               <div className="text-3xl flex-shrink-0"><EmojiIcon emoji="🔬" /></div>
               <div>
-                <p className="font-semibold">{ar ? t("beforeAfter.clinicalStudy") : "Independent Clinical Study"}</p>
-                <p className="text-sm text-white/65 mt-0.5">{ar ? t("beforeAfter.clinicalStudyDesc") : "200 participants · 8 weeks · Third-party verified results"}</p>
+                <p className="font-semibold">{ar ? t("beforeAfter.clinicalStudy") : ovText('en', 'Independent Clinical Study')}</p>
+                <p className="text-sm text-white/65 mt-0.5">{ar ? t("beforeAfter.clinicalStudyDesc") : ovText('en', '200 participants · 8 weeks · Third-party verified results')}</p>
               </div>
             </div>
           </ScrollReveal>

@@ -1,6 +1,6 @@
 import { isPrivateSettingKey } from '@/lib/private-settings'
 import { NextRequest, NextResponse } from 'next/server'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
 import { prisma } from '@/lib/prisma'
 import type { StoreSettings } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
@@ -48,7 +48,8 @@ export async function POST(req: NextRequest) {
     )
 
     await Promise.all(upserts)
-    revalidatePath('/')
+    revalidateTag('store-settings', { expire: 0 })
+    revalidatePath('/', 'layout')
     return NextResponse.json({ success: true })
   } catch {
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 })

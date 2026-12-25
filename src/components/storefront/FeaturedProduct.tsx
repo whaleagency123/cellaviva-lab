@@ -9,6 +9,7 @@ import { flyToCart } from '@/lib/fly-to-cart'
 import { formatPrice, getDeliveryWindow } from '@/lib/utils'
 import { ScrollReveal } from '@/components/ui/scroll-reveal'
 import type { Product } from '@/types'
+import { ovText } from '@/lib/i18n/texts'
 
 const FEATURED: Product = {
   id: 'featured-stemuvita',
@@ -52,7 +53,7 @@ export function FeaturedProduct({ cardPayments = false }: { cardPayments?: boole
             className="lux-display text-[2.6rem] sm:text-[3.5rem] text-[var(--sf-text)]"
             style={{ fontFamily: 'var(--sf-font-display)' }}
           >
-            {ar ? t('featuredProduct.heading') : 'Start Your Routine Today'}
+            {ar ? t('featuredProduct.heading') : ovText('en', 'Start Your Routine Today')}
           </h2>
         </ScrollReveal>
 

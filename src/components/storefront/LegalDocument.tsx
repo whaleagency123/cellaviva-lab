@@ -1,11 +1,13 @@
 'use client'
 import { useLanguage } from '@/lib/i18n'
-import type { LegalDoc } from '@/lib/legal'
+import { loc } from '@/lib/i18n/texts'
+import type { LegalDoc, LegalVars } from '@/lib/legal'
 
 /** Bilingual legal page (privacy policy, terms) in the storefront style. */
-export function LegalDocument({ doc }: { doc: LegalDoc }) {
+export function LegalDocument({ doc, vars }: { doc: LegalDoc; vars: LegalVars }) {
   const { locale } = useLanguage()
-  const L = (t: { en: string; ar: string }) => (locale === 'ar' ? t.ar : t.en)
+  const L = (t: { en: string; ar: string }) =>
+    loc(t, locale).replace(/\{(\w+)\}/g, (m, k) => vars[locale][k] ?? m)
 
   return (
     <main className="lux-paper min-h-screen">

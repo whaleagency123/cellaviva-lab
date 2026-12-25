@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import {
   LayoutDashboard, ShoppingCart, BarChart3, Settings, Package, ExternalLink, Users, Tag, Bell,
-  LogOut, Shield, Palette, Repeat2, Star, RotateCcw, Megaphone, Type, CreditCard, Newspaper,
+  LogOut, Shield, Languages, Palette, Repeat2, Star, RotateCcw, Megaphone, Type, CreditCard, Newspaper,
   Puzzle, Layers, BookOpen, ShieldCheck, Radio, Truck, ScrollText, Calculator, DatabaseBackup, MessageCircle, Boxes, ShoppingBasket, Crown, Menu, X, ShieldAlert,
   HandCoins, Mail,
 } from 'lucide-react'
@@ -70,6 +70,7 @@ const GROUPS: { title: string; items: NavItem[] }[] = [
       { href: '/admin/builder',    icon: Layers,   label: 'Page builder',    need: 'builder' },
       { href: '/admin/library',    icon: BookOpen, label: 'Section library', need: 'builder' },
       { href: '/admin/settings',   icon: Settings, label: 'Content & CMS',   need: 'settings' },
+      { href: '/admin/texts',      icon: Languages, label: 'Texts EN / AR',  need: 'settings' },
       { href: '/admin/appearance', icon: Palette,  label: 'Appearance',      need: 'settings' },
       { href: '/admin/fonts',      icon: Type,     label: 'Typography',      need: 'settings' },
       { href: '/admin/plugins',    icon: Puzzle,   label: 'Plugins',         need: 'plugins' },

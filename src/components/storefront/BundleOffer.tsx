@@ -9,6 +9,7 @@ import type { BundleDeal } from '@/lib/bundles'
 import { useCartStore } from '@/store/cart'
 import { flyToCart } from '@/lib/fly-to-cart'
 import { CartThumb } from '@/components/storefront/CartItemTitle'
+import { bi } from '@/lib/i18n/texts'
 
 /**
  * "Bundle & Save" card for a bundle such as the Stemuvita Duo: photo, the
@@ -48,18 +49,16 @@ export function BundleOffer({ deal, className = '' }: { deal: BundleDeal; classN
         )}
         <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_60%,rgba(8,23,17,0.55))] rtl:bg-[linear-gradient(270deg,transparent_60%,rgba(8,23,17,0.55))] hidden lg:block" />
         <span className="lux-btn-gold lux-shimmer absolute top-5 start-5 z-10 text-[var(--sf-ink)] text-[10px] uppercase tracking-[0.22em] font-semibold rounded-full px-3.5 py-1.5">
-          {ar ? `وفّر ${percent}٪` : `Save ${percent}%`}
+          {bi(ar, 'Save {0}%', 'وفّر {0}٪', [percent])}
         </span>
       </Link>
 
       {/* Offer */}
       <div className="p-8 sm:p-12 flex flex-col justify-center">
-        <p className="lux-eyebrow on-dark mb-5">{ar ? 'وفّر مع المجموعة' : 'Bundle & Save'}</p>
+        <p className="lux-eyebrow on-dark mb-5">{bi(ar, 'Bundle & Save', 'وفّر مع المجموعة')}</p>
         <h3 className="lux-display text-[2.3rem] sm:text-[2.8rem] text-[#F7F4EC] mb-3 leading-[1.05]">{text.title}</h3>
         <p className="text-[#F1ECDF]/70 mb-7 max-w-md">
-          {ar
-            ? 'الروتين الكامل في مجموعة واحدة — بسعر أقل من شراء المنتجين منفصلين.'
-            : 'The complete routine in one set — for less than buying both separately.'}
+          {bi(ar, 'The complete routine in one set — for less than buying both separately.', 'الروتين الكامل في مجموعة واحدة — بسعر أقل من شراء المنتجين منفصلين.')}
         </p>
 
         {/* What's inside */}
@@ -84,7 +83,7 @@ export function BundleOffer({ deal, className = '' }: { deal: BundleDeal; classN
           <span className="text-lg text-[#F1ECDF]/45 line-through">{formatPrice(separately)}</span>
         </div>
         <p className="text-sm text-[var(--sf-gold-light)] mb-8">
-          {ar ? `توفّر ${formatPrice(savings)} مقارنةً بالشراء منفصلًا` : `You save ${formatPrice(savings)} compared to buying separately`}
+          {bi(ar, 'You save {0} compared to buying separately', 'توفّر {0} مقارنةً بالشراء منفصلًا', [formatPrice(savings)])}
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3">
@@ -94,15 +93,15 @@ export function BundleOffer({ deal, className = '' }: { deal: BundleDeal; classN
             className={`lux-btn lux-btn-gold text-[var(--sf-ink)] sm:flex-1 whitespace-nowrap ${outOfStock ? 'opacity-50 cursor-not-allowed' : ''}`}
           >
             {added ? (
-              <span className="lux-added-in inline-flex items-center gap-2"><Check className="w-4 h-4 lux-check-draw" />{ar ? 'تمت الإضافة' : 'Added'}</span>
+              <span className="lux-added-in inline-flex items-center gap-2"><Check className="w-4 h-4 lux-check-draw" />{bi(ar, 'Added', 'تمت الإضافة')}</span>
             ) : outOfStock ? (
-              ar ? 'غير متوفر حاليًا' : 'Out of stock'
+              bi(ar, 'Out of stock', 'غير متوفر حاليًا')
             ) : (
-              <span className="inline-flex items-center gap-2"><ShoppingBag className="w-4 h-4" />{ar ? 'أضف المجموعة إلى السلة' : 'Add the set to cart'}</span>
+              <span className="inline-flex items-center gap-2"><ShoppingBag className="w-4 h-4" />{bi(ar, 'Add the set to cart', 'أضف المجموعة إلى السلة')}</span>
             )}
           </button>
           <Link href={`/products/${bundle.slug}`} className="lux-btn lux-btn-ghost-light sm:flex-1 whitespace-nowrap">
-            {ar ? 'تفاصيل المجموعة' : 'View the set'}
+            {bi(ar, 'View the set', 'تفاصيل المجموعة')}
           </Link>
         </div>
       </div>
@@ -112,7 +111,7 @@ export function BundleOffer({ deal, className = '' }: { deal: BundleDeal; classN
 
 /** Short product names for the "what's inside" chips. */
 function shortName(slug: string, fallback: string, ar: boolean): string {
-  if (slug === 'stemuvita') return ar ? 'الشامبو' : 'Shampoo'
-  if (slug === 'stemuvita-leave-in-mask') return ar ? 'الماسك بدون غسل' : 'Leave-In Mask'
+  if (slug === 'stemuvita') return bi(ar, 'Shampoo', 'الشامبو')
+  if (slug === 'stemuvita-leave-in-mask') return bi(ar, 'Leave-In Mask', 'الماسك بدون غسل')
   return fallback
 }

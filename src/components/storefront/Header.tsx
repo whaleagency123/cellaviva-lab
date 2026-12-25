@@ -11,7 +11,8 @@ import { AuthButton } from './AuthButton'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { ThemeSwitcher } from './ThemeSwitcher'
 import { MobileMenu } from './MobileMenu'
-import { useLanguage, useT, useTx } from '@/lib/i18n'
+import { useLanguage, useT, useTr, useTx } from '@/lib/i18n'
+import { NAV_MESSAGE_KEYS } from '@/lib/i18n/fixed-ar'
 import { CART_BUMP_EVENT } from '@/lib/fly-to-cart'
 import type { NavLink } from '@/types'
 import { DEFAULT_SETTINGS } from '@/lib/defaults'
@@ -27,7 +28,10 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
   const [searchOpen, setSearchOpen] = useState(false)
   const t = useT()
   const tx = useTx()
+  const tr = useTr()
   const { isRTL } = useLanguage()
+  // Menu labels are English store settings; Arabic comes from the message file or Admin → Texts.
+  const navLabel = (label: string) => (isRTL && NAV_MESSAGE_KEYS[label] ? t(NAV_MESSAGE_KEYS[label]) : tr(label))
   const [searchQuery, setSearchQuery] = useState('')
   const { openCart, itemCount } = useCartStore()
   const router = useRouter()
@@ -101,18 +105,7 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
             {/* Desktop Nav */}
             <nav className="hidden lg:flex items-center gap-5 xl:gap-7 mx-6">
               {navLinks.map((l, i) => {
-                // Translate nav labels when in Arabic
-                const arLabel: Record<string, string> = {
-                  'Shop All': t('nav.shopAll'),
-                  'Collection': t('nav.shopAll'),
-                  'The Science': t('nav.theScience'),
-                  'Subscribe & Save': t('nav.subscribeSave'),
-                  'Take the Quiz': t('nav.takeTheQuiz'),
-                  'Blog': t('nav.blog'),
-                  'About': t('nav.about'),
-                  'Contact': t('nav.contact'),
-                }
-                const label = isRTL ? (arLabel[l.label] || l.label) : l.label
+                const label = navLabel(l.label)
                 return (
                   <Link key={l.href} href={l.href} className="lux-nav-link" style={{ animationDelay: `${i * 60 + 100}ms` }}>
                     {label}
@@ -171,13 +164,7 @@ export function Header({ navLinks = DEFAULT_SETTINGS.navLinks, sfIconCart = 'Sho
         open={mobileOpen}
         onClose={closeMobile}
         links={navLinks.map(l => {
-          const arLabel: Record<string, string> = {
-            'Shop All': t('nav.shopAll'), 'Collection': t('nav.shopAll'), 'The Science': t('nav.theScience'),
-            'Subscribe & Save': t('nav.subscribeSave'),
-            'Take the Quiz': t('nav.takeTheQuiz'), 'Blog': t('nav.blog'),
-            'About': t('nav.about'), 'Contact': t('nav.contact'),
-          }
-          return { href: l.href, label: isRTL ? (arLabel[l.label] || l.label) : l.label }
+          return { href: l.href, label: navLabel(l.label) }
         })}
       />
 

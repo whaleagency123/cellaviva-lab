@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { LegalDocument } from '@/components/storefront/LegalDocument'
 import { getStoreSettings } from '@/lib/settings'
-import { returnsDoc } from '@/lib/legal'
+import { LEGAL_PLACEHOLDERS, legalVars, returnsDoc } from '@/lib/legal'
 
 export const revalidate = 60
 
@@ -12,5 +12,6 @@ export const metadata: Metadata = {
 
 export default async function ReturnsPage() {
   const s = await getStoreSettings()
-  return <LegalDocument doc={returnsDoc({ email: s.storeEmail, phone: s.storeWhatsapp || s.storePhone, address: s.storeAddress })} />
+  const contact = { email: s.storeEmail, phone: s.storeWhatsapp || s.storePhone, address: s.storeAddress }
+  return <LegalDocument doc={returnsDoc(LEGAL_PLACEHOLDERS)} vars={legalVars(contact)} />
 }

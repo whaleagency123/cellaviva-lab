@@ -9,6 +9,7 @@
  * now and ships when it launches (admin status "Pre-order").
  */
 import type { Product } from '@/types'
+import { loc, ovText } from './i18n/texts'
 
 export type CatalogLocale = 'en' | 'ar'
 type Text<T = string> = Record<CatalogLocale, T>
@@ -444,10 +445,10 @@ export function isPreOrder(p: Pick<Product, 'active' | 'comingSoon'>): boolean {
 export function productText(p: Pick<Product, 'slug' | 'title' | 'description'>, locale: CatalogLocale) {
   const c = CATALOG[p.slug]
   return {
-    title: c?.title[locale] ?? p.title,
-    description: c?.description[locale] ?? p.description,
-    tagline: c?.tagline[locale] ?? '',
-    size: c?.size?.[locale] ?? '',
+    title: loc(c?.title, locale) ?? ovText(locale, p.title),
+    description: loc(c?.description, locale) ?? ovText(locale, p.description),
+    tagline: loc(c?.tagline, locale) ?? '',
+    size: loc(c?.size, locale) ?? '',
     icon: c?.icon ?? '🌿',
   }
 }

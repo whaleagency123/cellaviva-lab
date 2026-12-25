@@ -23,7 +23,17 @@ type Contact = { email: string; phone: string; address: string; register?: strin
 /** Keep Latin phone numbers and emails left-to-right inside Arabic sentences. */
 const ltr = (v: string) => `\u2066${v}\u2069`
 const AR_ADDRESSES: Record<string, string> = { 'Saida, Lebanon': 'صيدا، لبنان', 'Beirut, Lebanon': 'بيروت، لبنان' }
-const arAddress = (a: string) => AR_ADDRESSES[a.trim()] ?? ltr(a)
+const arAddress = (a: string) => (a === '{address}' ? a : AR_ADDRESSES[a.trim()] ?? ltr(a))
+
+/** Contact details stay as {email}, {phone} … in the texts, so edits in Admin → Texts survive a change of address. */
+export const LEGAL_PLACEHOLDERS: Contact = { email: '{email}', phone: '{phone}', address: '{address}', register: '{register}' }
+
+export type LegalVars = Record<'en' | 'ar', Record<string, string>>
+
+export function legalVars(c: Contact): LegalVars {
+  const base = { email: c.email, phone: c.phone, register: c.register ?? '' }
+  return { en: { ...base, address: c.address }, ar: { ...base, address: arAddress(c.address) } }
+}
 
 const UPDATED: LText = { en: 'Last updated: 15 December 2026', ar: 'آخر تحديث: ١٥ كانون الأول ٢٠٢٦' }
 const LEGAL: LText = { en: 'Legal', ar: 'معلومات قانونية' }

@@ -12,6 +12,7 @@ import { FALLBACK_PRODUCTS, productText } from '@/lib/catalog'
 import { cartUpgrade } from '@/lib/bundles'
 import { HygieneNotice } from '@/components/storefront/HygieneNotice'
 import { CartItemTitle, CartThumb } from '@/components/storefront/CartItemTitle'
+import { bi } from '@/lib/i18n/texts'
 
 export function CartDrawer() {
   const { items, isOpen, closeCart, removeItem, updateQty, addItem, total } = useCartStore()
@@ -138,17 +139,15 @@ export function CartDrawer() {
                   <CartThumb product={upgrade.deal.bundle} className="w-16 h-16 rounded-xl" />
                   <div className="flex-1 min-w-0">
                     <p className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.24em] text-[var(--sf-gold-light)] font-semibold mb-1">
-                      <Gift className="w-3.5 h-3.5" /> {ar ? `وفّر ${formatPrice(upgrade.deal.savings)}` : `Save ${formatPrice(upgrade.deal.savings)}`}
+                      <Gift className="w-3.5 h-3.5" /> {bi(ar, 'Save {0}', 'وفّر {0}', [formatPrice(upgrade.deal.savings)])}
                     </p>
                     <p className="text-sm leading-snug">
                       {upgrade.kind === 'complete'
-                        ? (ar ? `حوّل الشامبو والماسك إلى ${productText(upgrade.deal.bundle, locale).title} وادفع أقل.` : `Switch your shampoo and mask to ${productText(upgrade.deal.bundle, locale).title} and pay less.`)
-                        : (ar
-                          ? `أضف ${productText(upgrade.missing[0], locale).title} كمجموعة مقابل ${formatPrice(upgrade.delta)} فقط.`
-                          : `Add the ${productText(upgrade.missing[0], locale).title.replace(/^Stemuvita /, '')} as a set for only ${formatPrice(upgrade.delta)} more.`)}
+                        ? (bi(ar, 'Switch your shampoo and mask to {0} and pay less.', 'حوّل الشامبو والماسك إلى {0} وادفع أقل.', [productText(upgrade.deal.bundle, locale).title]))
+                        : (bi(ar, 'Add the {0} as a set for only {1} more.', 'أضف {0} كمجموعة مقابل {1} فقط.', [productText(upgrade.missing[0], locale).title.replace(/^Stemuvita /, ''), formatPrice(upgrade.delta)], [productText(upgrade.missing[0], locale).title, formatPrice(upgrade.delta)]))}
                     </p>
                     <button onClick={applyUpgrade} className="mt-2.5 lux-btn lux-btn-gold text-[var(--sf-ink)] !py-2 !px-4 !text-[10px]">
-                      {upgrade.kind === 'complete' ? (ar ? 'التحويل إلى المجموعة' : 'Switch to the set') : (ar ? 'الترقية إلى المجموعة' : 'Upgrade to the set')}
+                      {upgrade.kind === 'complete' ? (bi(ar, 'Switch to the set', 'التحويل إلى المجموعة')) : (bi(ar, 'Upgrade to the set', 'الترقية إلى المجموعة'))}
                     </button>
                   </div>
                 </div>

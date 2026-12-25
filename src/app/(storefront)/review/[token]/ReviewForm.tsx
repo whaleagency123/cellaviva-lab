@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { loc } from '@/lib/i18n/texts'
 
 type P = { slug: string; title: string; image: string | null; done: boolean }
 
@@ -24,7 +25,7 @@ const T = {
 }
 
 export default function ReviewForm({ token, lang, name, products, stop }: { token: string; lang: 'en' | 'ar'; name: string; products: P[]; stop: boolean }) {
-  const t = T[lang]
+  const t = loc(T, lang)
   const open = products.filter((p) => !p.done)
   const [rating, setRating] = useState<Record<string, number>>({})
   const [body, setBody] = useState<Record<string, string>>({})
