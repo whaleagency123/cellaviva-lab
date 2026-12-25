@@ -118,7 +118,7 @@ const content: Record<string, React.ReactNode> = {
       <ul className="space-y-2 text-gray-600">
         {[
           'Zero sulfates, parabens, silicones, or artificial fragrances',
-          'Clinically proven in an 8-week independent study with 200 participants',
+          'Scientifically proven in an 8-week independent study with 200 participants',
           'pH-balanced formula aligned with natural scalp chemistry (4.5–5.5)',
           'Biodegradable packaging — 100% sustainable and eco-friendly',
           'Vegan & cruelty-free — certified by PETA',

@@ -32,9 +32,11 @@ function splitHeading(text: string): [string, string] {
   return [words.slice(0, -2).join(' '), words.slice(-2).join(' ')]
 }
 
-/** Slowly rotating circular seal: "CLINICALLY PROVEN · PLANT-BASED · …" */
+/** Slowly rotating circular seal. The label is editable, so a long one runs round once and a short one twice. */
 function RotatingSeal({ label, caption }: { label: string; caption: string }) {
-  const text = `${label} · ${label} · `
+  const arabic = /[\u0600-\u06FF]/.test(label)
+  const twice = label.length <= (arabic ? 22 : 16)
+  const text = twice ? `${label} · ${label} · ` : `${label} · `
   return (
     <div className="relative w-32 h-32 sm:w-36 sm:h-36">
       <svg viewBox="0 0 200 200" className="absolute inset-0 w-full h-full animate-spin-slow" aria-hidden>
@@ -42,7 +44,8 @@ function RotatingSeal({ label, caption }: { label: string; caption: string }) {
           <path id="seal-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
         </defs>
         <text fill="#E7D6A8" fontSize="13.5" letterSpacing="4.2" fontFamily="var(--sf-font-body)" fontWeight="600">
-          <textPath href="#seal-circle">{text.toUpperCase()}</textPath>
+          {/* Spread the letters over the full circle (length 490). Not for Arabic, whose letters must stay joined. */}
+          <textPath href="#seal-circle" {...(arabic ? {} : { textLength: 484, lengthAdjust: 'spacing' as const })}>{text.toUpperCase()}</textPath>
         </text>
       </svg>
       <div className="absolute inset-[22%] rounded-full bg-[var(--sf-ink)]/80 backdrop-blur-md border border-[var(--sf-gold)]/40 flex flex-col items-center justify-center text-center">

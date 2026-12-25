@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Omit<Props, 'children'>): Pro
 
   const entry = CATALOG[slug]
   const title = product?.title ?? entry?.title.en ?? slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
-  const description = (product?.description ?? entry?.description.en)?.slice(0, 160) ?? 'Plant-based hair care by CELLAVIVA. Clinically proven results.'
+  const description = (product?.description ?? entry?.description.en)?.slice(0, 160) ?? 'Plant-based hair care by CELLAVIVA. Scientifically proven results.'
 
   return {
     // The root layout's title template already appends "| CELLAVIVA".

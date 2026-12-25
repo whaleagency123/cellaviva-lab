@@ -6,7 +6,7 @@ export const runtime = 'edge'
 export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl
   const title = searchParams.get('title') ?? 'CELLAVIVA'
-  const sub   = searchParams.get('sub')   ?? 'Plant-Based Hair Care · Clinically Proven'
+  const sub   = searchParams.get('sub')   ?? 'Plant-Based Hair Care · Scientifically Proven'
 
   return new ImageResponse(
     (
