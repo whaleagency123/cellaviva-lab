@@ -7,19 +7,21 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   backgroundColor: '#E7EFE4',
   textColor: '#142718',
 
-  // ── Storefront design tokens — Nature Eco Palette ────────────────────────
-  sfPrimary:        '#2E5B41',  // Forest Green
-  sfPrimaryDark:    '#142718',  // Deep Forest
-  sfAccentLight:    '#98CBB0',  // Sage Mint
-  sfText:           '#142718',  // Deep Forest (text)
-  sfTextMuted:      '#2E5B41',  // Forest Green (muted text)
-  sfBg:             '#E7EFE4',  // Light Mint Cream (background)
-  sfBorder:         '#98CBB0',  // Sage Mint (borders)
-  sfDarkBg:         '#142718',  // Deep Forest (footer)
-  sfDarkSection:    '#2E5B41',  // Forest Green (dark sections)
+  // ── Storefront design tokens — "Emerald & Gold" ──────────────────────────
+  // Keep equal to THEME_DEFAULTS (storefront-theme-shared.ts): the admin settings
+  // page saves these values, so a mismatch here changes the live design.
+  sfPrimary:        '#1F4D3A',
+  sfPrimaryDark:    '#0F2E22',
+  sfAccentLight:    '#E4EBE1',
+  sfText:           '#10231A',
+  sfTextMuted:      '#566A5D',
+  sfBg:             '#F7F4EC',
+  sfBorder:         '#DDD5C2',
+  sfDarkBg:         '#081711',
+  sfDarkSection:    '#0E2A1F',
   sfIconSize:       'md',
   sfRadiusBtn:      'pill',
-  sfRadiusCard:     'xl',
+  sfRadiusCard:     'lg',
   sfSpacing:        'default',
   sfIconGuarantee1: 'Banknote',
   sfIconGuarantee2: 'MessageCircle',

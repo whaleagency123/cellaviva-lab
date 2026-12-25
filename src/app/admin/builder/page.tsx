@@ -1125,9 +1125,9 @@ export default function BuilderPage() {
                 <div className="space-y-3">
 
                   {[
-                    { key: 'sfPrimary', label: 'Primary Color',    def: '#3a79a9' },
-                    { key: 'sfBg',      label: 'Background Color', def: '#f6f5f3' },
-                    { key: 'sfText',    label: 'Text Color',       def: '#222222' },
+                    { key: 'sfPrimary', label: 'Primary Color',    def: '#1F4D3A' },
+                    { key: 'sfBg',      label: 'Background Color', def: '#F7F4EC' },
+                    { key: 'sfText',    label: 'Text Color',       def: '#10231A' },
                   ].map(({ key, label, def }) => (
                     <div key={key}>
                       <label className="block text-[11px] text-white/40 mb-1">{label}</label>
@@ -1161,7 +1161,7 @@ export default function BuilderPage() {
 
                   <div>
                     <label className="block text-[11px] text-white/40 mb-1">Card Shape</label>
-                    <select value={raw['sfRadiusCard'] ?? 'xl'} onChange={e => updateField('sfRadiusCard', e.target.value)} className={SELECT}>
+                    <select value={raw['sfRadiusCard'] ?? 'lg'} onChange={e => updateField('sfRadiusCard', e.target.value)} className={SELECT}>
                       <option value="xl">Extra Rounded</option>
                       <option value="lg">Large Rounded</option>
                       <option value="md">Medium Rounded</option>
