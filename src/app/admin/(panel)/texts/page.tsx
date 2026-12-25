@@ -56,7 +56,7 @@ export default function TextsPage() {
   const [filter, setFilter] = useState<Filter>('all')
   const [limit, setLimit] = useState(PAGE)
   const [saving, setSaving] = useState(false)
-  const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null)
+  const [note, setNote] = useState<{ ok: boolean; text: string; login?: boolean } | null>(null)
 
   useEffect(() => {
     const wanted = new URLSearchParams(window.location.search).get('group')
@@ -118,6 +118,11 @@ export default function TextsPage() {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ changes: Object.entries(edits).map(([id, e]) => ({ id, ...e })) }),
       })
+      if (res.status === 401) {
+        // The login ended while the page was open. Keep the edits and let the admin sign in next to it.
+        setNote({ ok: false, login: true, text: 'You have been signed out. Sign in in a new tab, then come back here and press Save. Your changes stay on this page.' })
+        return
+      }
       const d = await res.json()
       if (!res.ok) throw new Error(d.error)
       setRows(d.rows); setEdits({})
@@ -226,6 +231,7 @@ export default function TextsPage() {
           {dirty > 0 ? (
             <div className="flex shrink-0 gap-2">
               <button type="button" className={btn.ghost} disabled={saving} onClick={() => { setEdits({}); setNote(null) }}>Discard</button>
+              {note?.login && <a href="/admin/login" target="_blank" rel="noreferrer" className={btn.ghost}>Sign in</a>}
               <button type="button" className={btn.primary} disabled={saving} onClick={save}>{saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />} Save</button>
             </div>
           ) : (
